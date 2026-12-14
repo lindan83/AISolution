@@ -1,0 +1,30 @@
+页面名称：主页(home)
+页面状态：no_loan，无贷款或已还清。这些截图表示 home 的不同状态，不是独立页面。
+入口：点击底部 Quick，或从登录、借款、还款等流程返回。
+页面元素：
+- 顶部 Logo 和 VyndrelLoan 名称。
+- 中部蓝色圆角卡片：最高可借额度、额度提示说明、Check my credit 按钮。
+- 底部 Quick、Personal，Quick 为选中状态。
+交互与跳转：
+- 点击 Check my credit：未登录进入 mobile_input，资料未完成进入 kyc；资料完成且资格检查通过进入 loan_apply，未通过提示原因并留在 home。检查中按钮不可重复点击。
+- 点击 Personal：切换到 personal；点击 Quick 保持主页。
+- 刷新或从业务页返回后展示最新贷款状态。
+- 加载失败提示错误，保留已显示内容。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态、授信状态和可借额度。
+  候选 originUri：
+  调用时机：进入 Quick Tab 或借款/还款操作后刷新。
+  成功处理：更新 home.loanStatus 和可借额度。
+  失败处理：toast error.message。
+- 事件：check_credit_button.onClick
+  动作：checkCredit
+  接口意图：发起授信/借款资格检查。
+  候选 originUri：
+  调用时机：点击 Check my credit 后。
+  成功处理：通过后跳转 loan_apply；未通过则展示后端提示。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

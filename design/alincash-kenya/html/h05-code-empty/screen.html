@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlinCash — Verification code</title><style>
+:root { --brand:#00A86B;--canvas:#F2F7F4;--surface:#FFFFFF;--ink:#102019;--muted:#53665D;--border:#D2E2D8;--error:#B42318;--gap:12px;--space-3:12px;--space-4:16px;--space-6:24px;--radius:12px;--card-radius:16px }
+*,*::before,*::after { box-sizing:border-box }
+html,body { margin:0;min-height:100%;background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif }
+main { min-height:100vh;min-height:100svh;padding:var(--space-6) var(--space-4) var(--space-4);display:flex;flex-direction:column }
+.brand { display:flex;align-items:center;gap:var(--space-3) }
+.mark { flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:var(--card-radius);background:var(--brand);color:var(--surface) }
+.mark svg { width:30px;height:30px }
+.brand-name { margin:0;font:600 18px/24px "IBM Plex Sans",system-ui,sans-serif }
+.notice { margin:var(--space-6) 0 0;font:400 15px/22px Inter,system-ui,sans-serif;max-width:36ch;overflow-wrap:break-word }
+.entry { margin-top:var(--space-6) }
+.code-label { display:block;font:400 15px/22px Inter,system-ui,sans-serif;margin-bottom:var(--space-3) }
+.cells { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);position:relative }
+.digit { display:grid;place-items:center;height:56px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);font:600 18px/24px "IBM Plex Sans",system-ui,sans-serif }
+.cells.is-focused .digit[data-active="true"], .cells:focus-within .digit[data-active="true"] { outline:2px solid var(--brand);outline-offset:2px }
+.cells.is-error .digit { border-color:var(--error) }
+.cells.is-error:focus-within .digit[data-active="true"] { outline-color:var(--error) }
+.code-input { position:absolute;inset:0;width:100%;height:100%;opacity:0.01;border:0;cursor:text }
+.error-line { display:flex;align-items:flex-start;gap:var(--gap);color:var(--error);margin:var(--space-3) 0 0;font:400 15px/22px Inter,system-ui,sans-serif }
+.error-line svg { flex:none;width:20px;height:20px }
+.progress { display:flex;align-items:center;gap:var(--gap);margin:var(--space-3) 0 0;color:var(--muted);font:400 15px/22px Inter,system-ui,sans-serif }
+.spin { width:16px;height:16px;border:2px solid var(--brand);border-right-color:transparent;border-radius:50%;animation:rotate 800ms linear infinite }
+@keyframes rotate { to {transform:rotate(360deg)} }
+@media (prefers-reduced-motion:reduce) { .spin {animation:none;border-right-color:var(--brand)} }
+.actions { margin-top:var(--space-6);display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-4) }
+.text-button { min-height:48px;border:0;background:transparent;color:var(--brand);padding:0;font:600 15px/22px Inter,system-ui,sans-serif;text-align:left;cursor:pointer }
+.text-button.voice { font-weight:400 }
+.text-button:disabled {color:var(--muted);cursor:not-allowed}
+.text-button:focus-visible {outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><main data-screen-id="h05-code-empty">
+<section class="brand" data-section-id="brandIdentity" aria-label="AlinCash"><div class="mark" data-element-id="brandLogo" data-brand-mark-size="compact" role="img" aria-label="AlinCash logo concept"><svg viewBox="0 0 53 53" fill="none" aria-hidden="true" focusable="false"><path d="M8 43 22.2 11.4c1.7-3.8 6.9-3.8 8.6 0L45 43" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 32h19" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></div><h1 class="brand-name" data-element-id="brandName">AlinCash</h1></section>
+<section data-section-id="codeNotice"><p class="notice" data-element-id="codeNoticeText">A verification code has been sent to your phone number +254 700 *** 456.</p></section>
+<section class="entry" data-section-id="codeEntry"><div class="cells is-focused" data-element-id="codeCells"><span class="digit" aria-hidden="true"></span><span class="digit" aria-hidden="true"></span><span class="digit" aria-hidden="true"></span><span class="digit" aria-hidden="true"></span><input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" value="" aria-label="Verification code"  ></div>
+
+</section>
+<section class="actions" data-section-id="resendAction"><button type="button" class="text-button" data-element-id="resendButton" disabled>Resend (58s)</button></section>
+<section data-section-id="voiceAction"><button type="button" class="text-button voice" data-element-id="voiceButton" >Send a voice verification code.</button></section>
+</main><script>
+(function(){const input=document.getElementById('code');const slots=[...document.querySelectorAll('.digit')];function paint(){const value=input.value.replace(/[^0-9]/g,'').slice(0,4);if(input.value!==value)input.value=value;slots.forEach((el,i)=>{el.textContent=value[i]||'';el.dataset.active=String(i===value.length&&value.length<4)})}input.addEventListener('input',paint);paint()})();
+</script></body></html>

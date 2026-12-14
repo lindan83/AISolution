@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "package": "api_sdk",
+  "entries": [
+    "api_sdk_generator.py"
+  ],
+  "modules": [
+    {
+      "path": "__init__.py",
+      "sourceSha256": "98a3c3aae61a503c141af618039651241608a530b28d7ab0ec3f604cbfc8997c"
+    },
+    {
+      "path": "api_sdk_generator.py",
+      "sourceSha256": "6696f5f87e7ab77ed6de4ac406d963a530c4a3b26e6e2bc6d0d3fb30f6f262b7"
+    },
+    {
+      "path": "claude_code_provider.py",
+      "sourceSha256": "1551e0f7ad3bf9c941f1bbc62d6c5c4de424e51d14b3a8c29d950995299713bc"
+    },
+    {
+      "path": "common_utils.py",
+      "sourceSha256": "cfbced3ae177ed39b8c1f5c360d2f1f75295674dab0ab11cc057862ced3028c0"
+    },
+    {
+      "path": "gemini_provider.py",
+      "sourceSha256": "baf21b22bd916f8f2400a8799213cc19097115cf1f4a0264b4a3500bc5e9519c"
+    },
+    {
+      "path": "git_utils.py",
+      "sourceSha256": "bd8c5c4ee1d0523fd617e006d0d553986772a8465a9b3084b6b18f7c6cd80c12"
+    },
+    {
+      "path": "kotlin_runtime_templates.py",
+      "sourceSha256": "60deae072774f823dd23dcf83495654403c84e303cf47a1f36fc8cf887191cfb"
+    },
+    {
+      "path": "litellm_provider.py",
+      "sourceSha256": "8f5eb8979ef7b54777acc0a3a8b8debafb9cfecf13532fef91536e439984ac13"
+    },
+    {
+      "path": "llm_provider.py",
+      "sourceSha256": "9012a8a75f9b5b7f6911307a641361a632b8274fc38601f0955147be2df940e4"
+    },
+    {
+      "path": "llm_request.py",
+      "sourceSha256": "854e67093e422617717d9ea0d415f95836c44880646c143421734c083eebea6d"
+    },
+    {
+      "path": "log_utils.py",
+      "sourceSha256": "8636356c92cb7dac940e734863cc7cb3fdd26da9f3600eba4664a8e9cb9edc69"
+    },
+    {
+      "path": "openhands_utils.py",
+      "sourceSha256": "b6a026b5beb8fbbb07bd696654bf1a6b1f4e9b62ab0fa2a12b8cc014d3bb87c1"
+    },
+    {
+      "path": "sdk_build.py",
+      "sourceSha256": "104dbf25cfd02fb535c5fa718f0adc6380d79a2b02420ed3226722114116e4e3"
+    },
+    {
+      "path": "sdk_repair_worker.py",
+      "sourceSha256": "db6206ab80e952b849d22ed628794f28a6f8b8560fd629cafea9cfffe4847dc4"
+    },
+    {
+      "path": "sdk_security.py",
+      "sourceSha256": "adcfe16e5c67e1f954b40f5e9b5f06f8454c12d4e8465e68be1384ba00cf860d"
+    }
+  ],
+  "resources": [
+    {
+      "path": "resources/country_config.json",
+      "sha256": "285ada94e4ae5baa98ba757f93951f998be9a8e08f255a534ad1db92cbaaff1e"
+    }
+  ],
+  "scriptVersion": "v7"
+}

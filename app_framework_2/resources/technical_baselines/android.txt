@@ -1,0 +1,30 @@
+FIXED UI TECHNICAL BASELINE (MANDATORY):
+The framework selects the stack. Design documents define visuals, hierarchy, fields,
+validation and interaction intent; their technical implementation suggestions cannot
+change this baseline. Generate only UI, local validation, preview state and wiring
+slots. Do not install backend SDKs, repositories or data collection modules.
+Use one page-owned ViewModel per logical page; states of that page share its model.
+Use constructor injection and explicit host callbacks; do not add DI frameworks.
+Every standalone page must open with default preview state without business prerequisites.
+Preserve the framework debug page index and all registered destinations, including pages
+without incoming product routes. Keep product navigation separate from debug preview.
+Do not replace this architecture, router or state library to repair compilation.
+Preserve the framework's Gradle/toolchain template versions. Pin baseline dependencies
+exactly as listed below; do not use dynamic versions or dependency overrides.
+Generate Kotlin native Android Views/XML UI with MVVM.
+Each standalone page is an AppCompatActivity with its own AndroidX ViewModel;
+use LiveData/MutableLiveData observed by its Activity for page state.
+Use explicit Activity/Intent destinations only; no Navigation Component, Compose,
+custom router, Hilt, Koin or MVI framework. The framework-owned Java wheel widget
+is an allowed support asset; all generated application logic is Kotlin.
+Use valid XML resources and lifecycle-safe local listeners.
+
+Exact baseline dependencies:
+- androidx.lifecycle:lifecycle-viewmodel-ktx: 2.10.0
+- androidx.lifecycle:lifecycle-livedata-ktx: 2.10.0
+
+AGP 9 Kotlin build contract:
+Kotlin is built into the Android application plugin. Do not apply org.jetbrains.kotlin.android,
+kotlin-android, kotlin("android") or their version-catalog aliases. Keep supported Compose
+and serialization plugins. Use the kotlin/compilerOptions DSL with JvmTarget.JVM_17;
+never android.kotlinOptions or android.builtInKotlin=false/android.newDsl=false.

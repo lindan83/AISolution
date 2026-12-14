@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "platforms": {
+    "compose": {
+      "id": "compose-mvvm-nav3-v1",
+      "language": "kotlin",
+      "architecture": "MVVM",
+      "navigation": "Navigation 3",
+      "stateManagement": "ViewModel + Compose Snapshot State",
+      "dependencies": {
+        "androidx.navigation3:navigation3-runtime": "1.0.0",
+        "androidx.navigation3:navigation3-ui": "1.0.0",
+        "androidx.lifecycle:lifecycle-viewmodel-compose": "2.10.0",
+        "androidx.lifecycle:lifecycle-viewmodel-navigation3": "2.10.0",
+        "org.jetbrains.kotlinx:kotlinx-serialization-core": "1.9.0"
+      },
+      "promptFile": "compose.txt",
+      "plugins": {
+        "org.jetbrains.kotlin.plugin.serialization": "2.4.21"
+      }
+    },
+    "flutter": {
+      "id": "flutter-mvvm-gorouter-v1",
+      "language": "dart",
+      "architecture": "MVVM",
+      "navigation": "GoRouter typed routes",
+      "stateManagement": "ChangeNotifier",
+      "dependencies": {
+        "go_router": "18.1.3",
+        "go_router_builder": "4.5.4",
+        "build_runner": "2.17.1"
+      },
+      "promptFile": "flutter.txt"
+    },
+    "android": {
+      "id": "android-mvvm-intent-v1",
+      "language": "kotlin",
+      "architecture": "MVVM",
+      "navigation": "Activity + explicit Intent",
+      "stateManagement": "AndroidX ViewModel + LiveData",
+      "dependencies": {
+        "androidx.lifecycle:lifecycle-viewmodel-ktx": "2.10.0",
+        "androidx.lifecycle:lifecycle-livedata-ktx": "2.10.0"
+      },
+      "promptFile": "android.txt"
+    }
+  }
+}

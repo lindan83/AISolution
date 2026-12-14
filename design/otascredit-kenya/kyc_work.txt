@@ -1,0 +1,34 @@
+页面名称：KYC 工作信息页(kyc_work)
+页面职责：填写并保存工作和收入信息。
+入口来源：kyc_personal 保存成功。
+用户输入（全部必选）：
+- Work status：employee / self employee / no income / employer / students / others。
+- Frequency of Salary Paid：Monthly / Weekly / Others。
+- Monthly Income：less than 10,000 KES / 10,001-20,000 KES / 20,001-30,000 KES / 30,001-50,000 KES / Above 50,000 KES。边界与真实 key 以配置为准，不自行修补区间。
+- Payday：1-31，表示每月发薪日；不按当前月天数缩减选项。
+用户动作：返回 kyc_personal；Next 校验并保存工作信息，成功进入 kyc_family，失败停留当前页。
+
+页面状态：default。
+页面加载：优先读取当前用户已有资料/草稿和选项配置；资料加载失败不能覆盖用户已输入内容。
+数据规则：每一步独立保存且仅成功后前进。服务端确认三步完成之前，kycCompleted 不得为 true；本地草稿不等于认证通过。
+选项规则：展示 label，保存 key；候选值保留本页列出的文案，真实 key 来自配置或已确认的 API 契约，不能猜测。
+交互规则：页面纵向滚动，键盘不遮挡 Next；提交前校验所有必填项，提交中禁用重复操作。
+退出规则：返回上一步保留草稿；用户明确退出整个 KYC 流程时进入 main/home，未完成状态仍限制借款。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：kyc_work.onLoad
+  动作：loadWorkKyc
+  接口意图：加载已保存工作信息及配置选项。
+  候选 originUri：
+  请求参数：当前会话。
+  成功处理：回填 working 状态与下拉选项。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+- 事件：next_step_button.onClick
+  动作：saveWorkKyc
+  接口意图：保存工作及收入资料。
+  候选 originUri：
+  请求参数：working <- state.working；提交已确认的选项 key。
+  成功处理：进入 kyc_family；不设置整体 KYC 完成。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+--- AI_BINDING_HINTS_END ---

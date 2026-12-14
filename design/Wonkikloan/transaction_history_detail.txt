@@ -1,0 +1,13 @@
+============================================================
+【transaction_history_detail】
+============================================================
+
+页面名称：交易记录详情页（transaction_history_detail）
+页面描述：展示单条交易记录的完整详情信息。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Details」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区为单张白色信息卡片（圆角约 12pt，左右边距约 12pt），卡片内为键值对信息列表，每行左侧字段标签（字号约 14sp，颜色浅灰 #999999）、右侧字段值（字号约 14sp，颜色深黑 #1A1A1A，右对齐），行高约 44pt，行间有浅灰分隔线。字段包含：Number of transactions（交易编号）、Type（类型，如「Repayment」）、Status（状态，如「Successful」）、Transfer time（转账时间，格式 DD/MM/YYYY HH:MM）、Submit account（提交账户，脱敏格式如「ES76****2816」）、Receive invoice（收款发票账户，同脱敏格式）、Upstream（上游金额，带 ₦ 货币符号）。
+
+页面跳转：点击返回箭头返回 transaction_history。 

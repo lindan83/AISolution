@@ -1,0 +1,43 @@
+页面名称：资料填写页(kyc)
+入口：新用户设置密码成功后进入；home 点击 Check my credit 时，资料未完成则进入本页。
+页面元素与输入：
+- 返回箭头、页面标题和三个可展开/折叠分区；默认展开 Personal Information。
+- Personal Information：First name、Middle name、Last name、National ID、Date of birth、Gender、Personal Email、Religion、Education degree、Do you have any outstanding loans。
+- Working Information：Work status、Frequency of Salary Paid、Monthly Income、Payday。
+- Family Information：County、Constituency、Wards、Address、Marital status，以及紧急联系人的 Name、Phone number、Relationship。
+- 添加联系人入口、附加联系人的删除入口、底部 Next Step 按钮。
+交互与跳转：
+- 点击分区标题：展开或折叠该分区，不清除已填内容。
+- 文本框填写资料；日期项打开日期选择器；选项项打开选项列表，选定后回显。
+- 生日不得晚于今天；邮箱格式不正确、必填项缺失时在对应位置提示。
+- 点击添加联系人：增加一组联系人输入；点击删除：移除对应附加联系人，其他联系人内容不变。
+- 页面可上下滑动；键盘弹出时仍可查看并操作底部按钮。
+- 点击 Next Step：检查各分区资料，错误时展开对应分区并定位错误项；提交中按钮不可重复点击。
+- 提交完成后返回 home；失败提示错误并保留已填内容。
+- 返回或退出填写时提示未保存内容；确认退出返回 home，资料未完成时再次借款仍需补全。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：kyc.onLoad
+  动作：loadKycProfile
+  接口意图：加载已有 KYC 资料或草稿。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：填充 Personal/Working/Family 表单状态。
+  失败处理：toast error.message。
+- 事件：kyc.onLoad
+  动作：loadKycOptions
+  接口意图：加载下拉枚举、地区、关系等选项。
+  候选 originUri：
+  调用时机：进入页面后，可与资料加载并行。
+  成功处理：更新下拉选项列表。
+  失败处理：保留空选项并 toast error.message。
+- 事件：next_step_button.onClick
+  动作：submitKycProfile
+  接口意图：提交 KYC 资料。
+  候选 originUri：
+  前置条件：必填字段通过校验。
+  请求参数：从 state.personal/state.working/state.family 映射。
+  成功处理：跳转 home 或 loan_apply。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

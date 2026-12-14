@@ -1,0 +1,236 @@
+Generate Flutter (Dart) code.
+
+APP-SPECIFIC GENERATION CONTRACT:
+- Apply this file only when the caller explicitly selects Flutter. VyndrelLoan's default target is Compose; do not merge Flutter dependencies into the Android target or silently switch stacks.
+- The following ChangeNotifier/Navigator rules apply to this alternative target only. Use existing declared dependencies for integration; do not translate Kotlin Retrofit imports into Dart or invent a networking package.
+- Use page txt behavior and PNG visual references to generate native Flutter widgets. Do not ship a runtime design-JSON renderer or fixed screenshot-coordinate layouts.
+- main owns one Quick/Personal bottom bar; home/personal are content widgets. home#* and personal#* are visual states of shared routes, not independent screens/controllers.
+- Use responsive semantic layouts, SafeArea and keyboard-aware scrolling. Long forms, declarations and installment details must scroll; avoid Expanded/Spacer in unbounded scrolling columns and keep primary actions reachable on small screens.
+- Never send network requests in build(). Keep requests in the ViewModel/controller and lifecycle/user events, deduplicate initial OTP sends and submissions, dispose timers/listeners, and prevent stale async results or repeated navigation after disposal.
+- Keep loading, refreshing and submitting separate; preserve valid data/input on failure and ignore stale filter/amount/term responses. Do not auto-retry financial submissions or endlessly refresh captcha.
+- Preserve AI_BINDING_HINTS IDs and original API mappings. Unmatched API/configuration remains unavailable; do not synthesize sessions, loan outcomes or payment success.
+- Decorative images remain color-block placeholders. Functional captcha bytes returned by /captcha/getCaptcha are an explicit exception to image bans: render the actual challenge using Image.memory with error handling, not a guessed captcha or a placeholder.
+- Read app metadata through an existing declared platform bridge and cache public contact/link config at APP scope in process memory. Do not introduce an undeclared package just to read metadata, or invent default values.
+- Screenshot KSH/KES/M-Pesa, amounts, rates and contact placeholders are not Angola configuration. Use confirmed server/config values and disable unconfigured financial actions.
+- Run the generated project's actual analyzer/build checks before claiming it works; verify shared-tab navigation, small-screen/IME layout, OTP deduplication and error/empty states.
+
+
+Use:
+- MVVM architecture
+- ChangeNotifier / ViewModel pattern (or equivalent)
+- Navigator 2.0 or standard Navigator for routing
+
+STRICT API RULES:
+
+1. Only use VALID Flutter SDK APIs (Material / Cupertino)
+2. DO NOT invent parameters, properties, or widgets
+3. If unsure, use minimal valid parameters
+4. Avoid uncommon or experimental APIs unless necessary
+
+The code MUST compile without modification
+
+----------------------------------------
+LAYOUT RULES
+----------------------------------------
+
+- Use standard Flutter layout widgets:
+  - Column
+  - Row
+  - Stack
+  - Expanded / Flexible
+  - Padding / SizedBox
+
+- DO NOT use invalid alignment values
+
+Valid examples:
+
+Row(
+  crossAxisAlignment: CrossAxisAlignment.center,
+)
+
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+)
+
+----------------------------------------
+TEXTFIELD RULES (STRICT)
+----------------------------------------
+
+- Use ONLY valid Flutter TextField / TextFormField APIs
+- DO NOT invent parameters
+
+VALID:
+
+TextField(
+  controller: controller,
+  onChanged: (value) {},
+)
+
+- If unsure, use minimal version:
+
+TextField()
+
+----------------------------------------
+PASSWORD FIELD RULES
+----------------------------------------
+
+- Use:
+  obscureText: true / false
+
+- DO NOT invent transformation APIs
+
+VALID:
+
+TextField(
+  obscureText: isPassword,
+)
+
+----------------------------------------
+DECORATIVE IMAGE HANDLING RULES (STRICT; FUNCTIONAL CAPTCHA EXCLUDED)
+----------------------------------------
+
+1. DO NOT use:
+   - Image.asset
+   - Image.network
+   - AssetImage
+   - NetworkImage
+   - any external image libraries
+
+2. DO NOT reference any assets or URLs
+
+3. Replace ALL images with placeholders
+
+USE:
+
+Container(
+  width: double.infinity,
+  height: 180,
+  color: Colors.grey,
+)
+
+or
+
+Container(
+  width: 64,
+  height: 64,
+  color: Colors.grey.shade300,
+)
+
+FOR ICONS:
+
+Icon(Icons.home)
+
+----------------------------------------
+FORBIDDEN (CRITICAL)
+----------------------------------------
+
+- Image.asset(...)
+- Image.network(...)
+- AssetImage(...)
+- NetworkImage(...)
+- CachedNetworkImage
+- Any image loading library
+
+----------------------------------------
+THEME / MATERIAL RULES
+----------------------------------------
+
+- Use MaterialApp or Scaffold
+- DO NOT use deprecated widgets
+- Prefer stable Material widgets
+
+VALID:
+
+Scaffold(
+  appBar: AppBar(
+    title: Text("Title"),
+  ),
+  body: ...
+)
+
+----------------------------------------
+NAVIGATION RULES
+----------------------------------------
+
+- Use ONLY valid Navigator APIs
+
+VALID:
+
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => NextScreen()),
+)
+
+- DO NOT invent routing systems
+
+----------------------------------------
+STATE MANAGEMENT RULES
+----------------------------------------
+
+- Use ChangeNotifier or simple ViewModel class
+
+VALID:
+
+class HomeViewModel extends ChangeNotifier {
+  String text = "";
+
+  void updateText(String value) {
+    text = value;
+    notifyListeners();
+  }
+}
+
+----------------------------------------
+COMPONENT REUSE RULES (STRICT)
+----------------------------------------
+
+- If a widget is reused across screens:
+  → DO NOT duplicate it
+  → Extract into shared component
+
+- Shared components must:
+  - Be placed in: ui/components/
+  - Be public (no private "_")
+  - Have consistent parameter order
+
+- NEVER duplicate widgets across files
+
+----------------------------------------
+FILE STRUCTURE RULES (CRITICAL)
+----------------------------------------
+
+1. ONE class per file
+2. File name MUST match class name
+
+Example:
+
+HomeScreen → home_screen.dart
+HomeViewModel → home_view_model.dart
+
+3. Organize by feature:
+
+feature/home/
+  - home_screen.dart
+  - home_view_model.dart
+
+----------------------------------------
+IMPORT RULES
+----------------------------------------
+
+- Include ALL required imports
+- DO NOT omit imports
+- Code must run without manual fixes
+
+----------------------------------------
+FINAL VALIDATION (MANDATORY)
+----------------------------------------
+
+Before output, ensure:
+
+- No invalid APIs used
+- No missing imports
+- No undefined classes
+- No asset references
+- Code compiles directly
+
+FAILURE TO FOLLOW RULES IS NOT ALLOWED

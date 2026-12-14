@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o009-home-permission-settings-open",
+    "version": "draft",
+    "generatedAt": "2026-11-24T13:36:32.505943+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p08-loan-confirmation/screen_layout.approved.json",
+      "archived/stage2_screens/P09/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P09",
+    "renamedFromScreenId": "P09"
+  },
+  "screen": {
+    "screenId": "o009-home-permission-settings-open",
+    "name": "权限设置引导弹窗",
+    "purpose": "权限设置引导弹窗",
+    "userGoal": "两次拒绝权限；取消关闭／设置跳转系统设置",
+    "route": "home/loan-confirmation",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Modal over approved Home P08; Disagree returns to Home.",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Disagree"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "已批准首页遮罩背景",
+        "权限设置引导弹窗"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P09",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h007-home-all-states"
+  },
+  "layout": {
+    "root": "Centered white dialog above dark scrim and approved Home",
+    "viewport": "390x844",
+    "background": "$color.redesign.actionDark",
+    "dialogSurface": "$color.surface.default",
+    "dialogRadius": "$radius.sheet",
+    "hierarchy": [
+      "homeBackdrop",
+      "dialogHeader",
+      "permissions",
+      "fastOffer",
+      "dialogActions",
+      "validationFeedback (screen-centered overlay)",
+      "permissionSettingsGuide (P09 conditional dialog)",
+      "gpsSettingsPrompt (P10 conditional dialog)",
+      "gpsCancelFeedback (P10 Cancel toast)"
+    ],
+    "scrollBehavior": "Header and footer remain visible while permissions and Fast Offer scroll internally. P09 steps scroll within the dialog if needed, with actions fixed. P10 stays a compact dialog."
+  },
+  "sections": [
+    {
+      "sectionId": "homeBackdrop",
+      "name": "已批准首页遮罩背景",
+      "role": "decorative background",
+      "elements": [
+        {
+          "id": "homeBackdropFrame",
+          "type": "image",
+          "content": "Approved P08 credited Home preview",
+          "source": "approved/stage2_screens/p07-home/screen.html?state=credited",
+          "alt": "",
+          "tokenUsage": {
+            "scrim": "$color.redesign.actionDark"
+          }
+        }
+      ],
+      "layout": "Approved P08 preview below dark scrim; non-interactive."
+    },
+    {
+      "sectionId": "permissionSettingsGuide",
+      "name": "权限设置引导弹窗",
+      "role": "conditional P09 overlay",
+      "layout": "On the same P07 Home scrim, replace P08 dialog with centered white sheet. Keep the heading and guidance above an unboxed permission list; each Read sms / Read location row has a leading 4×4 primary-blue dot aligned to the left edge of the text “Open these permissions for Xtingo Credit.” Footer actions remain visible if content scrolls.",
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "text": "$color.redesign.ink",
+        "secondaryText": "$color.redesign.muted",
+        "radius": "$radius.sheet",
+        "primaryAction": "$color.redesign.actionDark",
+        "buttonRadius": "$radius.pill"
+      },
+      "elements": [
+        {
+          "id": "settingsTitle",
+          "type": "text",
+          "role": "P09 dialog title",
+          "tokenUsage": {
+            "typography": "$typography.phoneBrandName",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Please set permissions to apply",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P09.*页面标题**",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "settingsIntro",
+          "type": "text",
+          "role": "guidance text",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.muted"
+          },
+          "text": "For the success of the loan, set the permissions for the app",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P09.说明",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "settingsSteps",
+          "type": "text",
+          "role": "ordered guidance steps",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Go to the phone settings page. Find Xtingo Credit in the application list. Open these permissions for Xtingo Credit.",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P09-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "settingsItems",
+          "type": "text",
+          "role": "unboxed permission list with a primary-blue dot before each item",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.ink",
+            "indicator": "$color.redesign.blue"
+          },
+          "text": "Read sms Read location",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P09-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "settingsCancel",
+          "type": "button",
+          "role": "dismiss and remain at P07",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "color": "$color.redesign.ink",
+            "radius": "$radius.pill"
+          },
+          "text": "Cancel",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P09.按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "settingsOpen",
+          "type": "button",
+          "role": "open phone system settings",
+          "tokenUsage": {
+            "background": "$color.redesign.actionDark",
+            "color": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "text": "Setting",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P09.按钮.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Displayed only after the user rejects permissions twice; Cancel closes, Setting requests system settings."
+    }
+  ],
+  "states": [
+    {
+      "id": "permissionDeniedTwice",
+      "name": "两次拒绝后设置引导",
+      "trigger": "User has rejected requested permissions twice",
+      "visibleSections": [
+        "homeBackdrop",
+        "permissionSettingsGuide"
+      ],
+      "primaryInteraction": "Cancel closes to P07; Setting requests system settings",
+      "differenceFromDefault": "P09 replaces the P08 loan confirmation dialog."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "settingsCancel",
+      "action": "Dismiss P09 and remain on P07 Home."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "settingsOpen",
+      "action": "Request phone system settings; return recheck timing not specified."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.settingsPromptDialog",
+      "name": "System settings prompt dialog",
+      "type": "overlay",
+      "usedInScreen": "o009-home-permission-settings-open",
+      "sourceElementIds": [
+        "settingsTitle",
+        "settingsIntro",
+        "settingsSteps",
+        "settingsItems",
+        "settingsCancel",
+        "settingsOpen"
+      ],
+      "reason": "P09 and P10 share a dialog surface, dismiss/setting footer and source screen; optional content and toast state differ.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "permissionGuide",
+        "gpsPrompt"
+      ],
+      "suggestedStates": [
+        "visible",
+        "dismissedWithToast"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.sheet",
+        "action": "$color.redesign.actionDark",
+        "buttonRadius": "$radius.pill"
+      },
+      "notes": [
+        "P09 and P10 remain P08-owned; Stage3 should decide whether to merge with candidate.loanConfirmationDialog."
+      ]
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.p09Backdrop",
+      "name": "P08 visual backdrop",
+      "sourceElementIds": [
+        "homeBackdropFrame"
+      ],
+      "reason": "Unique Home context for this modal.",
+      "tokenUsage": {
+        "scrim": "$color.redesign.actionDark"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.sheet": "$radius.sheet",
+    "color.redesign.muted": "$color.redesign.muted",
+    "typography.phoneBrandName": "$typography.phoneBrandName",
+    "color.redesign.ink": "$color.redesign.ink",
+    "color.redesign.blue": "$color.redesign.blue",
+    "color.surface.default": "$color.surface.default",
+    "radius.pill": "$radius.pill"
+  },
+  "accessibilityNotes": [
+    "Modal labelled by Loan confirmation; backdrop hidden to assistive technologies.",
+    "Footer actions stay visible while long disclosure scrolls.",
+    "Toast has role=status and text label; tap targets at least 44px.",
+    "P09 and P10 are labelled dialogs; focusable buttons are at least 44px high. The P10 Cancel message uses a live status region and does not indicate granted GPS permission."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o009-home-permission-settings-open/screen.html",
+    "states": [
+      "permissionDeniedTwice"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

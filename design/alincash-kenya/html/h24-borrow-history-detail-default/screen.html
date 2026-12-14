@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlinCash — Borrow History</title><style>
+:root{--brand:#00A86B;--canvas:#F2F7F4;--surface:#FFFFFF;--ink:#102019;--muted:#53665D;--border:#D2E2D8;--space-3:12px;--space-4:16px;--radius-card:16px}
+*,*::before,*::after{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}body{background:var(--canvas);color:var(--ink);font:400 15px/22px Inter,system-ui,sans-serif}.app{width:100%;max-width:560px;height:100vh;height:100svh;margin:auto;display:flex;flex-direction:column}.top{display:flex;align-items:center;gap:var(--space-3);min-height:64px;flex:none;padding:var(--space-3) var(--space-4)}.back{width:48px;height:48px;border:0;display:grid;place-items:center;background:transparent;color:var(--ink);cursor:pointer}.back svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.top h1{margin:0;font:600 18px/24px 'IBM Plex Sans',system-ui,sans-serif}.content{min-height:0;flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-ms-overflow-style:none;padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4)}.content::-webkit-scrollbar{display:none;width:0;height:0}.group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-card);padding:var(--space-4)}.group h2{margin:0 0 var(--space-3);font:600 18px/24px 'IBM Plex Sans',system-ui,sans-serif}.detail{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:1px solid var(--border)}.detail:last-child{border-bottom:0}.label{min-width:0;color:var(--muted)}.value{flex:none;color:var(--ink);text-align:right}.fee-variants{display:flex;flex-direction:column;gap:var(--space-4)}.variant{border:1px solid var(--border);border-radius:var(--radius-card);padding:0 var(--space-3)}.variant .detail:last-child{border:0}.back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body><main class="app" data-screen-id="h24-borrow-history-detail"><header class="top" data-section-id="appHeader"><button type="button" class="back" aria-label="Back" onclick="history.back()" data-element-id="backButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1 data-element-id="pageTitle">Borrow History</h1></header>
+<div class="content"><section class="group" data-section-id="transactionDetails" aria-label="Transaction details">
+<div class="detail" data-element-id="lendNumber"><span class="label">Lend Number</span><span class="value" aria-label="Masked identifier">••••</span></div>
+<div class="detail" data-element-id="applyTime"><span class="label">Apply Time</span><span class="value">—</span></div>
+<div class="detail" data-element-id="loanTransfersTime"><span class="label">Loan Transfers Time</span><span class="value">—</span></div>
+<div class="detail" data-element-id="borrower"><span class="label">Borrower</span><span class="value">—</span></div>
+<div class="detail" data-element-id="receiveAccount"><span class="label">Receive Account</span><span class="value" aria-label="Masked account">••••</span></div>
+<div class="detail" data-element-id="loanAmount"><span class="label">Loan amount</span><span class="value">—</span></div>
+<div class="detail" data-element-id="period"><span class="label">Period</span><span class="value">—</span></div>
+<div class="detail" data-element-id="serviceFee"><span class="label">Service Fee</span><span class="value">—</span></div>
+<div class="detail" data-element-id="receiveAmount"><span class="label">Receive Amount</span><span class="value">—</span></div>
+</section><section class="group" data-section-id="installmentDetail" aria-label="Illustrative installment detail"><h2 data-element-id="installmentHeading">Installment 1</h2>
+<div class="detail" data-element-id="dueDate"><span class="label">Due Date</span><span class="value">—</span></div>
+<div class="detail" data-element-id="interest"><span class="label">Interest</span><span class="value">—</span></div>
+<div class="fee-variants"><div class="variant" aria-label="Paying fee examples">
+<div class="detail" data-element-id="penaltyInterestPaying"><span class="label">Penalty Interest (Paying)</span><span class="value">—</span></div>
+<div class="detail" data-element-id="latePaymentFeePaying"><span class="label">Late payment fee (Paying)</span><span class="value">—</span></div>
+<div class="detail" data-element-id="exciseDutyPaying"><span class="label">Excise duty (Paying)</span><span class="value">—</span></div>
+</div><div class="variant" aria-label="Pay off fee examples">
+<div class="detail" data-element-id="penaltyInterestPayOff"><span class="label">Penalty Interest (Pay off)</span><span class="value">—</span></div>
+<div class="detail" data-element-id="latePaymentFeePayOff"><span class="label">Late payment fee (Pay off)</span><span class="value">—</span></div>
+<div class="detail" data-element-id="exciseDutyPayOff"><span class="label">Excise duty (Pay off)</span><span class="value">—</span></div>
+</div></div></section></div></main></body></html>

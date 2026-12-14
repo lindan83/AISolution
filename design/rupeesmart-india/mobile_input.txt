@@ -1,0 +1,25 @@
+页面名称：手机号码输入页(mobile_input)
+页面职责：作为登录/注册入口，采集手机号并判断用户是否已注册。
+入口来源：splash 倒计时结束后进入，或 logout 后清空登录态进入。
+页面状态：default。
+用户输入：
+- mobile：手机号，限制 10 位纯数字，必填。
+用户动作：
+- 点击 Next Step 按钮：如果 mobile 未达到 10 位，toast 提示请输入正确的手机号码；校验通过后检查手机号是否已注册。
+接口意图：
+- checkMobileRegistered：检查手机号是否已注册。
+成功处理：读取响应 registerFlag；registerFlag=true 表示已注册，跳转 login_by_otp；registerFlag=false 表示未注册，跳转 register。
+失败处理：toast 接口错误信息，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：next_step_button.onClick
+  动作：checkMobileRegistered
+  接口意图：检查手机号是否已注册。
+  候选 originUri：/security/checkMobileRegister
+  调用时机：点击确认按钮后。
+  前置条件：mobile 必须为 10 位数字。
+  请求参数：mobile <- state.mobile；country <- localConfig.countryDialCode。
+  成功处理：保存 mobile 到 flow.mobile；读取响应 registerFlag；如果 registerFlag=true，跳转 login_by_otp；如果 registerFlag=false，跳转 register。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

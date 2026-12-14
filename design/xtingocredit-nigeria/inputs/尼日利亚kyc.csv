@@ -1,0 +1,106 @@
+﻿尼日利亚,,,,,,,,,,,,,,,,,,,,,
+信息类型,信息项字段名,loan字段名,是否为必填,字段类型,备注,Hint文案,风控入模,,,,,,,,,,,,,,
+Personal information,First name,firstName,1-展示必填,填写项,,Fill in your first name,,,,,,,,,,,,,,,
+,Middle name,middleName,2-展示选填,填写项,,Fill in your middle name,,,,,,,,,,,,,,,
+,Last name,lastName,1-展示必填,填写项,,Fill in your last name,,,,,,,,,,,,,,,
+,Date of birth,birthday,1-展示必填,选择项,{当前年份-70}~{当前年份-18},Select your birthday,是,,,,,,,,,,,,,,
+,Gender,gender,1-展示必填,选择项,"Male
+Female",Select your gender,是,,,,,,,,,,,,,,
+,Education Degree,educationDegree,1-展示必填,选择项,"primary school
+middle/high school
+college/university
+master/dr.
+none",Select your education degree,是,,,,,,,,,,,,,,
+,BVN,nationalid,1-展示必填,填写项,银行识别号，11位纯数字,Fill in your BVN,, ,,,,,,,,,,,,,
+,NIN,nin,2-展示选填,填写项,身份证号，11位纯数字,,,,,,,,,,,,,,,,
+Working information,Work status,workStatus,1-展示必填,选择项,"Accounting 会计
+Banks and Financial 银行与金融
+Manager 管理者 
+Private-owned Businessman 私营商人
+Arts 艺术家
+Journalist 新闻工作者
+Building 建筑
+IT Engineer IT工程师
+Lawyer 律师
+Student 学生
+Sales 售货员
+Farmer 农民
+Fishermen 渔民
+Police 警务人员
+Driver 司机
+Court Staff 法院工作人员
+Government staff 政府工作人员
+Teaching Staff 教育工作人员
+Medical Staff 医务工作人员
+Media Staff 媒体工作人员
+Hotel 酒店工作人员
+Restaurant 餐厅工作人员
+Tourism 旅游
+Supermarket 超市工作人员
+Mini store 迷你商店工作人员
+Freelancer 自由职业者
+Housewife 家庭主妇
+Retired 已退休人员
+Unemployed 失业的人员
+Lending company 贷款公司工作人员
+Security Guard 保安、警卫
+Gambling Worker 赌场工作人员
+Others 其他",Select your work status,是,,,,,,,,,,,,,,
+,Frequency of Salary Paid,frequencyOfSalaryPaid,0-不展示,选择项,"月薪-monthly
+周薪-weekly
+其他-others",Select your frequency of salary Paid,,,,,,,,,,,,,,,
+,Monthly Income,income,1-展示必填,选择项,"1.0版本
+A：less than 5,000 NGN
+B：5,001-10,000 NGN
+C：10,001-15,000 NGN
+D：15,001-25,000 NGN
+F：Above 25,000 NGN
+
+2.0版本
+1：less than 5,000 NGN
+2：5,001-10,000 NGN
+3：10,001-20,000 NGN
+4：20,001-40,000 NGN
+5：40,001-70,000 NGN
+6：70,001-100,000 NGN
+7：100,001-130,000 NGN
+8：130,001-160,000 NGN
+9：Above 160,000 NGN
+
+3.0版本（2026更新）
+1：0-70,000 NGN:
+2：70,000-150,000 NGN
+3：150,000-300,000 NGN
+4：300,000-500,000 NGN
+5：500,000-1,000,000 NGN:
+6：Above 1,000,000 NGN",Select your monthly income,是,,,,,,,,,,,,,,
+,Pay day,payDay,0-不展示,选择项,,Select your payday,,,,,,,,,,,,,,,
+Family information,Region,province,1-展示必填,选择项,7-各个国家省市区映射关系表 ,Select your region,是,,,,,,,,,,,,,,
+,City,city,1-展示必填,选择项,7-各个国家省市区映射关系表 ,Select your city,,,,,,,,,,,,,,,
+,Martial status,maritalStatus,0-不展示,选择项,"single
+married
+divorce
+widowed",Select your martial status,,,,,,,,,,,,,,,
+,"1st Emergency contact-name
+",name,1-展示必填,填写项,,Fill in,离线图关系使用,,,,,,,,,,,,,,
+,1st Emergency contact-phone no.,mobile,1-展示必填,填写项,,11 digits mobile number,离线图关系使用,,,,,,,,,,,,,,
+,"1st Emergency contact-relationship
+",relation,1-展示必填,"选择项
+","parent
+spouse
+children
+sibili
+colleague",Select relationship,离线图关系使用,,,,,,,,,,,,,,
+,"2nd Emergency contact-name
+",name,1-展示必填,填写项,,Fill in,离线图关系使用,,,,,,,,,,,,,,
+,"2nd Emergency contact-phone no.
+",mobile,1-展示必填,填写项,,11 digits mobile number,离线图关系使用,,,,,,,,,,,,,,
+,"2nd Emergency contact-relationship
+",relation,1-展示必填,"选择项
+","parent
+spouse
+children
+sibiling
+friend
+colleague",Select relationship,离线图关系使用,,,,,,,,,,,,,,
+（注：部分内容由豆包工作 AI 生成）

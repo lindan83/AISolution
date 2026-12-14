@@ -1,0 +1,2780 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h011-supplement-info-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-25T03:45:53.068724+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p11-supplement-info/screen_layout.approved.json",
+      "archived/stage2_screens/P11/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P11",
+    "renamedFromScreenId": "P11"
+  },
+  "screen": {
+    "screenId": "h011-supplement-info-all-states",
+    "name": "基本资料填写页",
+    "purpose": "基本资料填写页",
+    "userGoal": "个人／工作／家庭分组、必填／选填、填写／选择、日期选择、联系人新增／删除、字段错误",
+    "route": "application/supplement-info",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After credit entry; next step to binding bank account. Back or device back shows the retention dialog; Continue stays on P12, Close returns to the previous screen. Next Step after valid KYC opens bank-binding internal view; bank Back returns to the KYC view.",
+    "primaryActions": [
+      "Next Step"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "顶栏",
+        "顶部资料准确性提示",
+        "Personal Information",
+        "Working Information",
+        "Family Information",
+        "居住信息",
+        "1st Emergency Contact",
+        "2nd Emergency Contact",
+        "底部操作",
+        "选择弹窗",
+        "日期选择器"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P11",
+    "artifactKind": "page",
+    "ownerScreenId": "h011-supplement-info-all-states"
+  },
+  "layout": {
+    "root": "Single 390 × 844 white canvas",
+    "background": "$color.surface.default",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Back/header without a progress line; Zambia-style pale-blue accuracy card with original copy; one long scrollable form with three PRD group headings and two fixed emergency-contact groups; fixed black CTA without text beneath; selector/date sheets as conditional overlays. Back press shows centered retention dialog (Hold on! title + smaller body + Continue) over the same P12 page. After successful Next Step, switch inside the same P12 screen to a separate Bind Bank Account view (not part of the scrolling KYC form).",
+    "responsiveBehavior": "Allow vertical scrolling with fixed header and footer, no horizontal scrolling.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "顶栏",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "content": "Back",
+          "iconSource": "approved/stage2_screens/p05-personal-information/screen.html#back",
+          "visual": "Reuse P05–P07 24px inline SVG left arrow and 44px transparent tap target; not a text glyph."
+        },
+        {
+          "id": "headerTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle"
+          },
+          "text": "Supplement info",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.*页面标题**",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "White title bar with the existing Zambia application-page SVG back control and Supplement info title; no progress line or status underline.",
+      "tokenUsage": {
+        "surface": "$color.surface.default"
+      }
+    },
+    {
+      "sectionId": "intro",
+      "name": "顶部资料准确性提示",
+      "role": "introductory guidance",
+      "elements": [
+        {
+          "id": "explanation",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeHint",
+            "color": "$color.redesign.actionBlack"
+          },
+          "text": "Make sure your information is accurate— it will be used to assess your loan application",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "safetyIllustration",
+          "type": "image",
+          "content": "Original Zambia img_safe illustration",
+          "source": "/workspace/upload/img_safe.png",
+          "tokenUsage": {
+            "size": "$layout.applicationSafeIllustrationSize"
+          },
+          "accessibilityLabel": "Information security illustration"
+        }
+      ],
+      "layout": "16px below the title bar, reuse the original Zambia pale-blue rounded guidance card: original black guidance copy on the left and original img_safe illustration (54px) on the right, above Personal Information.",
+      "tokenUsage": {
+        "background": "$color.redesign.phoneFlowGradientTop",
+        "radius": "$radius.card",
+        "padding": "$spacing.brandGap",
+        "illustrationSize": "$layout.applicationSafeIllustrationSize",
+        "topGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "personalInformation",
+      "name": "Personal Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "personalTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Personal Information",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.表单分组",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstNameLabel",
+          "type": "text",
+          "for": "firstName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "First name",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstName",
+          "type": "input",
+          "content": "Fill in your first name",
+          "label": "First name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in your first name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "First name",
+            "loanField": "firstName"
+          },
+          "visualByState": {
+            "active": {
+              "focused": true,
+              "caret": true
+            }
+          }
+        },
+        {
+          "id": "firstNameError",
+          "type": "text",
+          "visibleIn": [
+            "fieldError"
+          ],
+          "tokenUsage": {
+            "color": "$color.status.error",
+            "typography": "$typography.caption",
+            "topGap": "$spacing.fieldErrorGap"
+          },
+          "text": "Please input the correct information",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "middleNameLabel",
+          "type": "text",
+          "for": "middleName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Middle name (Optional)",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.4",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "middleName",
+          "type": "input",
+          "content": "Fill in your middle name",
+          "label": "Middle name (Optional)",
+          "required": false,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in your middle name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Middle name",
+            "loanField": "middleName"
+          }
+        },
+        {
+          "id": "lastNameLabel",
+          "type": "text",
+          "for": "lastName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Last name",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.7",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "lastName",
+          "type": "input",
+          "content": "Fill in your last name",
+          "label": "Last name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in your last name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Last name",
+            "loanField": "lastName"
+          }
+        },
+        {
+          "id": "dateOfBirthLabel",
+          "type": "text",
+          "for": "dateOfBirth",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Date of birth",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.9",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Date of birth",
+          "required": true,
+          "inputKind": "date",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your birthday",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Date of birth",
+            "loanField": "birthday"
+          },
+          "allowedYearRange": {
+            "earliest": "current year − 70",
+            "latest": "current year − 18"
+          },
+          "textByState": {
+            "default": "Select your birthday",
+            "filled": "1994-06-15",
+            "active": "Select your birthday",
+            "fieldError": "Select your birthday",
+            "selectorOpen": "Select your birthday",
+            "dateOpen": "Select your birthday"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "genderLabel",
+          "type": "text",
+          "for": "gender",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Gender",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.11",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "gender",
+          "type": "button",
+          "label": "Gender",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your gender",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Gender",
+            "loanField": "gender"
+          },
+          "options": [
+            {
+              "value": "Male",
+              "label": "Male"
+            },
+            {
+              "value": "Female",
+              "label": "Female"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "textByState": {
+            "default": "Select your gender",
+            "filled": "Female",
+            "active": "Select your gender",
+            "fieldError": "Select your gender",
+            "selectorOpen": "Select your gender",
+            "dateOpen": "Select your gender"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "educationDegreeLabel",
+          "type": "text",
+          "for": "educationDegree",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Education Degree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.13",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "educationDegree",
+          "type": "button",
+          "label": "Education Degree",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your education degree",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Education Degree",
+            "loanField": "educationDegree"
+          },
+          "options": [
+            {
+              "value": "primary school",
+              "label": "primary school"
+            },
+            {
+              "value": "middle/high school",
+              "label": "middle/high school"
+            },
+            {
+              "value": "college/university",
+              "label": "college/university"
+            },
+            {
+              "value": "master/dr.",
+              "label": "master/dr."
+            },
+            {
+              "value": "none",
+              "label": "none"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "textByState": {
+            "default": "Select your education degree",
+            "filled": "college/university",
+            "active": "Select your education degree",
+            "fieldError": "Select your education degree",
+            "selectorOpen": "Select your education degree",
+            "dateOpen": "Select your education degree"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bvnLabel",
+          "type": "text",
+          "for": "bvn",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "BVN",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.15",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bvn",
+          "type": "input",
+          "content": "Fill in your BVN",
+          "label": "BVN",
+          "required": true,
+          "inputKind": "numeric11",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in your BVN",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "BVN",
+            "loanField": "nationalid"
+          }
+        },
+        {
+          "id": "ninLabel",
+          "type": "text",
+          "for": "nin",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "NIN (Optional)",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.17",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "nin",
+          "type": "input",
+          "content": "",
+          "label": "NIN (Optional)",
+          "required": false,
+          "inputKind": "numeric11",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "NIN",
+            "loanField": "nin"
+          }
+        }
+      ],
+      "layout": "One-column identity fields, required and optional, in Nigeria PRD order. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "workingInformation",
+      "name": "Working Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "workingTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Working Information",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.表单分组.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "workStatusLabel",
+          "type": "text",
+          "for": "workStatus",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Work status",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.WorkingInformation.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "workStatus",
+          "type": "button",
+          "label": "Work status",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your work status",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Work status",
+            "loanField": "workStatus"
+          },
+          "options": [
+            {
+              "value": "Accounting",
+              "label": "Accounting"
+            },
+            {
+              "value": "Banks and Financial",
+              "label": "Banks and Financial"
+            },
+            {
+              "value": "Manager",
+              "label": "Manager"
+            },
+            {
+              "value": "Private-owned Businessman",
+              "label": "Private-owned Businessman"
+            },
+            {
+              "value": "Arts",
+              "label": "Arts"
+            },
+            {
+              "value": "Journalist",
+              "label": "Journalist"
+            },
+            {
+              "value": "Building",
+              "label": "Building"
+            },
+            {
+              "value": "IT Engineer IT工程师",
+              "label": "IT Engineer IT工程师"
+            },
+            {
+              "value": "Lawyer",
+              "label": "Lawyer"
+            },
+            {
+              "value": "Student",
+              "label": "Student"
+            },
+            {
+              "value": "Sales",
+              "label": "Sales"
+            },
+            {
+              "value": "Farmer",
+              "label": "Farmer"
+            },
+            {
+              "value": "Fishermen",
+              "label": "Fishermen"
+            },
+            {
+              "value": "Police",
+              "label": "Police"
+            },
+            {
+              "value": "Driver",
+              "label": "Driver"
+            },
+            {
+              "value": "Court Staff",
+              "label": "Court Staff"
+            },
+            {
+              "value": "Government staff",
+              "label": "Government staff"
+            },
+            {
+              "value": "Teaching Staff",
+              "label": "Teaching Staff"
+            },
+            {
+              "value": "Medical Staff",
+              "label": "Medical Staff"
+            },
+            {
+              "value": "Media Staff",
+              "label": "Media Staff"
+            },
+            {
+              "value": "Hotel",
+              "label": "Hotel"
+            },
+            {
+              "value": "Restaurant",
+              "label": "Restaurant"
+            },
+            {
+              "value": "Tourism",
+              "label": "Tourism"
+            },
+            {
+              "value": "Supermarket",
+              "label": "Supermarket"
+            },
+            {
+              "value": "Mini store",
+              "label": "Mini store"
+            },
+            {
+              "value": "Freelancer",
+              "label": "Freelancer"
+            },
+            {
+              "value": "Housewife",
+              "label": "Housewife"
+            },
+            {
+              "value": "Retired",
+              "label": "Retired"
+            },
+            {
+              "value": "Unemployed",
+              "label": "Unemployed"
+            },
+            {
+              "value": "Lending company",
+              "label": "Lending company"
+            },
+            {
+              "value": "Security Guard",
+              "label": "Security Guard"
+            },
+            {
+              "value": "Gambling Worker",
+              "label": "Gambling Worker"
+            },
+            {
+              "value": "Others",
+              "label": "Others"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "textByState": {
+            "default": "Select your work status",
+            "filled": "IT Engineer",
+            "active": "Select your work status",
+            "fieldError": "Select your work status",
+            "selectorOpen": "Select your work status",
+            "dateOpen": "Select your work status"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "monthlyIncomeLabel",
+          "type": "text",
+          "for": "monthlyIncome",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Monthly Income",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.WorkingInformation.4",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "monthlyIncome",
+          "type": "button",
+          "label": "Monthly Income",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your monthly income",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Monthly Income",
+            "loanField": "income"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": "0-70,000 NGN"
+            },
+            {
+              "value": "2",
+              "label": "70,000-150,000 NGN"
+            },
+            {
+              "value": "3",
+              "label": "150,000-300,000 NGN"
+            },
+            {
+              "value": "4",
+              "label": "300,000-500,000 NGN"
+            },
+            {
+              "value": "5",
+              "label": "500,000-1,000,000 NGN"
+            },
+            {
+              "value": "6",
+              "label": "Above 1,000,000 NGN"
+            }
+          ],
+          "optionsSource": "CSV 3.0版本（2026更新）",
+          "textByState": {
+            "default": "Select your monthly income",
+            "filled": "150,000-300,000 NGN",
+            "active": "Select your monthly income",
+            "fieldError": "Select your monthly income",
+            "selectorOpen": "Select your monthly income",
+            "dateOpen": "Select your monthly income"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Stacked work fields directly after personal fields. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "familyInformation",
+      "name": "Family Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "familyTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Family Information",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.表单分组.3",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Housing and two emergency-contact subsections follow. No add/delete contacts. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "residenceInformation",
+      "name": "居住信息",
+      "role": "form subgroup",
+      "elements": [
+        {
+          "id": "regionLabel",
+          "type": "text",
+          "for": "region",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Region",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／居住信息.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "region",
+          "type": "button",
+          "label": "Region",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your region",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Region",
+            "loanField": "province"
+          },
+          "optionsSource": "CSV references unavailable 7-各个国家省市区映射关系表; application must provide actual options",
+          "textByState": {
+            "default": "Select your region",
+            "filled": "Lagos State",
+            "active": "Select your region",
+            "fieldError": "Select your region",
+            "selectorOpen": "Select your region",
+            "dateOpen": "Select your region"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cityLabel",
+          "type": "text",
+          "for": "city",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "City",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／居住信息.4",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "city",
+          "type": "button",
+          "label": "City",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your city",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "City",
+            "loanField": "city"
+          },
+          "optionsSource": "CSV references unavailable 7-各个国家省市区映射关系表; application must provide actual options",
+          "textByState": {
+            "default": "Select your city",
+            "filled": "Ikeja",
+            "active": "Select your city",
+            "fieldError": "Select your city",
+            "selectorOpen": "Select your city",
+            "dateOpen": "Select your city"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Region then City; City requires Region to be selected first."
+    },
+    {
+      "sectionId": "firstEmergencyContact",
+      "name": "1st Emergency Contact",
+      "role": "required contact group",
+      "elements": [
+        {
+          "id": "firstContactTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton"
+          },
+          "text": "1st Emergency Contact",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.表单分组.4",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactNameLabel",
+          "type": "text",
+          "for": "firstContactName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Name",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.3",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactName",
+          "type": "input",
+          "content": "Fill in",
+          "label": "Name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-name",
+            "loanField": "name"
+          }
+        },
+        {
+          "id": "firstContactPhoneLabel",
+          "type": "text",
+          "for": "firstContactPhone",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Phone number",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.6",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactPhone",
+          "type": "input",
+          "content": "11 digits mobile number",
+          "label": "Phone number",
+          "required": true,
+          "inputKind": "phone234",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "11 digits mobile number",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-phone no.",
+            "loanField": "mobile"
+          }
+        },
+        {
+          "id": "firstContactRelationshipLabel",
+          "type": "text",
+          "for": "firstContactRelationship",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Relationship",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.9",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactRelationship",
+          "type": "button",
+          "label": "Relationship",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select relationship",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-relationship",
+            "loanField": "relation"
+          },
+          "options": [
+            {
+              "value": "parent",
+              "label": "parent"
+            },
+            {
+              "value": "spouse",
+              "label": "spouse"
+            },
+            {
+              "value": "children",
+              "label": "children"
+            },
+            {
+              "value": "sibili",
+              "label": "sibili"
+            },
+            {
+              "value": "colleague",
+              "label": "colleague"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "textByState": {
+            "default": "Select relationship",
+            "filled": "parent",
+            "active": "Select relationship",
+            "fieldError": "Select relationship",
+            "selectorOpen": "Select relationship",
+            "dateOpen": "Select relationship"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse Zambia first emergency contact group treatment with only Name, Phone number (+234), Relationship."
+    },
+    {
+      "sectionId": "secondEmergencyContact",
+      "name": "2nd Emergency Contact",
+      "role": "required contact group",
+      "elements": [
+        {
+          "id": "secondContactTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton"
+          },
+          "text": "2nd Emergency Contact",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.表单分组.5",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactNameLabel",
+          "type": "text",
+          "for": "secondContactName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Name",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.3",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactName",
+          "type": "input",
+          "content": "Fill in",
+          "label": "Name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "Fill in",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-name",
+            "loanField": "name"
+          }
+        },
+        {
+          "id": "secondContactPhoneLabel",
+          "type": "text",
+          "for": "secondContactPhone",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Phone number",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.6",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactPhone",
+          "type": "input",
+          "content": "11 digits mobile number",
+          "label": "Phone number",
+          "required": true,
+          "inputKind": "phone234",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint",
+            "focusBorder": "$color.login.p11Blue"
+          },
+          "hint": "11 digits mobile number",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-phone no.",
+            "loanField": "mobile"
+          }
+        },
+        {
+          "id": "secondContactRelationshipLabel",
+          "type": "text",
+          "for": "secondContactRelationship",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.login.p11Muted"
+          },
+          "text": "Relationship",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.FamilyInformation／1stEmergencyContact.9",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactRelationship",
+          "type": "button",
+          "label": "Relationship",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select relationship",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-relationship",
+            "loanField": "relation"
+          },
+          "options": [
+            {
+              "value": "parent",
+              "label": "parent"
+            },
+            {
+              "value": "spouse",
+              "label": "spouse"
+            },
+            {
+              "value": "children",
+              "label": "children"
+            },
+            {
+              "value": "sibiling",
+              "label": "sibiling"
+            },
+            {
+              "value": "friend",
+              "label": "friend"
+            },
+            {
+              "value": "colleague",
+              "label": "colleague"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "textByState": {
+            "default": "Select relationship",
+            "filled": "spouse",
+            "active": "Select relationship",
+            "fieldError": "Select relationship",
+            "selectorOpen": "Select relationship",
+            "dateOpen": "Select relationship"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse Zambia second emergency contact group treatment with only Name, Phone number (+234), Relationship. No extra contact UI."
+    },
+    {
+      "sectionId": "formAction",
+      "name": "底部操作",
+      "role": "sticky action footer",
+      "elements": [
+        {
+          "id": "nextStep",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "text": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "text": "Next Step",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.按钮",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Fixed white footer with subtle upward shadow and black Next Step button; no supporting text below the button. No shadow on the fixed bottom action area."
+    },
+    {
+      "sectionId": "selectorSheet",
+      "name": "选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "selectorTitle",
+          "type": "text",
+          "text": "Work status",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.WorkingInformation.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "selectorClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "selectorOptions",
+          "type": "list",
+          "content": "All 33 original Work status choices from the KYC CSV.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "selectorConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Original CSV-backed Work status wheel; indicator selection and close without backfill."
+    },
+    {
+      "sectionId": "dateSheet",
+      "name": "日期选择器",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "dateTitle",
+          "type": "text",
+          "text": "Date of birth",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P11.PersonalInformation.9",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dateYearWheel",
+          "type": "list",
+          "content": "Scrollable years, current year minus 70 through current year minus 18",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "dateMonthWheel",
+          "type": "list",
+          "content": "Scrollable months, January through December",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "dateDayWheel",
+          "type": "list",
+          "content": "Scrollable valid days in the selected year and month",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "dateConfirm",
+          "type": "button",
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          },
+          "disabled": false
+        },
+        {
+          "id": "dateClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original date close glyph",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Original date wheels; valid days adjust for month/leap year. Confirm and close dismiss without field backfill."
+    },
+    {
+      "sectionId": "genderSheet",
+      "name": "Gender选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "genderTitle",
+          "type": "text",
+          "text": "Gender",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "genderClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "genderOptions",
+          "type": "list",
+          "content": "CSV-backed gender options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "genderConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "educationDegreeSheet",
+      "name": "Education Degree选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "educationDegreeTitle",
+          "type": "text",
+          "text": "Education Degree",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "educationDegreeClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "educationDegreeOptions",
+          "type": "list",
+          "content": "CSV-backed educationDegree options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "educationDegreeConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "monthlyIncomeSheet",
+      "name": "Monthly Income选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "monthlyIncomeTitle",
+          "type": "text",
+          "text": "Monthly Income",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "monthlyIncomeClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "monthlyIncomeOptions",
+          "type": "list",
+          "content": "CSV-backed monthlyIncome options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "monthlyIncomeConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "regionSheet",
+      "name": "Region选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "regionTitle",
+          "type": "text",
+          "text": "Region",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "regionClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "regionOptions",
+          "type": "list",
+          "content": "CSV-backed region options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "regionConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "citySheet",
+      "name": "City选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "cityTitle",
+          "type": "text",
+          "text": "City",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cityClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "cityOptions",
+          "type": "list",
+          "content": "CSV-backed city options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "cityConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "firstContactRelationshipSheet",
+      "name": "Relationship选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "firstContactRelationshipTitle",
+          "type": "text",
+          "text": "Relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactRelationshipClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "firstContactRelationshipOptions",
+          "type": "list",
+          "content": "CSV-backed firstContactRelationship options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "firstContactRelationshipConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    },
+    {
+      "sectionId": "secondContactRelationshipSheet",
+      "name": "Relationship选择弹窗",
+      "role": "conditional sheet",
+      "elements": [
+        {
+          "id": "secondContactRelationshipTitle",
+          "type": "text",
+          "text": "Relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-provided KYC field / province-city CSV",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactRelationshipClose",
+          "type": "button",
+          "text": "×",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P11-*.json",
+            "verbatim": true
+          },
+          "visual": "Reuse the Date of birth sheet close button class, glyph and 44px hit area; no captured focus outline."
+        },
+        {
+          "id": "secondContactRelationshipOptions",
+          "type": "list",
+          "content": "CSV-backed secondContactRelationship options; dialog selection only.",
+          "tokenUsage": {
+            "selectedText": "$color.redesign.blue"
+          }
+        },
+        {
+          "id": "secondContactRelationshipConfirm",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "radius": "$radius.pill"
+          },
+          "text": "Confirm",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P17.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse the original selector visual; CSV choices, blue indicator selection, close without backfill.",
+      "p11InteractionVariant": true,
+      "addedReason": "User explicitly requested every displayed selection field to open a CSV-backed dialog."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "空白资料表单",
+      "trigger": "First visit",
+      "differenceFromDefault": "All fields empty; scroll to lower sections",
+      "primaryInteraction": "Fill or select fields",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction"
+      ]
+    },
+    {
+      "id": "filled",
+      "name": "已填写资料",
+      "trigger": "Revisit after entering information",
+      "differenceFromDefault": "Clearly labeled fictional sample entries illustrate filled form fields and both emergency contacts; not actual customer data or authoritative Region/City enum mappings.",
+      "primaryInteraction": "Edit fields",
+      "previewOnlySampleData": {
+        "firstName": "Ada",
+        "middleName": "Nneka",
+        "lastName": "Okafor",
+        "dateOfBirth": "1994-06-15",
+        "gender": "Female",
+        "educationDegree": "college/university",
+        "bvn": "•••••••1234",
+        "nin": "•••••••5678",
+        "workStatus": "IT Engineer",
+        "monthlyIncome": "150,000-300,000 NGN",
+        "region": "Lagos State",
+        "city": "Ikeja",
+        "firstContactName": "Chika Okafor",
+        "firstContactPhone": "•••••••0001",
+        "firstContactRelationship": "parent",
+        "secondContactName": "Emeka Okafor",
+        "secondContactPhone": "•••••••0002",
+        "secondContactRelationship": "spouse"
+      },
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction"
+      ]
+    },
+    {
+      "id": "active",
+      "name": "输入中",
+      "trigger": "Focus First name while entering text",
+      "differenceFromDefault": "First name shows the existing sample Ada with a bright-blue border and a drawn caret. Other fields retain the default placeholders. Static focus preview; real typing is deferred.",
+      "primaryInteraction": "Preview the focused input style",
+      "previewOnlySampleData": {
+        "firstName": "Ada"
+      },
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction"
+      ]
+    },
+    {
+      "id": "fieldError",
+      "name": "字段校验错误",
+      "trigger": "Next Step with missing or invalid fields",
+      "differenceFromDefault": "First invalid field highlighted; error text and scroll-into-view; duplicate contact numbers trigger PRD feedback",
+      "primaryInteraction": "Correct fields",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction"
+      ]
+    },
+    {
+      "id": "selectorOpen",
+      "name": "选择项弹窗",
+      "trigger": "Tap a selection row",
+      "differenceFromDefault": "Work status selector displays the actual CSV options in a scrollable wheel with fixed pale-blue selection indicator and bottom Confirm.",
+      "primaryInteraction": "Choose one option",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "selectorSheet"
+      ]
+    },
+    {
+      "id": "dateOpen",
+      "name": "出生日期选择器",
+      "trigger": "Tap Date of birth",
+      "differenceFromDefault": "Date of birth bottom sheet shows three parallel scrollable Year / Month / Day wheels, with a centered selection row; no date committed until confirmation.",
+      "primaryInteraction": "Scroll or click Year/Month/valid Day; close or confirm without field backfill.",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "dateSheet"
+      ]
+    },
+    {
+      "id": "genderOpen",
+      "name": "Gender选择弹窗",
+      "trigger": "Tap gender",
+      "differenceFromDefault": "Original selector visual with Gender choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "genderSheet"
+      ]
+    },
+    {
+      "id": "educationOpen",
+      "name": "Education Degree选择弹窗",
+      "trigger": "Tap educationDegree",
+      "differenceFromDefault": "Original selector visual with Education Degree choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "educationDegreeSheet"
+      ]
+    },
+    {
+      "id": "incomeOpen",
+      "name": "Monthly Income选择弹窗",
+      "trigger": "Tap monthlyIncome",
+      "differenceFromDefault": "Original selector visual with Monthly Income choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "monthlyIncomeSheet"
+      ]
+    },
+    {
+      "id": "regionOpen",
+      "name": "Region选择弹窗",
+      "trigger": "Tap region",
+      "differenceFromDefault": "Original selector visual with Region choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "regionSheet"
+      ]
+    },
+    {
+      "id": "cityOpen",
+      "name": "City选择弹窗",
+      "trigger": "Tap city",
+      "differenceFromDefault": "Original selector visual with City choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "citySheet"
+      ]
+    },
+    {
+      "id": "firstRelationshipOpen",
+      "name": "第一联系人关系选择弹窗",
+      "trigger": "Tap firstContactRelationship",
+      "differenceFromDefault": "Original selector visual with Relationship choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "firstContactRelationshipSheet"
+      ]
+    },
+    {
+      "id": "secondRelationshipOpen",
+      "name": "第二联系人关系选择弹窗",
+      "trigger": "Tap secondContactRelationship",
+      "differenceFromDefault": "Original selector visual with Relationship choices from the user CSV; no field backfill.",
+      "primaryInteraction": "Scroll or click an option; close or confirm without field backfill",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "secondContactRelationshipSheet"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Return without losing entered data"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "nextStep",
+      "action": "Validate required fields and numeric lengths before proceeding to P14 bank binding; focus/scroll to first invalid field"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "city",
+      "action": "If Region is empty show Please select the previous level first; otherwise open City selector"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "dateOfBirth",
+      "action": "Open parallel scrolling Year / Month / Day wheels; use existing date when editing, otherwise wait for deliberate selection before enabling Confirm."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "selectorOptions",
+      "action": "Use server-provided single-select options; do not invent values"
+    },
+    {
+      "type": "input",
+      "sourceElementId": "bvn",
+      "action": "11 digits only; NIN optional but 11 digits if provided"
+    },
+    {
+      "type": "input",
+      "sourceElementId": "firstContactPhone",
+      "action": "Show +234 prefix and accept 11 digits; second contact must differ"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Show retentionDialog over current P12 form instead of immediately navigating."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "nextStep",
+      "action": "After successful KYC validation, show the Bind Bank Account next-step view within P12."
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "dateYearWheel",
+      "action": "Scroll the original wheel; the option centered in the indicator uses the existing blue color and 600 weight, others use the existing muted color and 400 weight. Keep all options snappable and retain the original initial position."
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "dateMonthWheel",
+      "action": "Scroll the original wheel; the option centered in the indicator uses the existing blue color and 600 weight, others use the existing muted color and 400 weight. Keep all options snappable and retain the original initial position."
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "dateDayWheel",
+      "action": "Scroll the original wheel; the option centered in the indicator uses the existing blue color and 600 weight, others use the existing muted color and 400 weight. Keep all options snappable and retain the original initial position."
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "selectorOptions",
+      "action": "Scroll the original wheel; the option centered in the indicator uses the existing blue color and 600 weight, others use the existing muted color and 400 weight. Keep all options snappable and retain the original initial position."
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "gender",
+      "previewState": "genderOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "educationDegree",
+      "previewState": "educationOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "workStatus",
+      "previewState": "selectorOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "monthlyIncome",
+      "previewState": "incomeOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "region",
+      "previewState": "regionOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "city",
+      "previewState": "cityOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "firstContactRelationship",
+      "previewState": "firstRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "secondContactRelationship",
+      "previewState": "secondRelationshipOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    },
+    {
+      "trigger": "dateOfBirth",
+      "previewState": "dateOpen",
+      "action": "Local sheet open, scroll/click selection and close; no HTML field backfill.",
+      "source": "P11-local interaction handler"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.applicationField",
+      "name": "Application field",
+      "type": "input",
+      "usedInScreen": "h011-supplement-info-all-states",
+      "sourceElementIds": [
+        "firstName",
+        "dateOfBirth",
+        "workStatus",
+        "region",
+        "firstContactPhone"
+      ],
+      "reason": "Repeated field styling and validation across form sections.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "text",
+        "numeric",
+        "selection",
+        "phone"
+      ],
+      "suggestedStates": [
+        "empty",
+        "filled",
+        "error"
+      ],
+      "tokenUsage": {
+        "radius": "$radius.input",
+        "border": "$color.redesign.outline"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.contactGroup",
+      "name": "Emergency contact group",
+      "type": "form group",
+      "usedInScreen": "h011-supplement-info-all-states",
+      "sourceElementIds": [
+        "firstContactTitle",
+        "firstContactName",
+        "firstContactPhone",
+        "firstContactRelationship",
+        "secondContactTitle",
+        "secondContactName",
+        "secondContactPhone",
+        "secondContactRelationship"
+      ],
+      "reason": "Exactly two user-confirmed structurally identical required groups.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "first",
+        "second"
+      ],
+      "suggestedStates": [
+        "empty",
+        "filled",
+        "error"
+      ],
+      "tokenUsage": {
+        "heading": "$typography.homeButton",
+        "fieldRadius": "$radius.input"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.supplementInformationFlow",
+      "name": "Nigerian combined three-group form",
+      "sourceElementIds": [
+        "explanation",
+        "safetyIllustration",
+        "personalTitle",
+        "workingTitle",
+        "familyTitle",
+        "nextStep"
+      ],
+      "reason": "P12-specific single-page flow replaces Zambia three-page stepper; no extra contacts.",
+      "tokenUsage": {
+        "heading": "$typography.applicationTitle",
+        "action": "$color.redesign.actionBlack",
+        "introSurface": "$color.redesign.phoneFlowGradientTop"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.homeHint": "$typography.homeHint",
+    "color.redesign.ink": "$color.redesign.ink",
+    "layout.screenPadding": "$layout.screenPadding",
+    "layout.applicationSafeIllustrationSize": "$layout.applicationSafeIllustrationSize",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.applicationTitle": "$typography.applicationTitle",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "radius.input": "$radius.input",
+    "spacing.brandGap": "$spacing.brandGap",
+    "color.redesign.phoneFlowGradientTop": "$color.redesign.phoneFlowGradientTop",
+    "color.redesign.applicationHint": "$color.redesign.applicationHint",
+    "color.status.error": "$color.status.error",
+    "typography.applicationLabel": "$typography.applicationLabel",
+    "color.surface.default": "$color.surface.default",
+    "spacing.fieldErrorGap": "$spacing.fieldErrorGap",
+    "radius.pill": "$radius.pill",
+    "radius.card": "$radius.card",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "typography.headerTitle": "$typography.headerTitle",
+    "typography.caption": "$typography.caption",
+    "color.redesign.blue": "$color.redesign.blue",
+    "typography.homeButton": "$typography.homeButton",
+    "color.login.p11Muted": "$color.login.p11Muted",
+    "color.login.p11Blue": "$color.login.p11Blue"
+  },
+  "accessibilityNotes": [
+    "Labels associated with fields; optional markers in accessible labels.",
+    "Error text linked to each invalid field; keyboard focus and scroll to the first invalid entry.",
+    "Phone prefix +234 is not entered as part of the 11 digits.",
+    "Selection and date sheets labelled by tapped field with keyboard dismiss and focus return.",
+    "Fixed footer does not cover lower fields; touch targets at least 44px."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h011-supplement-info-all-states/screen.html",
+    "states": [
+      "default",
+      "filled",
+      "active",
+      "fieldError",
+      "selectorOpen",
+      "dateOpen",
+      "genderOpen",
+      "educationOpen",
+      "incomeOpen",
+      "regionOpen",
+      "cityOpen",
+      "firstRelationshipOpen",
+      "secondRelationshipOpen"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls.",
+      "User explicitly requested full local dialog interaction without field backfill and focus-state switching for every input. A network-free P11-local handler uses the two CSV files, with temporary province context only for city filtering.",
+      "User requested local input typing: empty hint is a CSS placeholder, native caret starts before hint, first character hides hint, clearing restores hint. No selector backfill or submission."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

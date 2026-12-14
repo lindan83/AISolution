@@ -1,0 +1,23 @@
+页面名称：主页(home)
+页面状态：reviewing，审核中。这些截图表示 home 的不同状态，不是独立页面。
+入口：点击底部 Quick，或从登录、借款、还款等流程返回。
+页面元素：
+- 顶部 Logo 和 VyndrelLoan 名称。
+- 中部蓝色圆角卡片：申请金额、Reviewing 状态条、分期数量及总贷款天数。
+- 底部 Quick、Personal，Quick 为选中状态。
+交互与跳转：
+- Reviewing 仅表示审核进度，不可点击提交；本状态不显示借款或还款操作。
+- 点击 Personal：切换到 personal；点击 Quick 保持主页。
+- 刷新或从业务页返回后展示最新贷款状态。
+- 加载失败提示错误，保留已显示内容。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态和审核进度。
+  候选 originUri：
+  调用时机：进入 Quick Tab 或页面刷新时。
+  成功处理：更新 home.loanStatus，展示审核中状态。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

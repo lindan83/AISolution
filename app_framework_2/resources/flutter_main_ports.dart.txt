@@ -1,0 +1,73 @@
+enum PrimaryDestination { apply, repay, personal }
+
+/// Assembly performs typed root replacement for a different tab; reselecting
+/// the current tab is a no-op. No preserved back stack between primary tabs.
+typedef SelectPrimaryDestination = void Function(PrimaryDestination destination);
+
+enum HomeDisplay { uncredited, credited, consentUnchecked, reviewing, disbursing, declined, noOrders }
+
+final class BillUi {
+  const BillUi({required this.id, this.amount, this.installmentLabel, this.dueDate});
+  final String id;
+  final num? amount;
+  final String? installmentLabel;
+  final DateTime? dueDate;
+}
+
+/// Null display is unbound/unknown, never a synthetic loan status. Refresh and
+/// exit feedback are transient presentation state, not business variants.
+final class HomeSnapshot {
+  const HomeSnapshot({this.display, this.greetingName, this.amount, this.dueAmount,
+    this.nearestDueDate, this.installmentLabel, this.loanDays, this.dueBill});
+  final HomeDisplay? display;
+  final String? greetingName;
+  final num? amount;
+  final num? dueAmount;
+  final DateTime? nearestDueDate;
+  final String? installmentLabel;
+  final int? loanDays;
+  final BillUi? dueBill;
+}
+
+enum HomeActionOutcome { showLoanConfirmation, stay }
+
+enum LoanPermissionOutcome { validationFailed, deniedTwice, gpsRequired, stay }
+
+typedef LoadHome = Future<HomeSnapshot> Function();
+typedef RequestHomeAction = Future<HomeActionOutcome> Function(HomeDisplay display);
+typedef ConfirmLoanPermissions = Future<LoanPermissionOutcome> Function();
+
+final class HomeBindings {
+  const HomeBindings({this.loadHome, this.requestHomeAction, this.confirmLoanPermissions});
+  /// One data operation for entry and pull-to-refresh; refresh has its own UI action ID.
+  final LoadHome? loadHome;
+  final RequestHomeAction? requestHomeAction;
+  /// The host publishes one unambiguous result. An unavailable or ambiguous
+  /// outcome must not open the settings or GPS overlay or imply permission.
+  final ConfirmLoanPermissions? confirmLoanPermissions;
+}
+
+final class RepaymentSnapshot {
+  RepaymentSnapshot(Iterable<BillUi> bills) : bills = List.unmodifiable(bills);
+  final List<BillUi> bills;
+}
+
+typedef LoadRepayment = Future<RepaymentSnapshot> Function();
+
+final class RepaymentBindings {
+  const RepaymentBindings({this.loadRepayment});
+  final LoadRepayment? loadRepayment;
+}
+
+final class PersonalIdentity {
+  const PersonalIdentity({this.greetingName, this.phone});
+  final String? greetingName;
+  final String? phone;
+}
+
+typedef LoadPersonalProfile = Future<PersonalIdentity> Function();
+
+final class PersonalBindings {
+  const PersonalBindings({this.loadProfile});
+  final LoadPersonalProfile? loadProfile;
+}

@@ -1,0 +1,2 @@
+# Required only when referenced PNG/JPEG/WebP bitmap assets are present.
+Pillow>=10.0

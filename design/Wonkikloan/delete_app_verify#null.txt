@@ -1,0 +1,17 @@
+============================================================
+【delete_app_verify_null】
+============================================================
+
+页面名称：账户注销验证页-App 验证-空态（delete_app_verify_null）
+页面描述：账户注销流程中，通过 App 内验证方式核实用户身份的初始空态，用户需输入手机号与 OTP。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Account Verification」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt。App Logo 图标（白色圆角正方形背景内嵌绿色盾牌「W」，约 60×60pt），水平居中，顶部间距约 32pt。Logo 下方标题「Verify mobile phone information」，字号约 18sp，字重 Bold，颜色深黑 #1A1A1A，水平居中，间距约 16pt。
+
+表单包含两个字段，各字段间距约 16pt。第一项标签「Phone number」，文字输入框，高度约 44pt，圆角约 8pt，背景白色，浅灰描边，Placeholder「Please enter your phone numbe」（注：设计稿原文存在截断，以设计稿为准），左对齐。第二项标签「OTP」，文字输入框，高度约 44pt，圆角约 8pt，背景白色，浅灰描边，Placeholder「Please enter the 4-digit OTP」；右侧有「Send SMS」文字按钮，颜色品牌绿 #3DB54A，字号约 13sp，点击发送短信验证码（预留出口）。
+
+底部全宽圆角按钮「Confirm」，样式与 delete_account 按钮一致，未填写时禁用态背景浅绿。
+
+页面跳转：点击「Send SMS」发送验证码（显示倒计时态）填写后样式如delete app verify；点击返回箭头返回 delete_account。

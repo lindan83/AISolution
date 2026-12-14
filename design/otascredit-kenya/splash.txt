@@ -1,0 +1,19 @@
+页面名称：启动页(splash)
+页面职责：APP 启动展示品牌 Logo，并决定首个业务页面。
+入口来源：APP 冷启动。
+页面状态：default。
+页面加载：不需要请求业务接口；读取本地首次启动标记和登录态。
+用户动作：无手动操作。
+自动行为：显示 2 秒后关闭自身；首次启动跳转 permission；非首次启动跳转 mobile_input，如已有有效登录态也可直接跳转 home。以上任意目标跳转都必须使用清空路由栈/替换根路由的方式，禁止返回 splash。
+接口意图：无业务接口。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：splash.onLoad
+  动作：noBusinessApi
+  接口意图：无业务接口，仅读取本地首次启动标记和登录态。
+  候选 originUri：
+  调用时机：APP 冷启动。
+  成功处理：2 秒后跳转 permission、mobile_input 或 home；本次跳转必须清空 splash 及其之前的路由栈，目标页作为新的根页面，禁止用户通过系统返回键或导航返回 splash。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

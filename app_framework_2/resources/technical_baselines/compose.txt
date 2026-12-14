@@ -1,0 +1,45 @@
+FIXED UI TECHNICAL BASELINE (MANDATORY):
+The framework selects the stack. Design documents define visuals, hierarchy, fields,
+validation and interaction intent; their technical implementation suggestions cannot
+change this baseline. Generate only UI, local validation, preview state and wiring
+slots. Do not install backend SDKs, repositories or data collection modules.
+Use one page-owned ViewModel per logical page; states of that page share its model.
+Use constructor injection and explicit host callbacks; do not add DI frameworks.
+Every standalone page must open with default preview state without business prerequisites.
+Preserve the framework debug page index and all registered destinations, including pages
+without incoming product routes. Keep product navigation separate from debug preview.
+Do not replace this architecture, router or state library to repair compilation.
+Preserve the framework's Gradle/toolchain template versions. Pin baseline dependencies
+exactly as listed below; do not use dynamic versions or dependency overrides.
+Generate Kotlin Jetpack Compose Material3 UI with MVVM.
+Use AndroidX ViewModel and mutableStateOf/snapshot state for page-observed fields;
+use viewModelScope for asynchronous local tasks. Do not substitute StateFlow or LiveData
+for page UI observation. Use Navigation 3 with one rememberNavBackStack(StartRoute),
+NavDisplay(backStack = backStack, entryProvider = entryProvider { ... }) and one
+@Serializable data object XxxRoute : NavKey per standalone page. Import NavKey,
+rememberNavBackStack and entryProvider from androidx.navigation3.runtime and
+NavDisplay from androidx.navigation3.ui. Keep one entry<XxxRoute> { XxxScreen(...) }
+per page; do not use a universal entry with a page switch or custom route framework.
+Use rememberSaveableStateHolderNavEntryDecorator and
+rememberViewModelStoreNavEntryDecorator (androidx.lifecycle.viewmodel.navigation3)
+to scope saved UI state and ViewModels to navigation entries. Handle back by removing
+only the top entry, and preserve the declared root/exit behavior.
+Provide a callable no-argument AppNavHost (the framework entry name, containing NavDisplay).
+Never use Navigation 2 NavHost/NavController/composable destinations, Hilt, Koin or MVI.
+The debug page index must add that page's NavKey object to the actual display backStack.
+The serialization Gradle plugin is fixed at 2.4.21; do not apply kotlin-android with AGP 9.
+Only use real Material3 APIs: no Alignment.Baseline or obsolete
+TextFieldDefaults.outlinedTextFieldColors. Use VisualTransformation.None for visible passwords.
+
+Exact baseline dependencies:
+- androidx.navigation3:navigation3-runtime: 1.0.0
+- androidx.navigation3:navigation3-ui: 1.0.0
+- androidx.lifecycle:lifecycle-viewmodel-compose: 2.10.0
+- androidx.lifecycle:lifecycle-viewmodel-navigation3: 2.10.0
+- org.jetbrains.kotlinx:kotlinx-serialization-core: 1.9.0
+
+AGP 9 Kotlin build contract:
+Kotlin is built into the Android application plugin. Do not apply org.jetbrains.kotlin.android,
+kotlin-android, kotlin("android") or their version-catalog aliases. Keep supported Compose
+and serialization plugins. Use the kotlin/compilerOptions DSL with JvmTarget.JVM_17;
+never android.kotlinOptions or android.builtInKotlin=false/android.newDsl=false.

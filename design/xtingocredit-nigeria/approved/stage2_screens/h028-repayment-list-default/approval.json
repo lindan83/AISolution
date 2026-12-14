@@ -1,0 +1,123 @@
+{
+  "stage": "stage2",
+  "screenId": "h028-repayment-list-default",
+  "versionId": "v001",
+  "approvedAt": "2026-11-25T08:58:10.987224Z",
+  "upstream": {
+    "styleVersionId": "v001",
+    "tokensVersionId": "v002",
+    "tokenUsage": {
+      "color.migration.p28Black": "#000000",
+      "color.migration.p28Blue": "#3569E1",
+      "color.migration.p28Error": "#B42318",
+      "color.migration.p28ErrorBg": "#FFF1F0",
+      "color.migration.p28HeroBlue": "#2C53D6",
+      "color.migration.p28HeroFade": "#508EF0",
+      "color.migration.p28Inactive": "#6B7280",
+      "color.migration.p28Ink": "#111C32",
+      "color.migration.p28Line": "#DBE5F1",
+      "color.migration.p28Muted": "#465572",
+      "color.migration.p28Pale": "#F8FAFF",
+      "color.migration.p28Selected": "#F1F2F4",
+      "color.migration.p28White": "#FFFFFF",
+      "color.redesign.blue": "#3569E1",
+      "color.redesign.ink": "#111C32",
+      "color.redesign.muted": "#465572",
+      "color.redesign.pale": "#F8FAFF",
+      "color.redesign.tabSelected": "#F1F2F4",
+      "color.surface.default": "#FFFFFF",
+      "layout.screenPadding": "16px",
+      "radius.card": "16px",
+      "radius.migration.p28Pill": "999px",
+      "radius.migration.p28Radius": "16px",
+      "radius.pill": "999px",
+      "spacing.migration.p28Compact": "8px",
+      "spacing.migration.p28Gap": "16px",
+      "spacing.migration.p28Page": "16px",
+      "typography.headerTitle": {
+        "fontFamily": "IBM Plex Sans, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.loanProductAmount": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "32px",
+        "lineHeight": "40px",
+        "fontWeight": 700
+      },
+      "typography.loanProductBody": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.migration.p28Font1": {
+        "fontFamily": "'IBM Plex Sans',Inter,sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 700
+      },
+      "typography.migration.p28Font10": {
+        "fontFamily": "'IBM Plex Sans',Inter,sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "26px",
+        "fontWeight": 600
+      },
+      "typography.migration.p28Font11": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.migration.p28Font2": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 500
+      },
+      "typography.migration.p28Font3": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "32px",
+        "fontWeight": 700
+      },
+      "typography.migration.p28Font4": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 600
+      },
+      "typography.migration.p28Font5": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.migration.p28Font6": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "20px",
+        "fontWeight": 600
+      },
+      "typography.migration.p28Font7": {
+        "fontFamily": "'IBM Plex Sans',Inter,sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.migration.p28Font8": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "typography.migration.p28Font9": {
+        "fontFamily": "Inter,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      }
+    }
+  }
+}

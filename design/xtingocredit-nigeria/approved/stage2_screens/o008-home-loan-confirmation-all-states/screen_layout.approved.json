@@ -1,0 +1,458 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o008-home-loan-confirmation-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T13:36:32.505943+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p08-loan-confirmation/screen_layout.approved.json",
+      "archived/stage2_screens/P08/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P08",
+    "renamedFromScreenId": "P08"
+  },
+  "screen": {
+    "screenId": "o008-home-loan-confirmation-all-states",
+    "name": "权限声明／贷款确认弹窗（含 P09 权限设置引导、P10 GPS 提示）",
+    "purpose": "权限声明／贷款确认弹窗（含 P09 权限设置引导、P10 GPS 提示）",
+    "userGoal": "确认弹窗、两次拒绝权限后的设置引导、GPS 提示及取消反馈",
+    "route": "home/loan-confirmation",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Modal over approved Home P08; Disagree returns to Home.",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Disagree"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "已批准首页遮罩背景",
+        "弹窗标题与说明",
+        "四项权限说明",
+        "Fast Offer 说明",
+        "底部操作",
+        "校验反馈"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P08",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h007-home-all-states"
+  },
+  "layout": {
+    "root": "Centered white dialog above dark scrim and approved Home",
+    "viewport": "390x844",
+    "background": "$color.redesign.actionDark",
+    "dialogSurface": "$color.surface.default",
+    "dialogRadius": "$radius.sheet",
+    "hierarchy": [
+      "homeBackdrop",
+      "dialogHeader",
+      "permissions",
+      "fastOffer",
+      "dialogActions",
+      "validationFeedback (screen-centered overlay)",
+      "permissionSettingsGuide (P09 conditional dialog)",
+      "gpsSettingsPrompt (P10 conditional dialog)",
+      "gpsCancelFeedback (P10 Cancel toast)"
+    ],
+    "scrollBehavior": "Header and footer remain visible while permissions and Fast Offer scroll internally. P09 steps scroll within the dialog if needed, with actions fixed. P10 stays a compact dialog."
+  },
+  "sections": [
+    {
+      "sectionId": "homeBackdrop",
+      "name": "已批准首页遮罩背景",
+      "role": "decorative background",
+      "elements": [
+        {
+          "id": "homeBackdropFrame",
+          "type": "image",
+          "content": "Approved P08 credited Home preview",
+          "source": "approved/stage2_screens/p07-home/screen.html?state=credited",
+          "alt": "",
+          "tokenUsage": {
+            "scrim": "$color.redesign.actionDark"
+          }
+        }
+      ],
+      "layout": "Approved P08 preview below dark scrim; non-interactive."
+    },
+    {
+      "sectionId": "dialogHeader",
+      "name": "弹窗标题与说明",
+      "role": "introduction",
+      "elements": [
+        {
+          "id": "dialogTitle",
+          "type": "text",
+          "tokenUsage": {
+            "type": "$typography.phoneBrandName"
+          },
+          "text": "Loan confirmation",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.*页面标题**",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dialogIntro",
+          "type": "text",
+          "tokenUsage": {
+            "type": "$typography.loanProductBody",
+            "topGap": "$spacing.fieldErrorGap"
+          },
+          "text": "Please agree with permission to get the credit",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.说明",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "20px title with 4px gap to the 14px description at 150% line height, above scrollable disclosures inside a white dialog with 24px outer corner radius."
+    },
+    {
+      "sectionId": "permissions",
+      "name": "四项权限说明",
+      "role": "permission disclosure",
+      "elements": [
+        {
+          "id": "smsPermission",
+          "type": "text",
+          "label": "SMS",
+          "tokenUsage": {
+            "label": "$typography.homeButton",
+            "body": "$typography.loanProductBody"
+          },
+          "text": "SMS To analyze filtered messages for credit evaluation and fraud prevention",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P08-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "locationPermission",
+          "type": "text",
+          "label": "Location",
+          "tokenUsage": {
+            "label": "$typography.homeButton",
+            "body": "$typography.loanProductBody"
+          },
+          "text": "Location Get a rough location to avoid fraud risks",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P08-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "appListPermission",
+          "type": "text",
+          "label": "Applist",
+          "tokenUsage": {
+            "label": "$typography.homeButton",
+            "body": "$typography.loanProductBody"
+          },
+          "text": "Applist Scans financial apps to identify potential risks",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P08-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "devicePermission",
+          "type": "text",
+          "label": "Device & Network Info",
+          "tokenUsage": {
+            "label": "$typography.homeButton",
+            "body": "$typography.loanProductBody"
+          },
+          "text": "Device & Network Info Detects abnormal activity and secures transactions",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P08-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Four vertically stacked permission rows in reading order, with spacing only and no dividing lines; each 16px label precedes its unchanged 14px PRD explanation at 150% line height."
+    },
+    {
+      "sectionId": "fastOffer",
+      "name": "Fast Offer 说明",
+      "role": "disclosure",
+      "elements": [
+        {
+          "id": "fastOfferTitle",
+          "type": "text",
+          "tokenUsage": {
+            "type": "$typography.homeButton"
+          },
+          "text": "Fast Offer",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.说明.10",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "fastOfferCopy",
+          "type": "text",
+          "tokenUsage": {
+            "type": "$typography.loanProductBody"
+          },
+          "notes": "24 hours is supplied by the user for this preview.",
+          "text": "You agree to have a loan plan tailored to your credit history. For outstanding users, no approval is required and funds will be disbursed automatically. You can view the full repayment plan on the repayment page. If the plan does not meet your needs, don't worry—simply repay within the 24 hours to avoid any interest or fees.",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P08-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "16px heading with 14px long-form notice at 150% line height; notice scrolls inside the dialog above fixed actions.",
+      "tokenUsage": {
+        "radius": "$radius.card"
+      }
+    },
+    {
+      "sectionId": "dialogActions",
+      "name": "底部操作",
+      "role": "modal footer",
+      "elements": [
+        {
+          "id": "disagreeButton",
+          "type": "button",
+          "tokenUsage": {
+            "radius": "$radius.pill",
+            "border": "$color.redesign.outline"
+          },
+          "text": "Disagree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "agreeButton",
+          "type": "button",
+          "tokenUsage": {
+            "radius": "$radius.pill",
+            "background": "$color.redesign.actionDark",
+            "text": "$color.surface.default"
+          },
+          "text": "Agree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.按钮.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Two equally sized buttons fixed below disclosure scrollport, with no separating line above. Reuse approved P08 dialog styling: outlined white Disagree as secondary and near-black Agree as primary, with fully rounded corners."
+    },
+    {
+      "sectionId": "validationFeedback",
+      "name": "校验反馈",
+      "role": "toast",
+      "elements": [
+        {
+          "id": "permissionToast",
+          "type": "text",
+          "tokenUsage": {
+            "background": "$color.redesign.actionDark",
+            "text": "$color.redesign.onNavy"
+          },
+          "notes": "Dark toast background at 85% opacity; leave text fully opaque.",
+          "text": "Please agree permissions to get the credit",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P08.提示",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Shown only in permission-validation state; position the toast at the vertical center of the screen, above the dialog. Its dark background has 85% opacity while the text stays fully opaque with 150% line height."
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "默认弹窗",
+      "trigger": "Open from Home",
+      "visibleSections": [
+        "homeBackdrop",
+        "dialogHeader",
+        "permissions",
+        "fastOffer",
+        "dialogActions"
+      ],
+      "primaryInteraction": "Agree / Disagree",
+      "differenceFromDefault": "No validation toast."
+    },
+    {
+      "id": "permissionValidation",
+      "name": "权限校验反馈",
+      "trigger": "Permission consent validation fails",
+      "visibleSections": [
+        "homeBackdrop",
+        "dialogHeader",
+        "permissions",
+        "fastOffer",
+        "dialogActions",
+        "validationFeedback"
+      ],
+      "primaryInteraction": "Agree / Disagree",
+      "differenceFromDefault": "Show PRD permission feedback toast above the dialog."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "disagreeButton",
+      "action": "Close and remain on Home"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "agreeButton",
+      "action": "Continue credit permissions flow; show feedback when validation fails"
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "fastOfferCopy",
+      "action": "Scroll notices without moving the dialog footer"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.loanConfirmationDialog",
+      "name": "Disclosure dialog",
+      "type": "overlay",
+      "usedInScreen": "o008-home-loan-confirmation-all-states",
+      "sourceElementIds": [
+        "dialogTitle",
+        "dialogIntro",
+        "disagreeButton",
+        "agreeButton"
+      ],
+      "reason": "Action footer and dialog shell reusable in related permission prompts.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default",
+        "feedback"
+      ],
+      "suggestedStates": [
+        "default",
+        "permissionValidation"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.sheet",
+        "primaryAction": "$color.redesign.actionDark"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.permissionDisclosureRow",
+      "name": "Permission disclosure row",
+      "type": "display",
+      "usedInScreen": "o008-home-loan-confirmation-all-states",
+      "sourceElementIds": [
+        "smsPermission",
+        "locationPermission",
+        "appListPermission",
+        "devicePermission"
+      ],
+      "reason": "Four repeated permission labels and explanations.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "short",
+        "long"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "label": "$typography.homeButton",
+        "body": "$typography.loanProductBody"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.p09FastOffer",
+      "name": "Fast Offer notice",
+      "sourceElementIds": [
+        "fastOfferTitle",
+        "fastOfferCopy"
+      ],
+      "reason": "Specific PRD offer and user-confirmed 24-hour example.",
+      "tokenUsage": {
+        "body": "$typography.loanProductBody"
+      },
+      "notes": []
+    },
+    {
+      "id": "local.p09Backdrop",
+      "name": "P08 visual backdrop",
+      "sourceElementIds": [
+        "homeBackdropFrame"
+      ],
+      "reason": "Unique Home context for this modal.",
+      "tokenUsage": {
+        "scrim": "$color.redesign.actionDark"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.outline": "$color.redesign.outline",
+    "spacing.fieldErrorGap": "$spacing.fieldErrorGap",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.card": "$radius.card",
+    "radius.sheet": "$radius.sheet",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "typography.phoneBrandName": "$typography.phoneBrandName",
+    "typography.homeButton": "$typography.homeButton",
+    "color.surface.default": "$color.surface.default",
+    "radius.pill": "$radius.pill"
+  },
+  "accessibilityNotes": [
+    "Modal labelled by Loan confirmation; backdrop hidden to assistive technologies.",
+    "Footer actions stay visible while long disclosure scrolls.",
+    "Toast has role=status and text label; tap targets at least 44px.",
+    "P09 and P10 are labelled dialogs; focusable buttons are at least 44px high. The P10 Cancel message uses a live status region and does not indicate granted GPS permission."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o008-home-loan-confirmation-all-states/screen.html",
+    "states": [
+      "default",
+      "permissionValidation"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

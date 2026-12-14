@@ -1,0 +1,47 @@
+页面名称：个人信息页(h06-personal-error)
+设计来源：html/h06-personal-error/screen.html。
+页面状态：error（字段错误）。
+
+页面结构与文案：
+- First name（firstNameField）：First name；图标/结构元素（无可见文字；可访问名称：Clear First name）
+- Middle name（middleNameField）：Middle name；图标/结构元素（无可见文字；可访问名称：Clear Middle name）
+- Last name（lastNameField）：Last name；Please input the correct information
+- Date of birth（birthDateField）：Date of birth；Select your birthday
+- Gender（genderField）：Gender
+- Email（emailField）：Email
+
+用户输入与选择：
+- firstName：First name；类型 text；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供。
+- middleName：Middle name；类型 text；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供。
+- lastName：Last name；类型 text；占位文案 Fill in your last name；错误状态。
+- email：Email；类型 email；占位文案 Fill in your personal email address。
+- nationalId：National ID Number；类型 text；占位文案 Fill in your National ID。
+
+事件槽与组件标识：
+- firstNameClear.onClick：Clear First name。
+- middleNameClear.onClick：Clear Middle name。
+- lastName.onValueChange：Last name；错误状态。
+- birthDate.onClick：Date of birth / Select your birthday。
+- gender.onClick：Gender / 。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：firstNameClear.onClick
+  动作：clearFirstName
+  接口意图：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：middleNameClear.onClick
+  动作：clearMiddleName
+  接口意图：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

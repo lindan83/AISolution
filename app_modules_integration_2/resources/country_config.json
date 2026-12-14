@@ -1,0 +1,127 @@
+{
+  "angola": {
+    "language": "pt",
+    "country_code": "AO",
+    "calling_code": "244"
+  },
+  "argentina": {
+    "language": "es",
+    "country_code": "AR",
+    "calling_code": "54"
+  },
+  "cameroon": {
+    "language": "fr",
+    "country_code": "CM",
+    "calling_code": "237"
+  },
+  "chile": {
+    "language": "es",
+    "country_code": "CL",
+    "calling_code": "56"
+  },
+  "colombia": {
+    "language": "es",
+    "country_code": "CO",
+    "calling_code": "57"
+  },
+  "congo-kinshasa": {
+    "language": "fr",
+    "country_code": "CD",
+    "calling_code": "243"
+  },
+  "cotedivoire": {
+    "language": "fr",
+    "country_code": "CI",
+    "calling_code": "225"
+  },
+  "dominican": {
+    "language": "es",
+    "country_code": "DO",
+    "calling_code": "1"
+  },
+  "ecuador": {
+    "language": "es",
+    "country_code": "EC",
+    "calling_code": "593"
+  },
+  "egypt": {
+    "language": "ar",
+    "country_code": "EG",
+    "calling_code": "20"
+  },
+  "ghana": {
+    "language": "en",
+    "country_code": "GH",
+    "calling_code": "233"
+  },
+  "guatemala": {
+    "language": "es",
+    "country_code": "GT",
+    "calling_code": "502"
+  },
+  "india": {
+    "language": "hi",
+    "country_code": "IN",
+    "calling_code": "91"
+  },
+  "kazakhstan": {
+    "language": "kk",
+    "country_code": "KZ",
+    "calling_code": "7"
+  },
+  "kenya": {
+    "language": "en",
+    "country_code": "KE",
+    "calling_code": "254"
+  },
+  "mexico": {
+    "language": "es",
+    "country_code": "MX",
+    "calling_code": "52"
+  },
+  "nigeria": {
+    "language": "en",
+    "country_code": "NG",
+    "calling_code": "234"
+  },
+  "pakistan": {
+    "language": "ur",
+    "country_code": "PK",
+    "calling_code": "92"
+  },
+  "peru": {
+    "language": "es",
+    "country_code": "PE",
+    "calling_code": "51"
+  },
+  "philippines": {
+    "language": "tl",
+    "country_code": "PH",
+    "calling_code": "63"
+  },
+  "srilanka": {
+    "language": "si",
+    "country_code": "LK",
+    "calling_code": "94"
+  },
+  "tanzania": {
+    "language": "sw",
+    "country_code": "TZ",
+    "calling_code": "255"
+  },
+  "thailand": {
+    "language": "th",
+    "country_code": "TH",
+    "calling_code": "66"
+  },
+  "uganda": {
+    "language": "en",
+    "country_code": "UG",
+    "calling_code": "256"
+  },
+  "zambia": {
+    "language": "en",
+    "country_code": "ZM",
+    "calling_code": "260"
+  }
+}

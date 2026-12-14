@@ -1,0 +1,76 @@
+页面名称：权限说明页(permissions)
+页面职责：向首次启动用户展示权限声明，记录同意结果并进入后续流程。
+设计来源：html/h02-permissions/screen.html。
+入口来源：splash 判断尚未完成权限声明同意流程后进入。
+页面状态：default；仅生成一个权限页面，加载中和加载失败由本页运行时状态处理。
+
+页面结构与文案：
+- 顶部导航：Back（backAction）与 Permissions（pageTitle）。
+- 权限正文：explanationRegion，展示接口返回的权限声明 HTML；设计中的正文仅用于预览。
+- 底部操作：Refused（refusedButton）、Agree（agreeButton）。
+用户输入与选择：无文本输入。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 权限正文独立纵向滚动，顶部导航和底部操作按钮保持可见。
+- 服务端 HTML 渲染为当前技术栈的原生富文本，不使用整页 WebView。
+
+加载与按钮规则：
+- 页面进入时加载一次权限声明；重组、按钮状态更新不重复发起请求。
+- 页面基础 UI 就绪时启动一次 3 秒计时，不等待接口成功或正文渲染成功。
+- Agree 初始禁用；正文已渲染且用户滚动到底部，或基础 UI 展示满 3 秒，任一条件成立即启用。
+- agreeEnabled = (contentRendered && hasReadToBottom) || minDisplayTimeReached。
+- 加载失败停止 loading，显示实际错误信息；不关闭页面、不重置计时、不将已启用的 Agree 再次禁用。满 3 秒后仍可继续。
+- Refused 始终可用，点击后退出 APP；Back 交由宿主返回回调处理，不标记为已同意。
+- 不增加离线设计状态、独立离线页面或 Try again 操作区。
+- 点击可用的 Agree 后持久化同意标记；有效登录态进入 home，否则进入 phone，并清空此前路由栈。
+- 离开页面时取消页面计时；迟到的接口或计时回调不得再次触发导航。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：同一权限页面共享加载、计时和同意状态；纯本地事件不调用接口。
+
+- 事件：permissions.onLoad
+  动作：loadPermissionContent
+  接口意图：获取权限声明 HTML 文本。
+  候选 originUri：/security/getWebPageContent
+  调用时机：进入权限页后调用一次；页面重组不重复请求。
+  请求参数：
+    - pageType <- constant('permission')
+  成功处理：读取响应 data 字符串，渲染为原生富文本；渲染完成后设置 state.contentRendered=true；按按钮规则重新计算 state.agreeEnabled。
+  失败处理：停止对应 loading；toast error.message；不重置 state.minDisplayTimeReached，不强制禁用 Agree，不自动重复请求。
+
+- 事件：explanationRegion.onScrollToBottom
+  动作：enableAgreeAfterContentRead
+  接口意图：无业务接口；用户已阅读到权限正文底部。
+  候选 originUri：
+  前置条件：state.contentRendered=true；事件取自权限正文滚动容器。
+  成功处理：设置 state.hasReadToBottom=true；按按钮规则重新计算 state.agreeEnabled。
+
+- 事件：permissions.loadedAfter3Seconds
+  动作：enableAgreeAfterDelay
+  接口意图：无业务接口；基础 UI 展示满 3 秒后允许继续。
+  候选 originUri：
+  调用时机：基础 UI 就绪后计时一次；与接口成功、失败或正文渲染结果无关。
+  前置条件：页面仍处于活动状态。
+  成功处理：设置 state.minDisplayTimeReached=true；设置 state.agreeEnabled=true。
+
+- 事件：agreeButton.onClick
+  动作：acceptPermissionDeclaration
+  接口意图：无业务接口；记录同意并根据实际登录态进入后续页面。
+  候选 originUri：
+  前置条件：state.agreeEnabled=true；阻止重复点击导致重复导航。
+  成功处理：将 permissionDeclarationAccepted=true 写入运行时持久化存储；有效登录态进入 home，否则进入 phone；目标页成为新的根页面，不能返回 splash 或 permissions。
+
+- 事件：refusedButton.onClick
+  动作：exitApp
+  接口意图：无业务接口；用户拒绝权限声明。
+  候选 originUri：
+  调用时机：点击 Refused，按钮始终可用。
+  成功处理：退出 APP；不写入同意标记，不请求接口。
+
+- 事件：backAction.onClick
+  动作：handlePermissionBack
+  接口意图：无业务接口；交由宿主处理返回。
+  候选 originUri：
+  成功处理：触发宿主返回回调；不写入同意标记。
+--- AI_BINDING_HINTS_END ---

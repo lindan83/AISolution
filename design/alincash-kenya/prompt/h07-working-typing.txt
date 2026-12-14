@@ -1,0 +1,24 @@
+页面名称：工作信息页(h07-working-typing)
+设计来源：html/h07-working-typing/screen.html。
+页面状态：typing（输入中）。
+
+页面结构与文案：
+- Work content（workContentField）：Work content；图标/结构元素（无可见文字；可访问名称：Clear Work content）
+
+用户输入与选择：
+- workContent：Work content；类型 text；占位文案 Fill in your company content；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供。
+
+事件槽与组件标识：
+- workContentClear.onClick：Clear Work content。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：workContentClear.onClick
+  动作：clearWorkContent
+  接口意图：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；仅清除对应文本草稿并恢复输入焦点。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

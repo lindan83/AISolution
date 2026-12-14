@@ -1,0 +1,7934 @@
+{
+  "nigeria": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Spouse",
+        "value": "S"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Sibling",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widowed",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Christian",
+        "value": "C"
+      },
+      {
+        "label": "Islam",
+        "value": "I"
+      },
+      {
+        "label": "Others",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Accounting",
+        "value": "1"
+      },
+      {
+        "label": "Banks and Financial",
+        "value": "2"
+      },
+      {
+        "label": "Manager",
+        "value": "3"
+      },
+      {
+        "label": "Private-owned Businessman",
+        "value": "4"
+      },
+      {
+        "label": "Arts",
+        "value": "5"
+      },
+      {
+        "label": "Journalist",
+        "value": "6"
+      },
+      {
+        "label": "Building",
+        "value": "7"
+      },
+      {
+        "label": "IT Engineer",
+        "value": "8"
+      },
+      {
+        "label": "Lawyer",
+        "value": "9"
+      },
+      {
+        "label": "Student",
+        "value": "10"
+      },
+      {
+        "label": "Sales",
+        "value": "11"
+      },
+      {
+        "label": "Farmer",
+        "value": "12"
+      },
+      {
+        "label": "Fishermen",
+        "value": "13"
+      },
+      {
+        "label": "Police",
+        "value": "14"
+      },
+      {
+        "label": "Driver",
+        "value": "15"
+      },
+      {
+        "label": "Court Staff",
+        "value": "16"
+      },
+      {
+        "label": "Government staff",
+        "value": "17"
+      },
+      {
+        "label": "Teaching Staff",
+        "value": "18"
+      },
+      {
+        "label": "Medical Staff",
+        "value": "19"
+      },
+      {
+        "label": "Media Staff",
+        "value": "20"
+      },
+      {
+        "label": "Hotel",
+        "value": "21"
+      },
+      {
+        "label": "Restaurant",
+        "value": "22"
+      },
+      {
+        "label": "Tourism",
+        "value": "23"
+      },
+      {
+        "label": "Supermarket",
+        "value": "24"
+      },
+      {
+        "label": "Mini store",
+        "value": "25"
+      },
+      {
+        "label": "Freelancer",
+        "value": "26"
+      },
+      {
+        "label": "Housewife",
+        "value": "27"
+      },
+      {
+        "label": "Retired",
+        "value": "28"
+      },
+      {
+        "label": "Unemployed",
+        "value": "29"
+      },
+      {
+        "label": "Lending company",
+        "value": "30"
+      },
+      {
+        "label": "Security Guard",
+        "value": "31"
+      },
+      {
+        "label": "Gambling Worker",
+        "value": "32"
+      },
+      {
+        "label": "Others",
+        "value": "33"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "less than 5,000 NGN",
+        "value": "1"
+      },
+      {
+        "label": "5,001-10,000 NGN",
+        "value": "2"
+      },
+      {
+        "label": "10,001-20,000 NGN",
+        "value": "3"
+      },
+      {
+        "label": "20,001-40,000 NGN",
+        "value": "4"
+      },
+      {
+        "label": "40,001-70,000 NGN",
+        "value": "5"
+      },
+      {
+        "label": "70,001-100,000 NGN",
+        "value": "6"
+      },
+      {
+        "label": "100,001-130,000 NGN",
+        "value": "7"
+      },
+      {
+        "label": "130,001-160,000 NGN",
+        "value": "8"
+      },
+      {
+        "label": "Above 160,000 NGN",
+        "value": "9"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ],
+    "loanReason": [
+      {
+        "label": "School/university fees",
+        "value": "1"
+      },
+      {
+        "label": "Create my business",
+        "value": "2"
+      },
+      {
+        "label": "Develop my business",
+        "value": "3"
+      },
+      {
+        "label": "Pay my rent",
+        "value": "4"
+      },
+      {
+        "label": "Buy/repair a car/motorbike",
+        "value": "5"
+      },
+      {
+        "label": "Medical bill",
+        "value": "6"
+      },
+      {
+        "label": "Payday loan",
+        "value": "7"
+      },
+      {
+        "label": "Daily expenses",
+        "value": "8"
+      },
+      {
+        "label": "Other",
+        "value": "9"
+      }
+    ]
+  },
+  "kenya": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      },
+      {
+        "label": "Classmate",
+        "value": "T"
+      },
+      {
+        "label": "Sister",
+        "value": "X"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      },
+      {
+        "label": "Other",
+        "value": "O"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Christian",
+        "value": "C"
+      },
+      {
+        "label": "Islam",
+        "value": "I"
+      },
+      {
+        "label": "Others",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Employee",
+        "value": "A"
+      },
+      {
+        "label": "Self Employee",
+        "value": "B"
+      },
+      {
+        "label": "No Income",
+        "value": "C"
+      },
+      {
+        "label": "Employer",
+        "value": "D"
+      },
+      {
+        "label": "Students",
+        "value": "E"
+      },
+      {
+        "label": "Others",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 5000",
+        "value": "A"
+      },
+      {
+        "label": "5001-10000",
+        "value": "B"
+      },
+      {
+        "label": "10001-15000",
+        "value": "C"
+      },
+      {
+        "label": "15001-25000",
+        "value": "D"
+      },
+      {
+        "label": "Above 25000",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "egypt": {
+    "gender": [
+      {
+        "label": "ذكر",
+        "value": "M"
+      },
+      {
+        "label": "أنثى",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "والد",
+        "value": "P"
+      },
+      {
+        "label": "أطفال",
+        "value": "H"
+      },
+      {
+        "label": "أخ",
+        "value": "C"
+      },
+      {
+        "label": "صديق",
+        "value": "Y"
+      },
+      {
+        "label": "زميل",
+        "value": "W"
+      },
+      {
+        "label": "زميل دراسة",
+        "value": "T"
+      },
+      {
+        "label": "أخت",
+        "value": "X"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "موظف",
+        "value": "A"
+      },
+      {
+        "label": "عامل لحسابه الخاص",
+        "value": "B"
+      },
+      {
+        "label": "بدون دخل",
+        "value": "C"
+      },
+      {
+        "label": "صاحب عمل",
+        "value": "D"
+      },
+      {
+        "label": "طلاب",
+        "value": "E"
+      },
+      {
+        "label": "أخرى",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "شهري",
+        "value": "0"
+      },
+      {
+        "label": "أسبوعي",
+        "value": "1"
+      },
+      {
+        "label": "آخر",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "أقل من 10000",
+        "value": "A"
+      },
+      {
+        "label": "10,001-25,000",
+        "value": "B"
+      },
+      {
+        "label": "25,001-80,000",
+        "value": "C"
+      },
+      {
+        "label": "أكثر من 80000",
+        "value": "D"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "uganda": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      },
+      {
+        "label": "Classmate",
+        "value": "T"
+      },
+      {
+        "label": "Sister",
+        "value": "X"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      },
+      {
+        "label": "Other",
+        "value": "O"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Christian",
+        "value": "C"
+      },
+      {
+        "label": "Islam",
+        "value": "I"
+      },
+      {
+        "label": "Others",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Employee",
+        "value": "A"
+      },
+      {
+        "label": "Self Employee",
+        "value": "B"
+      },
+      {
+        "label": "No Income",
+        "value": "C"
+      },
+      {
+        "label": "Employer",
+        "value": "D"
+      },
+      {
+        "label": "Students",
+        "value": "E"
+      },
+      {
+        "label": "Civil servant",
+        "value": "F"
+      },
+      {
+        "label": "Soldier",
+        "value": "G"
+      },
+      {
+        "label": "Police officer",
+        "value": "H"
+      },
+      {
+        "label": "Others",
+        "value": "I"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 50000 UGX",
+        "value": "A"
+      },
+      {
+        "label": "50001-100000 UGX",
+        "value": "B"
+      },
+      {
+        "label": "100001-150000 UGX",
+        "value": "C"
+      },
+      {
+        "label": "150001-250000 UGX",
+        "value": "D"
+      },
+      {
+        "label": "Above 250000 UGX",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "philippines": {
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary School or Grade School",
+        "value": "A"
+      },
+      {
+        "label": "Secondary or High School",
+        "value": "B"
+      },
+      {
+        "label": "Certification or Vocational Courses",
+        "value": "C"
+      },
+      {
+        "label": "Bachelors Degree",
+        "value": "D"
+      },
+      {
+        "label": "Master Degree",
+        "value": "E"
+      },
+      {
+        "label": "Doctorate",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "occupation": [
+      {
+        "label": "Self-employed/Business Owner/Freelancer",
+        "value": "1"
+      },
+      {
+        "label": "BPO Worker",
+        "value": "2"
+      },
+      {
+        "label": "Government Employee",
+        "value": "3"
+      },
+      {
+        "label": "Corporate Employee",
+        "value": "4"
+      },
+      {
+        "label": "Contract Employee",
+        "value": "5"
+      },
+      {
+        "label": "Factory Worker",
+        "value": "6"
+      },
+      {
+        "label": "Construction Worker",
+        "value": "7"
+      },
+      {
+        "label": "Education/Teaching",
+        "value": "8"
+      },
+      {
+        "label": "Healthcare/Medical",
+        "value": "9"
+      },
+      {
+        "label": "Homemaker/Housewife",
+        "value": "10"
+      },
+      {
+        "label": "Student",
+        "value": "11"
+      },
+      {
+        "label": "Unemployed",
+        "value": "12"
+      },
+      {
+        "label": "OFW",
+        "value": "13"
+      },
+      {
+        "label": "Farmers/Agriculture",
+        "value": "14"
+      },
+      {
+        "label": "Service Practioner (beautician/driver etc.)",
+        "value": "15"
+      },
+      {
+        "label": "Director/Manager",
+        "value": "16"
+      },
+      {
+        "label": "Professional Specialist",
+        "value": "17"
+      },
+      {
+        "label": "Pensioner/Retired",
+        "value": "18"
+      },
+      {
+        "label": "Other",
+        "value": "19"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Below ₱10,000",
+        "value": "A"
+      },
+      {
+        "label": "₱10,000–₱14,999",
+        "value": "B"
+      },
+      {
+        "label": "₱15,000–₱19,999",
+        "value": "C"
+      },
+      {
+        "label": "₱20,000–₱29,999",
+        "value": "D"
+      },
+      {
+        "label": "₱30,000–₱39,999",
+        "value": "E"
+      },
+      {
+        "label": "₱40,000–₱59,999",
+        "value": "F"
+      },
+      {
+        "label": "₱60,000–₱99,999",
+        "value": "G"
+      },
+      {
+        "label": "₱100,000 and above",
+        "value": "H"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      },
+      {
+        "label": "Semi-monthly/Biweekly salary",
+        "value": "3"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "A"
+      },
+      {
+        "label": "Married",
+        "value": "B"
+      },
+      {
+        "label": "Separated",
+        "value": "C"
+      },
+      {
+        "label": "Widowed",
+        "value": "D"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "A"
+      },
+      {
+        "label": "Spouse",
+        "value": "B"
+      },
+      {
+        "label": "Child",
+        "value": "C"
+      },
+      {
+        "label": "Sibling",
+        "value": "D"
+      },
+      {
+        "label": "Colleague",
+        "value": "E"
+      },
+      {
+        "label": "Friend",
+        "value": "F"
+      },
+      {
+        "label": "Partner",
+        "value": "G"
+      }
+    ],
+    "identityDocumentType": [
+      {
+        "label": "Philhealth ID",
+        "value": "2"
+      },
+      {
+        "label": "TIN",
+        "value": "3"
+      },
+      {
+        "label": "DRIVER'S LICENSE No.",
+        "value": "4"
+      },
+      {
+        "label": "UMID",
+        "value": "5"
+      },
+      {
+        "label": "National ID",
+        "value": "0"
+      },
+      {
+        "label": "Digital ID Card",
+        "value": "6"
+      }
+    ]
+  },
+  "mexico": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero",
+        "value": "S"
+      },
+      {
+        "label": "Casado",
+        "value": "M"
+      },
+      {
+        "label": "Divorciado",
+        "value": "D"
+      },
+      {
+        "label": "Viudo",
+        "value": "W"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Empleado",
+        "value": "A"
+      },
+      {
+        "label": "Auto-empleado",
+        "value": "B"
+      },
+      {
+        "label": "No Ingreso",
+        "value": "C"
+      },
+      {
+        "label": "Empresario",
+        "value": "D"
+      },
+      {
+        "label": "Estudiantes",
+        "value": "E"
+      },
+      {
+        "label": "Otros",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que 3,000 MXN",
+        "value": "A"
+      },
+      {
+        "label": "3,001–6,000 MXN",
+        "value": "B"
+      },
+      {
+        "label": "6,001–9,000 MXN",
+        "value": "C"
+      },
+      {
+        "label": "9,001–12,000 MXN",
+        "value": "D"
+      },
+      {
+        "label": "12,001–15,000 MXN",
+        "value": "E"
+      },
+      {
+        "label": "Más que 15,000 MXN",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "colombia": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Padre(Madre)",
+        "value": "P"
+      },
+      {
+        "label": "Esposo(a)",
+        "value": "S"
+      },
+      {
+        "label": "Hijo(a)",
+        "value": "H"
+      },
+      {
+        "label": "Hermano(a)",
+        "value": "B"
+      },
+      {
+        "label": "Otro",
+        "value": "O"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero(a)",
+        "value": "S"
+      },
+      {
+        "label": "Casado(a)",
+        "value": "M"
+      },
+      {
+        "label": "Unión libre",
+        "value": "U"
+      },
+      {
+        "label": "Separado(a)",
+        "value": "A"
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": "D"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Empleado",
+        "value": "A"
+      },
+      {
+        "label": "Auto-empleado",
+        "value": "B"
+      },
+      {
+        "label": "No Ingreso",
+        "value": "C"
+      },
+      {
+        "label": "Empresario",
+        "value": "D"
+      },
+      {
+        "label": "Estudiantes",
+        "value": "E"
+      },
+      {
+        "label": "Otros",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que $500.000",
+        "value": "A"
+      },
+      {
+        "label": "$500.001-$750.000",
+        "value": "B"
+      },
+      {
+        "label": "$750.001-$1.000.000",
+        "value": "C"
+      },
+      {
+        "label": "$1.000.001-$1.250.000",
+        "value": "D"
+      },
+      {
+        "label": "$1.250.001-$1.500.000",
+        "value": "E"
+      },
+      {
+        "label": "Más que $1.500.000",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "peru": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero",
+        "value": "S"
+      },
+      {
+        "label": "Casado",
+        "value": "M"
+      },
+      {
+        "label": "Divorciado",
+        "value": "D"
+      },
+      {
+        "label": "Viudo",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Empleado",
+        "value": "A"
+      },
+      {
+        "label": "Auto-empleado",
+        "value": "B"
+      },
+      {
+        "label": "No Ingreso",
+        "value": "C"
+      },
+      {
+        "label": "Empresario",
+        "value": "D"
+      },
+      {
+        "label": "Estudiantes",
+        "value": "E"
+      },
+      {
+        "label": "Otros",
+        "value": "F"
+      }
+    ],
+    "workInformation2": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Contrato indefinido (Sector público)",
+        "value": "C"
+      },
+      {
+        "label": "Contrato temporal (Sector público)",
+        "value": "D"
+      },
+      {
+        "label": "Contrato indefinido (Sector privado)",
+        "value": "E"
+      },
+      {
+        "label": "Contrato temporal (Sector privado)",
+        "value": "F"
+      },
+      {
+        "label": "Autónomo",
+        "value": "G"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "H"
+      },
+      {
+        "label": "Jubilado",
+        "value": "I"
+      },
+      {
+        "label": "Pensionista",
+        "value": "J"
+      },
+      {
+        "label": "Desempleado con subsidio",
+        "value": "K"
+      },
+      {
+        "label": "Desempleado sin subsidio",
+        "value": "L"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que 700 PEN",
+        "value": "A"
+      },
+      {
+        "label": "701–1,150 PEN",
+        "value": "B"
+      },
+      {
+        "label": "1,151–1,600 PEN",
+        "value": "C"
+      },
+      {
+        "label": "1,601–2,050 PEN",
+        "value": "D"
+      },
+      {
+        "label": "2,051–2,500 PEN",
+        "value": "E"
+      },
+      {
+        "label": "Más que 2,500 PEN",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "guatemala": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero",
+        "value": "S"
+      },
+      {
+        "label": "Casado",
+        "value": "M"
+      },
+      {
+        "label": "Divorciado",
+        "value": "D"
+      },
+      {
+        "label": "Viudo",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Contrato indefinido (Sector público)",
+        "value": "C"
+      },
+      {
+        "label": "Contrato temporal (Sector público)",
+        "value": "D"
+      },
+      {
+        "label": "Contrato indefinido (Sector privado)",
+        "value": "E"
+      },
+      {
+        "label": "Contrato temporal (Sector privado)",
+        "value": "F"
+      },
+      {
+        "label": "Autónomo",
+        "value": "G"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "H"
+      },
+      {
+        "label": "Jubilado",
+        "value": "I"
+      },
+      {
+        "label": "Pensionista",
+        "value": "J"
+      },
+      {
+        "label": "Desempleado con subsidio",
+        "value": "K"
+      },
+      {
+        "label": "Desempleado sin subsidio",
+        "value": "L"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "≤ Q700",
+        "value": "A"
+      },
+      {
+        "label": "Q701- 1.150",
+        "value": "B"
+      },
+      {
+        "label": "Q1.151 -1.600",
+        "value": "C"
+      },
+      {
+        "label": "Q1.601 -2.050",
+        "value": "D"
+      },
+      {
+        "label": "Q2.051 - 2.500",
+        "value": "E"
+      },
+      {
+        "label": "≥ Q2.500",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "ecuador": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero(a)",
+        "value": "A"
+      },
+      {
+        "label": "Casado(a)",
+        "value": "B"
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": "C"
+      },
+      {
+        "label": "Viudo(a)",
+        "value": "D"
+      },
+      {
+        "label": "Pareja de hecho(a)",
+        "value": "E"
+      },
+      {
+        "label": "Separado(a)",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Contrato indefinido (Sector público)",
+        "value": "C"
+      },
+      {
+        "label": "Contrato temporal (Sector público)",
+        "value": "D"
+      },
+      {
+        "label": "Contrato indefinido (Sector privado)",
+        "value": "E"
+      },
+      {
+        "label": "Contrato temporal (Sector privado)",
+        "value": "F"
+      },
+      {
+        "label": "Autónomo",
+        "value": "G"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "H"
+      },
+      {
+        "label": "Jubilado",
+        "value": "I"
+      },
+      {
+        "label": "Pensionista",
+        "value": "J"
+      },
+      {
+        "label": "Desempleado con subsidio",
+        "value": "K"
+      },
+      {
+        "label": "Desempleado sin subsidio",
+        "value": "L"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que $300",
+        "value": "A"
+      },
+      {
+        "label": "$301- $500",
+        "value": "B"
+      },
+      {
+        "label": "$501- $700",
+        "value": "C"
+      },
+      {
+        "label": "$701- $900",
+        "value": "D"
+      },
+      {
+        "label": "$901 -$1.200",
+        "value": "E"
+      },
+      {
+        "label": "Más que $1.200",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "dominican": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero(a)",
+        "value": "A"
+      },
+      {
+        "label": "Casado(a)",
+        "value": "B"
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": "C"
+      },
+      {
+        "label": "Viudo(a)",
+        "value": "D"
+      },
+      {
+        "label": "Unión Libre",
+        "value": "E"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria (Basica)",
+        "value": "A"
+      },
+      {
+        "label": "Bachiller (Secundaria)",
+        "value": "B"
+      },
+      {
+        "label": "Grado Universitario",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Doméstica",
+        "value": "B"
+      },
+      {
+        "label": "Empleado Privado",
+        "value": "C"
+      },
+      {
+        "label": "Empleado Público",
+        "value": "D"
+      },
+      {
+        "label": "Empleado Temporal",
+        "value": "E"
+      },
+      {
+        "label": "Empresario",
+        "value": "F"
+      },
+      {
+        "label": "Pensionado",
+        "value": "G"
+      },
+      {
+        "label": "Comerciante",
+        "value": "H"
+      },
+      {
+        "label": "Emprendedor",
+        "value": "I"
+      },
+      {
+        "label": "Voluntario remunerado",
+        "value": "J"
+      },
+      {
+        "label": "Otro (especificar)",
+        "value": "K"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos de RD$6,000",
+        "value": "A"
+      },
+      {
+        "label": "RD$6,001 - RD$9,000",
+        "value": "B"
+      },
+      {
+        "label": "RD$9,001 - RD$12,000",
+        "value": "C"
+      },
+      {
+        "label": "RD$12,001 - RD$15,000",
+        "value": "D"
+      },
+      {
+        "label": "RD$15,001 - RD$18,000",
+        "value": "E"
+      },
+      {
+        "label": "RD$18,001 - RD$22,000",
+        "value": "F"
+      },
+      {
+        "label": "RD$22,001 - RD$27,000",
+        "value": "G"
+      },
+      {
+        "label": "RD$27,001 - RD$35,000",
+        "value": "H"
+      },
+      {
+        "label": "Mayor a RD$35,001",
+        "value": "I"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "argentina": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "P"
+      },
+      {
+        "label": "cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "hijos",
+        "value": "H"
+      },
+      {
+        "label": "hermanos",
+        "value": "C"
+      },
+      {
+        "label": "amigo",
+        "value": "Y"
+      },
+      {
+        "label": "colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero(a)",
+        "value": "A"
+      },
+      {
+        "label": "Casado(a)",
+        "value": "B"
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": "C"
+      },
+      {
+        "label": "Viudo(a)",
+        "value": "D"
+      },
+      {
+        "label": "Pareja de hecho(a)",
+        "value": "E"
+      },
+      {
+        "label": "Separado(a)",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Contrato indefinido (Sector público)",
+        "value": "C"
+      },
+      {
+        "label": "Contrato temporal (Sector público)",
+        "value": "D"
+      },
+      {
+        "label": "Contrato indefinido (Sector privado)",
+        "value": "E"
+      },
+      {
+        "label": "Contrato temporal (Sector privado)",
+        "value": "F"
+      },
+      {
+        "label": "Autónomo",
+        "value": "G"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "H"
+      },
+      {
+        "label": "Jubilado",
+        "value": "I"
+      },
+      {
+        "label": "Pensionista",
+        "value": "J"
+      },
+      {
+        "label": "Desempleado con subsidio",
+        "value": "K"
+      },
+      {
+        "label": "Desempleado sin subsidio",
+        "value": "L"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que ARS$ 100.000",
+        "value": "A"
+      },
+      {
+        "label": "ARS$ 100.001- 200.000",
+        "value": "B"
+      },
+      {
+        "label": "ARS$ 200.001- 300.000",
+        "value": "C"
+      },
+      {
+        "label": "ARS$ 300.001- 500.000",
+        "value": "D"
+      },
+      {
+        "label": "ARS$ 500.001 -1.000.000",
+        "value": "E"
+      },
+      {
+        "label": "Más que ARS$ 1.000.000",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "spain": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Padres",
+        "value": "P"
+      },
+      {
+        "label": "Cónyuge",
+        "value": "S"
+      },
+      {
+        "label": "Hijos",
+        "value": "H"
+      },
+      {
+        "label": "Hermanos",
+        "value": "C"
+      },
+      {
+        "label": "Amigo",
+        "value": "Y"
+      },
+      {
+        "label": "Colega",
+        "value": "W"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero/a",
+        "value": "S"
+      },
+      {
+        "label": "Casado/a",
+        "value": "M"
+      },
+      {
+        "label": "Divorciado/a",
+        "value": "D"
+      },
+      {
+        "label": "Viudo/a",
+        "value": "W"
+      },
+      {
+        "label": "Pareja de hecho/a",
+        "value": "P"
+      },
+      {
+        "label": "Separado/a",
+        "value": "L"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "D"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "F"
+      },
+      {
+        "label": "Ninguno",
+        "value": "N"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Empleado de la ONCE",
+        "value": "C"
+      },
+      {
+        "label": "Venta ambulante",
+        "value": "D"
+      },
+      {
+        "label": "Empleado sector agrario",
+        "value": "E"
+      },
+      {
+        "label": "Contrato indefinido (público)",
+        "value": "F"
+      },
+      {
+        "label": "Contrato temporal (público)",
+        "value": "G"
+      },
+      {
+        "label": "Contrato indefinido (privado)",
+        "value": "H"
+      },
+      {
+        "label": "Contrato temporal (privado)",
+        "value": "I"
+      },
+      {
+        "label": "Autónomo",
+        "value": "J"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "K"
+      },
+      {
+        "label": "Jubilado",
+        "value": "L"
+      },
+      {
+        "label": "Pensionista",
+        "value": "M"
+      },
+      {
+        "label": "Desempleado con prestación",
+        "value": "N"
+      },
+      {
+        "label": "Desempleado sin prestación",
+        "value": "O"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos de 1200 EUR",
+        "value": "A"
+      },
+      {
+        "label": "1201-1400 EUR",
+        "value": "B"
+      },
+      {
+        "label": "1401-1700 EUR",
+        "value": "C"
+      },
+      {
+        "label": "1701-2000 EUR",
+        "value": "D"
+      },
+      {
+        "label": "2001-2500 EUR",
+        "value": "E"
+      },
+      {
+        "label": "Más de 2500 EUR",
+        "value": "F"
+      }
+    ],
+    "loanPurpose": [
+      {
+        "label": "Pago de facturas de los servicios públicos",
+        "value": "A"
+      },
+      {
+        "label": "Gastos generales de la vida",
+        "value": "B"
+      },
+      {
+        "label": "Pago del alquiler",
+        "value": "C"
+      },
+      {
+        "label": "Compra o reparación del vehículo",
+        "value": "D"
+      },
+      {
+        "label": "Porporcionar ayuda a un amigo/familiar",
+        "value": "E"
+      },
+      {
+        "label": "Pago de otro préstamo",
+        "value": "F"
+      },
+      {
+        "label": "Reparaciones en la vivienda",
+        "value": "G"
+      }
+    ]
+  },
+  "chile": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Sí",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "padres",
+        "value": "A"
+      },
+      {
+        "label": "cónyuge",
+        "value": "B"
+      },
+      {
+        "label": "hijos",
+        "value": "C"
+      },
+      {
+        "label": "hermanos",
+        "value": "D"
+      },
+      {
+        "label": "amigo",
+        "value": "E"
+      },
+      {
+        "label": "colega",
+        "value": "F"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Soltero(a)",
+        "value": "A"
+      },
+      {
+        "label": "Casado(a)",
+        "value": "B"
+      },
+      {
+        "label": "Viudo(a)",
+        "value": "C"
+      },
+      {
+        "label": "Separado(a)",
+        "value": "D"
+      },
+      {
+        "label": "Divorciado(a)",
+        "value": "E"
+      },
+      {
+        "label": "Pareja de hecho(a)",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primaria",
+        "value": "A"
+      },
+      {
+        "label": "Preparatoria",
+        "value": "B"
+      },
+      {
+        "label": "Licenciatura",
+        "value": "C"
+      },
+      {
+        "label": "Maestría/Doctorado",
+        "value": "D"
+      },
+      {
+        "label": "Ninguno",
+        "value": "E"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Cristiano",
+        "value": "C"
+      },
+      {
+        "label": "Islámico",
+        "value": "I"
+      },
+      {
+        "label": "Otros",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Ama de casa",
+        "value": "A"
+      },
+      {
+        "label": "Estudiante",
+        "value": "B"
+      },
+      {
+        "label": "Empleado de la ONCE",
+        "value": "C"
+      },
+      {
+        "label": "Venta ambulante",
+        "value": "D"
+      },
+      {
+        "label": "Empleado sector agrario",
+        "value": "E"
+      },
+      {
+        "label": "Contrato indefinido (Sector público)",
+        "value": "F"
+      },
+      {
+        "label": "Contrato temporal (Sector público)",
+        "value": "G"
+      },
+      {
+        "label": "Contrato indefinido (Sector privado)",
+        "value": "H"
+      },
+      {
+        "label": "Contrato temporal (Sector privado)",
+        "value": "I"
+      },
+      {
+        "label": "Autónomo",
+        "value": "J"
+      },
+      {
+        "label": "Prejubilado",
+        "value": "K"
+      },
+      {
+        "label": "Jubilado",
+        "value": "L"
+      },
+      {
+        "label": "Pensionista",
+        "value": "M"
+      },
+      {
+        "label": "Desempleado con subsidio",
+        "value": "N"
+      },
+      {
+        "label": "Desempleado sin subsidio",
+        "value": "O"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Quincenalmente",
+        "value": "0"
+      },
+      {
+        "label": "Mensualmente",
+        "value": "1"
+      },
+      {
+        "label": "Semanalmente",
+        "value": "2"
+      },
+      {
+        "label": "Otros",
+        "value": "3"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos que $ 600.000",
+        "value": "A"
+      },
+      {
+        "label": "$ 601.000- $ 900.000",
+        "value": "B"
+      },
+      {
+        "label": "$ 901.000-  $ 1.200.000",
+        "value": "C"
+      },
+      {
+        "label": "$ 1.201.000- $ 1.500.000",
+        "value": "D"
+      },
+      {
+        "label": "$ 1.501.000 - $ 1.800.000",
+        "value": "E"
+      },
+      {
+        "label": "Más que  $ 1.800.000",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "ghana": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      },
+      {
+        "label": "Classmate",
+        "value": "T"
+      },
+      {
+        "label": "Sister",
+        "value": "X"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      },
+      {
+        "label": "Other",
+        "value": "O"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Employee",
+        "value": "A"
+      },
+      {
+        "label": "Self Employee",
+        "value": "B"
+      },
+      {
+        "label": "No Income",
+        "value": "C"
+      },
+      {
+        "label": "Employer",
+        "value": "D"
+      },
+      {
+        "label": "Students",
+        "value": "E"
+      },
+      {
+        "label": "Others",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 500 GHC",
+        "value": "A"
+      },
+      {
+        "label": "500-1000 GHC",
+        "value": "B"
+      },
+      {
+        "label": "1001-2000 GHC",
+        "value": "C"
+      },
+      {
+        "label": "2001-5000 GHC",
+        "value": "D"
+      },
+      {
+        "label": "5001-10000 GHC",
+        "value": "E"
+      },
+      {
+        "label": "Above 10000 GHC",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "tanzania": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "religion": [
+      {
+        "label": "Christian",
+        "value": "C"
+      },
+      {
+        "label": "Islam",
+        "value": "I"
+      },
+      {
+        "label": "Others",
+        "value": "O"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "A"
+      },
+      {
+        "label": "Children",
+        "value": "B"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Sister",
+        "value": "D"
+      },
+      {
+        "label": "Friend",
+        "value": "E"
+      },
+      {
+        "label": "Colleague",
+        "value": "F"
+      },
+      {
+        "label": "Classmate",
+        "value": "G"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "A"
+      },
+      {
+        "label": "Married",
+        "value": "B"
+      },
+      {
+        "label": "Divorce",
+        "value": "C"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "D"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Kindergarten",
+        "value": "A"
+      },
+      {
+        "label": "Primary school",
+        "value": "B"
+      },
+      {
+        "label": "Secondary school",
+        "value": "C"
+      },
+      {
+        "label": "High level (5–6)",
+        "value": "D"
+      },
+      {
+        "label": "Diplomas, Certificates",
+        "value": "E"
+      },
+      {
+        "label": "Bachelors Degree",
+        "value": "F"
+      },
+      {
+        "label": "Masters Degree",
+        "value": "G"
+      },
+      {
+        "label": "Doctorate Degree/PHD",
+        "value": "H"
+      },
+      {
+        "label": "Other",
+        "value": "I"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Government Employees",
+        "value": "A"
+      },
+      {
+        "label": "Parastatal Employees",
+        "value": "B"
+      },
+      {
+        "label": "Private Sector Employees",
+        "value": "C"
+      },
+      {
+        "label": "Self employee",
+        "value": "D"
+      },
+      {
+        "label": "No income",
+        "value": "E"
+      },
+      {
+        "label": "Employer/Business owner",
+        "value": "F"
+      },
+      {
+        "label": "Students",
+        "value": "G"
+      },
+      {
+        "label": "Others",
+        "value": "H"
+      }
+    ],
+    "yearsOfEmployment": [
+      {
+        "label": "20+ years",
+        "value": "A"
+      },
+      {
+        "label": "16–20 years",
+        "value": "B"
+      },
+      {
+        "label": "12–16 years",
+        "value": "C"
+      },
+      {
+        "label": "8–12 years",
+        "value": "D"
+      },
+      {
+        "label": "4–8 years",
+        "value": "E"
+      },
+      {
+        "label": "2–4 years",
+        "value": "F"
+      },
+      {
+        "label": "1–2 years",
+        "value": "G"
+      },
+      {
+        "label": "0–1 years",
+        "value": "H"
+      },
+      {
+        "label": "Other",
+        "value": "I"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "A"
+      },
+      {
+        "label": "Weekly",
+        "value": "B"
+      },
+      {
+        "label": "Others",
+        "value": "C"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 300000 TZS",
+        "value": "A"
+      },
+      {
+        "label": "300001-500000 TZS",
+        "value": "B"
+      },
+      {
+        "label": "500001-700000 TZS",
+        "value": "C"
+      },
+      {
+        "label": "700000-1000000 TZS",
+        "value": "D"
+      },
+      {
+        "label": "1000000-1500000 TZS",
+        "value": "E"
+      },
+      {
+        "label": "1500001-2000000 TZS",
+        "value": "F"
+      },
+      {
+        "label": "Above 2000000 TZS",
+        "value": "G"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "cotedivoire": {
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "1"
+      },
+      {
+        "label": "Spouse",
+        "value": "2"
+      },
+      {
+        "label": "Children",
+        "value": "3"
+      },
+      {
+        "label": "Sibiling",
+        "value": "4"
+      },
+      {
+        "label": "Friend",
+        "value": "5"
+      },
+      {
+        "label": "Colleague",
+        "value": "6"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "C"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "D"
+      },
+      {
+        "label": "None",
+        "value": "E"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Accounting",
+        "value": "1"
+      },
+      {
+        "label": "Banks and Financial",
+        "value": "2"
+      },
+      {
+        "label": "Manager",
+        "value": "3"
+      },
+      {
+        "label": "Private-owned Businessman",
+        "value": "4"
+      },
+      {
+        "label": "Arts",
+        "value": "5"
+      },
+      {
+        "label": "Journalist",
+        "value": "6"
+      },
+      {
+        "label": "Building",
+        "value": "7"
+      },
+      {
+        "label": "IT Engineer",
+        "value": "8"
+      },
+      {
+        "label": "Lawyer",
+        "value": "9"
+      },
+      {
+        "label": "Student",
+        "value": "10"
+      },
+      {
+        "label": "Sales",
+        "value": "11"
+      },
+      {
+        "label": "Farmer",
+        "value": "12"
+      },
+      {
+        "label": "Fishermen",
+        "value": "13"
+      },
+      {
+        "label": "Police",
+        "value": "14"
+      },
+      {
+        "label": "Driver",
+        "value": "15"
+      },
+      {
+        "label": "Court Staff",
+        "value": "16"
+      },
+      {
+        "label": "Government staff",
+        "value": "17"
+      },
+      {
+        "label": "Teaching staff",
+        "value": "18"
+      },
+      {
+        "label": "Medical staff",
+        "value": "19"
+      },
+      {
+        "label": "Media staff",
+        "value": "20"
+      },
+      {
+        "label": "Hotel",
+        "value": "21"
+      },
+      {
+        "label": "Restaurant",
+        "value": "22"
+      },
+      {
+        "label": "Tourism",
+        "value": "23"
+      },
+      {
+        "label": "Supermarket",
+        "value": "24"
+      },
+      {
+        "label": "Mini store",
+        "value": "25"
+      },
+      {
+        "label": "Freelancer",
+        "value": "26"
+      },
+      {
+        "label": "Housewife",
+        "value": "27"
+      },
+      {
+        "label": "Retired",
+        "value": "28"
+      },
+      {
+        "label": "Unemployed",
+        "value": "29"
+      },
+      {
+        "label": "Lending company",
+        "value": "30"
+      },
+      {
+        "label": "Security Guard",
+        "value": "31"
+      },
+      {
+        "label": "Gambling Worker",
+        "value": "32"
+      },
+      {
+        "label": "Others",
+        "value": "33"
+      },
+      {
+        "label": "Full-time employee",
+        "value": "34"
+      },
+      {
+        "label": "part-time employee",
+        "value": "35"
+      },
+      {
+        "label": "self-employed",
+        "value": "36"
+      },
+      {
+        "label": "service country",
+        "value": "37"
+      },
+      {
+        "label": "unemployed",
+        "value": "38"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 75,000 FCFA",
+        "value": "A"
+      },
+      {
+        "label": "75,001-150,000 FCFA",
+        "value": "B"
+      },
+      {
+        "label": "150,0001-300,000 FCFA",
+        "value": "C"
+      },
+      {
+        "label": "300,001-1,000,000 FCFA",
+        "value": "D"
+      },
+      {
+        "label": "Above1,000,000 FCFA",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "angola": {
+    "gender": [
+      {
+        "label": "Masculino",
+        "value": "M"
+      },
+      {
+        "label": "Femenino",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Ensino Fundamental",
+        "value": "A"
+      },
+      {
+        "label": "Ensino Médio/Secundário",
+        "value": "B"
+      },
+      {
+        "label": "Universidade/Faculdade",
+        "value": "C"
+      },
+      {
+        "label": "Mestrado/Doutorado",
+        "value": "D"
+      },
+      {
+        "label": "Nenhum",
+        "value": "E"
+      }
+    ],
+    "workInformationNew": [
+      {
+        "label": "Contabilidade",
+        "value": "1"
+      },
+      {
+        "label": "Bancos e Finanças",
+        "value": "2"
+      },
+      {
+        "label": "Gerente",
+        "value": "3"
+      },
+      {
+        "label": "Empresário Privado",
+        "value": "4"
+      },
+      {
+        "label": "Artes",
+        "value": "5"
+      },
+      {
+        "label": "Jornalista",
+        "value": "6"
+      },
+      {
+        "label": "Construção",
+        "value": "7"
+      },
+      {
+        "label": "Engenheiro de TI",
+        "value": "8"
+      },
+      {
+        "label": "Advogado",
+        "value": "9"
+      },
+      {
+        "label": "Estudante",
+        "value": "10"
+      },
+      {
+        "label": "Vendas",
+        "value": "11"
+      },
+      {
+        "label": "Agricultor",
+        "value": "12"
+      },
+      {
+        "label": "Pescador",
+        "value": "13"
+      },
+      {
+        "label": "Policial",
+        "value": "14"
+      },
+      {
+        "label": "Motorista",
+        "value": "15"
+      },
+      {
+        "label": "Funcionário do Tribunal",
+        "value": "16"
+      },
+      {
+        "label": "Funcionário Governamental",
+        "value": "17"
+      },
+      {
+        "label": "Funcionário de Ensino",
+        "value": "18"
+      },
+      {
+        "label": "Funcionário Médico",
+        "value": "19"
+      },
+      {
+        "label": "Funcionário de Mídia",
+        "value": "20"
+      },
+      {
+        "label": "Hotel",
+        "value": "21"
+      },
+      {
+        "label": "Restaurante",
+        "value": "22"
+      },
+      {
+        "label": "Turismo",
+        "value": "23"
+      },
+      {
+        "label": "Supermercado",
+        "value": "24"
+      },
+      {
+        "label": "Loja de Conveniência",
+        "value": "25"
+      },
+      {
+        "label": "Freelancer",
+        "value": "26"
+      },
+      {
+        "label": "Dona de Casa",
+        "value": "27"
+      },
+      {
+        "label": "Aposentado",
+        "value": "28"
+      },
+      {
+        "label": "Desempregado",
+        "value": "29"
+      },
+      {
+        "label": "Empresa de Empréstimo",
+        "value": "30"
+      },
+      {
+        "label": "Guarda de Segurança",
+        "value": "31"
+      },
+      {
+        "label": "Trabalhador em Jogos de Azar",
+        "value": "32"
+      },
+      {
+        "label": "Outros",
+        "value": "33"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Salário mensal",
+        "value": "0"
+      },
+      {
+        "label": "Salario semanal",
+        "value": "1"
+      },
+      {
+        "label": "Outros",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Menos de AKZ 25,000",
+        "value": "1"
+      },
+      {
+        "label": "AKZ 25,001-50,000",
+        "value": "2"
+      },
+      {
+        "label": "AKZ 50,001-80,000",
+        "value": "3"
+      },
+      {
+        "label": "AKZ 80,001-100,000",
+        "value": "4"
+      },
+      {
+        "label": "AKZ 100,001-125,000",
+        "value": "5"
+      },
+      {
+        "label": "AKZ 125,001-150,000",
+        "value": "6"
+      },
+      {
+        "label": "AKZ 150,001-200,000",
+        "value": "7"
+      },
+      {
+        "label": "Acima de AKZ 200,000",
+        "value": "8"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ],
+    "repaymentMethod": [
+      {
+        "label": "Reembolso único",
+        "value": "1"
+      },
+      {
+        "label": "Reembolso parcelado",
+        "value": "2"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Solteiro",
+        "value": "S"
+      },
+      {
+        "label": "Casado",
+        "value": "M"
+      },
+      {
+        "label": "Divórcio",
+        "value": "D"
+      },
+      {
+        "label": "viúva/viúvo",
+        "value": "W"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Pais",
+        "value": "P"
+      },
+      {
+        "label": "Cônjuge",
+        "value": "S"
+      },
+      {
+        "label": "Filhos",
+        "value": "H"
+      },
+      {
+        "label": "Irmão",
+        "value": "C"
+      },
+      {
+        "label": "Amigo",
+        "value": "Y"
+      },
+      {
+        "label": "Colega",
+        "value": "W"
+      }
+    ],
+    "workInformationNewPortuguese": [
+      {
+        "label": "Funcionário em Tempo Integral",
+        "value": "1"
+      },
+      {
+        "label": "Funcionário a Tempo Parcial",
+        "value": "2"
+      },
+      {
+        "label": "Trabalhador Independente",
+        "value": "3"
+      },
+      {
+        "label": "Funcionário do Governo",
+        "value": "4"
+      },
+      {
+        "label": "Desempregado",
+        "value": "5"
+      }
+    ]
+  },
+  "senegal": {
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "1"
+      },
+      {
+        "label": "Spouse",
+        "value": "2"
+      },
+      {
+        "label": "Children",
+        "value": "3"
+      },
+      {
+        "label": "Sibiling",
+        "value": "4"
+      },
+      {
+        "label": "Friend",
+        "value": "5"
+      },
+      {
+        "label": "Colleague",
+        "value": "6"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "C"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "D"
+      },
+      {
+        "label": "None",
+        "value": "E"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Full-time employee",
+        "value": "1"
+      },
+      {
+        "label": "part-time employee",
+        "value": "2"
+      },
+      {
+        "label": "self-employed",
+        "value": "3"
+      },
+      {
+        "label": "service country",
+        "value": "4"
+      },
+      {
+        "label": "unemployed",
+        "value": "5"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "60000xof",
+        "value": "A"
+      },
+      {
+        "label": "80000-90000xof",
+        "value": "B"
+      },
+      {
+        "label": "100000-150000xof",
+        "value": "C"
+      },
+      {
+        "label": "150000-300000xof",
+        "value": "D"
+      },
+      {
+        "label": "500000xof以上",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "kazakhstan": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "A"
+      },
+      {
+        "label": "Spouse",
+        "value": "B"
+      },
+      {
+        "label": "Children",
+        "value": "C"
+      },
+      {
+        "label": "Sibiling",
+        "value": "D"
+      },
+      {
+        "label": "Friend",
+        "value": "E"
+      },
+      {
+        "label": "Colleague",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "A"
+      },
+      {
+        "label": "Married",
+        "value": "B"
+      },
+      {
+        "label": "Divorce",
+        "value": "C"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "D"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/high school",
+        "value": "B"
+      },
+      {
+        "label": "College/university",
+        "value": "C"
+      },
+      {
+        "label": "Master/dr.",
+        "value": "D"
+      },
+      {
+        "label": "None",
+        "value": "E"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "雇员",
+        "value": "A"
+      },
+      {
+        "label": "自雇人士",
+        "value": "B"
+      },
+      {
+        "label": "无收入",
+        "value": "C"
+      },
+      {
+        "label": "雇主",
+        "value": "D"
+      },
+      {
+        "label": "学生",
+        "value": "E"
+      },
+      {
+        "label": "公务员",
+        "value": "F"
+      },
+      {
+        "label": "其他",
+        "value": "G"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "A"
+      },
+      {
+        "label": "Weekly",
+        "value": "B"
+      },
+      {
+        "label": "Others",
+        "value": "C"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "More than ₸ 350 000",
+        "value": "A"
+      },
+      {
+        "label": "₸ 300001 - ₸ 350 000",
+        "value": "B"
+      },
+      {
+        "label": "₸ 250001-₸ 300 000",
+        "value": "C"
+      },
+      {
+        "label": "₸ 200001-₸ 250000",
+        "value": "D"
+      },
+      {
+        "label": "Less than ₸ 200000",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ],
+    "residenceRegionKatoId": [
+      {
+        "label": "Абай облысы",
+        "value": "100000000"
+      },
+      {
+        "label": "Ақмола облысы",
+        "value": "110000000"
+      },
+      {
+        "label": "Ақтөбе облысы",
+        "value": "150000000"
+      },
+      {
+        "label": "Алматы облысы",
+        "value": "190000000"
+      },
+      {
+        "label": "Атырау облысы",
+        "value": "230000000"
+      },
+      {
+        "label": "Батыс Қазақстан облысы",
+        "value": "270000000"
+      },
+      {
+        "label": "Жамбыл облысы",
+        "value": "310000000"
+      },
+      {
+        "label": "Жетісу облысы",
+        "value": "330000000"
+      },
+      {
+        "label": "Қарағанды облысы",
+        "value": "350000000"
+      },
+      {
+        "label": "Қостанай облысы",
+        "value": "390000000"
+      },
+      {
+        "label": "Қызылорда облысы",
+        "value": "430000000"
+      },
+      {
+        "label": "Маңғыстау облысы",
+        "value": "470000000"
+      },
+      {
+        "label": "Павлодар облысы",
+        "value": "550000000"
+      },
+      {
+        "label": "Солтүстік Қазақстан облысы",
+        "value": "590000000"
+      },
+      {
+        "label": "Түркістан облысы",
+        "value": "610000000"
+      },
+      {
+        "label": "Ұлытау облысы",
+        "value": "620000000"
+      },
+      {
+        "label": "Шығыс Қазақстан облысы",
+        "value": "630000000"
+      },
+      {
+        "label": "Астана қ.",
+        "value": "710000000"
+      },
+      {
+        "label": "Алматы қ.",
+        "value": "750000000"
+      },
+      {
+        "label": "Шымкент қ.",
+        "value": "790000000"
+      }
+    ]
+  },
+  "pakistan": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "1"
+      },
+      {
+        "label": "Children",
+        "value": "2"
+      },
+      {
+        "label": "Spouse",
+        "value": "3"
+      },
+      {
+        "label": "Friend",
+        "value": "4"
+      },
+      {
+        "label": "Colleague",
+        "value": "5"
+      },
+      {
+        "label": "Sibiling",
+        "value": "6"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "雇员",
+        "value": "A"
+      },
+      {
+        "label": "自雇人士",
+        "value": "B"
+      },
+      {
+        "label": "无收入",
+        "value": "C"
+      },
+      {
+        "label": "雇主",
+        "value": "D"
+      },
+      {
+        "label": "学生",
+        "value": "E"
+      },
+      {
+        "label": "公务员",
+        "value": "F"
+      },
+      {
+        "label": "士兵",
+        "value": "G"
+      },
+      {
+        "label": "警察",
+        "value": "H"
+      },
+      {
+        "label": "其他",
+        "value": "I"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than Rs.20000",
+        "value": "A"
+      },
+      {
+        "label": "Rs. 20000-35000",
+        "value": "B"
+      },
+      {
+        "label": "Rs. 50000-75000",
+        "value": "C"
+      },
+      {
+        "label": "Rs. 50000-75000",
+        "value": "D"
+      },
+      {
+        "label": "More than Rs.750000",
+        "value": "E"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "zambia": {
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      },
+      {
+        "label": "Classmate",
+        "value": "T"
+      },
+      {
+        "label": "Sister",
+        "value": "X"
+      }
+    ],
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      },
+      {
+        "label": "Other",
+        "value": "O"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Employee",
+        "value": "A"
+      },
+      {
+        "label": "Self Employee",
+        "value": "B"
+      },
+      {
+        "label": "No Income",
+        "value": "C"
+      },
+      {
+        "label": "Employer",
+        "value": "D"
+      },
+      {
+        "label": "Students",
+        "value": "E"
+      },
+      {
+        "label": "Civil servant",
+        "value": "F"
+      },
+      {
+        "label": "Others",
+        "value": "G"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Primary school",
+        "value": "A"
+      },
+      {
+        "label": "Middle/High school",
+        "value": "B"
+      },
+      {
+        "label": "College/University",
+        "value": "D"
+      },
+      {
+        "label": "Master/Dr.",
+        "value": "F"
+      },
+      {
+        "label": "None",
+        "value": "N"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Less than 1000 ZMW/month",
+        "value": "A"
+      },
+      {
+        "label": "1001-3000 ZMW/month",
+        "value": "B"
+      },
+      {
+        "label": "3001-5000 ZMW/month",
+        "value": "C"
+      },
+      {
+        "label": "5001-7500 ZMW/month",
+        "value": "D"
+      },
+      {
+        "label": "7501-10000 ZMW/month",
+        "value": "E"
+      },
+      {
+        "label": "More than 10000 ZMW/month",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ]
+  },
+  "thailand": {
+    "gender": [
+      {
+        "label": "นาย",
+        "value": "M"
+      },
+      {
+        "label": "น.ส.",
+        "value": "F"
+      }
+    ],
+    "externalDebtAmount": [
+      {
+        "label": "0",
+        "value": "A"
+      },
+      {
+        "label": "฿1-฿3500",
+        "value": "B"
+      },
+      {
+        "label": "฿3500-฿7000",
+        "value": "C"
+      },
+      {
+        "label": "฿7000-฿17500",
+        "value": "D"
+      },
+      {
+        "label": "฿17500+",
+        "value": "E"
+      }
+    ],
+    "employmentType": [
+      {
+        "label": "พระภิกษุ",
+        "value": "A"
+      },
+      {
+        "label": "พนักงาน",
+        "value": "B"
+      },
+      {
+        "label": "อาชีพอิสระ",
+        "value": "C"
+      },
+      {
+        "label": "ไม่มีรายได้",
+        "value": "D"
+      },
+      {
+        "label": "นายจ้าง",
+        "value": "E"
+      },
+      {
+        "label": "นักเรียน",
+        "value": "F"
+      },
+      {
+        "label": "ข้าราชการ",
+        "value": "G"
+      },
+      {
+        "label": "ทหาร",
+        "value": "H"
+      },
+      {
+        "label": "เจ้าหน้าที่ตำรวจ",
+        "value": "I"
+      },
+      {
+        "label": "อื่น ๆ",
+        "value": "J"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "0",
+        "value": "A"
+      },
+      {
+        "label": "฿1-฿3500",
+        "value": "B"
+      },
+      {
+        "label": "฿3500-฿7000",
+        "value": "C"
+      },
+      {
+        "label": "฿7000-฿17500",
+        "value": "D"
+      },
+      {
+        "label": "฿17500+",
+        "value": "E"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "โสด",
+        "value": "A"
+      },
+      {
+        "label": "แต่งงาน",
+        "value": "B"
+      },
+      {
+        "label": "หย่า",
+        "value": "C"
+      },
+      {
+        "label": "หม้าย/หม้าย",
+        "value": "D"
+      },
+      {
+        "label": "อื่น ๆ",
+        "value": "E"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "พ่อแม่",
+        "value": "A"
+      },
+      {
+        "label": "เด็ก",
+        "value": "B"
+      },
+      {
+        "label": "พี่ชาย",
+        "value": "C"
+      },
+      {
+        "label": "เพื่อน",
+        "value": "D"
+      },
+      {
+        "label": "เพื่อนร่วมงาน",
+        "value": "E"
+      },
+      {
+        "label": "เพื่อนร่วมชั้นเรียน",
+        "value": "F"
+      },
+      {
+        "label": "น้องสาว",
+        "value": "G"
+      }
+    ]
+  },
+  "srilanka": {
+    "gender": [
+      {
+        "label": "Male",
+        "value": "M"
+      },
+      {
+        "label": "Female",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "Ordinary Level",
+        "value": "A"
+      },
+      {
+        "label": "Advanced Level",
+        "value": "B"
+      },
+      {
+        "label": "Undergraduate",
+        "value": "C"
+      },
+      {
+        "label": "University Graduate",
+        "value": "D"
+      },
+      {
+        "label": "Postgraduate",
+        "value": "E"
+      },
+      {
+        "label": "Tertiary Education",
+        "value": "F"
+      },
+      {
+        "label": "Other",
+        "value": "G"
+      }
+    ],
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Yes",
+        "value": "Y"
+      },
+      {
+        "label": "No",
+        "value": "N"
+      }
+    ],
+    "occupation": [
+      {
+        "label": "Business owner",
+        "value": "A"
+      },
+      {
+        "label": "Self-employed",
+        "value": "B"
+      },
+      {
+        "label": "Government Employee",
+        "value": "C"
+      },
+      {
+        "label": "Housewife",
+        "value": "D"
+      },
+      {
+        "label": "Police",
+        "value": "E"
+      },
+      {
+        "label": "Army",
+        "value": "F"
+      },
+      {
+        "label": "Navy",
+        "value": "G"
+      },
+      {
+        "label": "AirForce",
+        "value": "H"
+      },
+      {
+        "label": "Unemployed",
+        "value": "I"
+      },
+      {
+        "label": "Attorney / Lawyer / Notary",
+        "value": "J"
+      },
+      {
+        "label": "Student",
+        "value": "K"
+      },
+      {
+        "label": "Pensioner",
+        "value": "L"
+      },
+      {
+        "label": "Staff",
+        "value": "M"
+      },
+      {
+        "label": "Manager",
+        "value": "N"
+      },
+      {
+        "label": "Director",
+        "value": "O"
+      },
+      {
+        "label": "Contract Employee",
+        "value": "P"
+      },
+      {
+        "label": "Office worker",
+        "value": "Q"
+      }
+    ],
+    "industry": [
+      {
+        "label": "Services",
+        "value": "A"
+      },
+      {
+        "label": "Manufacturing",
+        "value": "B"
+      },
+      {
+        "label": "Sales & Marketing",
+        "value": "C"
+      },
+      {
+        "label": "Building/Construction",
+        "value": "D"
+      },
+      {
+        "label": "Hotel / Restaurant",
+        "value": "E"
+      },
+      {
+        "label": "Trading / Retail / Distributor",
+        "value": "F"
+      },
+      {
+        "label": "Education / Training",
+        "value": "G"
+      },
+      {
+        "label": "Fashion / Body Care",
+        "value": "H"
+      },
+      {
+        "label": "Banking / Finance",
+        "value": "I"
+      },
+      {
+        "label": "Computer / Information",
+        "value": "J"
+      },
+      {
+        "label": "Technology",
+        "value": "K"
+      },
+      {
+        "label": "Consumer Goods",
+        "value": "L"
+      },
+      {
+        "label": "Healthcare",
+        "value": "M"
+      },
+      {
+        "label": "Engineering",
+        "value": "N"
+      },
+      {
+        "label": "Human Resources",
+        "value": "O"
+      },
+      {
+        "label": "Media / Communication",
+        "value": "P"
+      },
+      {
+        "label": "Mining",
+        "value": "Q"
+      },
+      {
+        "label": "Oil & Gas",
+        "value": "R"
+      }
+    ],
+    "currentEmploymentDuration": [
+      {
+        "label": "Less than 1 year",
+        "value": "A"
+      },
+      {
+        "label": "1-2 years",
+        "value": "B"
+      },
+      {
+        "label": "3-10 years",
+        "value": "C"
+      },
+      {
+        "label": "More than 10 years",
+        "value": "D"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Monthly",
+        "value": "0"
+      },
+      {
+        "label": "Weekly",
+        "value": "1"
+      },
+      {
+        "label": "Others",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "No income / Unemployed",
+        "value": "A"
+      },
+      {
+        "label": "Rs 1 – 10,000",
+        "value": "B"
+      },
+      {
+        "label": "Rs 10,001 – 20,000",
+        "value": "C"
+      },
+      {
+        "label": "Rs 20,001 – 30,000",
+        "value": "D"
+      },
+      {
+        "label": "Rs 30,001 – 50,000",
+        "value": "E"
+      },
+      {
+        "label": "Rs 50,001 – 75,000",
+        "value": "F"
+      }
+    ],
+    "currentResidenceDuration": [
+      {
+        "label": "up to three months",
+        "value": "A"
+      },
+      {
+        "label": "from 3 to 6 months",
+        "value": "B"
+      },
+      {
+        "label": "from 6 to 12 months",
+        "value": "C"
+      },
+      {
+        "label": "more than a year",
+        "value": "D"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Single",
+        "value": "S"
+      },
+      {
+        "label": "Married",
+        "value": "M"
+      },
+      {
+        "label": "Divorce",
+        "value": "D"
+      },
+      {
+        "label": "Widow/Widower",
+        "value": "W"
+      },
+      {
+        "label": "Other",
+        "value": "O"
+      }
+    ],
+    "numberOfChildren": [
+      {
+        "label": "none",
+        "value": "A"
+      },
+      {
+        "label": "one",
+        "value": "B"
+      },
+      {
+        "label": "two",
+        "value": "C"
+      },
+      {
+        "label": "three or more",
+        "value": "D"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "P"
+      },
+      {
+        "label": "Children",
+        "value": "H"
+      },
+      {
+        "label": "Brother",
+        "value": "C"
+      },
+      {
+        "label": "Friend",
+        "value": "Y"
+      },
+      {
+        "label": "Colleague",
+        "value": "W"
+      },
+      {
+        "label": "Classmate",
+        "value": "T"
+      },
+      {
+        "label": "Sister",
+        "value": "X"
+      }
+    ]
+  },
+  "cameroon": {
+    "gender": [
+      {
+        "label": "Masculin",
+        "value": "M"
+      },
+      {
+        "label": "Femelle",
+        "value": "F"
+      }
+    ],
+    "educationDegree": [
+      {
+        "label": "École primaire",
+        "value": "A"
+      },
+      {
+        "label": "Collège / lycée",
+        "value": "B"
+      },
+      {
+        "label": "Collège / université",
+        "value": "C"
+      },
+      {
+        "label": "Master / docteur",
+        "value": "D"
+      },
+      {
+        "label": "Aucun",
+        "value": "E"
+      }
+    ],
+    "hasOtherOutstandingLoans": [
+      {
+        "label": "Oui",
+        "value": "Y"
+      },
+      {
+        "label": "Non",
+        "value": "N"
+      }
+    ],
+    "workStatus": [
+      {
+        "label": "Employé",
+        "value": "A"
+      },
+      {
+        "label": "Indépendant",
+        "value": "B"
+      },
+      {
+        "label": "Sans revenu",
+        "value": "C"
+      },
+      {
+        "label": "Employeur",
+        "value": "D"
+      },
+      {
+        "label": "Étudiant",
+        "value": "E"
+      },
+      {
+        "label": "Autres",
+        "value": "F"
+      }
+    ],
+    "salaryFrequency": [
+      {
+        "label": "Mensuel",
+        "value": "0"
+      },
+      {
+        "label": "Hebdomadaire",
+        "value": "1"
+      },
+      {
+        "label": "Autres",
+        "value": "2"
+      }
+    ],
+    "monthlyIncome": [
+      {
+        "label": "Moins de 60 000 FCFA",
+        "value": "A"
+      },
+      {
+        "label": "60 000 à 150 000 FCFA",
+        "value": "B"
+      },
+      {
+        "label": "150 000 à 350 000 FCFA",
+        "value": "C"
+      },
+      {
+        "label": "350 000 à 800 000 FCFA",
+        "value": "D"
+      },
+      {
+        "label": "800 000 à 2 000 000 FCFA",
+        "value": "E"
+      },
+      {
+        "label": "Plus de 2 000 000 FCFA",
+        "value": "F"
+      }
+    ],
+    "payday": [
+      {
+        "label": "1",
+        "value": "1"
+      },
+      {
+        "label": "2",
+        "value": "2"
+      },
+      {
+        "label": "3",
+        "value": "3"
+      },
+      {
+        "label": "4",
+        "value": "4"
+      },
+      {
+        "label": "5",
+        "value": "5"
+      },
+      {
+        "label": "6",
+        "value": "6"
+      },
+      {
+        "label": "7",
+        "value": "7"
+      },
+      {
+        "label": "8",
+        "value": "8"
+      },
+      {
+        "label": "9",
+        "value": "9"
+      },
+      {
+        "label": "10",
+        "value": "10"
+      },
+      {
+        "label": "11",
+        "value": "11"
+      },
+      {
+        "label": "12",
+        "value": "12"
+      },
+      {
+        "label": "13",
+        "value": "13"
+      },
+      {
+        "label": "14",
+        "value": "14"
+      },
+      {
+        "label": "15",
+        "value": "15"
+      },
+      {
+        "label": "16",
+        "value": "16"
+      },
+      {
+        "label": "17",
+        "value": "17"
+      },
+      {
+        "label": "18",
+        "value": "18"
+      },
+      {
+        "label": "19",
+        "value": "19"
+      },
+      {
+        "label": "20",
+        "value": "20"
+      },
+      {
+        "label": "21",
+        "value": "21"
+      },
+      {
+        "label": "22",
+        "value": "22"
+      },
+      {
+        "label": "23",
+        "value": "23"
+      },
+      {
+        "label": "24",
+        "value": "24"
+      },
+      {
+        "label": "25",
+        "value": "25"
+      },
+      {
+        "label": "26",
+        "value": "26"
+      },
+      {
+        "label": "27",
+        "value": "27"
+      },
+      {
+        "label": "28",
+        "value": "28"
+      },
+      {
+        "label": "29",
+        "value": "29"
+      },
+      {
+        "label": "30",
+        "value": "30"
+      },
+      {
+        "label": "31",
+        "value": "31"
+      }
+    ],
+    "maritalStatus": [
+      {
+        "label": "Célibataire",
+        "value": "S"
+      },
+      {
+        "label": "Marié",
+        "value": "M"
+      },
+      {
+        "label": "Divorcé",
+        "value": "D"
+      },
+      {
+        "label": "Veuf / Veuve",
+        "value": "W"
+      }
+    ],
+    "relationship": [
+      {
+        "label": "Parent",
+        "value": "A"
+      },
+      {
+        "label": "Conjoint",
+        "value": "B"
+      },
+      {
+        "label": "Enfants",
+        "value": "C"
+      },
+      {
+        "label": "Frère / Soeur",
+        "value": "D"
+      },
+      {
+        "label": "Ami(e)",
+        "value": "E"
+      },
+      {
+        "label": "Collègue",
+        "value": "F"
+      }
+    ]
+  }
+}

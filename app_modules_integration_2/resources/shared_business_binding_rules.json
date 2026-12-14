@@ -1,0 +1,900 @@
+{
+  "schemaVersion": 1,
+  "kind": "shared_business_binding_rules",
+  "sourceDirectory": "design/anchorfin-kenya",
+  "statusDefinitions": {
+    "api_defined": "源提示给出了接口路径。匹配目标 SDK 和 UI 契约后才能生成 APP 绑定。",
+    "needs_confirmation": "源提示列出候选接口，同时明确要求补充业务或接口契约。",
+    "missing_api_mapping": "源提示描述了业务意图，但未确认接口路径或是否调用接口。",
+    "local_only": "源提示明确为本地操作、系统动作或导航。"
+  },
+  "applicationRequirements": [
+    "产品交互文档描述业务意图和界面行为。共用规则补充接口、参数、响应处理、超时和失败兜底等技术细节；产品文档省略这些细节时，按匹配到的共用规则执行。",
+    "用动作的触发类型、页面与目标关系和产品描述匹配共用规则。actionKey 是项目内部规则标识，页面名称、HTML 文件名和产品动作名称仅作为交付信息。匹配后核对 UI 事件、参数来源和结果接收方法。",
+    "解析 originUri 时要求目标 SDK 中存在唯一匹配，并核对请求和响应字段。缺失或重复时进入审核。",
+    "页面、组件、路由、触发时机和产品参数以目标 APP 的交互文档或显式接线契约为准。sourceDirectory 和 sourceEvents 仅用于溯源。",
+    "登录或注册成功后持久化保存响应中的 token。启动和后续交互均以本地存在非空 token 判断登录态。需要认证的后续请求使用 Authorization: Bearer <token>，并遵循 SDK 的实际授权头名称。",
+    "OTP 进页自动发码，渠道遵循交互文档，未指定时使用短信。发码、重发和切换渠道期间禁止本地 Toast，成功时静默。仅在服务端明确返回错误且 msg 非空时原样 Toast 该 msg；Toast 规则优先于交互文档的提示配置。缺少上下文或网络失败时不得用本地文案冒充服务端错误。",
+    "KYC 枚举按 appid 的国家后缀读取 country_kyc.json，由框架按字段含义解析为 screens_manifest.json 的 kycFormData。两个联系人的关系共用同一个关系枚举，分别保存选中值。界面展示 label，业务接线读取选项 value 或由 value 初始化的 Option.id 作为请求参数。选项无法确认时记录待审核。表单声明的地区级联和出生年份范围继续使用交互文档引用的数据源。",
+    "适用于所有 APP 的级联选择：确认的上级选项 ID 发生变化时，立即清空全部下级字段的显示、暂存和提交值，要求在新分支中重新选择。依赖关系来自表单定义，适用于任意层级。取消选择或重新确认原 ID 时保留现有下级值。"
+  ],
+  "kycFieldPolicy": "仅映射目标表单实际声明且 SDK 契约可确认的字段。国家专属字段按 appid 国家选择映射，跨国不得沿用。无法确认的提交映射记录待审核，无法确认的回显字段留空。",
+  "kycCountryFields": {
+    "nigeria": {
+      "bvn": {"request": "nationalId", "response": "nationalId"},
+      "nin": {"request": "nin", "response": "nin"}
+    }
+  },
+  "rules": [
+    {
+      "actionKey": "loan.home.refresh",
+      "status": "api_defined",
+      "policy": "page_refresh",
+      "match": {"refreshRole": "loan_home", "triggerKinds": ["callback"]},
+      "steps": [{"originUri": "/apply/getLoanCreditInfo", "requestMapping": []}],
+      "refreshFields": ["status", "availableAmount", "applyAmount", "totalSurplusAmount", "dueDate", "periods", "totalDay", "paymentId"],
+      "success": "以 SDK 状态码和已确认字段更新首页展示。0/2 为拒绝，1 为可申贷，3 为信审中，4 为待放款，5/6 为待还款或逾期。",
+      "failure": "停止刷新，保留当前有效数据并展示产品定义的更新失败反馈。"
+    },
+    {
+      "actionKey": "loan.repayment.refresh",
+      "status": "api_defined",
+      "policy": "page_refresh",
+      "match": {"refreshRole": "repayment_list", "triggerKinds": ["callback"]},
+      "steps": [{"originUri": "/loan/listUnpaidOffSummary", "requestMapping": []}],
+      "refreshFields": ["paymentId", "totalSurplusAmount", "currPaymentIndex", "dueDate", "overdueDay"],
+      "success": "使用未结清列表返回的账期 ID 和当前期金额更新列表。空列表是有效结果。",
+      "failure": "停止刷新并保留当前列表。"
+    },
+    {
+      "actionKey": "app.startup",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "splash.txt",
+          "event": "splash.onLoad"
+        }
+      ],
+      "purpose": "按首次启动标记与会话决定启动目的地。",
+      "maxSplashWaitMs": 2000,
+      "referencePolicy": "从进入 Splash 开始计算等待时限。产品文档省略失败或超时分支时，版本接口未接线、查询失败、无更新或到达等待时限，均直接继续当前 APP 已声明的本地启动分支。仅在时限内确认存在更新且更新弹窗实际显示时，才允许留在 Splash。"
+    },
+    {
+      "actionKey": "app.version.check",
+      "status": "api_defined",
+      "policy": "app_version_check",
+      "sourceEvents": [],
+      "purpose": "适用于产品描述启动时检查更新且有新版本时展示更新提示的场景，接口与异常处理细节由本规则补充。",
+      "match": {
+        "entryAction": true,
+        "targetTypes": ["component"],
+        "intentPatterns": [
+          "检查.{0,8}(?:更新|版本)|更新检查|版本检查|(?:有|发现|检测到).{0,6}新版本|check(?:s|ing)? (?:for )?(?:an? |app )?(?:update|new version)"
+        ],
+        "excludePatterns": [
+          "(?:不|无需|不需要)(?:进行)?(?:检查.{0,8}(?:更新|版本)|版本检查|更新检查)|do not check for updates?|no update check"
+        ],
+        "triggerKinds": ["onLoad"]
+      },
+      "steps": [
+        {
+          "originUri": "/util/getVersion",
+          "requestMapping": [
+            {
+              "target": "version",
+              "source": "device.versionName"
+            }
+          ]
+        }
+      ],
+      "inputContract": {
+        "device.versionName": "由集成运行时从当前 Android 应用包信息读取 versionName；请求与比较使用同一个值。无法读取时继续本地启动。"
+      },
+      "responseContract": {
+        "data": "data 为 null 表示无可用更新。",
+        "version": "data.version 为 null 或空字符串时无更新。非空时按版本号逐段以数值比较，只有服务端版本严格大于本地 versionName 才提示；版本格式无法解析时走检查失败分支。",
+        "isForce": "只有 data.isForce 为布尔值 true 才是强制更新。"
+      },
+      "success": "无更新或服务端版本等于、低于本地版本时继续启动。只有在启动等待时限内确认服务端版本更高并显示交互文档约定的更新弹窗，才允许留在 Splash。普通更新允许关闭，关闭后继续启动。强制更新禁止通过关闭按钮、系统返回或点击遮罩关闭弹窗，并暂停进入后续页面。",
+      "failure": "按 app.startup 的启动等待时限处理。接口未接线、请求失败、版本数据无法解析或等待超时时，继续当前 APP 的本地启动流程。进入后续页面后忽略迟到结果。",
+      "componentSelection": "从当前 APP 交付的导航清单解析此交互声明的更新组件及普通、强制更新状态。组件或所需状态无法唯一定位、弹窗无法显示时，继续本地启动流程并记录审核。"
+    },
+    {
+      "actionKey": "app.version.update.open_store",
+      "status": "local_only",
+      "sourceEvents": [],
+      "purpose": "用户点击已显示更新弹窗上的 Update 时，打开当前 APP 的 Google Play 详情页。",
+      "referencePolicy": "使用当前已安装 APP 的 applicationId 构造 market://details?id={applicationId} 并优先用 Google Play 打开。无法打开时尝试 https://play.google.com/store/apps/details?id={applicationId}。启动商店或从商店返回不视为已安装更新，强制更新弹窗保持有效。"
+    },
+    {
+      "actionKey": "permission.notice.load",
+      "status": "api_defined",
+      "policy": "permission_notice_load",
+      "match": {
+        "contentRole": "permission_notice",
+        "eventTypes": ["onLoad", "load", "page_load", "page_enter"],
+        "triggerKinds": ["onLoad"]
+      },
+      "sourceEvents": [
+        {
+          "file": "permission.txt",
+          "event": "permission.onLoad"
+        }
+      ],
+      "purpose": "加载权限说明内容。",
+      "steps": [
+        {
+          "originUri": "/security/getWebPageContent",
+          "requestMapping": [
+            {
+              "target": "pageType",
+              "source": "constant('permission')"
+            }
+          ]
+        }
+      ],
+      "success": "将响应 data 中的 HTML 渲染为原生富文本，渲染完成后标记 contentRendered=true。",
+      "failure": "请求失败、正文缺失、空白或无法渲染时显示加载错误。Disagree 保持可用，Agree 按全局阅读或计时规则解锁。",
+      "referencePolicy": "每次进入权限说明页时通过正文加载事件请求接口。所有 APP 使用相同的 Agree 解锁规则，Agree 保留独立的系统权限流程。"
+    },
+    {
+      "actionKey": "permission.notice.read_to_end",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "permission.txt",
+          "event": "permission_content.onScrollToBottom"
+        }
+      ],
+      "purpose": "记录权限说明已读到末尾。",
+      "referencePolicy": "真实正文首次读到底时立即解锁 Agree。向上滚动、重新加载、正文变化或错误都保持本次页面会话的解锁状态。"
+    },
+    {
+      "actionKey": "permission.notice.display_timeout",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "permission.txt",
+          "event": "permission.loadedAfter3Seconds"
+        }
+      ],
+      "purpose": "所有 APP 的权限说明页从进入起满 3 秒解锁 Agree。",
+      "unlockAfterMs": 3000,
+      "referencePolicy": "首次读到底与展示满 3 秒，以先发生者解锁。无需 APP 配置。计时独立于接口、正文渲染和滚动，加载中、失败或没有 HTML 均继续计时。一旦解锁，本次页面会话内保持解锁。"
+    },
+    {
+      "actionKey": "permission.notice.accept",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "permission.txt",
+          "event": "agree_button.onClick"
+        }
+      ],
+      "purpose": "记录用户已同意权限声明。",
+      "referencePolicy": "仅在按钮已启用时执行。交互文档中请求 SMS 权限或 SMS 权限组表示 android.permission.READ_SMS，以框架交付的 platformPermission 为准，通过 Android 系统请求并处理真实结果。仅在其他权限类型未确定时，独立权限说明页可保留已声明的本地继续分支。完成导航后按原流程持久记录页面完成状态。"
+    },
+    {
+      "actionKey": "permission.notice.decline",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "permission.txt",
+          "event": "disagree_button.onClick"
+        }
+      ],
+      "purpose": "处理用户拒绝权限声明。",
+      "referencePolicy": "按目标 APP 已声明的拒绝行为结束当前权限说明流程。"
+    },
+    {
+      "actionKey": "auth.mobile.check_registration",
+      "status": "api_defined",
+      "policy": "mobile_registration_check",
+      "match": {
+        "authenticationRole": "registrationCheck",
+        "execution": "host_callback",
+        "triggerKinds": ["callback"]
+      },
+      "sourceEvents": [
+        {
+          "file": "mobile_input.txt",
+          "event": "next_step_button.onClick"
+        }
+      ],
+      "purpose": "判断手机号是否注册。",
+      "steps": [
+        {
+          "originUri": "/security/checkMobileRegister",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "state.mobile"
+            },
+            {
+              "target": "country",
+              "source": "localConfig.countryDialCode"
+            }
+          ]
+        }
+      ],
+      "success": "将手机号和原始 registerFlag 传入 OTP 路由。true 表示已注册，使用 login 发码，提交 OTP 时调用 /security/loginBySmsCode。false 表示未注册，使用 register 发码，提交 OTP 时调用 /security/verifySmsCodeForOTP，仅在响应 flag=true 时调用 /security/register。未知状态不发起请求。",
+      "failure": "显示接口错误，保留当前页面及已有输入。",
+      "referencePolicy": "手机号格式及已注册、未注册的目标路由由目标 APP 声明。"
+    },
+    {
+      "actionKey": "auth.otp.send",
+      "status": "api_defined",
+      "match": {
+        "authenticationRole": "otpDelivery",
+        "execution": "host_callback",
+        "triggerKinds": ["callback", "onLoad"]
+      },
+      "sourceEvents": [
+        {
+          "file": "login_by_otp.txt",
+          "event": "login_by_otp.onLoad",
+          "scene": "login",
+          "trigger": "page_entry"
+        },
+        {
+          "file": "login_by_otp.txt",
+          "event": "resend_otp_button.onClick",
+          "scene": "login",
+          "trigger": "resend_after_cooldown"
+        },
+        {
+          "file": "register.txt",
+          "event": "register.onLoad",
+          "scene": "register",
+          "trigger": "page_entry"
+        },
+        {
+          "file": "register.txt",
+          "event": "resend_otp_button.onClick",
+          "scene": "register",
+          "trigger": "resend_after_cooldown"
+        }
+      ],
+      "purpose": "发送或重发登录、注册短信验证码。",
+      "executionMode": "sequential",
+      "steps": [
+        {
+          "originUri": "/security/initDeviceSeed",
+          "requestMapping": [
+            {
+              "target": "deviceId",
+              "source": "device.androidId 或 device.globalUniqueId"
+            }
+          ],
+          "when": "没有可用且未过期的 anonymousToken 缓存。"
+        },
+        {
+          "originUri": "/security/getSmsCode",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "route.mobile 或 flow.mobile"
+            },
+            {
+              "target": "scenes",
+              "source": "sourceEvent.scene"
+            },
+            {
+              "target": "country",
+              "source": "localConfig.countryDialCode"
+            },
+            {
+              "target": "anonymousToken",
+              "source": "computed.anonymousToken"
+            },
+            {
+              "target": "deviceId",
+              "source": "device.androidId"
+            },
+            {
+              "target": "time",
+              "source": "computed.currentTimestampSeconds"
+            },
+            {
+              "target": "smsType",
+              "source": "state.otpChannel"
+            },
+            {
+              "target": "smsHashCode",
+              "source": "device.smsHashCode"
+            }
+          ]
+        }
+      ],
+      "tokenPreparation": "仅在已明确 token 有效期以及接口接受原签名时间戳时，通过 actionParameters.anonymousTokenTtlSeconds 启用进程内复用。缓存按应用包名和设备 ID 隔离，复用时 token 和签名时间戳一起使用。缓存缺失、已过期或未配置有效期时，先请求种子，再对包名、seed 和当前秒级时间戳的拼接值做 SHA-1 和 Base64。",
+      "success": "首发、重发和切换渠道均调用 /security/getSmsCode。发送成功后启动或重启 60 秒倒计时。渠道切换和 Resend 使用相同的可点击条件，倒计时归零前同时禁用。",
+      "failure": "仅 Toast 接口错误响应中非空的 msg。不启动或重置倒计时。仍有倒计时时继续禁用 Resend，倒计时结束后允许重试。",
+      "referencePolicy": "首发渠道以交互文档明确指定的渠道为准，未指定时使用短信。每次调用的 smsType 取当前渠道：1 短信，2 语音电话，3 WhatsApp 链接，4 WhatsApp 短信。倒计时结束后切换立即用新渠道发码。只有交互文档规定时才提供相应的切换入口。"
+    },
+    {
+      "actionKey": "auth.otp.authenticate",
+      "status": "api_defined",
+      "policy": "otp_authentication_profile",
+      "purpose": "按照已确认的手机号注册状态选择 OTP 登录或无密码注册，成功后刷新资料。",
+      "match": {
+        "authenticationRole": "otpVerification",
+        "execution": "host_callback",
+        "triggerKinds": ["onValueChange", "callback"]
+      },
+      "branches": {
+        "login": "auth.otp.login",
+        "register": "auth.otp.verify_and_register_without_password"
+      },
+      "success": "真实登录或注册成功后保存会话并刷新完整用户资料。按 rewrite 决定进入首页或 KYC。",
+      "failure": "保留当前页面并显示错误，允许重新输入验证码。"
+    },
+    {
+      "actionKey": "auth.otp.login",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "login_by_otp.txt",
+          "event": "otp_code_input.onValueChange"
+        }
+      ],
+      "purpose": "用短信验证码登录已注册用户。",
+      "precondition": "手机号非空，且已输入符合目标 APP 校验规则的完整 OTP。",
+      "steps": [
+        {
+          "originUri": "/security/loginBySmsCode",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "route.mobile 或 flow.mobile"
+            },
+            {
+              "target": "smsCode",
+              "source": "state.otpCode"
+            }
+          ]
+        },
+        {
+          "originUri": "/user/getUserFullInfo",
+          "requestMapping": [],
+          "when": "主登录或注册成功，且新会话已保存。"
+        }
+      ],
+      "success": "保存新会话后请求最新用户资料并在应用进程内全局缓存完整响应。rewrite 不等于字符串 N 时进入 KYC，等于 N 时进入首页。",
+      "failure": "显示接口错误，保留当前页面及已有输入。",
+      "referencePolicy": "首页或 KYC 目的地及返回栈策略由目标 APP 声明。",
+      "policy": "authentication_profile"
+    },
+    {
+      "actionKey": "auth.password.open_login",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "login_by_otp.txt",
+          "event": "password_login_text.onClick"
+        }
+      ],
+      "purpose": "从 OTP 登录切换到密码登录。",
+      "referencePolicy": "携带真实手机号进入已声明的密码登录目的地。"
+    },
+    {
+      "actionKey": "auth.password.login",
+      "status": "api_defined",
+      "sourceEvents": [],
+      "purpose": "使用手机号和密码登录。",
+      "policy": "authentication_profile",
+      "steps": [
+        {
+          "originUri": "/security/login",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "state.mobile"
+            },
+            {
+              "target": "password",
+              "source": "state.password"
+            },
+            {
+              "target": "country",
+              "source": "localConfig.countryDialCode"
+            },
+            {
+              "target": "deviceId",
+              "source": "device.androidId"
+            }
+          ]
+        },
+        {
+          "originUri": "/user/getUserFullInfo",
+          "requestMapping": [],
+          "when": "登录成功且新会话已保存。"
+        }
+      ],
+      "success": "保存新会话并查询最新用户资料，在进程内全局缓存完整响应。rewrite 不等于 N 时进入 KYC，等于 N 时进入首页。",
+      "failure": "显示接口错误，保留当前页面。图形验证码等额外条件按实际 SDK 和产品契约确认。"
+    },
+    {
+      "actionKey": "auth.otp.verify_and_register_without_password",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "register.txt",
+          "event": "otp_input.onValueChange"
+        }
+      ],
+      "purpose": "未注册用户发码成功后先验证 OTP，验证通过后发起无密码注册。",
+      "precondition": "当前注册流程已成功发码，手机号非空，且已输入符合目标 APP 校验规则的完整 OTP。",
+      "executionMode": "sequential",
+      "steps": [
+        {
+          "originUri": "/security/verifySmsCodeForOTP",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "route.mobile 或 flow.mobile"
+            },
+            {
+              "target": "smsCode",
+              "source": "state.otpCode"
+            },
+            {
+              "target": "country",
+              "source": "localConfig.countryDialCode"
+            }
+          ],
+          "success": "仅响应 flag=true 时进入下一步。flag=false 时停止并显示错误。"
+        },
+        {
+          "originUri": "/security/register",
+          "requestMapping": [
+            {
+              "target": "mobile",
+              "source": "route.mobile 或 flow.mobile"
+            },
+            {
+              "target": "country",
+              "source": "localConfig.countryDialCode"
+            },
+            {
+              "target": "smsCode",
+              "source": "state.otpCode"
+            },
+            {
+              "target": "notPasswordReq",
+              "source": "constant('1')"
+            }
+          ],
+          "when": "验证码服务明确返回 flag=true。"
+        },
+        {
+          "originUri": "/user/getUserFullInfo",
+          "requestMapping": [],
+          "when": "主登录或注册成功，且新会话已保存。"
+        }
+      ],
+      "success": "保存新会话后请求最新用户资料并在应用进程内全局缓存完整响应。rewrite 不等于字符串 N 时进入 KYC，等于 N 时进入首页。",
+      "failure": "显示接口错误，保留当前页面及已有输入。",
+      "referencePolicy": "用真实手机号和验证码完成注册，后续目标路由按目标 APP 声明。",
+      "policy": "authentication_profile"
+    },
+    {
+      "actionKey": "home.loan_status.load",
+      "status": "missing_api_mapping",
+      "sourceEvents": [
+        {
+          "file": "home.txt",
+          "event": "home.onLoad"
+        }
+      ],
+      "purpose": "查询贷款状态、授信状态和可借额度。",
+      "referencePolicy": "进入首页或借款、还款后刷新。成功更新首页状态与额度，失败显示接口错误。"
+    },
+    {
+      "actionKey": "credit.collection.submit",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "home.txt",
+          "event": "check_credit_button.onClick"
+        }
+      ],
+      "purpose": "提交由已接入采集能力生成的设备信息请求体。",
+      "precondition": "用户已登录，本次流程处于空闲。先从全局用户资料缓存读取 rewrite；值不等于 N 时转入 KYC，等于 N 时才进入权限、采集和提交步骤。资料缓存缺失时显示错误并暂停。",
+      "executionMode": "sequential",
+      "steps": [
+        {
+          "originUri": "/util/submitInfo",
+          "requestMapping": [
+            {
+              "target": "submitInfoRequest",
+              "source": "integrationPoint.collectSubmitInfoPayload"
+            }
+          ],
+          "when": "采集成功并返回 SDK 所需的请求体。"
+        }
+      ],
+      "integrationPoint": {
+        "id": "collectSubmitInfoPayload",
+        "module": "device_info_collection",
+        "outputType": "obfuscatedMap",
+        "outputKotlinType": "Map<String, Any?>",
+        "requiresRcArtifact": true,
+        "bodyEncodingOwner": "api_sdk"
+      },
+      "collectionPolicy": "按 RC 清单 buildParams.features 启用采集，使用 collectors 中对应的方法签名。启用 SMS 时申请 READ_SMS，并按 buildParams.sms_phone_permission 判断是否还需 READ_PHONE_STATE。使用实际采集结果作为 SDK 请求体。Android 在后台采集，Flutter 经原生桥接调用；需要压平数组时由 SDK 编码。",
+      "success": "需 KYC 时进入 KYC，资料已完成且提交成功时进入目标 APP 已确认的申请流程。",
+      "failure": "权限拒绝、取消、采集失败或 RC 缺失时终止提交。结束后恢复按钮，显示错误或不可用提示。",
+      "referencePolicy": "只执行已确认且可定位的申请继续动作；未声明时记录待接线。",
+      "policy": "loan_application_gate"
+    },
+    {
+      "actionKey": "kyc.profile.load",
+      "status": "api_defined",
+      "policy": "kyc_profile_load",
+      "match": {
+        "contentRole": "kyc_profile",
+        "execution": "host_callback",
+        "triggerKinds": [
+          "onLoad"
+        ]
+      },
+      "sourceEvents": [
+        {
+          "file": "kyc_personal.txt",
+          "event": "kyc_personal.onLoad"
+        },
+        {
+          "file": "kyc_work.txt",
+          "event": "kyc_work.onLoad"
+        },
+        {
+          "file": "kyc_family.txt",
+          "event": "kyc_family.onLoad"
+        }
+      ],
+      "purpose": "合页或分页第一页请求完整资料。分页后续页只读取同一会话缓存并按各页字段回显。",
+      "steps": [
+        {
+          "originUri": "/user/getUserFullInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "将最新资料更新到会话缓存，只回填当前页面已确认匹配的字段。分页允许资料部分缺失。按 appid 国家使用 country_kyc.json，通过服务端 value 查出 label 后显示；修改或提交使用 value。联系人分别回显，级联字段按父子关系校验。保留用户本次编辑，含手动清空。",
+      "failure": "保留现有输入并显示加载错误。未返回的字段或未知枚举留空，字段含义、数据类型或映射不明确时记录待审核。"
+    },
+    {
+      "actionKey": "kyc.personal.save",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "kyc_personal.txt",
+          "event": "next_step_button.onClick"
+        }
+      ],
+      "purpose": "按表单阶段提交实际输入与枚举 value。末页或合页提交成功后更新完成状态。",
+      "policy": "kyc_submit",
+      "match": {
+        "kycSubmitStage": "personal",
+        "triggerKinds": [
+          "callback"
+        ]
+      },
+      "executionMode": "single",
+      "steps": [
+        {
+          "originUri": "/user/updateUserInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "所有本阶段请求成功后执行已声明的下一步。",
+      "failure": "停留在当前表单，保留输入并显示接口错误。"
+    },
+    {
+      "actionKey": "kyc.work.save",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "kyc_work.txt",
+          "event": "next_step_button.onClick"
+        }
+      ],
+      "purpose": "按表单阶段提交实际输入与枚举 value。末页或合页提交成功后更新完成状态。",
+      "policy": "kyc_submit",
+      "match": {
+        "kycSubmitStage": "work",
+        "triggerKinds": [
+          "callback"
+        ]
+      },
+      "executionMode": "single",
+      "steps": [
+        {
+          "originUri": "/user/updateJobInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "所有本阶段请求成功后执行已声明的下一步。",
+      "failure": "停留在当前表单，保留输入并显示接口错误。"
+    },
+    {
+      "actionKey": "kyc.family.save",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "kyc_family.txt",
+          "event": "next_step_button.onClick"
+        }
+      ],
+      "purpose": "按表单阶段提交实际输入与枚举 value。末页或合页提交成功后更新完成状态。",
+      "policy": "kyc_submit",
+      "match": {
+        "kycSubmitStage": "family",
+        "triggerKinds": [
+          "callback"
+        ]
+      },
+      "executionMode": "sequential",
+      "steps": [
+        {
+          "originUri": "/user/updateContactList",
+          "requestMapping": []
+        },
+        {
+          "originUri": "/user/finishPersonalInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "所有本阶段请求成功后执行已声明的下一步。",
+      "failure": "停留在当前表单，保留输入并显示接口错误。"
+    },
+    {
+      "actionKey": "kyc.combined.save",
+      "status": "api_defined",
+      "policy": "kyc_submit",
+      "match": {
+        "kycSubmitStage": "combined",
+        "triggerKinds": [
+          "callback"
+        ]
+      },
+      "executionMode": "sequential",
+      "steps": [
+        {
+          "originUri": "/user/updateUserInfoAll",
+          "requestMapping": []
+        },
+        {
+          "originUri": "/user/finishPersonalInfo",
+          "requestMapping": []
+        }
+      ],
+      "purpose": "按表单阶段提交实际输入与枚举 value。末页或合页提交成功后更新完成状态。",
+      "success": "所有本阶段请求成功后执行已声明的下一步。",
+      "failure": "停留在当前表单，保留输入并显示接口错误。"
+    },
+    {
+      "actionKey": "kyc.family.contact.add",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "kyc_family.txt",
+          "event": "add_contact_link.onClick"
+        }
+      ],
+      "purpose": "增加一个空紧急联系人。",
+      "referencePolicy": "按目标 APP 确认的联系人数量规则增加一项。"
+    },
+    {
+      "actionKey": "kyc.family.contact.remove",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "kyc_family.txt",
+          "event": "remove_contact_button.onClick"
+        }
+      ],
+      "purpose": "按本地稳定标识移除联系人。",
+      "referencePolicy": "按目标 APP 确认的删除条件操作并保留其余输入。"
+    },
+    {
+      "actionKey": "account.profile.load",
+      "status": "api_defined",
+      "policy": "personal_profile_load",
+      "match": {
+        "contentRole": "personal_profile",
+        "execution": "host_callback",
+        "triggerKinds": [
+          "onLoad"
+        ]
+      },
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "profile.onLoad"
+        }
+      ],
+      "purpose": "个人页加载时展示头像下的问候语与手机号。",
+      "steps": [
+        {
+          "originUri": "/user/getUserInfo",
+          "requestMapping": []
+        }
+      ],
+      "cachePolicy": "先读取当前登录会话的全局本地响应缓存。缓存为空时请求并缓存成功响应。并发加载复用结果，登录会话变化时清理缓存。",
+      "success": "问候语使用交互文档明确指定的响应字段，默认 firstName。手机号读取 mobile，并应用交互文档明确指定的脱敏规则。未指定脱敏规则时原样显示。视觉样例仅用于预览。",
+      "failure": "响应失败或无数据时保留空缓存，允许再次进入页面重试。缺失的字段留空，页面仍可使用。"
+    },
+    {
+      "actionKey": "account.privacy.open",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "privacy_policy_entry.onClick"
+        }
+      ],
+      "purpose": "打开隐私政策。",
+      "referencePolicy": "有已声明的隐私政策路由时进入该目的地。"
+    },
+    {
+      "actionKey": "account.terms.open",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "term_of_use_entry.onClick"
+        }
+      ],
+      "purpose": "打开使用条款。",
+      "referencePolicy": "有已声明的使用条款路由时进入该目的地。"
+    },
+    {
+      "actionKey": "account.about.open",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "about_entry.onClick"
+        }
+      ],
+      "purpose": "从个人中心打开关于页面。",
+      "referencePolicy": "跳转已声明的关于页面。"
+    },
+    {
+      "actionKey": "account.deactivation",
+      "status": "needs_confirmation",
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "deactivate_entry.onClick"
+        }
+      ],
+      "purpose": "处理账户注销，先确认注销资格与真实操作。",
+      "steps": [
+        {
+          "originUri": "/user/deactivateAccount",
+          "requestMapping": []
+        }
+      ],
+      "success": "仅在真实注销成功后清除当前登录态、用户缓存和敏感表单，并按当前 APP 的路由规则退出。",
+      "failure": "显示接口错误，保留当前页面及已有输入。",
+      "referencePolicy": "旧提示明确要求核实接口用途、资格校验和确认流程，再将候选接口用于真实操作。"
+    },
+    {
+      "actionKey": "auth.session.logout",
+      "status": "missing_api_mapping",
+      "sourceEvents": [
+        {
+          "file": "profile.txt",
+          "event": "logout_entry.onClick"
+        }
+      ],
+      "purpose": "二次确认后退出当前会话。",
+      "referencePolicy": "如产品提供登出接口，按已确认契约调用。成功后清除会话、用户缓存和敏感表单，进入目标 APP 声明的登出目的地；失败时保留当前状态。"
+    },
+    {
+      "actionKey": "app.about.config.load",
+      "status": "api_defined",
+      "sourceEvents": [
+        {
+          "file": "about.txt",
+          "event": "about.onLoad"
+        }
+      ],
+      "purpose": "读取关于页需要的应用配置。",
+      "executionMode": "unspecified",
+      "steps": [
+        {
+          "originUri": "/security/getApplicationConfig",
+          "requestMapping": [],
+          "when": "进程内应用级配置缓存缺失或缺少必要字段。"
+        },
+        {
+          "originUri": "/security/getWebLinkConfig",
+          "requestMapping": [],
+          "when": "进程内应用级链接缓存缺失或缺少必要字段。"
+        }
+      ],
+      "success": "在应用级进程内存中缓存各响应。APP 名称及版本由系统读取，邮箱与热线由配置提供。",
+      "failure": "显示接口错误；已有应用级全局缓存时继续用缓存渲染。",
+      "referencePolicy": "源提示列出两个接口，没有给出先后依赖；热线字段需按实际 SDK 响应确认。"
+    },
+    {
+      "actionKey": "app.support.email.open",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "about.txt",
+          "event": "email_item.onClick"
+        }
+      ],
+      "purpose": "打开系统邮件客户端。",
+      "referencePolicy": "邮箱非空时使用 mailto；不可用时提示。"
+    },
+    {
+      "actionKey": "app.support.hotline.open",
+      "status": "local_only",
+      "sourceEvents": [
+        {
+          "file": "about.txt",
+          "event": "hotline_item.onClick"
+        }
+      ],
+      "purpose": "打开系统拨号盘。",
+      "referencePolicy": "热线非空时使用 tel；不可用时提示。"
+    },
+    {
+      "actionKey": "account.profile.refresh_on_startup",
+      "status": "api_defined",
+      "sourceEvents": [],
+      "purpose": "已登录用户在 APP 启动时查询一次最新用户资料。",
+      "policy": "startup_profile",
+      "steps": [
+        {
+          "originUri": "/user/getUserFullInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "全局缓存当前用户完整资料。",
+      "failure": "显示错误或保留当前页面，后续可重试。"
+    },
+    {
+      "actionKey": "kyc.exit_to_home",
+      "status": "local_only",
+      "sourceEvents": [],
+      "purpose": "旧交付可通过显式映射执行本地退出 KYC。新版由 UI 路由处理：产品明确要求返回上一页时，返回当前 KYC 流程内的上一页；未明确返回目标、已到流程第一页或上一条栈记录不属于当前 KYC 流程时，返回首页。",
+      "policy": "kyc_exit",
+      "success": "返回首页，保留尚未完成 KYC 的状态。"
+    },
+    {
+      "actionKey": "loan.application.start",
+      "status": "local_only",
+      "sourceEvents": [],
+      "purpose": "Apply 或 Apply Now 等实际贷款申请事件进入申请之前检查全局用户资料。",
+      "policy": "loan_application_gate",
+      "success": "rewrite 不等于 N 时进入 KYC，等于 N 时继续已确认的申请流程。",
+      "failure": "缓存缺失时提示并留在当前页面。"
+    },
+    {
+      "actionKey": "home.profile.load",
+      "status": "api_defined",
+      "policy": "home_profile_load",
+      "match": {
+        "contentRole": "home_profile",
+        "execution": "host_callback",
+        "triggerKinds": [
+          "onLoad"
+        ]
+      },
+      "steps": [
+        {
+          "originUri": "/user/getUserInfo",
+          "requestMapping": []
+        }
+      ],
+      "success": "与个人中心共用当前登录会话的用户信息缓存，空缓存才请求。",
+      "failure": "保留首页，后续进入可重试。"
+    }
+  ],
+  "policySource": "新增的版本检查、登录、启动、KYC 退出和申请前校验由集成需求明确；sourceEvents 为空表示新增业务动作。"
+}

@@ -1,0 +1,19 @@
+============================================================
+【auto_apply_success】
+============================================================
+
+页面名称：贷款申请提交成功页（auto_apply_success）
+页面描述：用户提交贷款申请成功后展示本页，展示申请详情与还款计划，引导用户确认放款。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Loan disbursement」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面顶部标题区：「Congratulations, your application has been submitted.」，字号约 18sp，字重 Bold，颜色深黑 #1A1A1A，水平居中。副文案「We will review as soon as possible and disburse the loan to you.」，字号约 13sp，颜色浅灰 #999999，水平居中，间距约 6pt。
+
+下方白色卡片区（圆角约 12pt）内包含贷款金额明细，顶部绿色进度条占满卡片宽度。主行「Receive amount」与金额「₦ XX,XXX,XXX」，金额颜色品牌绿 #3DB54A，右侧带展开箭头「∧」，点击可收起/展开明细。展开后显示三行明细：「Borrowed amount」、「Interest fee」、「Coupon」，各行左侧标签浅灰，右侧金额深灰，字号约 13sp。下方「Receive account」行，右侧展示脱敏账号「****1234」，颜色深黑。
+
+还款计划区标题「Repayment plan」，字号约 15sp，字重 Bold，颜色深黑，左对齐。还款计划列表展示多期还款信息，每期由序号标签（品牌绿圆形数字）、日期（格式 dd/mm/yyyy）、金额组成，右侧带展开箭头，展开后显示「Borrowed amount」与「Interest」明细。
+
+页面底部有提示文案说明免息退款政策，其中「{后端配置时间}」为动态占位符，字号约 12sp，颜色深灰，左右边距约 16pt。底部全宽圆角按钮「Loan Disbursement...」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt。
+
+页面跳转：点击「Loan Disbursement...」或左上角返回按钮，跳转首页信审处理中；

@@ -1,0 +1,335 @@
+{
+  "removedFunctions": [
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "html_directory",
+      "linesRemoved": 2,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "code_generation_image_index",
+      "linesRemoved": 21,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "code_generation_image_paths",
+      "linesRemoved": 15,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "fix_code_by_errors",
+      "linesRemoved": 39,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "compile_project",
+      "linesRemoved": 19,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "should_auto_fix_file",
+      "linesRemoved": 8,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "parse_errors",
+      "linesRemoved": 23,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "read_image_size",
+      "linesRemoved": 10,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "design_image_files",
+      "linesRemoved": 8,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "compress_image",
+      "linesRemoved": 22,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "create_android_main_activity",
+      "linesRemoved": 35,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "apply_fix_view_binding_include_usage",
+      "linesRemoved": 14,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "extract_all_view_ids",
+      "linesRemoved": 3,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "apply_fix_include_xml",
+      "linesRemoved": 19,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/common_utils.py",
+      "function": "format_date",
+      "linesRemoved": 2,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/common_utils.py",
+      "function": "with_append_name",
+      "linesRemoved": 6,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/common_utils.py",
+      "function": "zip_dir",
+      "linesRemoved": 12,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/common_utils.py",
+      "function": "load_files_from_disk",
+      "linesRemoved": 10,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/common_utils.py",
+      "function": "write_app_page_statistics",
+      "linesRemoved": 8,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/interaction_inputs.py",
+      "function": "render_compose_dependent_option_selection",
+      "linesRemoved": 20,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/build_repair_utils.py",
+      "function": "_extract_build_compile_repair_skill",
+      "linesRemoved": 33,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "write_code",
+      "linesRemoved": 6,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "apply_compose_password_text_fields",
+      "linesRemoved": 9,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "apply_compose_drawable_fix_to_files",
+      "linesRemoved": 14,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "create_compose_extra_components",
+      "linesRemoved": 6,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "deduplicate_compose_components",
+      "linesRemoved": 58,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "builder2_model_state_projections",
+      "linesRemoved": 64,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "builder2_runtime_expression_text",
+      "linesRemoved": 17,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "source_fingerprint",
+      "linesRemoved": 13,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "_canonical_backing_property_refactor",
+      "linesRemoved": 70,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "_canonical_repair_dart",
+      "linesRemoved": 26,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "_canonical_repair_kotlin",
+      "linesRemoved": 29,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/builder2_utils.py",
+      "function": "_pair_additive_jvm_imports",
+      "linesRemoved": 30,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/flutter_utils.py",
+      "function": "canonicalize_flutter_dependency_version_repair",
+      "linesRemoved": 38,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/app_builder2.py",
+      "function": "load_pillow_image",
+      "linesRemoved": 36,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "fix_view_binding_include_usage",
+      "linesRemoved": 6,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "find_related_layout",
+      "linesRemoved": 33,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/android_utils.py",
+      "function": "build_layout_map",
+      "linesRemoved": 9,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "fix_compose_password_text_fields",
+      "linesRemoved": 16,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "remove_compose_drawable_usage",
+      "linesRemoved": 31,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "make_composable_public",
+      "linesRemoved": 10,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "remove_compose_components",
+      "linesRemoved": 3,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "generate_compose_component_file",
+      "linesRemoved": 16,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "find_duplicate_compose_components",
+      "linesRemoved": 23,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "hash_code",
+      "linesRemoved": 3,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "extract_compose_composables",
+      "linesRemoved": 29,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    },
+    {
+      "file": "app_framework_2/compose_utils.py",
+      "function": "normalize_code",
+      "linesRemoved": 17,
+      "reason": "No package or repository code/test reference; no reflective name reference"
+    }
+  ],
+  "removedCacheFiles": [
+    "__pycache__/llm_request.cpython-314.pyc",
+    "__pycache__/native_navigation.cpython-314.pyc",
+    "__pycache__/git_utils.cpython-314.pyc",
+    "__pycache__/android_runtime_wiring.cpython-314.pyc",
+    "__pycache__/android_manifest_rules.cpython-314.pyc",
+    "__pycache__/android_business_ownership.cpython-314.pyc",
+    "__pycache__/android_app_identity.cpython-314.pyc",
+    "__pycache__/local_option_catalogs.cpython-314.pyc",
+    "__pycache__/android_utils.cpython-314.pyc",
+    "__pycache__/technical_baselines.cpython-314.pyc",
+    "__pycache__/common_utils.cpython-314.pyc",
+    "__pycache__/assess_interaction_delivery.cpython-314.pyc",
+    "__pycache__/prompt_visual_inputs.cpython-314.pyc",
+    "__pycache__/main_container.cpython-314.pyc",
+    "__pycache__/flutter_business_ports.cpython-314.pyc",
+    "__pycache__/log_utils.cpython-314.pyc",
+    "__pycache__/android_phone_input.cpython-314.pyc",
+    "__pycache__/builder2_utils.cpython-314.pyc",
+    "__pycache__/app_builder2.cpython-314.pyc",
+    "__pycache__/agp9_kotlin.cpython-314.pyc",
+    "__pycache__/openhands_utils.cpython-314.pyc",
+    "__pycache__/platform_permissions.cpython-314.pyc",
+    "__pycache__/interaction_inputs.cpython-314.pyc",
+    "__pycache__/native_business_ports.cpython-314.pyc",
+    "__pycache__/kyc_options.cpython-314.pyc",
+    "__pycache__/kotlin_source.cpython-314.pyc",
+    "__pycache__/ui_render_evidence.cpython-314.pyc",
+    "__pycache__/android_main_tabs.cpython-314.pyc",
+    "__pycache__/native_assets.cpython-314.pyc",
+    "__pycache__/operation_members.cpython-314.pyc",
+    "__pycache__/flutter_utils.cpython-314.pyc",
+    "__pycache__/job_scheduler.cpython-314.pyc",
+    "__pycache__/prototype_wiring.cpython-314.pyc",
+    "__pycache__/android_wheel.cpython-314.pyc",
+    "__pycache__/android_ui_rules.cpython-314.pyc",
+    "__pycache__/litellm_provider.cpython-314.pyc",
+    "__pycache__/compose_utils.cpython-314.pyc",
+    "__pycache__/android_text_resources.cpython-314.pyc",
+    "__pycache__/__init__.cpython-314.pyc",
+    "__pycache__/llm_provider.cpython-314.pyc",
+    "__pycache__/native_kyc_catalog.cpython-314.pyc",
+    "__pycache__/app_config.cpython-314.pyc",
+    "__pycache__/build_repair_utils.cpython-314.pyc",
+    "__pycache__/flutter_local_catalogs.cpython-314.pyc"
+  ],
+  "retainedCompatibilityModule": "local_option_catalogs.py",
+  "testsPassed": 292,
+  "artifactXmlHardcodedCount": 0
+}

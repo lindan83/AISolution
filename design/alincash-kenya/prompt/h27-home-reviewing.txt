@@ -1,0 +1,29 @@
+页面名称：首页申请审核中状态(h27-home-reviewing)
+页面职责：在首页贷款卡展示申请审核中。
+设计来源：html/h27-home-reviewing/screen.html。
+入口来源：真实首页状态为审核中。
+页面状态：reviewing（Reviewing）。
+
+页面结构与文案：
+- 贷款卡（loanCard）：Loan amount；Ksh 20,000；Loan days: 28；Reviewing；Your loan application is being reviewed
+
+用户动作：
+- Reviewing 按钮按设计禁用，阻止重复申请；菜单及底部导航仍使用统一容器。状态刷新由真实业务回调驱动，不定时模拟审批通过。
+
+事件槽与组件标识：
+- statusButton.onClick：Reviewing；禁用。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- Reviewing CTA clickability, refresh/transition timing and error handling remain pending product confirmation; disabled here to block repeat applications.
+
+--- AI_BINDING_HINTS_START ---
+- 事件：statusButton.onClick
+  动作：ignoreDisabledStatusAction
+  接口意图：无业务接口；该状态按钮禁用，不发起重复申请或状态请求。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；该状态按钮禁用，不发起重复申请或状态请求。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

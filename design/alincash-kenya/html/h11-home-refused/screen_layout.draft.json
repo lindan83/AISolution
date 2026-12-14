@@ -1,0 +1,445 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h11-home-refused",
+    "screenName": "Home / Credit Refused",
+    "version": "draft",
+    "generatedAt": "2026-11-03T03:32:18.133106+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H11",
+      "/workspace/upload/PRD.md#H09-Credit-Tips",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h10-home-credited/screen_layout.approved.json",
+      "PRD.md H11：首页／授信拒绝。展示拒绝后的冷却期并阻止当前再次借款。文案：Loan amount、Ksh 20,000、Loan days: 28、禁用 Refused、Please try again in 3 days.、Credit Tips 及 PRD H09 四条信用建议。主 CTA 禁用、等待时间动态更新；拒绝原因、冷却期计算及客服申诉入口待产品确认。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "H11 沿用已批准 H10 首页品牌头部、Credit Tips 与底部导航，不展示 H11 未要求的数据同意说明。",
+      "Ksh 20,000、28 天与 3 天来自 PRD H11 示例文案；等待时长动态更新，不推断计算规则。"
+    ]
+  },
+  "screen": {
+    "screenId": "h11-home-refused",
+    "name": "Home / Credit Refused",
+    "purpose": "Show refusal cooldown and prevent immediate repeat borrowing",
+    "userGoal": "Read loan context and remaining wait without a clickable loan application action",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Home after credit refusal during waiting period",
+    "primaryActions": [],
+    "secondaryActions": [
+      "Menu → drawer",
+      "Home / Repay / Profile navigation"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD.md H11：首页／授信拒绝。展示拒绝后的冷却期并阻止当前再次借款。文案：Loan amount、Ksh 20,000、Loan days: 28、禁用 Refused、Please try again in 3 days.、Credit Tips 及 PRD H09 四条信用建议。主 CTA 禁用、等待时间动态更新；拒绝原因、冷却期计算及客服申诉入口待产品确认。",
+      "sections": [
+        "品牌头部",
+        "贷款卡",
+        "Credit Tips",
+        "底部导航"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare mobile content without status bar, device shell, browser controls or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "approved H10 header, scrollable refusal loan card and credit tips, fixed bottom navigation",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "main content scrolls without visible scrollbar; disabled CTA and remaining wait visible; footer never obscures content"
+  },
+  "sections": [
+    {
+      "sectionId": "homeHeader",
+      "name": "品牌头部",
+      "role": "navigation",
+      "layout": "STYLE_D brand aligned with separate left drawer entry; no OS or device chrome",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "drawerButton",
+          "type": "iconButton",
+          "content": "Menu",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Open menu"
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "loanCard",
+      "name": "贷款卡",
+      "role": "refused credit summary",
+      "layout": "single compact loan amount card with loan days, disabled Refused action and dynamic cooldown hint",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "loanLabel",
+          "type": "text",
+          "content": "Loan amount",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "loanAmount",
+          "type": "amount",
+          "content": "Ksh 20,000",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.brand"
+          }
+        },
+        {
+          "id": "loanDays",
+          "type": "text",
+          "content": "Loan days: 28",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "refusedButton",
+          "type": "button",
+          "content": "Refused",
+          "disabled": true,
+          "tokenUsage": {
+            "background": "$color.border.default",
+            "color": "$color.text.primary",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        },
+        {
+          "id": "cooldownHint",
+          "type": "text",
+          "content": "Please try again in 3 days.",
+          "dynamic": true,
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "creditTips",
+      "name": "Credit Tips",
+      "role": "educational list",
+      "layout": "heading and four readable rows in one restrained surface",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "tipsHeading",
+          "type": "text",
+          "content": "Credit Tips",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "tipAccurate",
+          "type": "listRow",
+          "content": "Fill in accurate personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipEligible",
+          "type": "listRow",
+          "content": "Apply for the full eligible loan amount",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipRepay",
+          "type": "listRow",
+          "content": "Repay on time without any overdue",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipStable",
+          "type": "listRow",
+          "content": "Maintain a stable borrowing frequency",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomNav",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "three evenly spaced labelled destinations, Home active; fixed bottom without covering scrollable content",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "homeNav",
+          "type": "navigationItem",
+          "content": "Home",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "active": true
+        },
+        {
+          "id": "repayNav",
+          "type": "navigationItem",
+          "content": "Repay",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        },
+        {
+          "id": "profileNav",
+          "type": "navigationItem",
+          "content": "Profile",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "creditRefused",
+      "name": "授信拒绝冷却期",
+      "trigger": "credit application refused and wait period still active",
+      "content": [
+        "homeHeader",
+        "loanCard",
+        "creditTips",
+        "bottomNav"
+      ],
+      "primaryInteraction": "Refused remains disabled",
+      "differenceFromDefault": "loan amount, loan days and dynamic wait replace available credit; no credit application or data consent block"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap refusedButton",
+      "behavior": "No action; CTA stays disabled"
+    },
+    {
+      "trigger": "Cooldown time changes",
+      "behavior": "Display updated remaining time from actual backend state; cooldown calculation pending product confirmation"
+    },
+    {
+      "trigger": "Tap drawerButton",
+      "behavior": "Open STYLE_D left drawer; menu content defined separately"
+    },
+    {
+      "trigger": "Tap bottom navigation",
+      "behavior": "Navigate using PRD Home / Repay / Profile destinations"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "homeHeader",
+      "name": "Home Header",
+      "type": "navigation",
+      "usedInScreen": "h11-home-refused",
+      "sourceElementIds": [
+        "drawerButton",
+        "brandName"
+      ],
+      "reason": "STYLE_D branded header and drawer entry reused on home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "loanStatusCard",
+      "name": "Loan Status Card",
+      "type": "card",
+      "usedInScreen": "h11-home-refused",
+      "sourceElementIds": [
+        "loanLabel",
+        "loanAmount",
+        "loanDays",
+        "refusedButton",
+        "cooldownHint"
+      ],
+      "reason": "HOME loan summary reused across business states; disabled refusal variant",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "background": "$color.border.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "disabledLoanAction",
+      "name": "Disabled Loan Action",
+      "type": "action",
+      "usedInScreen": "h11-home-refused",
+      "sourceElementIds": [
+        "refusedButton"
+      ],
+      "reason": "Explicitly disabled action state for H11; not a clickable borrow CTA",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "disabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.border.default",
+        "color": "$color.text.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "bottomNavigation",
+      "name": "Bottom Navigation",
+      "type": "navigation",
+      "usedInScreen": "h11-home-refused",
+      "sourceElementIds": [
+        "homeNav",
+        "repayNav",
+        "profileNav"
+      ],
+      "reason": "PRD H09 three destinations recur throughout home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.creditTips",
+      "name": "Credit Tips guidance",
+      "sourceElementIds": [
+        "tipsHeading",
+        "tipAccurate",
+        "tipEligible",
+        "tipRepay",
+        "tipStable"
+      ],
+      "reason": "PRD H11 repeats the four home credit tips; page-specific guidance stays local until separately extracted",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "amount": "$typography.brand",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "shadow": "$shadow.mobileSoft",
+    "padding": "$layout.screenPadding",
+    "disabledBackground": "$color.border.default"
+  },
+  "accessibilityNotes": [
+    "Refused is visibly and natively disabled, not merely recolored.",
+    "Remaining wait is readable text, not color or a fabricated progress indicator.",
+    "No system status bar, device frame, browser chrome, virtual navigation keys or visible scrollbars."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h11-home-refused/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "creditRefused"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "拒绝原因是否可见、冷却期计算与客服申诉入口待产品确认。"
+    ],
+    "assumptions": [
+      "H11 不含未定义的数据使用同意模块；信用建议沿用 H09 的四条 PRD 标准文案。"
+    ]
+  }
+}

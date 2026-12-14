@@ -1,0 +1,13 @@
+============================================================
+【homepage_disbursing】
+============================================================
+
+页面名称：首页-放款中状态（homepage_disbursing）
+页面描述：贷款审核通过后，首页显示放款中状态，提示用户资金正在处理中。
+
+页面内容：
+页面结构与 homepage_reviewing 完全一致。主卡片内贷款信息展示相同（贷款金额、期数、天数）。区别在于状态按钮：全宽品牌绿圆角按钮，左侧带趋势图标，文案「Disbursing」，字重 Bold，颜色白色，按钮为展示态不可点击。按钮下方有提示文案「Your loan is being processed. Funds will arrive shortly.」，字号约 12sp，颜色浅灰 #999999，水平居中。
+
+卡片下方banner与 homepage_apply 一致。底部 TabBar 与 homepage_apply 一致。
+
+页面跳转：TabBar 切换对应标签页；点击「Disbursing」跳转放款处理中，即Disbursing页面

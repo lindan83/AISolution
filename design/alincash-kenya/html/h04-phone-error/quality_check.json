@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screen",
+  "checkedAt": "2026-11-02T09:44:07.925198Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 4
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "REQUESTED_SECTIONS",
+      "message": "用户点名的区块 4 个，实际生成 4 个。"
+    },
+    {
+      "code": "SCREEN_HTML_PRESENT",
+      "message": "Screen HTML found: working/stage2_screens/h04-phone-error/screen.html"
+    },
+    {
+      "code": "HTML_TOKEN_COLORS_USED",
+      "message": "HTML 使用了 7 个 token 颜色值。"
+    },
+    {
+      "code": "HTML_SINGLE_STATE_BARE",
+      "message": "单状态页面不需要设备外壳；对比页会在外层缩放原始 HTML。"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/h04-phone-error/screen_layout.draft.json"
+  ],
+  "nextActions": [
+    "Generate or regenerate screen.html, then wait for user approval."
+  ],
+  "screenId": "h04-phone-error"
+}

@@ -1,0 +1,19 @@
+============================================================
+【extend_repayment】
+============================================================
+
+页面名称：展期还款页（extend_repayment）
+页面描述：用户在 repay_detail 点击「Extend」后进入本页，用于选择展期天数并确认展期。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Repay my loan」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+顶部白色卡片（圆角约 12pt，左右边距约 12pt）内包含展期天数选择区，标题「Select extension days」，字号约 16sp，字重 Bold，颜色深黑，左对齐，距卡片顶部约 16pt。天数选择为 3 个并排方形选项格（圆角约 8pt，尺寸约等宽），当前设计展示「7 Days」（未选中，白色背景深灰文字）、「14 Days」（选中，白色背景品牌绿文字加粗）、「X Days」（占位项，灰色背景）。
+
+展期费用展示区：「Fee for Extension」行右侧展示总费用「₦ XX,XXX,XXX」，颜色深黑，右侧带展开箭头「∧」；展开后显示「Extension fee」与「Penalty interest」两行明细，字号约 13sp，颜色深灰。
+
+还款计划区标题「Repayment plan」，字号约 15sp，字重 Bold，颜色深黑。计划列表展示各期：第 1 期为「Paid off」浅灰；第 2 期（当前展期期）显示新日期，金额颜色品牌绿，展开显示「Borrowed amount」、「Interest」、「Penalty interest（显示减免后为 N 0）」明细；第 3、4 期显示日期与金额，带展开箭头。
+
+底部协议勾选行：绿色勾选图标（已勾选），文案「Accept the Legal Notice, Terms of Use, and Privacy Policy」，其中链接文案颜色品牌绿 #3DB54A。全宽圆角按钮「Extend」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt，固定底部，距底部安全区约 16pt。
+
+页面跳转：点击「Extend」提交展期请求，跳转还款方式页（预留路由出口）；点击返回箭头返回 repay_detail。

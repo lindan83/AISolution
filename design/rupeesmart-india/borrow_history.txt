@@ -1,0 +1,182 @@
+页面名称：贷款记录页(borrow_history)
+页面职责：展示当前登录用户的贷款历史记录，支持 6 个月内默认日期范围筛选、分页、下拉刷新和上拉加载更多。
+入口来源：从个人中心页(personal)点击 Borrow History 进入。
+页面状态：default。
+
+页面加载与默认日期：
+1. 页面首次加载时，设置 Label 为 From 的日期为“当前日期前 6 个月”的日期。
+2. 页面首次加载时，设置 Label 为 To 的日期为“当前日期”。
+3. From 和 To 的渲染格式均为 `yyyy-MM-dd`。
+4. 默认日期范围即为最近 6 个月。
+5. 日期值保存到页面状态中，字段建议为 fromDate、toDate。
+6. 日期选择和接口请求都使用同一套页面状态日期值，避免 UI 显示和请求参数不一致。
+
+日期选择规则：
+- From 日期和 To 日期均可点击。
+- 点击任意日期时，弹出系统日期选择框。
+- 用户确认选择后，将选择结果保存到页面状态，并按 `yyyy-MM-dd` 格式渲染。
+- 必须校验 To 日期大于 From 日期。
+- 如果用户选择后不满足 `toDate > fromDate`，不发起接口请求，toast 提示日期范围不合法，并保持原有日期值和列表不变。
+- 任何一个日期选择成功并改变后，都视为一次全新的查询：pageNo 必须重置为 1，并重新请求 /loan/listLoanSummary。
+- pageNo=1 的请求表示全新加载，发起请求前或成功后需要清空旧列表数据，避免新旧日期范围的数据混合。
+
+接口请求：
+- 页面加载时请求 /loan/listLoanSummary。
+- 日期筛选变更后请求 /loan/listLoanSummary。
+- 下拉刷新时请求 /loan/listLoanSummary。
+- 上拉加载更多时请求 /loan/listLoanSummary。
+
+请求参数：
+- pageNo：页码，从 1 开始；加载下一页时在当前页基础上 +1。
+- pageSize：页记录数量，固定值 20。
+- startDate：对应 Label 为 From 的日期值，格式 `yyyy-MM-dd`。
+- endDate：对应 Label 为 To 的日期值，格式 `yyyy-MM-dd`。
+
+分页规则：
+- 页面首次加载：pageNo=1，pageSize=20。
+- 日期范围改变：pageNo 重置为 1，pageSize=20，并清空旧列表。
+- 下拉刷新：pageNo 重置为 1，pageSize=20，并清空旧列表。
+- 上拉加载更多：pageNo=当前 pageNo + 1，pageSize=20，startDate/endDate 保持当前页面状态不变。
+- 如果接口返回的数据 List 为 null、empty，或返回 List 的 size < 20，都表示当前页加载完成后没有更多数据。
+- hasMore=false 时不要继续触发加载更多。
+- pageNo=1 的成功结果用于替换列表；pageNo>1 的成功结果用于追加到列表。
+
+列表项渲染规则：
+- 列表项数据来自 /loan/listLoanSummary 接口响应结果。
+- 每条记录渲染为一个卡片。
+- 卡片左上角显示借据状态，状态文本由响应字段 paymentStatus 决定，默认文本颜色为 white。
+- paymentStatus 与显示文案/颜色映射如下：
+  - "0"：显示 "Signing Contract"，white。
+  - "1"：显示 "Sign Failed"，红色。
+  - "-1"：显示 "Reject"，红色。
+  - "-2"：显示 "Disburse Failed Repeatedly"，white。
+  - "1001"：显示 "Reviewing"，white。
+  - "1002"：显示 "Loan Approved"，white。
+  - "1004"：显示 "Review Failed"，红色。
+  - "2001"：显示 "Loan Disbursing"，white。
+  - "2002"：显示 "Disbursement Successful"，white。
+  - "2003"：显示 "Disbursement failed"，红色。
+  - "2004"：显示 "Loan Disbursing"，white。
+  - "3001"：显示 "Repayment Processing"，white。
+  - "3002"：显示 "Overdue"，红色。
+  - "4001"：显示 "Paid-off"，绿色。
+  - 其他状态：显示空白，不展示状态文本。
+- Label 为 "Loan Amount" 下方的金额取响应字段 applyAmount。
+- Label 为 "Due Date" 下方的日期取响应字段 lastDueDate。
+- Label 为 "Apply Time" 旁边的值取响应字段 createTime。
+- Label 为 "Installment" 右边的值取响应字段 periods。
+- 字段为空时对应文本可显示空白，不要写死示例数据。
+
+用户动作：
+- 点击左上角返回箭头：关闭当前页。
+- 点击 From 日期：弹出系统日期选择器，选择后校验日期范围；合法时更新 fromDate、pageNo=1、清空旧列表并重新请求列表。
+- 点击 To 日期：弹出系统日期选择器，选择后校验日期范围；合法时更新 toDate、pageNo=1、清空旧列表并重新请求列表。
+- 下拉刷新：pageNo=1，清空旧列表并按当前 fromDate/toDate 重新请求。
+- 上拉加载更多：如果 hasMore=true 且当前不在加载中，则 pageNo+1 并按当前 fromDate/toDate 请求下一页。
+- 点击贷款记录卡片：携带 当前记录 跳转 borrow_history_detail。
+
+UI 备注：
+- 顶部显示标题 Borrow History 和返回箭头。
+- 日期筛选区显示两个可点击日期项：From、To。
+- 日期文案固定格式为 `yyyy-MM-dd`，不要展示时间。
+- 列表为空时展示空状态。
+- 加载更多时底部展示 loading 或 no more data 状态。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：borrow_history.onLoad
+  动作：loadBorrowHistory
+  接口意图：页面进入后按默认最近 6 个月日期范围查询贷款历史第一页。
+  候选 originUri：/loan/listLoanSummary
+  调用时机：进入页面后，完成 fromDate/toDate 默认值初始化后立即调用。
+  前置操作：
+    - fromDate <- 当前日期前 6 个月，格式 yyyy-MM-dd。
+    - toDate <- 当前日期，格式 yyyy-MM-dd。
+    - pageNo <- 1。
+    - pageSize <- 20。
+    - hasMore <- true。
+    - 清空旧列表。
+  请求参数：pageNo <- state.pageNo；pageSize <- constant(20)；startDate <- state.fromDate；endDate <- state.toDate。
+  成功处理：
+    - 如果 pageNo=1，使用返回 List 替换当前列表。
+    - 如果返回 List 为 null 或 empty，列表为空且 hasMore=false。
+    - 如果返回 List size < 20，hasMore=false。
+    - 如果返回 List size >= 20，hasMore=true。
+    - 每条列表项按 paymentStatus/applyAmount/lastDueDate/createTime/periods 字段渲染卡片。
+  失败处理：toast error.message；停止 loading 状态。
+
+- 事件：from_date_input.onClick
+  动作：selectBorrowHistoryFromDate
+  接口意图：无直接接口调用，先弹出系统日期选择框并保存用户选择。
+  候选 originUri：
+  调用时机：用户点击 From 日期。
+  前置条件：页面已有 fromDate/toDate 状态。
+  成功处理：
+    - 弹出系统日期选择框。
+    - 用户确认后，将选择值格式化为 yyyy-MM-dd。
+    - 校验 toDate > newFromDate。
+    - 如果不合法，toast 提示日期范围不合法，不请求接口，保持原日期和列表。
+    - 如果合法，fromDate <- newFromDate，pageNo <- 1，hasMore <- true，清空旧列表，然后触发 refreshBorrowHistoryByDate。
+  失败处理：用户取消选择时不做处理。
+
+- 事件：to_date_input.onClick
+  动作：selectBorrowHistoryToDate
+  接口意图：无直接接口调用，先弹出系统日期选择框并保存用户选择。
+  候选 originUri：
+  调用时机：用户点击 To 日期。
+  前置条件：页面已有 fromDate/toDate 状态。
+  成功处理：
+    - 弹出系统日期选择框。
+    - 用户确认后，将选择值格式化为 yyyy-MM-dd。
+    - 校验 newToDate > fromDate。
+    - 如果不合法，toast 提示日期范围不合法，不请求接口，保持原日期和列表。
+    - 如果合法，toDate <- newToDate，pageNo <- 1，hasMore <- true，清空旧列表，然后触发 refreshBorrowHistoryByDate。
+  失败处理：用户取消选择时不做处理。
+
+- 事件：borrow_history_date_range.onChange
+  动作：refreshBorrowHistoryByDate
+  接口意图：日期范围变化后，从第一页重新查询贷款历史列表。
+  候选 originUri：/loan/listLoanSummary
+  调用时机：From 或 To 日期合法变更并确认后。
+  前置条件：toDate > fromDate。
+  前置操作：pageNo <- 1；pageSize <- 20；hasMore <- true；清空旧列表。
+  请求参数：pageNo <- constant(1)；pageSize <- constant(20)；startDate <- state.fromDate；endDate <- state.toDate。
+  成功处理：
+    - 使用返回 List 替换当前列表。
+    - 如果返回 List 为 null 或 empty，列表为空且 hasMore=false。
+    - 如果返回 List size < 20，hasMore=false。
+    - 如果返回 List size >= 20，hasMore=true。
+    - 每条列表项按 paymentStatus/applyAmount/lastDueDate/createTime/periods 字段渲染卡片。
+  失败处理：toast error.message；停止 loading 状态。
+
+- 事件：borrow_history_list.onRefresh
+  动作：refreshBorrowHistory
+  接口意图：按当前日期范围刷新第一页贷款历史列表。
+  候选 originUri：/loan/listLoanSummary
+  调用时机：用户下拉刷新。
+  前置操作：pageNo <- 1；pageSize <- 20；hasMore <- true；清空旧列表。
+  请求参数：pageNo <- constant(1)；pageSize <- constant(20)；startDate <- state.fromDate；endDate <- state.toDate。
+  成功处理：
+    - 使用返回 List 替换当前列表。
+    - 如果返回 List 为 null 或 empty，列表为空且 hasMore=false。
+    - 如果返回 List size < 20，hasMore=false。
+    - 如果返回 List size >= 20，hasMore=true。
+    - 每条列表项按 paymentStatus/applyAmount/lastDueDate/createTime/periods 字段渲染卡片。
+  失败处理：toast error.message；停止 refreshing 状态。
+
+- 事件：borrow_history_list.onLoadMore
+  动作：loadMoreBorrowHistory
+  接口意图：按当前日期范围加载下一页贷款历史列表。
+  候选 originUri：/loan/listLoanSummary
+  调用时机：列表滚动到底部且 hasMore=true 且当前不在加载中。
+  前置条件：hasMore=true；isLoadingMore=false。
+  前置操作：pageNo <- state.pageNo + 1；pageSize <- 20。
+  请求参数：pageNo <- state.pageNo + 1；pageSize <- constant(20)；startDate <- state.fromDate；endDate <- state.toDate。
+  成功处理：
+    - 将返回 List 追加到当前列表。
+    - 如果返回 List 为 null 或 empty，不追加数据且 hasMore=false。
+    - 如果返回 List size < 20，追加后 hasMore=false。
+    - 如果返回 List size >= 20，追加后 hasMore=true，并保存当前 pageNo。
+    - 追加的每条列表项按 paymentStatus/applyAmount/lastDueDate/createTime/periods 字段渲染卡片。
+  失败处理：toast error.message；pageNo 回退到请求前页码；停止 loadingMore 状态。
+--- AI_BINDING_HINTS_END ---

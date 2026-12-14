@@ -1,0 +1,15 @@
+============================================================
+【delete_failed】
+============================================================
+
+页面名称：账户注销失败页（delete_failed）
+页面描述：账户注销验证失败时展示本页，说明注销失败原因。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Account Deletion Failed」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt，顶部间距约 32pt。App Logo 图标（白色圆角正方形背景内嵌绿色盾牌「W」，约 60×60pt），水平居中。Logo 下方有两段失败原因说明文案，字号约 14sp，颜色深灰 #666666，左对齐，行间距约 8pt：第一段说明「This phone number is already in the process of cancellation.」；第二段说明「You still have an ongoing loan and cannot request account deletion.」。两段文案为可配置内容，实际展示内容由业务层根据失败原因下发（UI 框架按两行文案样式预留即可）。
+
+底部全宽圆角按钮「Confirm」，样式与 delete_success 一致。
+
+页面跳转：点击「Confirm」或返回箭头，返回 Setting 页或关闭当前页（预留路由出口）；

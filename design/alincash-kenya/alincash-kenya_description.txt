@@ -1,0 +1,58 @@
+开发 AlinCash Kenya 金融借贷 Android APP。
+
+项目总体要求：
+- 使用 Kotlin + Jetpack Compose 技术栈，采用 MVVM 架构；ViewModel 管理页面状态，使用 StateFlow 向 Compose UI 提供状态。
+- UI 控件统一使用 Compose Material3，不使用 Material2；页面布局使用原生 Composable，不生成 XML 布局或 ViewBinding 页面。
+- 使用 Navigation Compose 管理路由。MainActivity 作为应用宿主承载 AppNavHost()；Home/Profile 底部 Tab 和各业务页面均使用 Composable 页面，不使用 Fragment、独立 Activity 或 Intent 进行应用内页面导航。
+- 按 package 分模块组织页面、ViewModel、公共组件和导航；同一页面的多个状态由页面状态模型管理，不为每个状态新增路由。
+- 以本应用 PRD 和各页面 txt 为交互及业务要求，以 HTML/CSS 或设计图片为视觉依据；设计稿中的切图、头像和 logo 使用矩形色块占位，不新增 R.drawable.xxx 或未提供资源。
+- 不引入未提到的第三方框架库。UI 框架生成阶段只实现页面、状态及事件回调；网络集成沿用 OkHttp + Gson，由后续绑定层对接已确认的 SDK。
+- 文案使用英语资源，货币 KES；手机号为 9 位本地 ASCII 数字，国家区号独立配置；OTP 为 4 位，重发倒计时 60 秒；日期 yyyy-MM-dd。
+- APP 级公开配置维护在同目录 app_local_config.json；countryDialCode 使用不带 + 的字符串。此 JSON 仅供生成/集成脚本读取与校验，解析值写入 screens_manifest.localConfig 元数据，集成脚本在现有代码中生成固定值并保留 localConfig.countryDialCode 绑定路径及显式调用方覆盖。JSON 不复制到生成项目、不打包进 APK、APP 运行时不读取 JSON；不得在生成器中设通用默认区号，不生成 AppConfig.COUNTRY_CODE，配置中禁止保存密钥。
+
+需求层次与 API 边界：
+- 页面规范必须明确页面职责、入口、状态、输入、动作、成功/失败处理与 AI_BINDING_HINTS。
+- 接口契约与候选 originUri 以本应用已确认的 SDK 和页面 AI_BINDING_HINTS 为准；候选 originUri 留空表示待匹配，不表示没有业务接口。不得编造 endpoint、字段、token 算法、费率、状态码或支付渠道。
+- UI 框架阶段只实现状态和事件入口；真实 API 集成由绑定层/Repository 对接确认后的 SDK。未接入时显示未配置状态，不假装服务端成功。
+- 页面范围以请求中提供的本应用产品需求、实际设计及页面描述为准；未确认或没有对应设计的页面不自动纳入生成范围，待产品确认并补齐设计后再实现。
+
+一、启动与声明
+splash 展示 2 秒后替换根页面；未同意声明进入 permission，已同意且有有效会话进入 main/home，否则 mobile_input。声明标记仅在 Agree 后写入；拒绝 READ_SMS 不阻塞手动 OTP；Cancel 退出引导。
+
+二、登录/注册
+mobile_input -> login_by_otp。校验手机号后检查注册状态，用 flow.isRegistered 决定 login/register 场景；共用 OTP 页面，不新增 register、密码登录或密码设置页。
+发送成功后启动 60 秒倒计时；输入 4 位验证码自动验证且请求去重。保存真实会话；新用户清空登录栈进入 kyc_personal，老用户进入 main/home。
+
+三、KYC
+kyc_personal -> kyc_work -> kyc_family；各步骤校验并保存成功后才前进。
+个人信息保留姓名、National ID、生日、性别、邮箱、教育、现有贷款；工作信息保留工作状态、发薪周期、收入、发薪日；家庭信息保留 County、地址、婚姻和 2-5 位紧急联系人。
+返回前一步保留草稿；明确退出流程进入 home。整体完成状态由服务端确认，不将草稿或部分保存当作认证通过；未完成不能申请贷款。
+
+四、Home 状态
+home#default、home#reviewing、home#disbursing、home#amount_due、home#overdue、home#refused 是同一 home 页的六种视觉状态，不是六个路由。
+内部业务值：DENIED_PERMANENT=0、NORMAL=1、REJECTED=2、PENDING=3、DISBURSING=4、REPAYING=5、REPAYING_OVERDUE=6。必须通过确认后的转换器映射服务端状态，不假定后端使用这些值。
+refused 展示拒绝，不是审核中；放款失败/未知状态显示真实原因和安全兜底，不把它们当作可借款。
+借款/还款/KYC 返回、切换 Home 和下拉刷新复用状态加载；金额和金融状态只由真实数据更新，禁止本地延时制造审批、放款或还清结果。
+
+五、借款
+default 点击 Apply 先检查登录及 KYC，再执行确认后的资格检查；允许借款时进入 loan_apply。
+加载额度、合法金额 step、产品/期限和费用试算；金额默认最大合法值，支持列表选择；支持期限切换、Receive amount 弹层、分期展开。
+协议勾选且有效试算/金额/产品齐备才可提交；受理成功返回 home 刷新，不直接标记放款完成。
+
+六、还款
+amount_due/overdue 点击 Repay Now 携带当前订单进入 loan_repay。
+显示真实欠款、到期日、期次和费用；默认当期，支持多次部分还款和展开明细。金额范围由接口控制，剩余欠款小于最低额的结清规则需服务端确认。
+受理/支付渠道打开不等于支付成功；部分还款保留余额，仅确认结清才返回无贷款状态。
+
+七、Profile、注销与 About
+profile 显示真实手机号及 Privacy Policy、Term of Use、About us、Deactivate、Log out。
+协议链接仅打开已配置地址/页面；About 从系统读取名称和版本，从公开配置读取联系方式；不编造邮箱、热线。
+登出二次确认，清除会话及用户缓存并替换根页面 mobile_input，保留声明标记。
+注销需无待还贷款并校验服务端资格；原设计包含发送/验证注销 OTP，但当前没有独立注销页面文件，保留待接入入口，不编造路由或复用登录验证码。
+
+全局状态与错误规则：
+- 页面加载、用户提交、刷新状态分开管理；失败保留已有数据和输入，停止 loading，提供重试。
+- 拦截重复提交；金额/期限变更的旧试算不得覆盖新选择；不可自动重试金融提交。
+- 未登录或会话失效清空私有状态并转 mobile_input；跨页面用户数据缓存按账号隔离，公开配置是 APP 级内存缓存。
+- 退出流程清理任务/计时器，禁止返回 splash、permission 和已完成登录流程。
+- 原生权限实际授权与用户同意声明独立记录；不实现未经确认的短信/联系人/设备信息采集，不提交伪造数据。

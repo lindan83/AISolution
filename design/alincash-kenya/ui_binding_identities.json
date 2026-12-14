@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "pageId": "33cdb635-7936-43d4-9fae-b4dc0857f11c",
+      "aliases": [
+        "splash",
+        "brand-splash"
+      ],
+      "events": {
+        "h01-splash.onLoad": "01999876-8037-4c4b-8ebe-bf07f82f2031",
+        "brand-splash.onLoad": "f2aaffb0-0f11-467a-a031-a8658fe224c2"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "45a4d49f-9205-40bc-9ab0-fae37ccff272",
+      "aliases": [
+        "permissions"
+      ],
+      "events": {
+        "permissions.onLoad": "c2e94077-34d3-4394-af68-073090165485",
+        "explanationRegion.onScrollToBottom": "89e7435c-daf6-4fd7-92ab-f7596bd3b138",
+        "permissions.loadedAfter3Seconds": "6ca2d8f2-0da6-4701-b60b-5d2f1722ca79",
+        "agreeButton.onClick": "690b223d-2d9a-40fa-a22a-4c92ef4c25c1",
+        "refusedButton.onClick": "56a6e016-45ca-4efa-afb5-95c7d5c614ee",
+        "backAction.onClick": "ef23de7c-d6d5-44a4-9b3c-654175e0c1a1"
+      },
+      "requiredApiEvents": [
+        "c2e94077-34d3-4394-af68-073090165485"
+      ]
+    },
+    {
+      "pageId": "99af1146-b062-437d-b866-34845dbcdad2",
+      "aliases": [
+        "phone",
+        "ewallet-phone-entry"
+      ],
+      "events": {
+        "phone.onLoad": "5a7d3ff5-0c3e-43c0-a32c-36c9b8dd878a",
+        "phoneNumberInput.onValueChange": "eee80f07-b9a1-42ba-840a-c32a943d8beb",
+        "confirmButton.onClick": "5cde2e6b-bc1f-43cd-94f9-67ac33429506"
+      },
+      "requiredApiEvents": [
+        "5cde2e6b-bc1f-43cd-94f9-67ac33429506"
+      ]
+    },
+    {
+      "pageId": "3ba933bf-42bb-4597-8d7d-c055ecb5fc26",
+      "aliases": [
+        "code",
+        "login-registration-otp"
+      ],
+      "events": {
+        "code.onLoad": "9f64a1ea-dc44-4edf-a101-fc2406da044e",
+        "code.onValueChange": "b2422424-b3d6-4e75-91da-07ae882330e9",
+        "resendButton.onClick": "0b22971d-4970-4ded-b7c4-fcf2b5c75a8e",
+        "voiceButton.onClick": "7c57b4af-dfb7-4244-9939-f4d3abaca728",
+        "loginOtpInput.onValueChange": "51e0c74a-1d8f-4eba-a6e1-39522da575ec",
+        "registerOtpInput.onValueChange": "ab4eedd3-91e4-416e-a0c4-6b9d4ae7f2c1",
+        "code.onLoadVoiceConfig": "ba8dfcaf-84fc-45a3-a720-69ac013573af",
+        "code.onEnsureAnonymousCredential": "fb1734a5-c82f-4b20-8811-526a12556ca0"
+      },
+      "requiredApiEvents": [
+        "9f64a1ea-dc44-4edf-a101-fc2406da044e",
+        "0b22971d-4970-4ded-b7c4-fcf2b5c75a8e",
+        "7c57b4af-dfb7-4244-9939-f4d3abaca728",
+        "51e0c74a-1d8f-4eba-a6e1-39522da575ec",
+        "ab4eedd3-91e4-416e-a0c4-6b9d4ae7f2c1",
+        "ba8dfcaf-84fc-45a3-a720-69ac013573af",
+        "fb1734a5-c82f-4b20-8811-526a12556ca0"
+      ]
+    },
+    {
+      "pageId": "520e1532-a909-4ad1-99d4-5bfab4d8d4aa",
+      "aliases": [
+        "personal",
+        "personal-information-entry"
+      ],
+      "events": {
+        "personal.onLoad": "59c6c77b-9e5a-47f5-868d-9d150cc97bee",
+        "backAction.onClick": "f78b2661-c283-4bb8-b454-6ce43bad5695",
+        "firstName.onValueChange": "b3d9cba0-21dd-4e05-bd34-36a4c1a04369",
+        "middleName.onValueChange": "7535a180-85fd-41c8-a75f-424b3e213c7b",
+        "lastName.onValueChange": "ad9662c2-a49c-4b50-ab9f-083aeae1a649",
+        "birthDate.onClick": "45510a72-0909-47ab-b38a-fb76c2e435b5",
+        "gender.onClick": "8bd5b719-fc5b-4616-b56b-7506838c763f",
+        "email.onValueChange": "840d94c0-2fc7-4148-8e60-731e3028571b",
+        "nationalId.onValueChange": "6f1dc9cd-5fa6-4fae-8cb1-3079c7e113ba",
+        "loanStatus.onClick": "d2cb978d-2332-413f-92ee-f29ba3ed7c80",
+        "nextButton.onClick": "1f102a6c-c99b-4c0f-8ad0-87e522b569d1",
+        "personal.onLoadOptions": "099684bf-f51f-450e-a31c-4c2c71a66420",
+        "firstNameClear.onClick": "af2d8b85-06d5-4f2c-8741-11552e1829f8",
+        "middleNameClear.onClick": "618ee326-03ce-4dd1-8625-ee0e2322334c",
+        "lastNameClear.onClick": "66ee928e-21a0-46fb-91cb-6234f8332003",
+        "emailClear.onClick": "d6d2fab5-84c1-456d-a56a-1ff9e2d6550d"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "9495a3a5-39ff-47b0-9790-f8b664725bea",
+      "aliases": [
+        "working",
+        "working-information-entry"
+      ],
+      "events": {
+        "working.onLoad": "1c0db4f4-89a7-4d56-8d2d-48560bac0d34",
+        "backAction.onClick": "ffe8c0ce-358a-4602-a0ce-42f9b6d0b891",
+        "workContent.onValueChange": "22dd45fd-6aaf-4595-8d65-dbc74c2bd578",
+        "workStatus.onClick": "43764a0e-5509-46d5-898d-b0e67fe622a4",
+        "salaryFrequency.onClick": "fb36afdb-b6ce-4011-b054-7f5bac5c12c9",
+        "monthlyIncome.onClick": "fa05b3b9-0ee1-43c2-8811-52f0e92d6051",
+        "payday.onClick": "a4a2070d-b276-4bde-a845-dea9ade68f50",
+        "nextButton.onClick": "8a68400a-5fa6-4486-8d81-794ed67db4cd",
+        "working.onLoadOptions": "b93b679f-2794-4bbf-baf3-09578276d3cd",
+        "workContentClear.onClick": "9848b85b-02a8-483c-93c0-b4ea50e043e6"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "b5822c0c-9e0b-4f7d-a515-6d508f9f3a55",
+      "aliases": [
+        "family",
+        "family-emergency-contacts-entry"
+      ],
+      "events": {
+        "family.onLoad": "e34256e3-f8b1-4aa0-8308-7aecb3c142c5",
+        "backAction.onClick": "327b1298-c11a-4c7a-8994-2a5f2676137b",
+        "county.onClick": "20e643a8-cc65-4cf8-adf0-e8f0b98b93ff",
+        "address.onValueChange": "2220bead-5029-4a3f-8846-ed91e44c9c0c",
+        "maritalStatus.onClick": "529b82b3-aea4-4293-b886-98d07699a162",
+        "primaryPhone.onValueChange": "fdd7dc8b-da6e-4351-b3c0-e159ca080ba3",
+        "primaryName.onValueChange": "d7e5c9cf-53f9-4941-b6f3-b2db8bb183ca",
+        "primaryRelation.onClick": "50c503e7-aac5-46b9-88c1-3362146d99ad",
+        "addContactButton.onClick": "0599a265-24f7-4fde-96b6-7e28fdb49400",
+        "confirmButton.onClick": "d189e72f-8edb-45cc-8dbe-fd9c75fee627",
+        "family.onLoadOptions": "04074ba6-8317-4002-90cb-e0bc2743b441",
+        "removeOtherContact.onClick": "3166d990-374c-4d4f-9208-f77133db6b49"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "760bb4f8-55c9-462e-a14a-81bdd68f5b05",
+      "aliases": [
+        "home"
+      ],
+      "events": {
+        "home.onLoad": "29aa4b75-704f-4ee1-91db-7f87f8925171",
+        "drawerButton.onClick": "ca72cfff-5142-49e8-bec4-eef52f1fb954",
+        "homeNav.onClick": "7339da1d-ca25-4ea8-9c6e-be140b2e265d",
+        "repayNav.onClick": "9564c7b3-09e6-47b5-b80f-d04d753b9cca",
+        "profileNav.onClick": "be7c6340-d697-466f-9bd0-ad28a41612a0",
+        "borrowButton.onClick": "51dfe274-e24c-4cce-818e-7a3990bf6184",
+        "home.onCreditEntryConfirmed": "03e15e19-ddba-4f9d-be67-189fd9e68298",
+        "refusedButton.onClick": "c54d916a-8795-4459-abb2-dea282f00281",
+        "statusButton.onClick": "b40af315-00d4-4a34-9b2d-04af6c5817d1",
+        "repayButton.onClick": "be2b781a-b8cf-4073-bba1-f8094095665d"
+      },
+      "requiredApiEvents": [
+        "29aa4b75-704f-4ee1-91db-7f87f8925171",
+        "03e15e19-ddba-4f9d-be67-189fd9e68298"
+      ]
+    },
+    {
+      "pageId": "fdd594af-3bdc-4fef-9ba3-6c768cd7fc8d",
+      "aliases": [
+        "profile"
+      ],
+      "events": {
+        "h16-profile.onLoad": "e123af38-89a4-4376-815e-9e27a10695cd",
+        "privacyPolicy.onClick": "6ad12094-2097-432e-9a14-0eb3777be5dd",
+        "termsOfUse.onClick": "8b10b986-dcbf-4ab4-903a-bdccef7a43f1",
+        "aboutUs.onClick": "0d17ab99-4365-4bbd-8b0b-30b99248eefe",
+        "coupons.onClick": "808197dc-78bf-4fc4-8750-b475df469e24",
+        "deactivate.onClick": "1b8a073f-7415-4d1c-8839-51ed3ef73f3f",
+        "logOut.onClick": "95df6bfa-d948-41c7-84e6-95add26dd9fa",
+        "homeNav.onClick": "84bd839c-e5ae-4a79-8d07-3295f7a9e3e8",
+        "repayNav.onClick": "b08161df-c76a-4e4f-8dbc-01d6a92e5fc7",
+        "profileNav.onClick": "599aa4b2-9038-4a0e-8fc6-5ffa1d4f19c2",
+        "h16-profile.onLoadBusinessConfig": "a1167aad-e306-4290-9d67-15f65c72ff49",
+        "h16-profile.onLoadLegalConfig": "ab145f1d-1e18-47a4-9ccf-e18950eb136d",
+        "profile.onLoad": "a7cfcc9c-189f-42f2-acd0-f0f2bc2b200b",
+        "profile.onLoadBusinessConfig": "cd9658e8-9d3e-4a8c-9ed8-6ab08596b8a6",
+        "profile.onLoadLegalConfig": "2cfd1e11-62e4-464b-b30b-4ad03a65b759"
+      },
+      "requiredApiEvents": [
+        "a7cfcc9c-189f-42f2-acd0-f0f2bc2b200b",
+        "1b8a073f-7415-4d1c-8839-51ed3ef73f3f",
+        "cd9658e8-9d3e-4a8c-9ed8-6ab08596b8a6",
+        "2cfd1e11-62e4-464b-b30b-4ad03a65b759"
+      ]
+    },
+    {
+      "pageId": "1916f95b-d48e-4d28-b0db-81c6b12209e4",
+      "aliases": [
+        "information",
+        "submitted-information-detail"
+      ],
+      "events": {
+        "h17-information.onLoad": "8a56288d-9fa5-497c-80c6-d6a673a4d881",
+        "backButton.onClick": "68835a74-c4ee-47c3-9ebe-9c227ac83f4c",
+        "submitted-information-detail.onLoad": "0ca57203-c237-4551-ac73-bff4a4ebe2de"
+      },
+      "requiredApiEvents": [
+        "0ca57203-c237-4551-ac73-bff4a4ebe2de"
+      ]
+    },
+    {
+      "pageId": "8952ca76-bd68-445b-a9f0-f9f7f670b523",
+      "aliases": [
+        "aboutus",
+        "about"
+      ],
+      "events": {
+        "h18-about-us.onLoad": "3294f308-925b-4693-9fec-4500676d7060",
+        "backButton.onClick": "ade2e539-b4ed-4359-819c-fa38c51113f5",
+        "servicePhone.onClick": "ce1bbc35-79ba-43da-8b4e-5287bdb3738d",
+        "serviceEmail.onClick": "8b81bfb3-ffe4-4cd4-aae1-f76133171aa3",
+        "about.onLoad": "1171aa2e-edcc-4ce1-9205-2a6b968cd6c4"
+      },
+      "requiredApiEvents": [
+        "1171aa2e-edcc-4ce1-9205-2a6b968cd6c4"
+      ]
+    },
+    {
+      "pageId": "9ba42432-03ef-4f73-b2ff-decac9e71ef0",
+      "aliases": [
+        "deactivate",
+        "account-deactivation-eligibility"
+      ],
+      "events": {
+        "deactivate.onLoad": "6861040c-3d8e-466d-a057-a560508dc5de",
+        "backButton.onClick": "4d9012d2-e1a5-4337-8203-2d952e2c414b",
+        "deactivate.onLoadBusinessConfig": "3bd6f580-444a-4774-97b6-2f9d4acc6070",
+        "deactivateButton.onClick": "eb4c012c-2a67-4085-a63c-168673aac8c1"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "1f0a2bec-aef6-45ff-afd8-e5d019ce6fa7",
+      "aliases": [
+        "deactivation-code",
+        "account-deactivation-verification"
+      ],
+      "events": {
+        "h21-deactivation-code-default.onLoad": "0278c3a7-e45f-40da-9987-888be5c311f8",
+        "backButton.onClick": "61c55f21-9d01-4e4b-8016-7d992ded7bdf",
+        "codeInput.onValueChange": "531254dc-d6aa-4b2b-ac14-6b9fc2656844",
+        "sendButton.onClick": "ae550903-c8c8-45bd-8766-b756fca7b0e9",
+        "deactivateButton.onClick": "561d71c0-eda3-4cdb-94b4-7d321b56df2a",
+        "h21-deactivation-code-default.onEnsureAnonymousCredential": "9d13c89a-6c8c-4b4b-8a07-2788137d0faf",
+        "h22-deactivation-code-error.onLoad": "f125d9d5-b9b2-46e6-bdd2-4a539ff26bb3",
+        "h22-deactivation-code-error.onEnsureAnonymousCredential": "4ef731c7-a36b-4268-9b5c-3e6160c3e02a",
+        "account-deactivation-verification.onLoad": "860f103d-0524-43ad-aa8a-fb4a19528fa5",
+        "account-deactivation-verification.onEnsureAnonymousCredential": "2ff0174e-2bb8-4e40-b505-a87488d2e3cc"
+      },
+      "requiredApiEvents": [
+        "ae550903-c8c8-45bd-8766-b756fca7b0e9",
+        "561d71c0-eda3-4cdb-94b4-7d321b56df2a",
+        "2ff0174e-2bb8-4e40-b505-a87488d2e3cc"
+      ]
+    },
+    {
+      "pageId": "2f17d7a5-b79c-4cca-a16a-e393c46bc333",
+      "aliases": [
+        "borrow-history",
+        "borrow-history-list"
+      ],
+      "events": {
+        "h23-borrow-history.onLoad": "31de75c1-1417-4d75-aa39-7af93d36cc54",
+        "backButton.onClick": "c704d849-a4b2-4541-8fb8-f9aab020a2d9",
+        "fromDate.onValueChange": "c4752fdd-be8d-453f-be27-9b50556d168d",
+        "toDate.onValueChange": "7cceb147-37c4-47a3-af64-ec4c8660cc50",
+        "h23-borrow-history.onRecordClick": "793403ba-5001-4966-8db4-f1a87ba90832",
+        "borrow-history-list.onLoad": "5f49158e-e5ff-46e8-95fa-51c9ebca4fe3",
+        "borrow-history-list.onRecordClick": "962cbe1b-995f-42cb-bdcd-9f742e270d38"
+      },
+      "requiredApiEvents": [
+        "5f49158e-e5ff-46e8-95fa-51c9ebca4fe3",
+        "c4752fdd-be8d-453f-be27-9b50556d168d",
+        "7cceb147-37c4-47a3-af64-ec4c8660cc50"
+      ]
+    },
+    {
+      "pageId": "84a9b411-83e6-4801-ba99-c131cda306e4",
+      "aliases": [
+        "borrow-history-detail",
+        "borrow-transaction-detail"
+      ],
+      "events": {
+        "h24-borrow-history-detail.onLoad": "13f23e27-d2b9-4407-a995-c7bd0317c3af",
+        "backButton.onClick": "f35947cb-c0ed-40a0-93a2-10ccde3f106c",
+        "borrow-transaction-detail.onLoad": "333d3c50-193a-4719-862d-a52a3f22b90c"
+      },
+      "requiredApiEvents": [
+        "333d3c50-193a-4719-862d-a52a3f22b90c"
+      ]
+    }
+  ],
+  "activePageIds": [
+    "33cdb635-7936-43d4-9fae-b4dc0857f11c",
+    "45a4d49f-9205-40bc-9ab0-fae37ccff272",
+    "99af1146-b062-437d-b866-34845dbcdad2",
+    "3ba933bf-42bb-4597-8d7d-c055ecb5fc26",
+    "520e1532-a909-4ad1-99d4-5bfab4d8d4aa",
+    "9495a3a5-39ff-47b0-9790-f8b664725bea",
+    "b5822c0c-9e0b-4f7d-a515-6d508f9f3a55",
+    "760bb4f8-55c9-462e-a14a-81bdd68f5b05",
+    "fdd594af-3bdc-4fef-9ba3-6c768cd7fc8d",
+    "1916f95b-d48e-4d28-b0db-81c6b12209e4",
+    "8952ca76-bd68-445b-a9f0-f9f7f670b523",
+    "9ba42432-03ef-4f73-b2ff-decac9e71ef0",
+    "1f0a2bec-aef6-45ff-afd8-e5d019ce6fa7",
+    "2f17d7a5-b79c-4cca-a16a-e393c46bc333",
+    "84a9b411-83e6-4801-ba99-c131cda306e4"
+  ]
+}

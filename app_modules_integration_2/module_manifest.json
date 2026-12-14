@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "package": "app_modules_integration_2",
+  "entries": [
+    "app_binding_assistant.py",
+    "app_binding_code_generator.py"
+  ],
+  "modules": [
+    {
+      "path": "android_manifest_rules.py",
+      "sourceSha256": "b87c3816dacdb2c460b106fe076800a7a534420e720c852b83b8805919d0d4f8"
+    },
+    {
+      "path": "android_phone_input.py",
+      "sourceSha256": "67e9c83590f12b5cf095788337e12d389f586ffe341b45008bab62532a0df9da"
+    },
+    {
+      "path": "android_ui_rules.py",
+      "sourceSha256": "e44b786cfda1dfd35965b5037a2500b0c168891c25f8df2f5dcccdeab52b9c84"
+    },
+    {
+      "path": "android_utils.py",
+      "sourceSha256": "e2a834905c9c7b2bfd47ce31033550a944eb777b5ace62e0e1e514a84c5b20f0"
+    },
+    {
+      "path": "app_binding_assistant.py",
+      "sourceSha256": "853971a7784f7ee637eb17bf846ac5cdb37a375f0fe252805de3f7e21bd11006"
+    },
+    {
+      "path": "app_binding_code_generator.py",
+      "sourceSha256": "8a551aa5c7ef762a4c225189e1c484a7151b758a80714a817ec79e559736f0c2"
+    },
+    {
+      "path": "build_repair_utils.py",
+      "sourceSha256": "0d2a2b71e7ae6a32ab258a07f53380ea754bf432aa9a9385bf51a85822b89ae5"
+    },
+    {
+      "path": "claude_code_provider.py",
+      "sourceSha256": "77468cfcba00cd2697407484037463914d69d504641794ce5324c2f6f766a256"
+    },
+    {
+      "path": "common_utils.py",
+      "sourceSha256": "6d346ff22ace2aef36ae4df128c36093d9ce7c559375960803675e8cd5fed138"
+    },
+    {
+      "path": "compose_utils.py",
+      "sourceSha256": "6ba878c83a6b07b78aa085f598e488486c67ceec7acb23825f92e7b662b11053"
+    },
+    {
+      "path": "flutter_local_catalogs.py",
+      "sourceSha256": "321b3a88f5e79676314e969518f32ab024dede0fdb67258613a302777c9c93be"
+    },
+    {
+      "path": "flutter_protocol_literals.py",
+      "sourceSha256": "f5d34a8f764501b142d35c03df12f2f0166586e942504527fc2ea39125cb90c5"
+    },
+    {
+      "path": "flutter_root_bindings.py",
+      "sourceSha256": "f968fc5ddca0e078bd1b568ab7a928122ae4e29dc1a8b0308b7229573c3e5d24"
+    },
+    {
+      "path": "flutter_utils.py",
+      "sourceSha256": "5fd16f9e977e50bd21e4f206229307ddd20649a205ed6bbb7b5d072d4de5e0a5"
+    },
+    {
+      "path": "gemini_provider.py",
+      "sourceSha256": "be85a2d0fc1a2e8982e5f7450b8585310ddb45eb1d7c622e151dbbc02119770a"
+    },
+    {
+      "path": "git_utils.py",
+      "sourceSha256": "4309ffaf4810e99e8ed15430fce97f3dee644e4278a4cbf3d78265fa7400e865"
+    },
+    {
+      "path": "integration_contracts.py",
+      "sourceSha256": "b4bb547d848a1a908a38a54c5de7dabbc8e1c387e7667ef6b95c9e5f7070b9a4"
+    },
+    {
+      "path": "kotlin_source.py",
+      "sourceSha256": "0bc2f1dcfc3c55ddd6f7f32209401edeeb61a228690ca0a52e8f091916ce2aa1"
+    },
+    {
+      "path": "kyc_bindings.py",
+      "sourceSha256": "b28270d1aae87075acf54004a661608d6858934a5165f894c65c8243be746359"
+    },
+    {
+      "path": "litellm_provider.py",
+      "sourceSha256": "2e8600097795f3d1b3bb086b3ac8253e55e98377c5c64e6c22321ce69024a4b5"
+    },
+    {
+      "path": "llm_provider.py",
+      "sourceSha256": "7885d5b26a259e8021a4458e2454d2e933b03e202dde363bb4499ca02dc3451b"
+    },
+    {
+      "path": "llm_request.py",
+      "sourceSha256": "eeb52f0fbf5e13c3b39483a0736a234804138954ac331576ce5a3768bd8da10e"
+    },
+    {
+      "path": "local_option_catalogs.py",
+      "sourceSha256": "e2bd4d0c7719f768271732ce627eb7c8eb25b24cbcaf5c43827041aff928f963"
+    },
+    {
+      "path": "log_utils.py",
+      "sourceSha256": "72ec993212362d7e88a56616d41bddc044a84a111ff60bda9184349443f3595e"
+    },
+    {
+      "path": "native_business_ports.py",
+      "sourceSha256": "196406f7d091894eb2800c4e5aa716beb214bcbb8080329086b034a7b796f908"
+    },
+    {
+      "path": "openhands_utils.py",
+      "sourceSha256": "b2146a46d96841a42bf2af951d770fea48fdc57c79d8f1e470c7fa0e0f40778e"
+    },
+    {
+      "path": "protobuf_bindings.py",
+      "sourceSha256": "cadde71fc1c54cd869df789835bf7af8a11dae4ac4206c2cf85252873215a2ef"
+    },
+    {
+      "path": "protocol_literals.py",
+      "sourceSha256": "beceaa6afaa4a09cfe9317482bcac1bfda7ae1b72edcf0f4a762a2a56db094e4"
+    },
+    {
+      "path": "ui_render_evidence.py",
+      "sourceSha256": "aa073d0443402ce58ae0a1f7e27ef14883ab3c67873a0a13dd15c130fe9fd88d"
+    }
+  ],
+  "resources": [
+    {
+      "path": "requirements-kotlin.txt",
+      "sourceSha256": "a7247a310c7fc115e4f326381636a1f5aa107c283d09403957934b77c2bbbe28"
+    },
+    {
+      "path": "resources/android_business_port.java.txt",
+      "sourceSha256": "a5a6213709a451c93825213488efbb2875321267b144cdf804d3c4b6de17cc77"
+    },
+    {
+      "path": "resources/android_business_port.kt.txt",
+      "sourceSha256": "45cf4256d72906c9c55b80a0f8819608bb4d6376f057555f4c9166163d92124b"
+    },
+    {
+      "path": "resources/country_config.json",
+      "sourceSha256": "285ada94e4ae5baa98ba757f93951f998be9a8e08f255a534ad1db92cbaaff1e"
+    },
+    {
+      "path": "resources/flutter_business_page_methods.dart.txt",
+      "sourceSha256": "fa6e5584674c5018ded855a230e8dd59ba6db0e48b74888786dd1924cb986d58"
+    },
+    {
+      "path": "resources/flutter_business_provider.dart.txt",
+      "sourceSha256": "caf944a7cc510550a80942a7ce12a180822010068fe5f59bf073db8950f597c2"
+    },
+    {
+      "path": "resources/flutter_root_account_methods.dart",
+      "sourceSha256": "4c211c948ab7841d2f066261b0df8d09fdd4b28e3e0d9a43c898ab4e9286ce9a"
+    },
+    {
+      "path": "resources/flutter_root_api_bindings.dart",
+      "sourceSha256": "109555b4f8e7910e91ea37d727efc3a17180ce74ea37b0b589dbefa39cbf6756"
+    },
+    {
+      "path": "resources/flutter_root_api_host.kt",
+      "sourceSha256": "f78bb864c3aae2d5d8169a415839550fe444548c5bac20b8872056a108f6004f"
+    },
+    {
+      "path": "resources/flutter_root_app_info.dart",
+      "sourceSha256": "300e0c529b59dc6d74a09a272c9ca718d72149f13bbeecca63fd52d9faae2aa2"
+    },
+    {
+      "path": "resources/flutter_root_app_info_host.kt",
+      "sourceSha256": "8dafb38fc9e5b54f405da8cffe18c4fbbca2a47d8b538054d35c1b3a9d2fac0a"
+    },
+    {
+      "path": "resources/flutter_root_kyc_methods.dart",
+      "sourceSha256": "5b803ef7cd1d63291b6bfd799b2e9b9d7cf62b7d8eb36583cae21468b23ce4e8"
+    },
+    {
+      "path": "resources/shared_business_binding_rules.json",
+      "sha256": "748eedb1bf026e6681f21039439b1b85bb502baddd193ea4d57f330fe9f90b13",
+      "sourceSha256": "3d7c788330d5495c5f72d18a069a8539225f0646e74b8acf26e85de3fd38387e"
+    },
+    {
+      "path": "skills/build-compile-repair/SKILL.md",
+      "sha256": "5dcf11c073141fc6d78f6676d5ba11675a9bb7c9dc8132f44a14120a737a285f",
+      "sourceSha256": "5dcf11c073141fc6d78f6676d5ba11675a9bb7c9dc8132f44a14120a737a285f"
+    }
+  ]
+}

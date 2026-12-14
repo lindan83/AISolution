@@ -1,0 +1,103 @@
+页面名称：个人中心页(profile)
+页面职责：作为底部 Profile Tab 页面，展示登录手机号与协议、关于、注销、登出入口。
+入口来源：main 唯一底部 Profile Tab 切换进入。
+页面状态：default。
+
+容器规则：
+- profile 与 home 是两个独立的页中页，不是各自拥有底部 Tab 的完整页面；不重复实现底部 Tab，切换 Tab 不重建登录流程。
+- 应由一个 main 页容器承载 home 和 personal，原理类似 ViewPager2、Fragment 或内部页面切换容器。
+- Quick/Personal 底部 Tab 属于 main 容器，只实现一份，不要在 home 和 personal 内部分别重复生成底部 Tab。
+- 点击 Home 时，main 容器内部切换显示 home 页中页。
+- 点击 Profile 时，main 容器内部切换显示 profile 页中页。
+- home/profile 页中页本身只负责各自内容区域，不负责创建或维护底部 Tab 容器。
+
+页面加载与数据来源：
+- 页面首次加载时，先判断 `/user/getUserFullInfo` 接口响应的 APP 级别全局缓存是否存在。
+- `/user/getUserFullInfo` 响应缓存必须是 APP 级别全局缓存，不是页面级缓存、ViewModel 私有缓存或单个页面临时变量。
+- 如果 `/user/getUserFullInfo` 响应的 APP 级别全局缓存存在，直接从缓存中读取 `mobile` 字段，不重复请求接口。
+- 如果 `/user/getUserFullInfo` 响应的 APP 级别全局缓存不存在，则请求 `/user/getUserFullInfo` 接口，并在成功后将完整响应结果写入 APP 级别全局缓存，供后续任意页面复用。
+- 头像 Avatar 占位符下方显示登录手机号码，必须渲染真实的登录手机号码。
+- 手机号码取 `/user/getUserFullInfo.mobile` 字段，并渲染到手机号占位符位置。
+- 如果 mobile 为空，不要显示示例手机号。
+
+页面结构：
+1. 顶部用户区域：显示 Avatar 头像占位符和真实登录手机号，Avatar使用固定色块代替。
+2. 选项入口区域：显示 Privacy Policy、Term of Use、Setting、About us、Deactivate、Log out。
+   - Privacy Policy：点击跳转 privacy_policy；如果项目中没有 privacy_policy 页面或路由，不生成跳转或忽略该点击。
+   - Term of Use：点击跳转 term_of_use；如果项目中没有 term_of_use 页面或路由，不生成跳转或忽略该点击。
+   - About us：点击跳转 about。
+   - Deactivate: 点击跳转 deactivate；如果项目中没有 deactivate 页面或路由，不生成跳转或忽略该点击。
+   - Log out: 点击弹出“登录”确认对话框，点击“OK”时，清空所有缓存并跳转到 mobile_input 同时清空所有路由栈。
+
+用户动作：
+- Privacy Policy：如果 privacy_policy 页面存在则跳转 privacy_policy，否则忽略。
+- Term of Use：如果 term_of_use 页面存在则跳转 term_of_use，否则忽略。
+- About us：跳转 about。
+- Deactivate：若实际存在注销页则进入；页面缺失时保留待接入状态，不编造 Activity 类。账户有待还贷款时不允许注销；审批中/放款中是否可注销按服务端资格配置。
+- Log out：先弹确认对话框，取消不改变会话；确认后按契约调用登出（若存在），完成本地退出后清除 token、用户相关内存缓存和表单敏感数据，清空栈进入 mobile_input；声明同意标记保留，不重新进入首次启动。
+注销需求边界：原总体设计要求无待还贷款时可发送注销 OTP、校验并注销，成功后清除账号数据；目前没有对应独立 txt/设计稿，不将其偷偷并入普通 OTP 登录，也不生成未经确认的后端请求。
+
+接口意图：
+- 页面首次加载使用 `/user/getUserFullInfo` 的 APP 级别全局缓存优先渲染用户真实登录手机号。
+- APP 级别全局缓存不存在时请求 `/user/getUserFullInfo`，成功后将完整响应结果写入 APP 级别全局缓存。
+- 手机号位置使用响应字段 `mobile`。
+- 不允许在登录态页面显示 Guest、示例号码或假用户名。
+
+失败处理：
+- 如果用户信息读取失败，但登录态中仍有 mobile，则至少显示真实登录手机号。
+- 不因为 Privacy Policy 和 Term of Use 页面不存在而报错，直接忽略对应跳转即可。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：profile.onLoad
+  动作：loadProfile
+  接口意图：读取会话与用户资料缓存，必要时查询。
+  候选 originUri：/user/getUserFullInfo
+  调用时机：进入 Personal Tab 且已登录时且用户资料缓存不存在时。
+  请求参数：无。
+  缓存策略：`/user/getUserFullInfo` 响应缓存必须是 APP 级别全局缓存；如果 APP 级别全局缓存存在，直接读取缓存中的 `name` 和 `mobile` 渲染页面；如果 APP 级别全局缓存不存在，请求接口，成功后将完整响应结果写入 APP 级别全局缓存，供后续任意页面复用。不要只存到当前页面、当前 ViewModel 或当前 Composable 局部状态中。
+  成功处理：
+    - mobile <- getUserFullInfo.mobile。
+    - Avatar 头像占位符下方手机号位置渲染真实登录手机号 mobile。
+  失败处理：toast error.message；如果 APP 级别全局缓存或登录态中已有 mobile，继续渲染真实登录手机号；不要显示 Guest 或假号码。
+
+- 事件：privacy_policy_entry.onClick
+  动作：goPrivacyPolicyIfExists
+  接口意图：无直接业务接口，如 privacy_policy 页面存在则跳转。
+  候选 originUri：
+  调用时机：用户点击 Privacy Policy。
+  成功处理：如果存在 privacy_policy 页面/路由，navigate privacy_policy；如果不存在，忽略该点击。
+  失败处理：无。
+
+- 事件：term_of_use_entry.onClick
+  动作：goTermOfUseIfExists
+  接口意图：无直接业务接口，如 term_of_use 页面存在则跳转。
+  候选 originUri：
+  调用时机：用户点击 Term of Use。
+  成功处理：如果存在 term_of_use 页面/路由，navigate term_of_use；如果不存在，忽略该点击。
+  失败处理：无。
+
+- 事件：about_entry.onClick
+  动作：goAbout
+  接口意图：无直接业务接口，跳转 About 页面。
+  候选 originUri：
+  调用时机：用户点击 About us。
+  成功处理：navigate about。
+  失败处理：无。
+
+- 事件：deactivate_entry.onClick
+  动作：goDeactivateIfAvailable
+  接口意图：先校验注销资格；真实实现需确认。
+  候选 originUri：/user/deactivateAccount
+  请求参数：无。
+  成功处理：清除 token、用户相关内存缓存和表单敏感数据，清空栈进入 mobile_input。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+
+- 事件：logout_entry.onClick
+  动作：confirmLogout
+  接口意图：二次确认后退出会话；登出接口有则按契约调用。
+  候选 originUri：
+  请求参数：无。
+  成功处理：清除 token、用户相关内存缓存和表单敏感数据，清空栈进入 mobile_input。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,579 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h004-otp-verification-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p04-otp/screen_layout.approved.json",
+      "archived/stage2_screens/P04/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign."
+    ],
+    "prdId": "P04",
+    "renamedFromScreenId": "P04"
+  },
+  "screen": {
+    "screenId": "h004-otp-verification-all-states",
+    "name": "OTP 验证页",
+    "purpose": "OTP 验证页",
+    "userGoal": "登录／注册说明、短信／语音说明、输入中、倒计时、可重发、验证码错误",
+    "route": "verification",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After approved P03; verified first-time users continue to supplement info, returning users to Home.",
+    "primaryActions": [
+      "Enter or autofill OTP, verify on fourth digit",
+      "Resend after cooldown",
+      "Switch between SMS and voice"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。",
+      "sections": [
+        "返回操作",
+        "手机号与验证码提示",
+        "四格验证码输入",
+        "重发与倒计时"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P04",
+    "artifactKind": "page",
+    "ownerScreenId": "h004-otp-verification-all-states"
+  },
+  "layout": {
+    "root": "Blue upper header and continuous rounded white lower surface aligned to approved P03.",
+    "background": {
+      "gradient": [
+        "$color.redesign.heroBlue",
+        "$color.redesign.heroFade"
+      ],
+      "lowerSurface": "$color.surface.default"
+    },
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Blue top holds Enter OTP and two bulleted delivery rows with fully opaque 4×4 dots aligned to first line, one space between intro and underlined channel switch; white rounded surface starts 24px after second row. Lower region holds empty four-digit cells, label, error and bottom-aligned full-width P03-style black Resend pill showing its countdown while disabled; no code-entry top margin.",
+    "alignment": "Left-aligned back and heading; four equal slots below.",
+    "responsiveBehavior": "Naturally sized blue header includes all account and delivery copy; rounded white lower region flexes and scrolls on short screens.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "返回操作",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "back",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy"
+          }
+        },
+        {
+          "id": "headerTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.pageTitle",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "Enter OTP",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P04.*页面标题**",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Blue header with white back arrow and Enter OTP; subtitle follows immediately in the next upper-blue section with an 8px gap."
+    },
+    {
+      "sectionId": "verificationPrompt",
+      "name": "手机号与验证码提示",
+      "role": "main",
+      "elements": [
+        {
+          "id": "accountSubtitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.onNavy"
+          },
+          "textByState": {
+            "codeError": "You're creating a new account.",
+            "cooldown": "You're creating a new account.",
+            "entering": "You're creating a new account.",
+            "resendReady": "You're creating a new account.",
+            "sendFailure": "You're creating a new account.",
+            "sending": "You're creating a new account.",
+            "smsLogin": "Please enter otp to login in.",
+            "smsRegister": "You're creating a new account.",
+            "verifying": "You're creating a new account.",
+            "voice": "You're creating a new account."
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "deliveryMessage",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.redesign.onNavy"
+          },
+          "textByState": {
+            "codeError": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "cooldown": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "entering": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "resendReady": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "sendFailure": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "sending": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "smsLogin": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "smsRegister": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "verifying": "Please enter the OTP we sent to +234 80*** 5678 through SMS.",
+            "voice": "Please enter the OTP we sent to +234 80*** 5678 through voice."
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "deliverySwitch",
+          "type": "button",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.redesign.onNavy"
+          },
+          "textByState": {
+            "codeError": "No SMS received? Try to via voice call",
+            "cooldown": "No SMS received? Try to via voice call",
+            "entering": "No SMS received? Try to via voice call",
+            "resendReady": "No SMS received? Try to via voice call",
+            "sendFailure": "No SMS received? Try to via voice call",
+            "sending": "No SMS received? Try to via voice call",
+            "smsLogin": "No SMS received? Try to via voice call",
+            "smsRegister": "No SMS received? Try to via voice call",
+            "verifying": "No SMS received? Try to via voice call",
+            "voice": "No voice call received? Try to via SMS"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Blue region has two delivery rows with 4×4 white opaque circular bullets centered with the first text line; intro and underlined action separated by one space. Account subtitle 12px above first row, rows 4px apart, then 24px to white surface. The channel-switch button has no minimum height and sizes naturally to its content.",
+      "tokenUsage": {
+        "titleToSubtitleGap": "$spacing.compact",
+        "text": "$color.redesign.onNavy",
+        "subtitleToDeliveryGap": "$spacing.otpSubtitleToDelivery",
+        "deliveryLineGap": "$spacing.fieldErrorGap",
+        "toWhiteAreaGap": "$spacing.group"
+      }
+    },
+    {
+      "sectionId": "codeEntry",
+      "name": "四格验证码输入",
+      "role": "input",
+      "elements": [
+        {
+          "id": "otpLabel",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Verification OTP",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P04.4位验证码输入框",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "otpInput",
+          "type": "input",
+          "content": "Four initially blank numeric OTP slots with manual entry or SMS autofill; automatically verify on digit four. No visual placeholder. Blue focus border tracks the next unfilled slot and moves back on deletion.",
+          "tokenUsage": {
+            "border": "$color.redesign.outline",
+            "focus": "$color.redesign.blue",
+            "error": "$color.status.error",
+            "surface": "$color.surface.default",
+            "radius": "$radius.input"
+          },
+          "interaction": "A single numeric input supports manual entry and SMS autofill; visual focus follows the next empty cell. At four digits start validation once."
+        },
+        {
+          "id": "codeErrorText",
+          "type": "text",
+          "role": "plain inline error immediately beneath the four OTP boxes, no card",
+          "stateBehavior": "Show matching preview-only error sentence immediately below four OTP boxes in sendFailure or codeError",
+          "tokenUsage": {
+            "typography": "$typography.body",
+            "color": "$color.status.error"
+          },
+          "textByState": {
+            "codeError": "Incorrect OTP",
+            "sendFailure": "Unable to send the code. Please try again."
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "In sendFailure and codeError show unboxed error text beneath slots",
+      "layout": "White rounded region: Verification OTP label, four blank cells (no Enter 4-dights OTP placeholder), inline error as needed, no top margin on this section. During input, only the current (next empty) slot has a blue focus outline; entering or deleting digits advances or moves the focus outline accordingly. Four digits still auto-submit."
+    },
+    {
+      "sectionId": "resendControl",
+      "name": "重发与倒计时",
+      "role": "action",
+      "elements": [
+        {
+          "id": "resend",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "pressedBackground": "$color.redesign.actionDark",
+            "text": "$color.surface.default",
+            "typography": "$typography.homeButton",
+            "radius": "$radius.pill",
+            "height": "$layout.homeButtonHeight"
+          },
+          "textByState": {
+            "codeError": "Resend in 20s",
+            "cooldown": "Resend in 38s",
+            "entering": "Resend in 24s",
+            "resendReady": "Resend",
+            "sendFailure": "Resend",
+            "sending": "Resend",
+            "smsLogin": "Resend in 60s",
+            "smsRegister": "Resend in 60s",
+            "verifying": "Resend in 20s",
+            "voice": "Resend in 60s"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cooldown",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.surface.default",
+            "typography": "$typography.homeButton"
+          },
+          "textByState": {
+            "codeError": "in 20s",
+            "cooldown": "in 38s",
+            "entering": "in 24s",
+            "smsLogin": "in 60s",
+            "smsRegister": "in 60s",
+            "verifying": "in 20s",
+            "voice": "in 60s"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P04-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Bottom of shared white surface: full-width 56px black pill matching approved P03 Next step, with white 16px semibold text. Disabled and dimmed while displaying Resend in {seconds}s; enabled Resend after countdown."
+    }
+  ],
+  "states": [
+    {
+      "id": "codeError",
+      "trigger": "OTP rejected",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Incorrect OTP inline error"
+    },
+    {
+      "id": "cooldown",
+      "trigger": "Resend cooldown active",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Resend in 38s"
+    },
+    {
+      "id": "entering",
+      "trigger": "Typing code",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Partially filled four slots; blue outline highlights only the next empty digit slot and follows entry or deletion."
+    },
+    {
+      "id": "resendReady",
+      "trigger": "Cooldown elapsed",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Resend enabled"
+    },
+    {
+      "id": "sendFailure",
+      "trigger": "SMS delivery failed",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Preview-only inline delivery error"
+    },
+    {
+      "id": "sending",
+      "trigger": "Sending SMS",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Resend disabled"
+    },
+    {
+      "id": "smsLogin",
+      "trigger": "Login SMS sent",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Login copy and Resend in 60s"
+    },
+    {
+      "id": "smsRegister",
+      "trigger": "Registration SMS sent",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Registration copy and Resend in 60s"
+    },
+    {
+      "id": "verifying",
+      "trigger": "Four digits entered",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Auto-validation pending"
+    },
+    {
+      "id": "voice",
+      "trigger": "Voice requested",
+      "visibleSections": [
+        "resendControl",
+        "verificationPrompt",
+        "codeEntry",
+        "appHeader"
+      ],
+      "primaryInteraction": "Enter OTP or resend when available",
+      "differenceFromDefault": "Voice copy and switch back to SMS"
+    }
+  ],
+  "interactions": [
+    {
+      "type": "navigation",
+      "sourceElementId": "back",
+      "action": "Go back to P03 phone entry."
+    },
+    {
+      "type": "input",
+      "sourceElementId": "otpInput",
+      "action": "Four digits only; supports autofill and automatically validates on digit four; new users to supplement info, existing users to Home."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "deliverySwitch",
+      "action": "Switch between SMS and voice delivery instructions and request channel delivery."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "resend",
+      "action": "Disabled during 60-second countdown; when available request new code through current channel."
+    },
+    {
+      "trigger": "deliverySwitch",
+      "opens": "voice"
+    },
+    {
+      "trigger": "deliverySwitch",
+      "opens": "smsRegister"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.backOnlyHeader",
+      "name": "Back-only app header",
+      "type": "navigation",
+      "usedInScreen": "h004-otp-verification-all-states",
+      "sourceElementIds": [
+        "back",
+        "headerTitle"
+      ],
+      "reason": "Same back navigation treatment used in P02.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "back"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.redesign.onNavy"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.otpField",
+      "name": "OTP Field",
+      "type": "input",
+      "usedInScreen": "h004-otp-verification-all-states",
+      "sourceElementIds": [
+        "otpLabel",
+        "otpInput",
+        "codeErrorText"
+      ],
+      "reason": "Four-box numeric verification pattern.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "fourDigits"
+      ],
+      "suggestedStates": [
+        "entering",
+        "verifying",
+        "codeError"
+      ],
+      "tokenUsage": {
+        "border": "$color.redesign.outline",
+        "focus": "$color.redesign.blue",
+        "radius": "$radius.input"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.otpDeliveryCopy",
+      "name": "OTP delivery guidance",
+      "sourceElementIds": [
+        "accountSubtitle",
+        "deliveryMessage",
+        "deliverySwitch"
+      ],
+      "reason": "Specific to SMS and voice authentication flow.",
+      "tokenUsage": {
+        "copy": "$color.redesign.muted",
+        "action": "$color.redesign.blue"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "spacing.fieldErrorGap": "$spacing.fieldErrorGap",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.ink": "$color.redesign.ink",
+    "typography.homeButton": "$typography.homeButton",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "color.redesign.heroFade": "$color.redesign.heroFade",
+    "spacing.otpSubtitleToDelivery": "$spacing.otpSubtitleToDelivery",
+    "radius.pill": "$radius.pill",
+    "layout.homeButtonHeight": "$layout.homeButtonHeight",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.input": "$radius.input",
+    "typography.caption": "$typography.caption",
+    "spacing.compact": "$spacing.compact",
+    "spacing.group": "$spacing.group",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.pageTitle": "$typography.pageTitle",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "typography.body": "$typography.body",
+    "typography.applicationLabel": "$typography.applicationLabel",
+    "color.redesign.blue": "$color.redesign.blue",
+    "color.status.error": "$color.status.error",
+    "layout.screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "The four visible slots share a labeled input; allow SMS one-time-code autofill and manual numeric entry.",
+    "Disabled Resend remains legible and countdown is readable text.",
+    "Example error text appears immediately below OTP slots without a card; live app must use backend-provided error text. No OS keyboard or chrome."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h004-otp-verification-all-states/screen.html",
+    "states": [
+      "codeError",
+      "cooldown",
+      "entering",
+      "resendReady",
+      "sendFailure",
+      "sending",
+      "smsLogin",
+      "smsRegister",
+      "verifying",
+      "voice"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

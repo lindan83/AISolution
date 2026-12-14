@@ -1,0 +1,467 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h003-phone-number-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p03-mobile-number/screen_layout.approved.json",
+      "archived/stage2_screens/P03/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign."
+    ],
+    "prdId": "P03",
+    "renamedFromScreenId": "P03"
+  },
+  "screen": {
+    "screenId": "h003-phone-number-all-states",
+    "name": "输入手机号页",
+    "purpose": "输入手机号页",
+    "userGoal": "空输入、已输入、按钮禁用／可用、格式错误",
+    "route": "mobile-number",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After permission explanation or when returning after log out",
+    "primaryActions": [
+      "Next step"
+    ],
+    "secondaryActions": [],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。",
+      "sections": [
+        "品牌标识",
+        "手机号输入区",
+        "提交操作"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P03",
+    "artifactKind": "page",
+    "ownerScreenId": "h003-phone-number-all-states"
+  },
+  "layout": {
+    "root": "Single Android phone preview with P14-style blue upper branding region and rounded white lower form region.",
+    "background": {
+      "gradient": [
+        "$color.redesign.heroBlue",
+        "$color.redesign.heroFade"
+      ],
+      "direction": "top to bottom",
+      "lowerSurface": "$color.surface.default"
+    },
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Naturally sized blue upper region contains centered white-backed, blue-symbol Xtingo Credit logo and white Wellcome to Xtingo Credit. A single continuously painted rounded white lower surface begins after the blue branding and contains both the scrollable phone input section and its bottom Next step action section without an internal seam. P12 input styling and 11-digit behavior remain unchanged.",
+    "alignment": "Upper centered brand; lower left-aligned form field and full-width primary action.",
+    "responsiveBehavior": "Upper branding height follows content and padding instead of a fixed or minimum height. White lower region takes remaining viewport space and scrolls on compact screens.",
+    "brandTopSpacing": "$spacing.meAvatarTop",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "branding",
+      "name": "品牌标识",
+      "role": "header",
+      "elements": [
+        {
+          "id": "appLogo",
+          "type": "image",
+          "content": "72px round white background, with provided inverted blue-and-yellow Xtingo Credit glyph scaled uniformly to 88% around its center; background is not scaled.",
+          "role": "brand logo",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "symbolColor": "$color.redesign.heroBlue",
+            "size": "$layout.phoneLogoSize",
+            "radius": "$radius.pill"
+          }
+        },
+        {
+          "id": "appName",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.phoneBrandName",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "Wellcome to Xtingo Credit",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P03-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Content-sized blue upper area: 72px round white logo background with uniformly reduced blue/yellow glyph at 88% scale, white welcome title below.",
+      "tokenUsage": {
+        "topSpacing": "$layout.phoneLogoTopDistance"
+      }
+    },
+    {
+      "sectionId": "numberForm",
+      "name": "手机号输入区",
+      "role": "main",
+      "layout": "P14-style rounded white lower region contains P12-styled phone field with 14px/20px label, 8px gap, 56px outlined row with +234, 11-digit input, counter and clear action; inline error below when needed. Shares one uninterrupted white background with the bottom action section; the lower surface wrapper alone paints the background and rounded upper corners.",
+      "elements": [
+        {
+          "id": "phoneLabel",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Enter your phone number",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P03.说明",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "phoneField",
+          "type": "input",
+          "content": "Phone number: type 11 digits using numeric keyboard; placeholder Enter 11-digits number; no implicit 0 insertion.",
+          "interaction": "Enter up to 11 digits; no inserted prefix; update count and button state.",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "focus": "$color.redesign.blue",
+            "error": "$color.status.error",
+            "radius": "$radius.input",
+            "placeholder": "$color.redesign.applicationHint",
+            "typography": "$typography.loanProductBody"
+          }
+        },
+        {
+          "id": "countryCode",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.ink"
+          },
+          "text": "+234",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P03-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "digitCount",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.redesign.muted"
+          },
+          "textByState": {
+            "default": "0/11",
+            "filled": "11/11",
+            "focused": "0/11",
+            "formatError": "11/11",
+            "submitFailure": "11/11",
+            "submitting": "11/11"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P03-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "clearInput",
+          "type": "iconButton",
+          "content": "Clear entered digits",
+          "interaction": "Visible when digits have been entered; clears user input.",
+          "tokenUsage": {
+            "color": "$color.redesign.muted"
+          }
+        },
+        {
+          "id": "fieldError",
+          "type": "text",
+          "role": "inline validation message from backend, no card",
+          "stateBehavior": "Only visible in formatError and submitFailure",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.status.error"
+          },
+          "textByState": {
+            "formatError": "Mobile format error",
+            "submitFailure": "{errorMessage}"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved state copy accepted by user; inputs/legacy_reference/login_snapshots/P03-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Inline error appears below input only for formatError and submitFailure",
+      "tokenUsage": {
+        "topSpacing": "$spacing.homeActionTop",
+        "labelGap": "$spacing.compact",
+        "errorGap": "$spacing.fieldErrorGap",
+        "background": "$color.surface.default",
+        "upperRadius": "$radius.homeLowerAreaCompact"
+      }
+    },
+    {
+      "sectionId": "formAction",
+      "name": "提交操作",
+      "role": "actions",
+      "elements": [
+        {
+          "id": "confirm",
+          "type": "button",
+          "interaction": "Validate phone and request SMS code on success",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "text": "$color.surface.default",
+            "radius": "$radius.pill",
+            "typography": "$typography.homeButton",
+            "height": "$layout.homeButtonHeight",
+            "pressedBackground": "$color.redesign.actionDark"
+          },
+          "text": "Next step",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P03.主按钮",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Next step sits in the same continuous white lower region as the phone field, with no top border/divider or shadow; 56px full-width pill, disabled until 11 digits. Both sections share a single white lower surface, without separately painted section backgrounds that could produce a hairline at their boundary.",
+      "tokenUsage": {
+        "topSpacing": "$spacing.homeActionTop"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "trigger": "Page opened with empty phone input",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Type phone number",
+      "differenceFromDefault": "Base state; button disabled, count 0/11."
+    },
+    {
+      "id": "filled",
+      "trigger": "User entered 11 digits",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Next step",
+      "differenceFromDefault": "11/11 count and enabled Next step."
+    },
+    {
+      "id": "focused",
+      "trigger": "Field focused",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Enter digits",
+      "differenceFromDefault": "Numeric keyboard requested; still disabled until 11 digits."
+    },
+    {
+      "id": "formatError",
+      "trigger": "Phone format rejected",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Correct number",
+      "differenceFromDefault": "Mobile format error under phone field, no fabricated carrier rules."
+    },
+    {
+      "id": "submitFailure",
+      "trigger": "Server or network failure",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Retry",
+      "differenceFromDefault": "Entered number retained and failure feedback shown as placeholder; exact backend copy TBD."
+    },
+    {
+      "id": "submitting",
+      "trigger": "Next step tapped",
+      "visibleSections": [
+        "branding",
+        "formAction",
+        "numberForm"
+      ],
+      "primaryInteraction": "Wait for validation",
+      "differenceFromDefault": "Next step disabled during submission."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "input",
+      "sourceElementId": "phoneField",
+      "action": "Allow numeric characters only, at most 11 digits, update X/11, enable Next step only when count is 11."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "clearInput",
+      "action": "Clear all entered digits, reset to 0/11 and disable Next step."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "confirm",
+      "action": "Validate phone and proceed to verification if accepted; else display Mobile format error."
+    },
+    {
+      "trigger": "clearInput",
+      "opens": "default"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.phoneField",
+      "name": "Phone Field",
+      "type": "input",
+      "usedInScreen": "h003-phone-number-all-states",
+      "sourceElementIds": [
+        "phoneLabel",
+        "phoneField",
+        "countryCode",
+        "digitCount",
+        "clearInput",
+        "fieldError"
+      ],
+      "reason": "Structured phone input pattern reusable for account and wallet editing.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "prefixedNumber"
+      ],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "filled",
+        "error"
+      ],
+      "tokenUsage": {
+        "border": "$color.redesign.outline",
+        "focus": "$color.redesign.blue",
+        "radius": "$radius.input"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryAction",
+      "name": "Primary Action",
+      "type": "action",
+      "usedInScreen": "h003-phone-number-all-states",
+      "sourceElementIds": [
+        "confirm"
+      ],
+      "reason": "Matches the approved P02 primary action for form submission.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "primary"
+      ],
+      "suggestedStates": [
+        "default",
+        "submitting"
+      ],
+      "tokenUsage": {
+        "background": "$color.redesign.actionBlack",
+        "label": "$typography.homeButton",
+        "radius": "$radius.pill",
+        "height": "$layout.homeButtonHeight"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.phoneEntryComposition",
+      "name": "Mobile entry composition with Xtingo Credit logo",
+      "sourceElementIds": [
+        "appLogo",
+        "appName",
+        "phoneLabel",
+        "phoneField",
+        "confirm"
+      ],
+      "reason": "Step-specific grouping and heading, not a standalone global component.",
+      "tokenUsage": {
+        "gap": "$spacing.group",
+        "canvas": "$color.surface.default"
+      },
+      "notes": [
+        "Xtingo Credit artwork replaces inherited EasyLoan tile."
+      ]
+    }
+  ],
+  "tokenUsage": {
+    "spacing.meAvatarTop": "$spacing.meAvatarTop",
+    "spacing.fieldErrorGap": "$spacing.fieldErrorGap",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.ink": "$color.redesign.ink",
+    "typography.homeButton": "$typography.homeButton",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "typography.phoneBrandName": "$typography.phoneBrandName",
+    "layout.phoneLogoTopDistance": "$layout.phoneLogoTopDistance",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "color.redesign.heroFade": "$color.redesign.heroFade",
+    "radius.pill": "$radius.pill",
+    "layout.phoneLogoSize": "$layout.phoneLogoSize",
+    "spacing.homeActionTop": "$spacing.homeActionTop",
+    "layout.homeButtonHeight": "$layout.homeButtonHeight",
+    "radius.homeLowerAreaCompact": "$radius.homeLowerAreaCompact",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "color.redesign.applicationHint": "$color.redesign.applicationHint",
+    "radius.input": "$radius.input",
+    "typography.caption": "$typography.caption",
+    "spacing.compact": "$spacing.compact",
+    "spacing.group": "$spacing.group",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "typography.applicationLabel": "$typography.applicationLabel",
+    "color.redesign.blue": "$color.redesign.blue",
+    "color.status.error": "$color.status.error",
+    "layout.screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Input has a persistent visible label; numbers are not clipped and the digit counter updates.",
+    "Errors use both field border and an inline backend-supplied message immediately after the input; no card, invented rule, or fabricated copy.",
+    "Icons carry labels and tap targets meet DESIGN.md requirements.",
+    "Each review iframe is an unscaled app state; review labels remain outside the app canvas."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h003-phone-number-all-states/screen.html",
+    "states": [
+      "default",
+      "filled",
+      "focused",
+      "formatError",
+      "submitFailure",
+      "submitting"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

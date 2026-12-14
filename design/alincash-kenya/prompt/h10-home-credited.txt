@@ -1,0 +1,33 @@
+页面名称：首页已授信未借款状态(h10-home-credited)
+页面职责：展示已授信但尚未借款时的可用额度和借款入口。
+设计来源：html/h10-home-credited/screen.html。
+入口来源：真实授信完成、尚未申请借款的首页状态。
+页面状态：credited（已授信未借款）。
+
+页面结构与文案：
+- 额度卡（limitCard）：Up to；Ksh 20,000；The actual amount is based on your credit.；Go to borrow now
+- 数据同意说明（consent）：We may collect device, SMS data to verify your loan eligibility. By continuing, you agree to this.
+
+用户动作：
+- 借款入口向宿主请求 H25/H26 流程，真实资格和产品决定目标。数据同意说明按真实同意状态处理；底部导航共用统一容器。额度和期限读取实际数据，不把样例值作为授信结果。
+
+事件槽与组件标识：
+- borrowButton.onClick：Go to borrow now。
+
+复用组件：
+- o05-consent-reminder：作为页面内组件，使用请求中提供的该组件设计、交互规则及状态定义；同组设计状态合并，不执行组件页面跳转。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- 额度刷新方式、进入借款页条件及是否允许撤回数据同意待产品确认。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：borrowButton.onClick
+  动作：requestLoanEntry
+  接口意图：向宿主请求真实资格、同意及借款流程判断；是否需要接口由契约决定。
+  候选 originUri：
+  绑定状态：宿主回调，具体接口与流程待确认。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：满足实际条件后进入 H25/H26 中真实配置的目标；需要同意且尚未同意时调用 O05，不能仅从样例额度判断资格。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,187 @@
+{
+  "pages": 20,
+  "html_states": 98,
+  "pngs": 98,
+  "layouts": 20,
+  "themes": 20,
+  "unique_theme_hashes": 1,
+  "fields": 26,
+  "interactions": 269,
+  "checked_trigger_refs": 526,
+  "state_element_ref_count": 1849,
+  "element_tags": {
+    "svg": 37,
+    "h1": 98,
+    "button": 508,
+    "div": 293,
+    "span": 225,
+    "label": 209,
+    "p": 252,
+    "h2": 225,
+    "article": 1,
+    "h3": 1
+  },
+  "implementation_statuses": {
+    "specification-only": 209,
+    "pending-product-rule": 26,
+    "local-state-preview": 34
+  },
+  "unknown_state_refs": [],
+  "problems": [],
+  "verified_hashes": 60,
+  "hash_mismatches": [],
+  "screens": [
+    {
+      "id": "startup",
+      "prdId": "H01",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "permissions",
+      "prdId": "H02",
+      "states": 4,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "permissions_offline",
+      "prdId": "H03",
+      "states": 2,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "login",
+      "prdId": "H04",
+      "states": 4,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "otp",
+      "prdId": "H05",
+      "states": 11,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "personal",
+      "prdId": "H06",
+      "states": 16,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "working",
+      "prdId": "H07",
+      "states": 7,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "family",
+      "prdId": "H08",
+      "states": 13,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "submission",
+      "prdId": "O01",
+      "states": 4,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "single_choice",
+      "prdId": "O02",
+      "states": 14,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "date_picker",
+      "prdId": "O03",
+      "states": 5,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home",
+      "prdId": "H09",
+      "states": 4,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_credited",
+      "prdId": "H10",
+      "states": 4,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "evaluation",
+      "prdId": "O04",
+      "states": 2,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "data_reminder",
+      "prdId": "O05",
+      "states": 2,
+      "scripts": 1,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_refused",
+      "prdId": "H11",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_reviewing",
+      "prdId": "H27",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_disbursing",
+      "prdId": "H28",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_due",
+      "prdId": "H29",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    },
+    {
+      "id": "home_overdue",
+      "prdId": "H30",
+      "states": 1,
+      "scripts": 0,
+      "duplicate_dom_ids": {}
+    }
+  ],
+  "assessmentDate": "2026-11-19",
+  "scope": "Static input audit; no LLM generation, browser rendering, or native build performed.",
+  "contractReproductions": [
+    {
+      "case": "interaction_document used as html manifest",
+      "result": "ValueError: html.json requires schemaVersion=1 and an items array"
+    },
+    {
+      "case": "two states reuse one HTML path",
+      "result": "ValueError: HTML assigned more than once: html/screen.html"
+    }
+  ]
+}

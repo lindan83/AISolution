@@ -1,0 +1,459 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h10-home-credited",
+    "screenName": "Home / Credited, Not Borrowed",
+    "version": "draft",
+    "generatedAt": "2026-11-03T03:21:20.298389+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H10",
+      "/workspace/upload/PRD.md#H09-Credit-Tips",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h09-home-uncredited/screen_layout.approved.json"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "H10 沿用 H09 已批准的品牌头部、四条 Credit Tips 与底部导航；其数据同意文案按 H10 单独替换。",
+      "Ksh 20,000 是 PRD 示例展示值，不代表实际已批准额度或借款规则。"
+    ]
+  },
+  "screen": {
+    "screenId": "h10-home-credited",
+    "name": "Home / Credited, Not Borrowed",
+    "purpose": "Show approved available limit and guide into borrowing",
+    "userGoal": "Read available limit, actual-amount caveat, data disclosure and tips before applying",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Home state after credit approval before loan application",
+    "primaryActions": [
+      "Go to borrow now → H25/H26"
+    ],
+    "secondaryActions": [
+      "Menu → drawer",
+      "Home / Repay / Profile navigation"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD.md H10：首页／已授信未借款：Up to、Ksh 20,000、Go to borrow now、The actual amount is based on your credit.、We may collect device, SMS data to verify your loan eligibility. By continuing, you agree to this.、Credit Tips 及四条信用建议；主 CTA 可用，额度、提示、同意和建议需同时可读。复用 H09 已批准的品牌头部与底部导航。",
+      "sections": [
+        "品牌头部",
+        "额度卡",
+        "数据同意说明",
+        "Credit Tips",
+        "底部导航"
+      ],
+      "confirmedAt": null
+    }
+  },
+  "layout": {
+    "root": "bare mobile content without status bar, device shell, browser controls or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "header, scrollable limit card / consent / tips, fixed three-item bottom navigation",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "main content scrolls with invisible scrollbar and leaves sufficient room for fixed navigation"
+  },
+  "sections": [
+    {
+      "sectionId": "homeHeader",
+      "name": "品牌头部",
+      "role": "navigation",
+      "layout": "STYLE_D brand aligned with separate left drawer entry; no OS or device chrome",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "drawerButton",
+          "type": "iconButton",
+          "content": "Menu",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Open menu"
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "limitCard",
+      "name": "额度卡",
+      "role": "primary credit action",
+      "layout": "approved H09 compact limit card with explicit actual-amount caveat before borrow CTA",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "limitLabel",
+          "type": "text",
+          "content": "Up to",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "limitAmount",
+          "type": "amount",
+          "content": "Ksh 20,000",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.brand"
+          }
+        },
+        {
+          "id": "actualAmountNote",
+          "type": "text",
+          "content": "The actual amount is based on your credit.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "borrowButton",
+          "type": "button",
+          "content": "Go to borrow now",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "color": "$color.background.surface",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "consent",
+      "name": "数据同意说明",
+      "role": "compliance disclosure",
+      "layout": "separate visible disclosure below card; all text retained",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "consentText",
+          "type": "text",
+          "content": "We may collect device, SMS data to verify your loan eligibility. By continuing, you agree to this.",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "creditTips",
+      "name": "Credit Tips",
+      "role": "educational list",
+      "layout": "heading and four readable rows in one restrained surface",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "tipsHeading",
+          "type": "text",
+          "content": "Credit Tips",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "tipAccurate",
+          "type": "listRow",
+          "content": "Fill in accurate personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipEligible",
+          "type": "listRow",
+          "content": "Apply for the full eligible loan amount",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipRepay",
+          "type": "listRow",
+          "content": "Repay on time without any overdue",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipStable",
+          "type": "listRow",
+          "content": "Maintain a stable borrowing frequency",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomNav",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "three evenly spaced labelled destinations, Home active; fixed bottom without covering scrollable content",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "homeNav",
+          "type": "navigationItem",
+          "content": "Home",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "active": true
+        },
+        {
+          "id": "repayNav",
+          "type": "navigationItem",
+          "content": "Repay",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        },
+        {
+          "id": "profileNav",
+          "type": "navigationItem",
+          "content": "Profile",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "creditedNotBorrowed",
+      "name": "已授信未借款",
+      "trigger": "credit granted; user has not borrowed",
+      "content": [
+        "homeHeader",
+        "limitCard",
+        "consent",
+        "creditTips",
+        "bottomNav"
+      ],
+      "primaryInteraction": "Go to borrow now",
+      "differenceFromDefault": "loan amount qualifier and H10-specific device, SMS consent text; credit tips remain visible"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap drawerButton",
+      "behavior": "Open STYLE_D left drawer; drawer content handled by its separate PRD page"
+    },
+    {
+      "trigger": "Tap borrowButton",
+      "behavior": "Primary CTA available; navigate to H25/H26 loan application; eligibility conditions pending product confirmation"
+    },
+    {
+      "trigger": "Tap consentText",
+      "behavior": "H10 consent text visible; consent withdrawal policy pending product confirmation"
+    },
+    {
+      "trigger": "Tap homeNav / repayNav / profileNav",
+      "behavior": "Navigate to corresponding PRD destination; Home is active"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "homeHeader",
+      "name": "Home Header",
+      "type": "navigation",
+      "usedInScreen": "h10-home-credited",
+      "sourceElementIds": [
+        "drawerButton",
+        "brandName"
+      ],
+      "reason": "STYLE_D branded header and drawer entry reused on home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "creditLimitCard",
+      "name": "Credit Limit Card",
+      "type": "card",
+      "usedInScreen": "h10-home-credited",
+      "sourceElementIds": [
+        "limitLabel",
+        "limitAmount",
+        "actualAmountNote",
+        "borrowButton"
+      ],
+      "reason": "Loan upper-bound card is shared across home business states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "background": "$color.brand.primary"
+      },
+      "notes": []
+    },
+    {
+      "id": "primaryCta",
+      "name": "Primary CTA",
+      "type": "action",
+      "usedInScreen": "h10-home-credited",
+      "sourceElementIds": [
+        "borrowButton"
+      ],
+      "reason": "STYLE_D principal action pattern",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "bottomNavigation",
+      "name": "Bottom Navigation",
+      "type": "navigation",
+      "usedInScreen": "h10-home-credited",
+      "sourceElementIds": [
+        "homeNav",
+        "repayNav",
+        "profileNav"
+      ],
+      "reason": "PRD H09 three destinations recur throughout home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.creditTips",
+      "name": "Credit Tips guidance",
+      "sourceElementIds": [
+        "tipsHeading",
+        "tipAccurate",
+        "tipEligible",
+        "tipRepay",
+        "tipStable"
+      ],
+      "reason": "Four H09/H10 credit advice lines are PRD home-specific content, not an independent global component",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "amount": "$typography.brand",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "shadow": "$shadow.mobileSoft",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Visible legal disclosure is not omitted or collapsed.",
+    "CTA and navigation items each have >=48px touch areas and explicit labels.",
+    "Amount is text, not decorative illustration; Home active navigation conveys current page by text and shape as well as color.",
+    "Scrolling remains operable with scrollbar indicators hidden; footer never covers content."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h10-home-credited/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "creditedNotBorrowed"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "额度刷新方式、进入借款页条件及是否允许撤回数据同意待产品确认。"
+    ],
+    "assumptions": [
+      "Credit Tips 的四条建议沿用 PRD H09 页面提供的标准文案。"
+    ]
+  }
+}

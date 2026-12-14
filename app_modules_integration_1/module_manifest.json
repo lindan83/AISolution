@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "package": "app_modules_integration_1",
+  "entries": [
+    "app_binding_assistant.py",
+    "app_binding_code_generator.py"
+  ],
+  "modules": [
+    {
+      "path": "android_utils.py",
+      "sourceSha256": "0d16e754b4d431dec861081e664a14267026101d5c69dae11d8155dcbb379109"
+    },
+    {
+      "path": "app_binding_assistant.py",
+      "sourceSha256": "feb667e4f8eb560a5ae83ab0acdd857fdc4247ef81a5988c881522c0490f541b"
+    },
+    {
+      "path": "app_binding_code_generator.py",
+      "sourceSha256": "107e0e483679993759d907461846c26cdde5b1580596eefa7949d38074ab6e35"
+    },
+    {
+      "path": "build_repair_utils.py",
+      "sourceSha256": "485c21b3200386523f1342493412e53f177e72467737a5d1f95fcd7a4706f0f4"
+    },
+    {
+      "path": "claude_code_provider.py",
+      "sourceSha256": "7e0bd60ed3686ed752139f222428c8de5595f0e7a2d9680d65a1d8b7e1aa9d1c"
+    },
+    {
+      "path": "common_utils.py",
+      "sourceSha256": "e4088fac0b78ff1d778aff9f61f70367701624f124135b4edf518832b9f90907"
+    },
+    {
+      "path": "compose_utils.py",
+      "sourceSha256": "6ba878c83a6b07b78aa085f598e488486c67ceec7acb23825f92e7b662b11053"
+    },
+    {
+      "path": "flutter_utils.py",
+      "sourceSha256": "3bcd4073f9d84980eeceb4bfc7826924d0e001f4deeadceb47b9f6a5a9838a12"
+    },
+    {
+      "path": "gemini_provider.py",
+      "sourceSha256": "cd8708069ef8e863be8c057fcd5429913f7f42a6fae57ad9a5b11b8f8f5d09d3"
+    },
+    {
+      "path": "git_utils.py",
+      "sourceSha256": "796b12b7da8b38e6469d3e3f2819e7bf0d721eedf878847dc8e253b7d4bcd817"
+    },
+    {
+      "path": "html_binding_hints.py",
+      "sourceSha256": "bc48a37bf78baecf4857097543ca066dd1131729e85ff8e91bbb01e8a9c86369"
+    },
+    {
+      "path": "integration_contracts.py",
+      "sourceSha256": "e6ca9282a614d4364bc60a439b59dbef1e1598ed01b5def248fdf9c5681d31c2"
+    },
+    {
+      "path": "litellm_provider.py",
+      "sourceSha256": "266ac88ff4555ca15d1d6285862a7b095026c6f0f02600f1d6191b962b0eebd8"
+    },
+    {
+      "path": "llm_provider.py",
+      "sourceSha256": "16ff81327300de98d93c4e3b836682a09985fe2e55e59d9805de2794ec8022ca"
+    },
+    {
+      "path": "llm_request.py",
+      "sourceSha256": "c58d867f2f6a7009ff33e88427297a88aeced3176d512c479f6794155dc3fcce"
+    },
+    {
+      "path": "log_utils.py",
+      "sourceSha256": "82fa074ce33e66575c5c43d9af5d5f3ad25d742773737cb9c46d8dd8ebcbaba8"
+    },
+    {
+      "path": "openhands_utils.py",
+      "sourceSha256": "613afa1eca3e10ee278939b7528d790b444a3ff36c91b7ed128fcd8b067e7455"
+    }
+  ],
+  "resources": [
+    {
+      "path": "skills/build-compile-repair/SKILL.md",
+      "sha256": "5dcf11c073141fc6d78f6676d5ba11675a9bb7c9dc8132f44a14120a737a285f"
+    },
+    {
+      "path": "resources/business_requirements.md",
+      "sha256": "03bfea1aa8d5beef1b22c5bcefe1dc330b0a6305f762487c12f67af7df58647d"
+    }
+  ]
+}

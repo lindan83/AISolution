@@ -1,0 +1,213 @@
+{
+  "input": "interaction_document.routed.json",
+  "sourceOriginalSha256": "d0d54d719a943a5b742604fa7bed197e7c6f6095008e630aef934756ae9b1e19",
+  "completedCopySha256": "157162b97a24fc02e4810ca00a8e1160d972e8fbff2cd3b2fc107172d9536fdd",
+  "summary": {
+    "designItemCount": 20,
+    "pageCount": 15,
+    "componentCount": 5,
+    "stateCount": 98,
+    "interactionCount": 272,
+    "fieldCount": 26,
+    "pendingProductItems": 10,
+    "changedInteractionCount": 65,
+    "addedInteractionCount": 3,
+    "htmlCssModified": false
+  },
+  "validation": {
+    "status": "passed",
+    "checkedAt": "2026-11-19T08:59:35.033877+00:00",
+    "scope": "identity/reference checks and unmodified framework-2 loader; no APP regeneration or visual approval",
+    "sourceOriginalUnchanged": true,
+    "statistics": {
+      "pageCount": 15,
+      "componentCount": 5,
+      "htmlFileCount": 20,
+      "stateCount": 98,
+      "interactionCount": 272
+    },
+    "allowedPageRouteCount": 14,
+    "criticalActionsSpecified": [
+      "I-H01-01",
+      "I-H02-05",
+      "I-H04-10",
+      "I-H05-13",
+      "I-H05-17",
+      "I-H05-UI-RETURNING",
+      "I-H05-26",
+      "I-H06-34",
+      "I-H07-12",
+      "I-H06-36",
+      "I-H08-16",
+      "I-H08-UI-SUBMISSION-COMPLETE",
+      "I-H06-30",
+      "O05-finish"
+    ],
+    "componentOwners": {
+      "submission": [
+        "family"
+      ],
+      "single_choice": [
+        "family",
+        "personal",
+        "working"
+      ],
+      "date_picker": [
+        "personal"
+      ],
+      "evaluation": [
+        "home",
+        "home_credited"
+      ],
+      "data_reminder": [
+        "home",
+        "home_credited"
+      ]
+    },
+    "previewOnlyActionIdsExcluded": [
+      "H02-preview-refused-refused",
+      "H02-preview-agree-agree-loading",
+      "H06-preview-birthday-birthday-picker-open",
+      "H06-preview-gender-gender-picker-open",
+      "H06-preview-clearFirstName-firstName-cleared",
+      "H06-preview-choiceClose-filled",
+      "H06-preview-male-gender-male",
+      "H06-preview-female-gender-female",
+      "H06-preview-dateClose-filled",
+      "H06-preview-dateCancel-filled",
+      "H06-preview-dateConfirm-selected",
+      "H08-preview-addContact-added",
+      "H08-preview-removeContact-removed",
+      "H08-preview-cancelSubmit-ready",
+      "H08-preview-submitButton-submit-confirm-submitting",
+      "H08-preview-next-submit-confirm-open",
+      "O01-preview-cancelSubmit-closed-family",
+      "O01-preview-submitButton-submitting",
+      "O02-preview-choiceClose-closed-personal",
+      "O02-preview-male-selected-male",
+      "O02-preview-female-closed-personal",
+      "O02-preview-choiceClose-closed-working",
+      "O02-preview-choiceClose-closed-family",
+      "O03-preview-dateClose-closed-personal",
+      "O03-preview-dateCancel-closed-personal",
+      "O03-preview-dateConfirm-closed-personal",
+      "O03-preview-dateConfirm-confirmed-nonleap",
+      "H09-preview-borrow-consent-reminder-open",
+      "H09-preview-disagree-consent-off",
+      "H09-preview-agree-consent-reminder-loading",
+      "H10-preview-borrow-consent-reminder-open",
+      "H10-preview-disagree-consent-off",
+      "H10-preview-agree-consent-reminder-loading",
+      "O05-preview-agree-agree-loading"
+    ],
+    "knownParserLimits": [
+      "routes.type defaults to push in existing loader; replaceRoot specified in flows/interactions.response must be implemented by model.",
+      "host_callback navigation remains the loader default; flows explicitly require installed executable local adapters and dispatch."
+    ]
+  },
+  "routes": [
+    {
+      "from": "startup",
+      "to": "permissions",
+      "actionIds": [
+        "I-H01-01"
+      ]
+    },
+    {
+      "from": "permissions",
+      "to": "login",
+      "actionIds": [
+        "I-H02-05"
+      ]
+    },
+    {
+      "from": "permissions",
+      "to": "permissions_offline",
+      "actionIds": [
+        "I-H02-09"
+      ]
+    },
+    {
+      "from": "permissions_offline",
+      "to": "permissions",
+      "actionIds": [
+        "I-H03-03",
+        "I-H03-05"
+      ]
+    },
+    {
+      "from": "login",
+      "to": "otp",
+      "actionIds": [
+        "I-H04-10"
+      ]
+    },
+    {
+      "from": "otp",
+      "to": "personal",
+      "actionIds": [
+        "I-H05-17"
+      ]
+    },
+    {
+      "from": "otp",
+      "to": "login",
+      "actionIds": [
+        "I-H05-26"
+      ]
+    },
+    {
+      "from": "personal",
+      "to": "working",
+      "actionIds": [
+        "I-H06-34"
+      ]
+    },
+    {
+      "from": "working",
+      "to": "family",
+      "actionIds": [
+        "I-H07-12"
+      ]
+    },
+    {
+      "from": "personal",
+      "to": "home",
+      "actionIds": [
+        "I-H06-36"
+      ]
+    },
+    {
+      "from": "working",
+      "to": "personal",
+      "actionIds": [
+        "I-H07-14"
+      ]
+    },
+    {
+      "from": "family",
+      "to": "working",
+      "actionIds": [
+        "I-H08-18"
+      ]
+    },
+    {
+      "from": "otp",
+      "to": "home",
+      "actionIds": [
+        "I-H05-UI-RETURNING"
+      ]
+    },
+    {
+      "from": "family",
+      "to": "home",
+      "actionIds": [
+        "I-H08-UI-SUBMISSION-COMPLETE"
+      ]
+    }
+  ],
+  "usage": "现有生成器固定读取interaction_document.json。重跑前备份原文件，再将本副本作为同一设计目录的interaction_document.json；HTML/CSS相对路径不变。",
+  "sourceHtmlCssUnchanged": true,
+  "existingArtifactModified": false,
+  "builderModified": false
+}

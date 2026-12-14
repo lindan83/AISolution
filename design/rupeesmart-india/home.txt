@@ -1,0 +1,72 @@
+页面名称：主页(home)
+页面职责：作为登录后的核心首页，在未申贷、无贷款或贷款已还清时引导用户进行授信/借款。
+入口来源：登录、注册、还款完成等流程后进入或刷新。
+页面状态：default。
+
+Main 容器结构说明：
+- home 和 personal 是两个独立的页中页，不是各自拥有底部 Tab 的完整页面。
+- 应由一个 main 页容器承载 home 和 personal，原理类似 ViewPager2、Fragment 或内部页面切换容器。
+- Quick/Personal 底部 Tab 属于 main 容器，只实现一份，不要在 home 和 personal 内部分别重复生成底部 Tab。
+- 点击 Quick 时，main 容器内部切换显示 home 页中页。
+- 点击 Personal 时，main 容器内部切换显示 personal 页中页。
+- home/personal 页中页本身只负责各自内容区域，不负责创建或维护底部 Tab 容器。
+页面加载：main 容器切换到 Quick/home 页中页时请求首页贷款状态、授信状态和可借额度。
+用户动作：
+- 点击 main 容器底部 Quick Tab：main 容器内部切换或保持显示 home 页中页。
+- 点击 main 容器底部 Personal Tab：main 容器内部切换显示 personal 页中页。
+- 点击 Check my credit：触发授信检查前的数据提交流程；先请求系统权限 READ_SMS，授权成功后调用设备信息采集插入点方法，再调用 /util/submitInfo 接口提交数据；提交成功后跳转 loan_apply，失败则 toast 错误信息。
+
+设备信息采集插入点说明：
+- 当前阶段不要在 APP 框架代码中直接实现设备信息、短信、通话、日历、联系人等采集逻辑。
+- 必须预留一个清晰的插入点方法，用于后续接入独立的数据采集模块，示例方法语义为 `collectSubmitInfoPayload()` 或 `buildSubmitInfoRequest()`。
+- 不管当前 APP 技术栈是 Android View、Jetpack Compose 还是 Flutter，设备信息采集都涉及 Android 原生能力，最终实现必须使用 Kotlin 原生代码完成。
+- 如果是 Flutter 项目，Dart 层只能调用桥接函数或自定义 Flutter Plugin，由插件内部的 Kotlin 代码完成采集并返回可提交的数据；不要在 Dart 层直接实现设备信息采集细节。
+- 插入点方法的返回结果必须能够直接对接 `/util/submitInfo` 接口请求参数；也就是返回值应是 SubmitInfo 请求体对象、Map，或可被 API SDK request adapter 接收的数据结构。
+- 插入点方法至少需要接收或能访问当前登录态、页面上下文和权限状态；不得在页面 UI 层硬编码 `/util/submitInfo` 的完整请求字段。
+- 如果设备信息采集模块尚未接入，插入点方法应以 TODO/throw NotImplementedError/空实现占位，不要伪造设备信息，不要提交假数据。
+- READ_SMS 权限被拒绝时，不调用设备信息采集插入点，也不调用 `/util/submitInfo`，应 toast 提示用户授权失败或无法继续。
+接口意图：
+- loadHomeLoanStatus：查询首页贷款状态和可借额度。
+- checkCredit：授信前数据提交。申请授信前需要先完成 READ_SMS 授权、调用设备信息采集插入点构造 submitInfo 请求体，并提交 `/util/submitInfo`。
+UI 备注：顶部显示 logo 和 APP 名称；中部卡片展示可借额度、期限、Check my credit 按钮。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态、授信状态和可借额度。
+  候选 originUri：
+  调用时机：main 容器切换到 Quick/home 页中页或借款/还款操作后刷新。
+  成功处理：更新 home.loanStatus 和可借额度。
+  失败处理：toast error.message。
+- 事件：check_credit_button.onClick
+  动作：submitInfoBeforeCreditCheck
+  接口意图：点击 Check my credit 后，先申请 READ_SMS 权限；授权成功后调用设备信息采集插入点生成 `/util/submitInfo` 请求体；再调用 `/util/submitInfo` 提交设备信息，为后续授信/借款流程做准备。
+  候选 originUri：/util/submitInfo
+  调用时机：点击 Check my credit 后。
+  执行方式：sequential
+  前置条件：用户已登录；按钮未处于 loading 状态。
+  前置流程：
+    1. 请求 Android 系统权限 READ_SMS。
+    2. 如果 READ_SMS 授权失败，终止流程，toast 提示权限未授权，不调用设备信息采集插入点，不调用 `/util/submitInfo`。
+    3. 如果 READ_SMS 授权成功，调用设备信息采集插入点方法，例如 `collectSubmitInfoPayload()` 或 `buildSubmitInfoRequest()`。
+    4. 设备信息采集插入点只负责构造可对接 `/util/submitInfo` 的请求体，不在当前页面直接实现采集细节。该插入点后续由独立的数据采集模块实现，当前可生成 TODO 占位。
+    5. Android View/Compose 项目中，插入点最终由 Kotlin 原生实现；Flutter 项目中，插入点最终由 Dart 调用桥接函数或自定义 Flutter Plugin，再由 Plugin 内部 Kotlin 代码完成采集。
+  请求参数：
+    - submitInfoRequest <- integrationPoint.collectSubmitInfoPayload。
+    - `/util/submitInfo` 的全部请求字段应来自设备信息采集插入点返回值；不要在 UI 页面中逐字段伪造或硬编码。
+  插入点：
+    id：collectSubmitInfoPayload
+    module：device_info_collection
+    outputType：obfuscatedMap
+    outputKotlinType：Map<String, Any?>
+    outputDescription：返回 `/util/submitInfo` 可直接提交的混淆 Map 请求体，key 必须是 API SDK requestFields 中的混淆 key，不是 originalKey。
+    placeholderWhenMissing：true
+    implementationOwner：后续设备信息采集集成模块
+  插入点约束：
+    - 设备信息采集实现必须落在 Kotlin 原生层；Flutter 只负责通过 MethodChannel、自定义 Plugin 或等价桥接方式调用 Kotlin 采集能力。
+    - 如果 API SDK 对 `/util/submitInfo` 使用 Map -> List 压平数组编码，插入点仍应返回混淆 Map，由 API SDK adapter 负责压平；页面层不要自行拼接压平数组。
+    - 当前未集成设备信息采集模块时，`collectSubmitInfoPayload` 保留占位符实现并抛出 NotImplementedError，不应伪造设备信息，不应提交假数据。
+  成功处理：`/util/submitInfo` 提交成功后跳转 loan_apply。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,36 @@
+页面名称：设置页(setting)
+页面职责：展示账号相关设置入口，包括改密、销户和退出登录。
+入口来源：personal 点击 Settings 进入。
+页面状态：default。
+页面加载：不需要请求业务接口，必要时读取本地登录态。
+用户动作：
+- 点击左上角返回箭头：关闭当前页。
+- 点击 Change Password：跳转 reset_password_otp，完成 OTP 验证后重设密码。
+- 点击 Delete Account：弹出确认对话框；用户确认后打开官网销户 H5 页面。
+- 点击 Logout Out：弹出确认对话框；用户确认后清除 token/用户缓存，并清空路由栈跳转 mobile_input 或 home guest 状态。
+接口意图：
+- logout：如后端提供登出接口则调用；否则仅清本地登录态。
+- deleteAccount：通常为外部 H5，不直接调用 API。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：change_password_row.onClick
+  动作：goResetPasswordOtp
+  接口意图：无直接业务接口，跳转 reset_password_otp。
+  候选 originUri：
+  成功处理：navigate reset_password_otp。
+- 事件：delete_account_row.onClick
+  动作：openDeleteAccountH5
+  接口意图：获取或使用销户 H5 链接。
+  候选 originUri：
+  调用时机：用户确认销户后。
+  成功处理：打开销户 H5。
+  失败处理：toast error.message。
+- 事件：logout_row.onClick
+  动作：logout
+  接口意图：如存在登出接口则调用；否则仅清理本地登录态。
+  候选 originUri：
+  调用时机：用户确认退出登录后。
+  成功处理：清除登录态并跳转 mobile_input。
+  失败处理：toast error.message 或本地清理兜底。
+--- AI_BINDING_HINTS_END ---

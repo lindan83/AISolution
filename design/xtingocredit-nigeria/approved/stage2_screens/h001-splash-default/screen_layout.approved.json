@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h001-splash-default",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p01-splash/screen_layout.approved.json",
+      "archived/stage2_screens/P01/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign."
+    ],
+    "prdId": "P01",
+    "renamedFromScreenId": "P01"
+  },
+  "screen": {
+    "screenId": "h001-splash-default",
+    "name": "启动页（含 P06 版本更新弹窗）",
+    "purpose": "启动页（含 P06 版本更新弹窗）",
+    "userGoal": "默认启动、可配置更新弹窗及登录／权限跳转分支",
+    "route": "splash",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "App startup",
+    "primaryActions": [],
+    "secondaryActions": [],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。",
+      "sections": [
+        "品牌标识"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P01",
+    "artifactKind": "page",
+    "ownerScreenId": "h001-splash-default"
+  },
+  "layout": {
+    "root": "Full-height solid color.redesign.pale app canvas with the brand group centered.",
+    "background": "$color.redesign.pale",
+    "screenPadding": "$layout.screenPadding",
+    "hierarchy": "Brand identity centered on the solid pale splash; configured P06 update overlays it with version, release notes, Google Play action and an optional close affordance. No update means automatic routing: logged in → P07; otherwise completed permission-page transition → P03; else P02.",
+    "alignment": "center",
+    "responsiveBehavior": "Keep the pair centered and readable on narrow Android screens; no device frame or operating-system UI.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "brandIdentity",
+      "name": "品牌标识",
+      "role": "primary",
+      "layout": "Vertically and horizontally centered official Xtingo Credit logo and name separated by spacing.brandGap on a solid pale background.",
+      "tokenUsage": {
+        "background": "$color.redesign.pale",
+        "gap": "$spacing.brandGap"
+      },
+      "elements": [
+        {
+          "id": "appLogo",
+          "type": "image",
+          "content": "Official user-provided LOGO_Xtingo Credit.svg",
+          "role": "brand logo",
+          "tokenUsage": {
+            "color": "$color.redesign.heroBlue",
+            "size": "$layout.brandMarkSize",
+            "radius": "$radius.card",
+            "symbolColor": "$color.surface.default"
+          }
+        },
+        {
+          "id": "appName",
+          "type": "text",
+          "role": "brand name",
+          "tokenUsage": {
+            "color": "$color.redesign.ink",
+            "typography": "$typography.pageTitle"
+          },
+          "text": "Xtingo Credit",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P01-*.json",
+            "verbatim": true
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "trigger": "App launch",
+      "visibleContent": [
+        "appLogo",
+        "appName"
+      ],
+      "primaryInteraction": "None; automatic routing after startup",
+      "differenceFromDefault": "Base state",
+      "visibleSections": [
+        "brandIdentity"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "type": "automaticNavigation",
+      "trigger": "Splash launch",
+      "action": "If P06 update is configured, present it first. Otherwise evaluate login: logged in → P07 home; logged out with completed P02 permission-page transition → P03 phone; logged out without it → P02 permission."
+    }
+  ],
+  "componentCandidates": [],
+  "localOnlyElements": [
+    {
+      "id": "local.splashBrandIdentity",
+      "name": "Splash brand grouping",
+      "sourceElementIds": [
+        "appLogo",
+        "appName"
+      ],
+      "reason": "A splash-specific centered identity grouping, not a reusable action or global component.",
+      "tokenUsage": {
+        "gap": "$spacing.brandGap",
+        "background": "$color.redesign.pale"
+      },
+      "notes": [
+        "Use the user-provided Xtingo Credit logo, not the inherited EasyLoan mark."
+      ]
+    }
+  ],
+  "tokenUsage": {
+    "color.redesign.ink": "$color.redesign.ink",
+    "color.redesign.pale": "$color.redesign.pale",
+    "layout.brandMarkSize": "$layout.brandMarkSize",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "layout.screenPadding": "$layout.screenPadding",
+    "radius.card": "$radius.card",
+    "spacing.brandGap": "$spacing.brandGap",
+    "typography.pageTitle": "$typography.pageTitle"
+  },
+  "accessibilityNotes": [
+    "App name appears as readable text; logo placeholder is decorative to avoid redundant announcement.",
+    "No system status bar, browser UI, device mockup, or navigation gesture indicator is included.",
+    "When P06 appears, expose a labeled modal dialog, focus its Update action and accessible Close control if shown; do not expose an invisible Close on non-dismissible updates."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h001-splash-default/screen.html",
+    "states": [
+      "default"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

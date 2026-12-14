@@ -1,0 +1,1203 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "screenId": "data_reminder",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "O05独立效果图固定使用H09未同意背景；H10调用效果在H10-consent-reminder-open中单独展示，避免隐藏双文案混入交互说明。"
+    ],
+    "screenName": "数据同意提醒",
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "data_reminder",
+    "name": "数据同意提醒",
+    "prdId": "O05",
+    "purpose": "数据同意提醒",
+    "userGoal": "数据同意提醒",
+    "platform": "Android",
+    "viewport": "360x800",
+    "primaryActions": [
+      "agree"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "### O05｜数据同意提醒弹窗\n\n- **触发入口**：用户未同意数据使用说明却尝试继续申请时。\n- **标准界面文案**：\n  - 标题：`Reminder`\n  - 说明：`We may collect device, app, and SMS data to verify your loan eligibility. By continuing, you agree to this.`\n  - 次操作：`Disagree`\n  - 主操作：`Agree`\n- **待产品确认**：两个操作的业务后果、权限范围、合规文案审批。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "brand",
+        "amount",
+        "borrowAction",
+        "consent",
+        "tips",
+        "bottomNavigation",
+        "reminderOverlay"
+      ]
+    }
+  },
+  "layout": {
+    "viewport": "360x800",
+    "root": "app-home-screen",
+    "background": "$color.background.canvas",
+    "padding": "$layout.screenPadding",
+    "order": [
+      "brand",
+      "amount",
+      "borrowAction",
+      "consent",
+      "tips",
+      "bottomNavigation",
+      "reminderOverlay"
+    ],
+    "responsiveBehavior": "所有金额、CTA、导航和文案首屏可读；H10压缩间距不删文案；无渐变。",
+    "contextualVariants": {
+      "home": {
+        "caller": "H09-consent-off",
+        "actualCreditText": {
+          "visible": false
+        }
+      },
+      "home_credited": {
+        "caller": "H10-consent-off",
+        "actualCreditText": {
+          "visible": true
+        },
+        "consentText": {
+          "content": "We may collect device, SMS data to verify your loan eligibility. By continuing, you agree to this."
+        }
+      }
+    },
+    "composition": {
+      "direction": "A v001",
+      "hero": "Full solid mint amount card with an adjacent grounded wallet illustration; action and consent/status explanation inside the card.",
+      "tips": "Two by two solid pastel illustrated cards.",
+      "navigation": "Home selected, Repay and Profile visual-only entries; Profile unread point.",
+      "surfaceDepth": "Solid surfaces, fine color-mix outlines and inset highlights; no gradients."
+    },
+    "contextPresentation": "Default H09 consent-off mint-card background. Query context=home_credited selects the existing H10 contextual visual variant only, preserving consent-off and the same two static overlay states; not a business route."
+  },
+  "sections": [
+    {
+      "sectionId": "brand",
+      "name": "brand",
+      "role": "content",
+      "elements": [
+        {
+          "id": "brandMark",
+          "type": "icon",
+          "fromRequest": false,
+          "addedReason": "未提供正式品牌Logo；可替换的X矢量标记，只用于视觉稿。",
+          "textByState": {
+            "default": "",
+            "agree-loading": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "XLOAN",
+            "agree-loading": "XLOAN"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "user",
+            "reason": "已批准A品牌名称XLOAN",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "amount",
+      "name": "amount",
+      "role": "content",
+      "elements": [
+        {
+          "id": "amountLabel",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Up to",
+            "agree-loading": "Up to"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "amountValue",
+          "type": "amount",
+          "fromRequest": true,
+          "textByState": {
+            "default": "₦ 20,000",
+            "agree-loading": "₦ 20,000"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "amountArt",
+          "type": "illustration",
+          "fromRequest": false,
+          "addedReason": "沿用A金额卡的装饰性钱包图形，不代表业务状态。",
+          "textByState": {
+            "default": "",
+            "agree-loading": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "borrowAction",
+      "name": "borrowAction",
+      "role": "content",
+      "elements": [
+        {
+          "id": "borrow",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Go to borrow now",
+            "agree-loading": "Go to borrow now"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "consent",
+      "name": "consent",
+      "role": "content",
+      "elements": [
+        {
+          "id": "consentToggle",
+          "type": "checkbox",
+          "fromRequest": false,
+          "addedReason": "为PRD的撤销数据同意/O05触发提供可见控件；真实授权后果仍待确认。",
+          "textByState": {
+            "default": "",
+            "agree-loading": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "consentText",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "We may collect device data to verify your loan eligibility. By continuing, you agree to this.",
+            "agree-loading": "We may collect device data to verify your loan eligibility. By continuing, you agree to this."
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.4",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.4",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.4",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "tips",
+      "name": "tips",
+      "role": "content",
+      "elements": [
+        {
+          "id": "tipsTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Credit Tips",
+            "agree-loading": "Credit Tips"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**页面结构**",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**页面结构**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**页面结构**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip1",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Fill in accurate personal information",
+            "agree-loading": "Fill in accurate personal information"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.6",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.6",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.6",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip2",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Apply for the full eligible loan amount",
+            "agree-loading": "Apply for the full eligible loan amount"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.7",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.7",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.7",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip3",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Repay on time without any overdue",
+            "agree-loading": "Repay on time without any overdue"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.8",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.8",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.8",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip4",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Maintain a stable borrowing frequency",
+            "agree-loading": "Maintain a stable borrowing frequency"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.9",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.9",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.9",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "bottomNavigation",
+      "name": "bottomNavigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "homeTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Home",
+            "agree-loading": "Home"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.底部导航",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "repayTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Repay",
+            "agree-loading": "Repay"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航.2",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.底部导航.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "profileTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Profile",
+            "agree-loading": "Profile"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航.3",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "H09.底部导航.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "reminderOverlay",
+      "name": "reminderOverlay",
+      "role": "content",
+      "elements": [
+        {
+          "id": "reminderTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Reminder",
+            "agree-loading": "Reminder"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "O05.标题",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "O05.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O05.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "reminderText",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "We may collect device, app, and SMS data to verify your loan eligibility. By continuing, you agree to this.",
+            "agree-loading": "We may collect device, app, and SMS data to verify your loan eligibility. By continuing, you agree to this."
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "O05.说明",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "O05.说明",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O05.说明",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "disagree",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Disagree",
+            "agree-loading": "Disagree"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "O05.次操作",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "O05.次操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O05.次操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "agree",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Agree",
+            "agree-loading": "Agree"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "O05.主操作",
+              "verbatim": true
+            },
+            "agree-loading": {
+              "origin": "prd",
+              "ref": "O05.主操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O05.主操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "default",
+      "visibleSections": [
+        "brand",
+        "amount",
+        "borrowAction",
+        "consent",
+        "tips",
+        "bottomNavigation",
+        "reminderOverlay"
+      ],
+      "description": "该页面或业务状态的主展示态；展示标准内容和当前操作。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "borrow",
+          "label": "Go to borrow now",
+          "disabled": true
+        },
+        {
+          "elementId": "homeTab",
+          "label": "Home",
+          "disabled": true
+        },
+        {
+          "elementId": "repayTab",
+          "label": "Repay",
+          "disabled": true
+        },
+        {
+          "elementId": "profileTab",
+          "label": "Profile",
+          "disabled": true
+        },
+        {
+          "elementId": "disagree",
+          "label": "Disagree",
+          "disabled": false
+        },
+        {
+          "elementId": "agree",
+          "label": "Agree",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "agree-loading",
+      "name": "agree-loading",
+      "visibleSections": [
+        "brand",
+        "amount",
+        "borrowAction",
+        "consent",
+        "tips",
+        "bottomNavigation",
+        "reminderOverlay"
+      ],
+      "description": "同意处理中样例；互斥操作禁用，不代表真实系统授权成功。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "borrow",
+          "label": "Go to borrow now",
+          "disabled": true
+        },
+        {
+          "elementId": "homeTab",
+          "label": "Home",
+          "disabled": true
+        },
+        {
+          "elementId": "repayTab",
+          "label": "Repay",
+          "disabled": true
+        },
+        {
+          "elementId": "profileTab",
+          "label": "Profile",
+          "disabled": true
+        },
+        {
+          "elementId": "disagree",
+          "label": "Disagree",
+          "disabled": true
+        },
+        {
+          "elementId": "agree",
+          "label": "Agree",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "O05-disagree",
+      "source": [
+        "O05-default"
+      ],
+      "trigger": "点击弹窗左侧 Disagree",
+      "guard": "非处理中；由H09或H10未同意状态调用",
+      "response": "本地关闭弹窗，恢复原调用首页未勾选状态；金额、说明和导航保持。",
+      "target": [
+        "H09-consent-off",
+        "H10-consent-off"
+      ],
+      "boundary": "待产品确认",
+      "note": "仅本地恢复示意；真实拒绝后果待确认。target依据调用上下文择一，不同时跳转；不清空原有填写资料。",
+      "implementationStatus": "specification-only",
+      "prdId": "O05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "disagree"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "data_reminder",
+          "stateId": "default",
+          "elementId": "disagree",
+          "selector": "[data-element-id=\"disagree\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/data_reminder/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/data_reminder/screen.html#default"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/home/screen.html#consent-off",
+        "stage2_screens/home_credited/screen.html#consent-off"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "O05-agree",
+      "source": [
+        "O05-default"
+      ],
+      "trigger": "点击弹窗右侧 Agree",
+      "guard": "非处理中",
+      "response": "保持Reminder和完整说明；Agree旁显示加载环、两个按钮禁用；底图保持原未勾选状态，不认定授权成功。",
+      "target": [
+        "O05-agree-loading"
+      ],
+      "boundary": "待产品确认",
+      "note": "本地处理中示意；实际权限申请、结果、失败恢复和借款去向待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "O05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "agree"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "data_reminder",
+          "stateId": "default",
+          "elementId": "agree",
+          "selector": "[data-element-id=\"agree\"]",
+          "disabled": false,
+          "localOpens": "agree-loading",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/data_reminder/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/data_reminder/screen.html#default"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/data_reminder/screen.html#agree-loading"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "O05-repeat",
+      "source": [
+        "O05-agree-loading"
+      ],
+      "trigger": "再次点击 Agree 或 Disagree，或尝试点击遮罩/底图",
+      "guard": "Agree处理中",
+      "response": "两个按钮禁用，保持加载及原首页未勾选状态；不重复提交，不清空资料。",
+      "target": [
+        "O05-agree-loading"
+      ],
+      "boundary": "确定",
+      "note": "实际等待时长及取消/失败恢复规则待确认。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "O05",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [
+        "agree",
+        "disagree"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "data_reminder",
+          "stateId": "agree-loading",
+          "elementId": "agree",
+          "selector": "[data-element-id=\"agree\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/data_reminder/screen.html"
+        },
+        {
+          "screenId": "data_reminder",
+          "stateId": "agree-loading",
+          "elementId": "disagree",
+          "selector": "[data-element-id=\"disagree\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/data_reminder/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/data_reminder/screen.html#agree-loading"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/data_reminder/screen.html#agree-loading"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "O05-dismiss",
+      "source": [
+        "O05-default"
+      ],
+      "trigger": "点击弹窗遮罩或系统返回",
+      "guard": "弹窗打开未处理中",
+      "response": "遮罩本地无动作；Disagree为可见恢复入口。系统返回/遮罩关闭业务规则待确认。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "未确定的业务去向不得编造",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "O05",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/data_reminder/screen.html#default"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "O05-finish",
+      "source": [
+        "O05-agree-loading"
+      ],
+      "trigger": "授权请求成功或失败（非用户点击）",
+      "guard": "真实异步处理完成",
+      "response": "未定义；不自动授予权限、不自动借款、不伪造失败文案。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "未确定的业务去向不得编造",
+      "implementationStatus": "specification-only",
+      "prdId": "O05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/data_reminder/screen.html#agree-loading"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "preview-agree-agree-loading",
+      "trigger": "agree",
+      "opens": "agree-loading",
+      "sourceStateIds": [
+        "default"
+      ],
+      "result": "本页固定快照切换到agree-loading；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.icon",
+      "name": "Reusable icon presentation",
+      "type": "icon",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "brandMark"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "brandName",
+        "amountLabel",
+        "actualCreditText",
+        "consentText",
+        "tipsTitle",
+        "tip1",
+        "tip2",
+        "tip3",
+        "tip4",
+        "reminderTitle",
+        "reminderText"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.amount",
+      "name": "Reusable amount presentation",
+      "type": "amount",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "amountValue"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.illustration",
+      "name": "Reusable illustration presentation",
+      "type": "illustration",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "amountArt"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "borrow",
+        "homeTab",
+        "repayTab",
+        "profileTab",
+        "disagree",
+        "agree"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.checkbox",
+      "name": "Reusable checkbox presentation",
+      "type": "checkbox",
+      "usedInScreen": "data_reminder",
+      "sourceElementIds": [
+        "consentToggle"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md",
+    "radius": "$radius.card",
+    "shadow": "$shadow.card"
+  },
+  "accessibilityNotes": [
+    "金额与CTA完整可见，重要文字不裁切；主操作目标至少54px。",
+    "正文与粉彩色块对比度至少4.5:1；三项底部导航完整。",
+    "不以颜色表示业务差异，四条建议均使用原文；页面不横向滚动。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/data_reminder/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

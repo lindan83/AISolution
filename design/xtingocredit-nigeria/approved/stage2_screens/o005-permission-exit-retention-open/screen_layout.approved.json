@@ -1,0 +1,497 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o005-permission-exit-retention-open",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p02-permission/screen_layout.approved.json",
+      "inputs/dialog_style_revision.json",
+      "working/stage2_screens/dialog.shared.css",
+      "archived/stage2_screens/P05/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign.",
+      "P06 appearance intentionally differs from original only for user-requested P05 dialog style reuse."
+    ],
+    "prdId": "P05",
+    "renamedFromScreenId": "P05"
+  },
+  "screen": {
+    "screenId": "o005-permission-exit-retention-open",
+    "name": "权限说明页退出挽留弹窗",
+    "purpose": "权限说明页退出挽留弹窗",
+    "userGoal": "返回触发；关闭退出 App，继续留在 P02",
+    "route": "permission",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After first splash; before mobile-number entry",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Disagree",
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。\n修正标出的问题；P06弹窗样式复用P05",
+      "sections": [
+        "App Header",
+        "权限说明内容区",
+        "底部操作区",
+        "退出挽留弹窗"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P05",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h002-permission-all-states"
+  },
+  "layout": {
+    "root": "Full-height P17-style blue page background with white rounded permission reading surface and fixed white action footer.",
+    "background": "$color.redesign.heroBlue",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "64px P17-style blue/white header above scrollable white rounded permission surface; footer stays fixed. Show only before/after bottom-scroll states.; P05 back-triggered exit retention dialog above P02 backdrop with scrim",
+    "alignment": "single column",
+    "responsiveBehavior": "Reading panel scrolls within the page while title and footer remain visible. Full permission copy is pending, so only the existing short placeholder is shown.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "App Header",
+      "role": "navigation",
+      "layout": "Reuse P17 application header geometry: 64px height, 16px side padding, 44px back target, 24px arrow, white title over blue page background.",
+      "elements": [
+        {
+          "id": "back",
+          "type": "iconButton",
+          "content": "Back",
+          "interaction": "Back to previous step",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "Permission",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P05-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "tokenUsage": {
+        "color": "$color.redesign.onNavy",
+        "background": "$color.redesign.heroBlue"
+      }
+    },
+    {
+      "sectionId": "permissionContent",
+      "name": "权限说明内容区",
+      "role": "main",
+      "stateBehavior": "Same permission text in both states; in scrolled state the scrollable reading region is at the bottom.",
+      "layout": "Scrollable white surface with rounded upper corners; previously approved SMS purpose remains at the top. The rest of the long-copy area uses decorative placeholder lines only because the Nigerian PRD does not supply the actual permission text. Scrolled preview starts at the bottom of that region. SMS permission heading uses typography.statusValue (16px), explanation uses typography.loanProductBody (14px); gap uses spacing.homeDueTitleGap (4px).",
+      "elements": [
+        {
+          "id": "smsTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.statusValue",
+            "color": "$color.redesign.ink"
+          },
+          "text": "SMS permission",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P05-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "smsPurpose",
+          "type": "text",
+          "notes": "Purpose phrase reused from the P08 compliance copy in PRD; no new claim about collection or upload timing.",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.muted"
+          },
+          "text": "SMS data to confirm your eligibility for a loan.",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P05-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "tokenUsage": {
+        "background": "$color.surface.default",
+        "radius": "$radius.homeLowerAreaCompact",
+        "titleToBodyGap": "$spacing.homeDueTitleGap"
+      }
+    },
+    {
+      "sectionId": "footerActions",
+      "name": "底部操作区",
+      "role": "actions",
+      "stateBehavior": "Visible in both states; Agree disabled until the scrollable reading region reaches its bottom; Disagree stays available; hint and actions remain fixed.",
+      "elements": [
+        {
+          "id": "swipeHint",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.body",
+            "color": "$color.redesign.muted"
+          },
+          "text": "Swipe down to the bottom of page",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P05-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cancel",
+          "type": "button",
+          "interaction": "Continue to phone entry without requesting SMS permission",
+          "tokenUsage": {
+            "typography": "$typography.homeButton",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.pill",
+            "height": "$layout.homeButtonHeight",
+            "text": "$color.redesign.ink"
+          },
+          "text": "Disagree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P08.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "agree",
+          "type": "button",
+          "interaction": "Request SMS permission; on grant or denial go to mobile-number entry",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "text": "$color.surface.default",
+            "typography": "$typography.homeButton",
+            "radius": "$radius.pill",
+            "height": "$layout.homeButtonHeight"
+          },
+          "text": "Agree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "GLOBAL.P08.3",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "White fixed action footer with existing light upward shadow, 16px between hint and Disagree/Agree pill buttons, 8px between buttons.",
+      "tokenUsage": {
+        "shadow": "$shadow.permissionFooterUp",
+        "hintToButtons": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "exitRetentionDialog",
+      "name": "退出挽留弹窗",
+      "role": "P05 conditional modal overlay on P02",
+      "layout": "Match the approved p11-supplement-info retentionDialog: white rounded card with centered title, centered 14px body, full-width dark pill Continue; a separate translucent-white circular X control centered below the card on a 44×44 touch target. Center the dialog group over P02 with a dark scrim. Close exits App; Continue stays on P02.",
+      "tokenUsage": {
+        "surface": "$color.login.p02Surface",
+        "scrim": "$color.login.p02BrandPressed",
+        "title": "$color.login.p02Ink",
+        "body": "$color.login.p02Muted",
+        "radius": "$radius.sheet",
+        "maxWidth": "$layout.sharedDialogMaxWidth",
+        "shadow": "$shadow.sharedDialog",
+        "action": "$color.login.p02BrandPressed",
+        "actionRadius": "$radius.login.p02ButtonRadius",
+        "padding": "$spacing.login.p02Group",
+        "gap": "$spacing.login.p02Group",
+        "closeColor": "$color.login.p02Surface",
+        "titleTypography": "$typography.login.p02Font6",
+        "bodyTypography": "$typography.login.p02Font7",
+        "actionTypography": "$typography.login.p02Font8"
+      },
+      "elements": [
+        {
+          "id": "exitClose",
+          "type": "iconButton",
+          "content": "Close",
+          "role": "Exit the App from the P05 dialog",
+          "tokenUsage": {
+            "color": "$color.login.p02Surface",
+            "radius": "$radius.login.p02ButtonRadius"
+          },
+          "appearance": "P11 retentionClose style: translucent-white 32×32 circular backing with white X centered in 44×44 touch target below card."
+        },
+        {
+          "id": "exitTitle",
+          "type": "text",
+          "role": "P05 dialog title",
+          "tokenUsage": {
+            "color": "$color.login.p02Ink",
+            "typography": "$typography.login.p02Font6"
+          },
+          "text": "Confirm to leave？",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P05.*页面标题**",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "exitBody",
+          "type": "text",
+          "role": "P05 retention copy",
+          "tokenUsage": {
+            "color": "$color.login.p02Muted",
+            "typography": "$typography.login.p02Font7"
+          },
+          "text": "Register before money is gone! Act fast!",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P05.正文",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "exitContinue",
+          "type": "button",
+          "role": "Dismiss P05 and stay on P02",
+          "tokenUsage": {
+            "background": "$color.login.p02BrandPressed",
+            "color": "$color.login.p02Surface",
+            "typography": "$typography.login.p02Font8",
+            "radius": "$radius.login.p02ButtonRadius"
+          },
+          "text": "Continue",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P05.按钮",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Visible after tapping P02 Back. Close exits App; Continue dismisses to P02. No OS permission is requested by these actions."
+    }
+  ],
+  "states": [
+    {
+      "id": "exitRetention",
+      "name": "P05 退出挽留",
+      "trigger": "Tap P02 Back",
+      "visibleSections": [
+        "footerActions",
+        "permissionContent",
+        "exitRetentionDialog",
+        "appHeader"
+      ],
+      "primaryInteraction": "Close exits App; Continue closes modal and remains on P02",
+      "differenceFromDefault": "P02 content dimmed by scrim; P05 dialog overlaid."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Open P05 exit retention dialog above P02"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "cancel",
+      "action": "Continue to phone entry without permission request"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "agree",
+      "action": "Request SMS permission and proceed to phone entry when OS decision is resolved"
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "smsPurpose",
+      "action": "Read permission explanation; swipe hint remains inside footer above buttons"
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "smsPurpose",
+      "action": "Enable Agree only after the permission reading region reaches its bottom; disable again if scrolled upward."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "exitClose",
+      "action": "Exit App from P05 retention dialog."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "exitContinue",
+      "action": "Close P05 retention dialog and remain on P02 Permission without changing consent."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "o005-permission-exit-retention-open",
+      "sourceElementIds": [
+        "back",
+        "title"
+      ],
+      "reason": "Back and title pattern appears across the PRD's secondary pages.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "back-title"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "title": "$typography.headerTitle",
+        "color": "$color.redesign.ink"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryAction",
+      "name": "Primary Action",
+      "type": "action",
+      "usedInScreen": "o005-permission-exit-retention-open",
+      "sourceElementIds": [
+        "agree"
+      ],
+      "reason": "Shared prominent confirmation/recovery action style.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "primary"
+      ],
+      "suggestedStates": [
+        "default",
+        "requesting"
+      ],
+      "tokenUsage": {
+        "background": "$color.redesign.actionBlack",
+        "label": "$typography.homeButton",
+        "radius": "$radius.pill",
+        "height": "$layout.homeButtonHeight"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.centeredDialog",
+      "name": "Centered Dialog",
+      "type": "overlay",
+      "usedInScreen": "o005-permission-exit-retention-open",
+      "sourceElementIds": [
+        "exitTitle",
+        "exitBody",
+        "exitContinue",
+        "exitClose"
+      ],
+      "reason": "User explicitly requests P06 reuse P05 centered card, scrim, typography, CTA and exterior close style.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "dismissible",
+        "nonDismissible"
+      ],
+      "suggestedStates": [
+        "visible"
+      ],
+      "tokenUsage": {
+        "surface": "$color.login.p02Surface",
+        "scrim": "$color.login.p02BrandPressed",
+        "title": "$color.login.p02Ink",
+        "body": "$color.login.p02Muted",
+        "radius": "$radius.sheet",
+        "maxWidth": "$layout.sharedDialogMaxWidth",
+        "shadow": "$shadow.sharedDialog",
+        "action": "$color.login.p02BrandPressed",
+        "actionRadius": "$radius.login.p02ButtonRadius",
+        "padding": "$spacing.login.p02Group",
+        "gap": "$spacing.login.p02Group",
+        "closeColor": "$color.login.p02Surface",
+        "titleTypography": "$typography.login.p02Font6",
+        "bodyTypography": "$typography.login.p02Font7",
+        "actionTypography": "$typography.login.p02Font8"
+      },
+      "notes": [
+        "Shared local style: working/stage2_screens/dialog.shared.css. Not a Stage 3 Component Library.",
+        "P05 stays visually unchanged. P06 retains update-specific copy and close visibility."
+      ]
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.smsPurposeAndSwipeHint",
+      "name": "SMS permission explanation and swipe prompt",
+      "sourceElementIds": [
+        "smsTitle",
+        "smsPurpose",
+        "swipeHint"
+      ],
+      "reason": "Permission-context-only content not a global component.",
+      "tokenUsage": {
+        "text": "$color.redesign.muted"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.statusValue": "$typography.statusValue",
+    "shadow.permissionFooterUp": "$shadow.permissionFooterUp",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.ink": "$color.redesign.ink",
+    "typography.homeButton": "$typography.homeButton",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "typography.phoneBrandName": "$typography.phoneBrandName",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "radius.pill": "$radius.pill",
+    "spacing.homeDueTitleGap": "$spacing.homeDueTitleGap",
+    "layout.homeButtonHeight": "$layout.homeButtonHeight",
+    "radius.homeLowerAreaCompact": "$radius.homeLowerAreaCompact",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.sheet": "$radius.sheet",
+    "spacing.brandGap": "$spacing.brandGap",
+    "typography.headerTitle": "$typography.headerTitle",
+    "spacing.group": "$spacing.group",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "typography.body": "$typography.body",
+    "layout.screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "All buttons and the back icon have readable accessible names and sufficient touch targets.",
+    "Error state uses illustration plus confirmed text and retry, not color alone.",
+    "Each preview frame renders one state only; the review page tiles every declared state without a selection control. No OS UI or device shell.",
+    "P05 overlay is a labelled modal; Close has a spoken accessible label and Continue has a minimum touch target; when visible, background P02 actions are unavailable."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o005-permission-exit-retention-open/screen.html",
+    "states": [
+      "exitRetention"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

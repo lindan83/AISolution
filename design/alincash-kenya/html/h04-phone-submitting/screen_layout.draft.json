@@ -1,0 +1,342 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h04-phone-submitting",
+    "screenName": "手机号输入／提交中",
+    "version": "draft",
+    "generatedAt": "2026-11-02T08:09:35.825184+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H04",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h04-phone-input/screen_layout.approved.json",
+      "用户要求一次性制作 H04 剩余两个独立状态，完成后统一汇报；不制作其他页面"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "+254 和 700 000 000 仅作为排版示例；数字不表明符合/不符合未定义的手机号位数与校验条件。",
+      "不绘制操作系统数字键盘、状态栏、导航键、设备外壳或浏览器。"
+    ]
+  },
+  "screen": {
+    "screenId": "h04-phone-submitting",
+    "name": "手机号输入／提交中",
+    "purpose": "输入电子钱包手机号以继续验证码验证",
+    "userGoal": "识别手机号提交进行中并避免重复提交",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "登录注册流程；返回去向待产品确认",
+    "primaryActions": [
+      "Confirm（提交中禁用，防重复）"
+    ],
+    "secondaryActions": [],
+    "request": {
+      "source": "user",
+      "raw": "请一次性完成 H04 手机号输入页剩余两个独立状态，并在全部完成后再汇报，不要中途停下来询问。此前要求下一轮仅制作 H04“校验错误”独立状态，并更新并排对比。PRD H04 要求校验错误字段或页面内明确错误、提交中 CTA 防重复点击；格式错误文案和校验规则待产品确认。",
+      "sections": [
+        "品牌区",
+        "国家码区",
+        "手机号输入字段",
+        "底部主 CTA"
+      ],
+      "confirmedAt": "2026-11-02T08:09:35.825193+00:00"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only; no system or device chrome",
+    "structure": "same approved H04 brand, phone field geometry and fixed Confirm action; busy button and locked field prevent duplicate submission; no success or failure claims",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "form remains readable at narrow widths; bottom action stays available without covering input"
+  },
+  "sections": [
+    {
+      "sectionId": "brandIdentity",
+      "name": "品牌区",
+      "role": "brand recognition",
+      "layout": "compact row containing the same abstract A mark as H01 and the AlinCash name",
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "text": "$color.text.primary",
+        "typography": "$typography.header",
+        "spacing": "$spacing.3"
+      },
+      "elements": [
+        {
+          "id": "brandLogo",
+          "type": "image",
+          "role": "replaceable brand logo concept",
+          "content": "AlinCash 抽象 A 标记；正式 Logo 待提供",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "foreground": "$color.background.surface",
+            "radius": "$radius.card"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "countryCode",
+      "name": "国家码区",
+      "role": "example phone prefix",
+      "layout": "separate leading prefix segment with a full-height vertical divider before the independent editable phone area; no editing behavior implied for country code",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "text": "$color.text.primary",
+        "border": "$color.border.default"
+      },
+      "elements": [
+        {
+          "id": "countryCodeValue",
+          "type": "text",
+          "content": "+254",
+          "contentStatus": "PRD example, not production configuration",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "phoneField",
+      "name": "手机号输入字段",
+      "role": "phone number entry",
+      "layout": "same approved H04 prefix and phone field geometry; during a hypothetical in-flight request input is temporarily locked",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "spacing": "$spacing.3"
+      },
+      "elements": [
+        {
+          "id": "phoneLabel",
+          "type": "text",
+          "content": "Phone number (e-wallet)",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "phoneNumberInput",
+          "type": "input",
+          "role": "previously entered illustrative phone digits, read-only during submission",
+          "content": "700 000 000",
+          "hint": "Enter phone number",
+          "hintStatus": "用户指定的中性输入提示，仅作空值提示，不设号码位数或错误规则。",
+          "inputMode": "numeric",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "hintColor": "$color.text.secondary",
+            "background": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body"
+          },
+          "contentStatus": "虚构示例，不能据此判断号码有效性或位数规则。"
+        }
+      ]
+    },
+    {
+      "sectionId": "confirmAction",
+      "name": "底部主 CTA",
+      "role": "fixed submit action",
+      "layout": "disabled button at bottom with no fabricated validation feedback",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.button"
+      },
+      "elements": [
+        {
+          "id": "confirmButton",
+          "type": "button",
+          "content": "Confirm",
+          "role": "disabled while request is in flight; visual busy indicator with Confirm label",
+          "disabled": true,
+          "tokenUsage": {
+            "background": "$color.background.canvas",
+            "color": "$color.text.secondary",
+            "border": "$color.border.default",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          },
+          "busy": true
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "submitting",
+      "name": "提交中",
+      "trigger": "仅在真实业务校验通过且请求已发出时进入（条件未知，此处演示视觉）",
+      "content": [
+        "brandIdentity",
+        "countryCode",
+        "phoneField",
+        "confirmAction"
+      ],
+      "primaryInteraction": "等待请求结果",
+      "differenceFromDefault": "Confirm 呈忙碌反馈且禁用；不代表示例号码已通过校验"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Submitting request",
+      "behavior": "禁用 Confirm 与输入框、防重复点击，并展示按钮忙碌状态；提交条件待产品确认"
+    },
+    {
+      "trigger": "Submit completed",
+      "behavior": "跳转或错误处理待接口结果与产品确认"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.brandMark",
+      "name": "Brand Mark",
+      "type": "display",
+      "usedInScreen": "h04-phone-submitting",
+      "sourceElementIds": [
+        "brandLogo"
+      ],
+      "reason": "Same replaceable AlinCash brand mark with controlled large and compact sizes; wordmark typography remains screen-specific.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "large",
+        "compact"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": [
+        "Current size: compact; accompanying wordmark uses typography.header and is not part of this mark candidate."
+      ]
+    },
+    {
+      "id": "candidate.phoneField",
+      "name": "Phone Field",
+      "type": "input",
+      "usedInScreen": "h04-phone-submitting",
+      "sourceElementIds": [
+        "countryCodeValue",
+        "phoneLabel",
+        "phoneNumberInput"
+      ],
+      "reason": "同一 e-wallet 手机号输入形态也用于需要编辑号码的流程。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "country-prefix"
+      ],
+      "suggestedStates": [
+        "empty",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": [
+        "Focused numeric input shows illustrative 700 000 000; not a business validity rule."
+      ]
+    },
+    {
+      "id": "candidate.primaryButton",
+      "name": "Primary Button",
+      "type": "action",
+      "usedInScreen": "h04-phone-submitting",
+      "sourceElementIds": [
+        "confirmButton"
+      ],
+      "reason": "复用 H02/H03 按钮形态，本状态按 PRD 禁用。",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "primary"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "loading"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": [
+        "Disabled with visible progress feedback during a hypothetical in-flight request; entry eligibility is not inferred from sample digits."
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "text": "$color.text.primary",
+    "secondaryText": "$color.text.secondary",
+    "border": "$color.border.default",
+    "brandTypography": "$typography.header",
+    "bodyTypography": "$typography.body",
+    "buttonTypography": "$typography.button",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "inputRadius": "$radius.input",
+    "buttonRadius": "$radius.button",
+    "screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "手机号字段具有明确标签与数字键盘输入模式。",
+    "空值禁用状态不能仅凭颜色区分：Confirm 设置 disabled。",
+    "触控目标足够大，固定操作区不会遮挡手机号输入。",
+    "聚焦态通过边框轮廓清楚表达；输入仍有显式可读标签。",
+    "忙碌状态以 aria-busy 及按钮内可见进度指示呈现，按钮保持 disabled。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h04-phone-submitting/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "submitting"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "手机号校验条件、位数及格式错误正式文案待产品确认。",
+      "国家码是否可编辑、自动填充、正式 Logo 资产待确认。"
+    ],
+    "assumptions": [
+      "提交中是单独的假设已发出请求视觉状态；不意味着示例手机号已通过未知业务校验。"
+    ]
+  }
+}

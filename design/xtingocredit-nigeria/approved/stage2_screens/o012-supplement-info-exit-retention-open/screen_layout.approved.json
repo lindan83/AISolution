@@ -1,0 +1,1532 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o012-supplement-info-exit-retention-open",
+    "version": "draft",
+    "generatedAt": "2026-11-24T13:36:32.505943+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p11-supplement-info/screen_layout.approved.json",
+      "archived/stage2_screens/P12/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P12",
+    "renamedFromScreenId": "P12"
+  },
+  "screen": {
+    "screenId": "o012-supplement-info-exit-retention-open",
+    "name": "资料填写挽留弹窗",
+    "purpose": "资料填写挽留弹窗",
+    "userGoal": "默认内容与已列出的提示、操作外观",
+    "route": "application/supplement-info",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After credit entry; next step to binding bank account. Back or device back shows the retention dialog; Continue stays on P12, Close returns to the previous screen. Next Step after valid KYC opens bank-binding internal view; bank Back returns to the KYC view.",
+    "primaryActions": [
+      "Next Step"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "顶栏",
+        "顶部资料准确性提示",
+        "Personal Information",
+        "Working Information",
+        "Family Information",
+        "居住信息",
+        "1st Emergency Contact",
+        "2nd Emergency Contact",
+        "底部操作",
+        "资料页退出挽留弹窗"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P12",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h011-supplement-info-all-states"
+  },
+  "layout": {
+    "root": "Single 390 × 844 white canvas",
+    "background": "$color.surface.default",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Back/header without a progress line; Zambia-style pale-blue accuracy card with original copy; one long scrollable form with three PRD group headings and two fixed emergency-contact groups; fixed black CTA without text beneath; selector/date sheets as conditional overlays. Back press shows centered retention dialog (Hold on! title + smaller body + Continue) over the same P12 page. After successful Next Step, switch inside the same P12 screen to a separate Bind Bank Account view (not part of the scrolling KYC form).",
+    "responsiveBehavior": "Allow vertical scrolling with fixed header and footer, no horizontal scrolling.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "顶栏",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "content": "Back",
+          "iconSource": "approved/stage2_screens/p05-personal-information/screen.html#back",
+          "visual": "Reuse P05–P07 24px inline SVG left arrow and 44px transparent tap target; not a text glyph."
+        },
+        {
+          "id": "headerTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle"
+          },
+          "text": "Supplement info",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "White title bar with the existing Zambia application-page SVG back control and Supplement info title; no progress line or status underline.",
+      "tokenUsage": {
+        "surface": "$color.surface.default"
+      }
+    },
+    {
+      "sectionId": "intro",
+      "name": "顶部资料准确性提示",
+      "role": "introductory guidance",
+      "elements": [
+        {
+          "id": "explanation",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeHint",
+            "color": "$color.redesign.actionBlack"
+          },
+          "text": "Make sure your information is accurate— it will be used to assess your loan application",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "safetyIllustration",
+          "type": "image",
+          "content": "Original Zambia img_safe illustration",
+          "source": "/workspace/upload/img_safe.png",
+          "tokenUsage": {
+            "size": "$layout.applicationSafeIllustrationSize"
+          },
+          "accessibilityLabel": "Information security illustration"
+        }
+      ],
+      "layout": "16px below the title bar, reuse the original Zambia pale-blue rounded guidance card: original black guidance copy on the left and original img_safe illustration (54px) on the right, above Personal Information.",
+      "tokenUsage": {
+        "background": "$color.redesign.phoneFlowGradientTop",
+        "radius": "$radius.card",
+        "padding": "$spacing.brandGap",
+        "illustrationSize": "$layout.applicationSafeIllustrationSize",
+        "topGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "personalInformation",
+      "name": "Personal Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "personalTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Personal Information",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstNameLabel",
+          "type": "text",
+          "for": "firstName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "First name",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstName",
+          "type": "input",
+          "content": "Fill in your first name",
+          "label": "First name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in your first name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "First name",
+            "loanField": "firstName"
+          }
+        },
+        {
+          "id": "middleNameLabel",
+          "type": "text",
+          "for": "middleName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Middle name (Optional)",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "middleName",
+          "type": "input",
+          "content": "Fill in your middle name",
+          "label": "Middle name (Optional)",
+          "required": false,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in your middle name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Middle name",
+            "loanField": "middleName"
+          }
+        },
+        {
+          "id": "lastNameLabel",
+          "type": "text",
+          "for": "lastName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Last name",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "lastName",
+          "type": "input",
+          "content": "Fill in your last name",
+          "label": "Last name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in your last name",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Last name",
+            "loanField": "lastName"
+          }
+        },
+        {
+          "id": "dateOfBirthLabel",
+          "type": "text",
+          "for": "dateOfBirth",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Date of birth",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Date of birth",
+          "required": true,
+          "inputKind": "date",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your birthday",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Date of birth",
+            "loanField": "birthday"
+          },
+          "allowedYearRange": {
+            "earliest": "current year − 70",
+            "latest": "current year − 18"
+          },
+          "text": "Select your birthday",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "genderLabel",
+          "type": "text",
+          "for": "gender",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Gender",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "gender",
+          "type": "button",
+          "label": "Gender",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your gender",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Gender",
+            "loanField": "gender"
+          },
+          "options": [
+            {
+              "value": "Male",
+              "label": "Male"
+            },
+            {
+              "value": "Female",
+              "label": "Female"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "text": "Select your gender",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "educationDegreeLabel",
+          "type": "text",
+          "for": "educationDegree",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Education Degree",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "educationDegree",
+          "type": "button",
+          "label": "Education Degree",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your education degree",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Education Degree",
+            "loanField": "educationDegree"
+          },
+          "options": [
+            {
+              "value": "primary school",
+              "label": "primary school"
+            },
+            {
+              "value": "middle/high school",
+              "label": "middle/high school"
+            },
+            {
+              "value": "college/university",
+              "label": "college/university"
+            },
+            {
+              "value": "master/dr.",
+              "label": "master/dr."
+            },
+            {
+              "value": "none",
+              "label": "none"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "text": "Select your education degree",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bvnLabel",
+          "type": "text",
+          "for": "bvn",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "BVN",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bvn",
+          "type": "input",
+          "content": "Fill in your BVN",
+          "label": "BVN",
+          "required": true,
+          "inputKind": "numeric11",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in your BVN",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "BVN",
+            "loanField": "nationalid"
+          }
+        },
+        {
+          "id": "ninLabel",
+          "type": "text",
+          "for": "nin",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "NIN (Optional)",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "nin",
+          "type": "input",
+          "content": "",
+          "label": "NIN (Optional)",
+          "required": false,
+          "inputKind": "numeric11",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "NIN",
+            "loanField": "nin"
+          }
+        }
+      ],
+      "layout": "One-column identity fields, required and optional, in Nigeria PRD order. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "workingInformation",
+      "name": "Working Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "workingTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Working Information",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "workStatusLabel",
+          "type": "text",
+          "for": "workStatus",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Work status",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "workStatus",
+          "type": "button",
+          "label": "Work status",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your work status",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Work status",
+            "loanField": "workStatus"
+          },
+          "options": [
+            {
+              "value": "Accounting",
+              "label": "Accounting"
+            },
+            {
+              "value": "Banks and Financial",
+              "label": "Banks and Financial"
+            },
+            {
+              "value": "Manager",
+              "label": "Manager"
+            },
+            {
+              "value": "Private-owned Businessman",
+              "label": "Private-owned Businessman"
+            },
+            {
+              "value": "Arts",
+              "label": "Arts"
+            },
+            {
+              "value": "Journalist",
+              "label": "Journalist"
+            },
+            {
+              "value": "Building",
+              "label": "Building"
+            },
+            {
+              "value": "IT Engineer IT工程师",
+              "label": "IT Engineer IT工程师"
+            },
+            {
+              "value": "Lawyer",
+              "label": "Lawyer"
+            },
+            {
+              "value": "Student",
+              "label": "Student"
+            },
+            {
+              "value": "Sales",
+              "label": "Sales"
+            },
+            {
+              "value": "Farmer",
+              "label": "Farmer"
+            },
+            {
+              "value": "Fishermen",
+              "label": "Fishermen"
+            },
+            {
+              "value": "Police",
+              "label": "Police"
+            },
+            {
+              "value": "Driver",
+              "label": "Driver"
+            },
+            {
+              "value": "Court Staff",
+              "label": "Court Staff"
+            },
+            {
+              "value": "Government staff",
+              "label": "Government staff"
+            },
+            {
+              "value": "Teaching Staff",
+              "label": "Teaching Staff"
+            },
+            {
+              "value": "Medical Staff",
+              "label": "Medical Staff"
+            },
+            {
+              "value": "Media Staff",
+              "label": "Media Staff"
+            },
+            {
+              "value": "Hotel",
+              "label": "Hotel"
+            },
+            {
+              "value": "Restaurant",
+              "label": "Restaurant"
+            },
+            {
+              "value": "Tourism",
+              "label": "Tourism"
+            },
+            {
+              "value": "Supermarket",
+              "label": "Supermarket"
+            },
+            {
+              "value": "Mini store",
+              "label": "Mini store"
+            },
+            {
+              "value": "Freelancer",
+              "label": "Freelancer"
+            },
+            {
+              "value": "Housewife",
+              "label": "Housewife"
+            },
+            {
+              "value": "Retired",
+              "label": "Retired"
+            },
+            {
+              "value": "Unemployed",
+              "label": "Unemployed"
+            },
+            {
+              "value": "Lending company",
+              "label": "Lending company"
+            },
+            {
+              "value": "Security Guard",
+              "label": "Security Guard"
+            },
+            {
+              "value": "Gambling Worker",
+              "label": "Gambling Worker"
+            },
+            {
+              "value": "Others",
+              "label": "Others"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "text": "Select your work status",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "monthlyIncomeLabel",
+          "type": "text",
+          "for": "monthlyIncome",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Monthly Income",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "monthlyIncome",
+          "type": "button",
+          "label": "Monthly Income",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your monthly income",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Monthly Income",
+            "loanField": "income"
+          },
+          "options": [
+            {
+              "value": "1",
+              "label": "0-70,000 NGN"
+            },
+            {
+              "value": "2",
+              "label": "70,000-150,000 NGN"
+            },
+            {
+              "value": "3",
+              "label": "150,000-300,000 NGN"
+            },
+            {
+              "value": "4",
+              "label": "300,000-500,000 NGN"
+            },
+            {
+              "value": "5",
+              "label": "500,000-1,000,000 NGN"
+            },
+            {
+              "value": "6",
+              "label": "Above 1,000,000 NGN"
+            }
+          ],
+          "optionsSource": "CSV 3.0版本（2026更新）",
+          "text": "Select your monthly income",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Stacked work fields directly after personal fields. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "familyInformation",
+      "name": "Family Information",
+      "role": "form group",
+      "elements": [
+        {
+          "id": "familyTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.applicationTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Family Information",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Housing and two emergency-contact subsections follow. No add/delete contacts. Main section title uses the existing primary blue and has 16px bottom spacing.",
+      "tokenUsage": {
+        "headingBottomGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "residenceInformation",
+      "name": "居住信息",
+      "role": "form subgroup",
+      "elements": [
+        {
+          "id": "regionLabel",
+          "type": "text",
+          "for": "region",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Region",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "region",
+          "type": "button",
+          "label": "Region",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your region",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "Region",
+            "loanField": "province"
+          },
+          "optionsSource": "CSV references unavailable 7-各个国家省市区映射关系表; application must provide actual options",
+          "text": "Select your region",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cityLabel",
+          "type": "text",
+          "for": "city",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "City",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "city",
+          "type": "button",
+          "label": "City",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select your city",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "City",
+            "loanField": "city"
+          },
+          "optionsSource": "CSV references unavailable 7-各个国家省市区映射关系表; application must provide actual options",
+          "text": "Select your city",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Region then City; City requires Region to be selected first."
+    },
+    {
+      "sectionId": "firstEmergencyContact",
+      "name": "1st Emergency Contact",
+      "role": "required contact group",
+      "elements": [
+        {
+          "id": "firstContactTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton"
+          },
+          "text": "1st Emergency Contact",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactNameLabel",
+          "type": "text",
+          "for": "firstContactName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Name",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactName",
+          "type": "input",
+          "content": "Fill in",
+          "label": "Name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-name",
+            "loanField": "name"
+          }
+        },
+        {
+          "id": "firstContactPhoneLabel",
+          "type": "text",
+          "for": "firstContactPhone",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Phone number",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactPhone",
+          "type": "input",
+          "content": "11 digits mobile number",
+          "label": "Phone number",
+          "required": true,
+          "inputKind": "phone234",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "11 digits mobile number",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-phone no.",
+            "loanField": "mobile"
+          }
+        },
+        {
+          "id": "firstContactRelationshipLabel",
+          "type": "text",
+          "for": "firstContactRelationship",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstContactRelationship",
+          "type": "button",
+          "label": "Relationship",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select relationship",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "1st Emergency contact-relationship",
+            "loanField": "relation"
+          },
+          "options": [
+            {
+              "value": "parent",
+              "label": "parent"
+            },
+            {
+              "value": "spouse",
+              "label": "spouse"
+            },
+            {
+              "value": "children",
+              "label": "children"
+            },
+            {
+              "value": "sibili",
+              "label": "sibili"
+            },
+            {
+              "value": "colleague",
+              "label": "colleague"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "text": "Select relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse Zambia first emergency contact group treatment with only Name, Phone number (+234), Relationship."
+    },
+    {
+      "sectionId": "secondEmergencyContact",
+      "name": "2nd Emergency Contact",
+      "role": "required contact group",
+      "elements": [
+        {
+          "id": "secondContactTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton"
+          },
+          "text": "2nd Emergency Contact",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactNameLabel",
+          "type": "text",
+          "for": "secondContactName",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Name",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactName",
+          "type": "input",
+          "content": "Fill in",
+          "label": "Name",
+          "required": true,
+          "inputKind": "text",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Fill in",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-name",
+            "loanField": "name"
+          }
+        },
+        {
+          "id": "secondContactPhoneLabel",
+          "type": "text",
+          "for": "secondContactPhone",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Phone number",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactPhone",
+          "type": "input",
+          "content": "11 digits mobile number",
+          "label": "Phone number",
+          "required": true,
+          "inputKind": "phone234",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "11 digits mobile number",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-phone no.",
+            "loanField": "mobile"
+          }
+        },
+        {
+          "id": "secondContactRelationshipLabel",
+          "type": "text",
+          "for": "secondContactRelationship",
+          "tokenUsage": {
+            "typography": "$typography.applicationLabel",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondContactRelationship",
+          "type": "button",
+          "label": "Relationship",
+          "required": true,
+          "inputKind": "select",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.input",
+            "typography": "$typography.loanProductBody",
+            "hint": "$color.redesign.applicationHint"
+          },
+          "hint": "Select relationship",
+          "kycSource": {
+            "path": "/workspace/upload/尼日利亚kyc.csv",
+            "field": "2nd Emergency contact-relationship",
+            "loanField": "relation"
+          },
+          "options": [
+            {
+              "value": "parent",
+              "label": "parent"
+            },
+            {
+              "value": "spouse",
+              "label": "spouse"
+            },
+            {
+              "value": "children",
+              "label": "children"
+            },
+            {
+              "value": "sibiling",
+              "label": "sibiling"
+            },
+            {
+              "value": "friend",
+              "label": "friend"
+            },
+            {
+              "value": "colleague",
+              "label": "colleague"
+            }
+          ],
+          "optionsSource": "CSV 备注原文",
+          "text": "Select relationship",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Reuse Zambia second emergency contact group treatment with only Name, Phone number (+234), Relationship. No extra contact UI."
+    },
+    {
+      "sectionId": "formAction",
+      "name": "底部操作",
+      "role": "sticky action footer",
+      "elements": [
+        {
+          "id": "nextStep",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "text": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "text": "Next Step",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Fixed white footer with subtle upward shadow and black Next Step button; no supporting text below the button. No shadow on the fixed bottom action area."
+    },
+    {
+      "sectionId": "retentionDialog",
+      "name": "资料页退出挽留弹窗",
+      "role": "modal overlay",
+      "elements": [
+        {
+          "id": "retentionClose",
+          "type": "iconButton",
+          "content": "Close",
+          "accessibleLabel": "Close and return to previous screen",
+          "tokenUsage": {
+            "color": "$color.surface.default",
+            "background": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "appearance": "32×32px translucent-white circle with a smaller white X, centered below the dialog card outside its surface; transparent 44×44px touch target."
+        },
+        {
+          "id": "retentionTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.phoneBrandName",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Hold on!",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "retentionBody",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.muted"
+          },
+          "text": "You’re just steps away from getting your loan. Complete a few more details, and you're good to go!",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P12-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "retentionContinue",
+          "type": "button",
+          "tokenUsage": {
+            "background": "$color.redesign.actionDark",
+            "text": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "text": "Continue",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P12.按钮",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Centered white rounded P09-style modal over the current P12 form and dark scrim; 20px Hold on! title, small 14px body and full-width near-black Continue action inside card. Outside the card, centered below it, a 32×32px translucent-white circle contains a smaller white X, centered within a 44×44px transparent touch target. Visible only when attempting to leave the form.",
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.sheet",
+        "padding": "$spacing.group",
+        "scrim": "$color.redesign.actionDark"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "retentionOpen",
+      "name": "退出挽留弹窗",
+      "trigger": "User taps the P12 back icon or device back",
+      "visibleSections": [
+        "appHeader",
+        "intro",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation",
+        "residenceInformation",
+        "firstEmergencyContact",
+        "secondEmergencyContact",
+        "formAction",
+        "retentionDialog"
+      ],
+      "primaryInteraction": "Continue closes overlay and stays on P12; Close returns to previous screen",
+      "differenceFromDefault": "The currently filled P12 form is dimmed under the centered dialog. Title Hold on! and remaining sentence shown as smaller body copy."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Return without losing entered data"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "nextStep",
+      "action": "Validate required fields and numeric lengths before proceeding to P14 bank binding; focus/scroll to first invalid field"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "city",
+      "action": "If Region is empty show Please select the previous level first; otherwise open City selector"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "dateOfBirth",
+      "action": "Open parallel scrolling Year / Month / Day wheels; use existing date when editing, otherwise wait for deliberate selection before enabling Confirm."
+    },
+    {
+      "type": "input",
+      "sourceElementId": "bvn",
+      "action": "11 digits only; NIN optional but 11 digits if provided"
+    },
+    {
+      "type": "input",
+      "sourceElementId": "firstContactPhone",
+      "action": "Show +234 prefix and accept 11 digits; second contact must differ"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Show retentionDialog over current P12 form instead of immediately navigating."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "retentionClose",
+      "action": "Dismiss the prompt and request navigation to previous screen."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "retentionContinue",
+      "action": "Dismiss the prompt and continue editing P12."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "nextStep",
+      "action": "After successful KYC validation, show the Bind Bank Account next-step view within P12."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.applicationField",
+      "name": "Application field",
+      "type": "input",
+      "usedInScreen": "o012-supplement-info-exit-retention-open",
+      "sourceElementIds": [
+        "firstName",
+        "dateOfBirth",
+        "workStatus",
+        "region",
+        "firstContactPhone"
+      ],
+      "reason": "Repeated field styling and validation across form sections.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "text",
+        "numeric",
+        "selection",
+        "phone"
+      ],
+      "suggestedStates": [
+        "empty",
+        "filled",
+        "error"
+      ],
+      "tokenUsage": {
+        "radius": "$radius.input",
+        "border": "$color.redesign.outline"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.contactGroup",
+      "name": "Emergency contact group",
+      "type": "form group",
+      "usedInScreen": "o012-supplement-info-exit-retention-open",
+      "sourceElementIds": [
+        "firstContactTitle",
+        "firstContactName",
+        "firstContactPhone",
+        "firstContactRelationship",
+        "secondContactTitle",
+        "secondContactName",
+        "secondContactPhone",
+        "secondContactRelationship"
+      ],
+      "reason": "Exactly two user-confirmed structurally identical required groups.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "first",
+        "second"
+      ],
+      "suggestedStates": [
+        "empty",
+        "filled",
+        "error"
+      ],
+      "tokenUsage": {
+        "heading": "$typography.homeButton",
+        "fieldRadius": "$radius.input"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.retentionDialog",
+      "name": "Retention dialog",
+      "type": "overlay",
+      "usedInScreen": "o012-supplement-info-exit-retention-open",
+      "sourceElementIds": [
+        "retentionClose",
+        "retentionTitle",
+        "retentionBody",
+        "retentionContinue"
+      ],
+      "reason": "Reuses P09 dialog shell and near-black button; optional exit confirmation on a form.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "singleAction"
+      ],
+      "suggestedStates": [
+        "open",
+        "closed"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.sheet",
+        "primaryAction": "$color.redesign.actionDark"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.supplementInformationFlow",
+      "name": "Nigerian combined three-group form",
+      "sourceElementIds": [
+        "explanation",
+        "safetyIllustration",
+        "personalTitle",
+        "workingTitle",
+        "familyTitle",
+        "nextStep"
+      ],
+      "reason": "P12-specific single-page flow replaces Zambia three-page stepper; no extra contacts.",
+      "tokenUsage": {
+        "heading": "$typography.applicationTitle",
+        "action": "$color.redesign.actionBlack",
+        "introSurface": "$color.redesign.phoneFlowGradientTop"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.homeHint": "$typography.homeHint",
+    "typography.phoneBrandName": "$typography.phoneBrandName",
+    "color.redesign.ink": "$color.redesign.ink",
+    "layout.screenPadding": "$layout.screenPadding",
+    "layout.applicationSafeIllustrationSize": "$layout.applicationSafeIllustrationSize",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.applicationTitle": "$typography.applicationTitle",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.input": "$radius.input",
+    "spacing.brandGap": "$spacing.brandGap",
+    "color.redesign.phoneFlowGradientTop": "$color.redesign.phoneFlowGradientTop",
+    "color.redesign.applicationHint": "$color.redesign.applicationHint",
+    "radius.sheet": "$radius.sheet",
+    "spacing.group": "$spacing.group",
+    "typography.applicationLabel": "$typography.applicationLabel",
+    "color.surface.default": "$color.surface.default",
+    "radius.pill": "$radius.pill",
+    "radius.card": "$radius.card",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "typography.headerTitle": "$typography.headerTitle",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.blue": "$color.redesign.blue",
+    "typography.homeButton": "$typography.homeButton"
+  },
+  "accessibilityNotes": [
+    "Labels associated with fields; optional markers in accessible labels.",
+    "Error text linked to each invalid field; keyboard focus and scroll to the first invalid entry.",
+    "Phone prefix +234 is not entered as part of the 11 digits.",
+    "Selection and date sheets labelled by tapped field with keyboard dismiss and focus return.",
+    "Fixed footer does not cover lower fields; touch targets at least 44px."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o012-supplement-info-exit-retention-open/screen.html",
+    "states": [
+      "retentionOpen"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

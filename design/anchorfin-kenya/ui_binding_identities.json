@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "pageId": "f5fcf938-407f-47ff-abda-c606b3217cc5",
+      "aliases": [
+        "about"
+      ],
+      "events": {
+        "about.onLoad": "7a07f170-f9e6-4397-8555-976b7f7b3bc5",
+        "email_item.onClick": "36bed08b-e4aa-4040-a9e8-1a9d5c844e9e",
+        "hotline_item.onClick": "36186d20-d94b-4960-a609-8dd6025c7eaa"
+      },
+      "requiredApiEvents": [
+        "7a07f170-f9e6-4397-8555-976b7f7b3bc5"
+      ]
+    },
+    {
+      "pageId": "d14e729c-a591-4b11-b203-5f36074aa69e",
+      "aliases": [
+        "home"
+      ],
+      "events": {
+        "home.onLoad": "7373d434-dcdc-4234-b8b2-3db4a7c034e4",
+        "check_credit_button.onClick": "950f53c0-0953-46a5-8fbb-cdca3fbcbfba"
+      },
+      "requiredApiEvents": [
+        "950f53c0-0953-46a5-8fbb-cdca3fbcbfba"
+      ]
+    },
+    {
+      "pageId": "bad639ef-6921-49c6-b69b-4a26a452f7b2",
+      "aliases": [
+        "kyc_family"
+      ],
+      "events": {
+        "kyc_family.onLoad": "cc384710-90b0-4111-9d70-3e0af071f1f6",
+        "add_contact_link.onClick": "81071653-507e-4cb2-8dd5-dca281e81c72",
+        "remove_contact_button.onClick": "53b7301b-b7b2-4bb4-9b68-f5f796de02be",
+        "next_step_button.onClick": "8bfc1e46-4bd5-48d8-81ba-0a169fb9306f"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "a0fd3b32-69a1-4d26-b58e-95b7c62dd754",
+      "aliases": [
+        "kyc_personal"
+      ],
+      "events": {
+        "kyc_personal.onLoad": "794467f8-a8e7-4c27-a229-2f16ec79f9e4",
+        "next_step_button.onClick": "6c967af9-1aa5-4db9-97a1-7019f46a4232"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "d991a1b4-26c0-4e85-ab53-fa48e0fdb084",
+      "aliases": [
+        "kyc_work"
+      ],
+      "events": {
+        "kyc_work.onLoad": "45535e7d-cf18-4f3b-a289-68d072aadd2e",
+        "next_step_button.onClick": "d7d26538-cf35-4531-9938-ca72011ba742"
+      },
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "4c4a07c4-8a31-4f57-aec7-99b452fb8794",
+      "aliases": [
+        "loan_apply"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "d8433c40-0840-4cc8-b266-6f5b1efcb1ef",
+      "aliases": [
+        "loan_repay"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "cf85fa4a-d820-4709-b015-3b387128ea26",
+      "aliases": [
+        "login_by_otp"
+      ],
+      "events": {
+        "login_by_otp.onLoad": "4e5b0f41-31c6-4b13-bc7d-10eabb7449c6",
+        "resend_otp_button.onClick": "b92c6147-87c7-4b86-9d2e-5dbb5b47ca74",
+        "otp_code_input.onValueChange": "ce8a99ff-f274-4742-9607-4ddc3e1b1836",
+        "password_login_text.onClick": "cff8c0d0-c597-4442-8548-1d0919761d06"
+      },
+      "requiredApiEvents": [
+        "4e5b0f41-31c6-4b13-bc7d-10eabb7449c6",
+        "b92c6147-87c7-4b86-9d2e-5dbb5b47ca74",
+        "ce8a99ff-f274-4742-9607-4ddc3e1b1836"
+      ]
+    },
+    {
+      "pageId": "0f511adf-63e7-40ec-8b95-c97c148a28d7",
+      "aliases": [
+        "mobile_input"
+      ],
+      "events": {
+        "next_step_button.onClick": "7fcd154f-a37d-462a-92a7-30f7765ee61e"
+      },
+      "requiredApiEvents": [
+        "7fcd154f-a37d-462a-92a7-30f7765ee61e"
+      ]
+    },
+    {
+      "pageId": "bc6ed761-c9c4-4ea5-b84e-b47cb75183ca",
+      "aliases": [
+        "permission"
+      ],
+      "events": {
+        "permission.onLoad": "7d9f1169-c9a7-4db2-b04b-fda0310fb446",
+        "permission_content.onScrollToBottom": "114f8439-1c7d-47de-bf04-755599f2e6b8",
+        "permission.loadedAfter3Seconds": "5bdbe4fe-7197-4d1d-8f70-a109e8fd09a4",
+        "agree_button.onClick": "adedb11c-6dc0-4f52-9179-390b19c34d53",
+        "disagree_button.onClick": "5555e4e3-b5c5-4418-950c-f7e17ec04d8a"
+      },
+      "requiredApiEvents": [
+        "7d9f1169-c9a7-4db2-b04b-fda0310fb446"
+      ]
+    },
+    {
+      "pageId": "2cfce396-f63c-4131-8ebb-55991b3ab5b4",
+      "aliases": [
+        "profile"
+      ],
+      "events": {
+        "profile.onLoad": "713c1026-235b-4c67-8440-5acb2e8a222a",
+        "privacy_policy_entry.onClick": "58c1669d-6bcf-4cd6-9b4a-3468acdb99a2",
+        "term_of_use_entry.onClick": "a0b10eee-0f4e-46b0-882b-7d2f95bc86cb",
+        "about_entry.onClick": "41a58f2b-afd0-4174-9894-056823039552",
+        "deactivate_entry.onClick": "c50d55e6-8404-4add-a4e3-7a74f1d5862d",
+        "logout_entry.onClick": "116f27d9-d3b3-4a8b-bbfb-165983f7feb5"
+      },
+      "requiredApiEvents": [
+        "713c1026-235b-4c67-8440-5acb2e8a222a",
+        "c50d55e6-8404-4add-a4e3-7a74f1d5862d"
+      ]
+    },
+    {
+      "pageId": "5c0d8e0a-25c4-4f98-8524-5347ad5f4dd3",
+      "aliases": [
+        "register"
+      ],
+      "events": {
+        "register.onLoad": "d0ff1d2f-9af8-4336-8123-f8930794cabb",
+        "resend_otp_button.onClick": "b4361af3-75c7-40c9-877e-620939e96b0a",
+        "otp_input.onValueChange": "0bf06d54-caba-459f-846e-e1e100efb770"
+      },
+      "requiredApiEvents": [
+        "d0ff1d2f-9af8-4336-8123-f8930794cabb",
+        "b4361af3-75c7-40c9-877e-620939e96b0a",
+        "0bf06d54-caba-459f-846e-e1e100efb770"
+      ]
+    },
+    {
+      "pageId": "71960b94-c21c-4d85-8e74-b7711160d744",
+      "aliases": [
+        "splash"
+      ],
+      "events": {
+        "splash.onLoad": "773f8029-cd15-4374-96bf-ec61575c021b"
+      },
+      "requiredApiEvents": []
+    }
+  ],
+  "activePageIds": [
+    "f5fcf938-407f-47ff-abda-c606b3217cc5",
+    "d14e729c-a591-4b11-b203-5f36074aa69e",
+    "bad639ef-6921-49c6-b69b-4a26a452f7b2",
+    "a0fd3b32-69a1-4d26-b58e-95b7c62dd754",
+    "d991a1b4-26c0-4e85-ab53-fa48e0fdb084",
+    "4c4a07c4-8a31-4f57-aec7-99b452fb8794",
+    "d8433c40-0840-4cc8-b266-6f5b1efcb1ef",
+    "cf85fa4a-d820-4709-b015-3b387128ea26",
+    "0f511adf-63e7-40ec-8b95-c97c148a28d7",
+    "bc6ed761-c9c4-4ea5-b84e-b47cb75183ca",
+    "2cfce396-f63c-4131-8ebb-55991b3ab5b4",
+    "5c0d8e0a-25c4-4f98-8524-5347ad5f4dd3",
+    "71960b94-c21c-4d85-8e74-b7711160d744"
+  ]
+}

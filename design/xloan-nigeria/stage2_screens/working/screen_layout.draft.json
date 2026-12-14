@@ -1,0 +1,2662 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "working",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "工作资料",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "working",
+    "name": "工作资料",
+    "prdId": "H07",
+    "purpose": "工作资料",
+    "userGoal": "工作资料",
+    "request": {
+      "source": "user",
+      "raw": "### H07｜工作资料\n\n- **页面目标**：收集工作与收入资料，作为三步资料填写的第二步。\n- **页面结构**：返回导航、三段进度条、文本输入/单选字段、底部 `Next`。\n- **字段与文案**：\n  - `Working information`\n  - `Work content` / `Fill in your company content`\n  - `Work status` / `Select your work status`\n  - `Frequency of Salary Paid` / `Select your frequency of salary Paid`\n  - `Monthly Income` / `Select your monthly income`\n  - `Payday`\n  - CTA：`Next`\n- **交互要求**：选择类字段必须通过选择器完成；当前步骤未满足填写条件时 CTA 禁用。\n- **待产品确认**：`Work content` 的准确业务含义、`Payday` 选项、收入档位、工作状态选项、必填性、校验规则。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "navigation",
+      "name": "navigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "filled": "",
+            "scroll-bottom": "",
+            "focused": "",
+            "selected": "",
+            "error": "",
+            "ready": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Working information",
+            "filled": "Working information",
+            "scroll-bottom": "Working information",
+            "focused": "Working information",
+            "selected": "Working information",
+            "error": "Working information",
+            "ready": "Working information"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "progress",
+      "name": "progress",
+      "role": "content",
+      "elements": [
+        {
+          "id": "stepProgress",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Step 2 of 3",
+            "filled": "Step 2 of 3",
+            "scroll-bottom": "Step 2 of 3",
+            "focused": "Step 2 of 3",
+            "selected": "Step 2 of 3",
+            "error": "Step 2 of 3",
+            "ready": "Step 2 of 3"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "form",
+      "name": "form",
+      "role": "content",
+      "elements": [
+        {
+          "id": "labelWork",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Work",
+            "filled": "Work",
+            "scroll-bottom": "Work",
+            "focused": "Work",
+            "selected": "Work",
+            "error": "Work",
+            "ready": "Work"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "workContentLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Work content",
+            "filled": "Work content",
+            "scroll-bottom": "Work content",
+            "focused": "Work content",
+            "selected": "Work content",
+            "error": "Work content",
+            "ready": "Work content"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "workContent",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Fill in your company content",
+            "filled": "Retail shop operations",
+            "scroll-bottom": "Retail shop operations",
+            "focused": "Retail shop operations",
+            "selected": "Retail shop operations",
+            "error": "Retail shop operations",
+            "ready": "Retail shop operations"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.3",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "workStatusLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Work status",
+            "filled": "Work status",
+            "scroll-bottom": "Work status",
+            "focused": "Work status",
+            "selected": "Work status",
+            "error": "Work status",
+            "ready": "Work status"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**.4",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "workStatus",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your work status",
+            "filled": "Select your work status",
+            "scroll-bottom": "Select your work status",
+            "focused": "Select your work status",
+            "selected": "Work status",
+            "error": "Select your work status",
+            "ready": "Work status"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.5",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.5",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.5",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.5",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.5",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.4",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "labelIncome",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Income",
+            "filled": "Income",
+            "scroll-bottom": "Income",
+            "focused": "Income",
+            "selected": "Income",
+            "error": "Income",
+            "ready": "Income"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "salaryFrequencyLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Frequency of Salary Paid",
+            "filled": "Frequency of Salary Paid",
+            "scroll-bottom": "Frequency of Salary Paid",
+            "focused": "Frequency of Salary Paid",
+            "selected": "Frequency of Salary Paid",
+            "error": "Frequency of Salary Paid",
+            "ready": "Frequency of Salary Paid"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**.6",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "salaryFrequency",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your frequency of salary Paid",
+            "filled": "Select your frequency of salary Paid",
+            "scroll-bottom": "Select your frequency of salary Paid",
+            "focused": "Select your frequency of salary Paid",
+            "selected": "Frequency of Salary Paid",
+            "error": "Select your frequency of salary Paid",
+            "ready": "Frequency of Salary Paid"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.7",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.7",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.7",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.7",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.7",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.6",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "monthlyIncomeLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Monthly Income",
+            "filled": "Monthly Income",
+            "scroll-bottom": "Monthly Income",
+            "focused": "Monthly Income",
+            "selected": "Monthly Income",
+            "error": "Monthly Income",
+            "ready": "Monthly Income"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**.8",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "monthlyIncome",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your monthly income",
+            "filled": "Select your monthly income",
+            "scroll-bottom": "Select your monthly income",
+            "focused": "Select your monthly income",
+            "selected": "Monthly Income",
+            "error": "Select your monthly income",
+            "ready": "Monthly Income"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.9",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.9",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.9",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.9",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.9",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.8",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "labelPayday",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Payday",
+            "filled": "Payday",
+            "scroll-bottom": "Payday",
+            "focused": "Payday",
+            "selected": "Payday",
+            "error": "Payday",
+            "ready": "Payday"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**字段与文案**.10",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "payday",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your payday",
+            "filled": "Select your payday",
+            "scroll-bottom": "Select your payday",
+            "focused": "Select your payday",
+            "selected": "Payday",
+            "error": "Select your payday",
+            "ready": "Payday"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**字段与文案**.10",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "validationPending",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "Error snapshot required but rules/text undefined; explicit review placeholder, not a new validation rule.",
+          "textByState": {
+            "error": ""
+          },
+          "textNote": "校验条件和正式错误文案未定义；该状态只示意错误反馈位置。",
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "校验条件和正式错误文案未定义；该状态只示意错误反馈位置。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "next",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Next",
+            "filled": "Next",
+            "scroll-bottom": "Next",
+            "focused": "Next",
+            "selected": "Next",
+            "error": "Next",
+            "ready": "Next"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H07.**页面结构**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H07.**页面结构**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "name": "empty",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "字段尚未输入/选择；保留PRD提示，主CTA禁用。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "filled",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "已输入的虚构资料样例；是否满足真实校验与完整性规则仍待产品确定。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "scroll-bottom",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "表单滚动到末尾，可看到后续字段与底部CTA；所有资料保留。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "focused",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "输入区聚焦并显示虚构样例，不显示系统键盘。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "name": "选择完成样式／条件待定",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "未知选择值仅画原字段名和勾选图形；主CTA仍禁用，产品定义条件后才形成ready分支。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ],
+      "selectedValueSlots": [
+        "workStatus",
+        "salaryFrequency",
+        "monthlyIncome",
+        "payday"
+      ]
+    },
+    {
+      "id": "error",
+      "name": "error",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "保留填写内容并显示错误位置/图标；对应CTA禁用。H06使用原文错误句，其他错误文案待确认。",
+      "reviewNotes": [
+        "错误轮廓/图标为反馈位置示意；只有H06有正式错误句，其他页仍待确认。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "ready",
+      "name": "条件完成／主操作可用",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "action"
+      ],
+      "description": "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "workStatus",
+          "label": "Select your work status",
+          "disabled": false
+        },
+        {
+          "elementId": "salaryFrequency",
+          "label": "Select your frequency of salary Paid",
+          "disabled": false
+        },
+        {
+          "elementId": "monthlyIncome",
+          "label": "Select your monthly income",
+          "disabled": false
+        },
+        {
+          "elementId": "payday",
+          "label": "Select your payday",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": false
+        }
+      ],
+      "selectedValueSlots": [
+        "workStatus",
+        "salaryFrequency",
+        "monthlyIncome",
+        "payday"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-H07-01",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Work content 输入区",
+      "guard": "可编辑且非提交中",
+      "response": "Work content 获得焦点，显示该字段已有内容；其他资料与滚动位置保留；无系统键盘。",
+      "target": [
+        "H07-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "state plan 已包含专用 focused 板；焦点保留内容，无系统键盘，点击不等于填写完成。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "workContent"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-02",
+      "source": [
+        "H07-focused",
+        "H07-error"
+      ],
+      "trigger": "输入/粘贴/修改 Work content",
+      "guard": "本地可编辑，业务格式未定",
+      "response": "仅回显 Work content 输入；长内容支持换行或输入内滚动；其他字段与选择不变；证件/联系人使用虚构信息。",
+      "target": [
+        "H07-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "非空不等于合法；非编辑场景证件/联系人须脱敏。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "input",
+      "triggerElementIds": [
+        "workContent"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-03",
+      "source": [
+        "H07-focused",
+        "H07-error"
+      ],
+      "trigger": "用删除键清空 Work content",
+      "guard": "可编辑",
+      "response": "Work content 恢复 PRD 原提示，其他资料不变；是否导致 CTA 禁用按待定完成规则判断。",
+      "target": [
+        "H07-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "clear",
+      "triggerElementIds": [
+        "workContent"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-04",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Work status 选择字段",
+      "guard": "非提交中",
+      "response": "打开 Work status 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-workStatus"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "workStatus"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-workStatus"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-05",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Frequency of Salary Paid 选择字段",
+      "guard": "非提交中",
+      "response": "打开 Frequency of Salary Paid 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-salaryFrequency"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "salaryFrequency"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-salaryFrequency"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-06",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Monthly Income 选择字段",
+      "guard": "非提交中",
+      "response": "打开 Monthly Income 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-monthlyIncome"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "monthlyIncome"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-monthlyIncome"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-07",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Payday 选择字段",
+      "guard": "非提交中",
+      "response": "打开 Payday 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-payday"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "payday"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-payday"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-08",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击 Work content（非选择箭头）",
+      "guard": "PRD 为 Fill in your company content；无对应枚举 board",
+      "response": "按文本输入获得焦点，不打开自创工作内容选择器；若需枚举要产品确认。",
+      "target": [
+        "H07-focused"
+      ],
+      "boundary": "待产品确认",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "workContent"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-09",
+      "source": [
+        "H07-empty"
+      ],
+      "trigger": "点击禁用 Next",
+      "guard": "空表单未满足条件",
+      "response": "Next 保持禁用，无跳转、无请求、无自动补值。",
+      "target": [
+        "H07-empty"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "next"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#empty"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-10",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "在表单向上滑至最后字段与 CTA",
+      "guard": "表单长于视口",
+      "response": "末尾字段、错误提示、底部 CTA 完整可读，资料/选择不变。",
+      "target": [
+        "H07-scroll-bottom"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "scroll",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-11",
+      "source": [
+        "H07-scroll-bottom"
+      ],
+      "trigger": "向下滑回上方字段",
+      "guard": "已滚动",
+      "response": "恢复上方查看，原内容保留；空/已填/焦点/选择等仍按实际资料状态。",
+      "target": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "板图只表示主状态示例，不意味滚动填满或清空。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "scroll",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-12",
+      "source": [
+        "H07-ready"
+      ],
+      "trigger": "点击条件完成态 Next",
+      "guard": "ready表示产品完成条件已满足的条件分支；真实必填、枚举和校验待确认。",
+      "response": "保留本步全部资料；进入下一步；已有资料恢复，新填下一步为空。",
+      "target": [
+        "H08-empty",
+        "H08-filled"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义枚举只画原字段名与勾选图形，不生成业务选项。跨页流程仅为规格，页面内不会执行跨页业务路由。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "next"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "ready",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-13",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "缺字段或校验失败时点击 Next",
+      "guard": "具体完成规则待确认；应禁用确定",
+      "response": "Next 禁用、不跳转，错误与内容保留；H07/H08 错误文案不得借用 H06 标准句。",
+      "target": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "boundary": "确定",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-14",
+      "source": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "trigger": "点击左上返回箭头",
+      "guard": "工作资料步骤",
+      "response": "返回 H06 原状态/位置；保留 Work content、Work status、Frequency of Salary Paid、Monthly Income、Payday 与 H06 所有原值。",
+      "target": [
+        "H06-empty",
+        "H06-focused",
+        "H06-filled",
+        "H06-error",
+        "H06-selected",
+        "H06-scroll-bottom"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "back"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "empty",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "filled",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "scroll-bottom",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "focused",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/personal/screen.html#empty",
+        "stage2_screens/personal/screen.html#focused",
+        "stage2_screens/personal/screen.html#filled",
+        "stage2_screens/personal/screen.html#error",
+        "stage2_screens/personal/screen.html#selected",
+        "stage2_screens/personal/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-15",
+      "source": [
+        "H07-focused",
+        "H07-filled",
+        "H07-scroll-bottom"
+      ],
+      "trigger": "Work content 校验失败（模拟事件）",
+      "guard": "字段校验/触发时机未定义",
+      "response": "Work content 对应错误位置可见，CTA 禁用，原输入与其他资料保留；具体错误文案待确认。",
+      "target": [
+        "H07-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-16",
+      "source": [
+        "H07-error"
+      ],
+      "trigger": "点击错误的 Work content 并修改",
+      "guard": "消错条件未定义",
+      "response": "恢复 Work content 焦点，原值可编辑；其他资料保持，不保证任意修改即合法。",
+      "target": [
+        "H07-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务校验与恢复时机待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "workContent"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "error",
+          "elementId": "workContent",
+          "selector": "[data-element-id=\"workContent\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H07-17",
+      "source": [
+        "H07-selected"
+      ],
+      "trigger": "查看已选择字段的回填态并再次点击对应选择字段",
+      "guard": "仅在真实枚举和选中值经产品定义后可形成业务选中值",
+      "response": "selected 板仅展示回填层级；未定义枚举不以模拟占位当合法值；重新打开对应字段抽屉，原值保留。",
+      "target": [
+        "O02-pending-workStatus",
+        "O02-pending-salaryFrequency",
+        "O02-pending-monthlyIncome",
+        "O02-pending-payday"
+      ],
+      "boundary": "待产品确认",
+      "note": "目标按实际点击的具体字段择一；字段级打开/关闭详见对应动作，未定义选项不能先实现。",
+      "implementationStatus": "specification-only",
+      "prdId": "H07",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "workStatus",
+        "salaryFrequency",
+        "monthlyIncome",
+        "payday"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "workStatus",
+          "selector": "[data-element-id=\"workStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "salaryFrequency",
+          "selector": "[data-element-id=\"salaryFrequency\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "monthlyIncome",
+          "selector": "[data-element-id=\"monthlyIncome\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        },
+        {
+          "screenId": "working",
+          "stateId": "selected",
+          "elementId": "payday",
+          "selector": "[data-element-id=\"payday\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/working/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/working/screen.html#selected"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-workStatus",
+        "stage2_screens/single_choice/screen.html#pending-salaryFrequency",
+        "stage2_screens/single_choice/screen.html#pending-monthlyIncome",
+        "stage2_screens/single_choice/screen.html#pending-payday"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "working",
+      "sourceElementIds": [
+        "back",
+        "workStatus",
+        "salaryFrequency",
+        "monthlyIncome",
+        "payday",
+        "next"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "working",
+      "sourceElementIds": [
+        "pageTitle",
+        "stepProgress",
+        "labelWork",
+        "workContentLabel",
+        "workStatusLabel",
+        "labelIncome",
+        "salaryFrequencyLabel",
+        "monthlyIncomeLabel",
+        "labelPayday",
+        "validationPending"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "working",
+      "sourceElementIds": [
+        "workContent"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/working/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "pageId": "3091b0ee-7974-47c1-8f67-28bc2e806e0f",
+      "aliases": [
+        "startup"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "bbda0bf0-a5cd-4fee-a491-a54d30d8de93",
+      "aliases": [
+        "permissions"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "8b89de96-4a35-48ac-9252-89604374301f",
+      "aliases": [
+        "permissions_offline"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "d8db79dc-bbb2-4a0e-8077-bcd8ad042313",
+      "aliases": [
+        "login"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "ebaf2b76-3f7a-4aa7-941a-98f7ef23ff21",
+      "aliases": [
+        "otp"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "3cb55c22-3469-41cd-bef9-17070d9b3933",
+      "aliases": [
+        "personal"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "50a62d32-2bb1-425c-9aa6-07c62968197a",
+      "aliases": [
+        "working"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "836b01bb-acb7-4849-ac4a-9dc9c841adab",
+      "aliases": [
+        "family"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "66628462-4879-4f38-b42e-68836a5a95bc",
+      "aliases": [
+        "home"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "68269c69-3e0f-44c8-8f59-c70f2808c7f9",
+      "aliases": [
+        "home_credited"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "0d828185-41f2-40f2-83fb-28fdd3a89807",
+      "aliases": [
+        "home_refused"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "40884652-b124-4d29-8b2b-6f5ede1cbb90",
+      "aliases": [
+        "home_reviewing"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "be846774-160c-4bdc-876b-dde13aa153ac",
+      "aliases": [
+        "home_disbursing"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "139123cc-1fed-4194-89fb-b25737119239",
+      "aliases": [
+        "home_due"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "fed37f06-398d-42a1-b8c9-8918c63e6a2c",
+      "aliases": [
+        "home_overdue"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    }
+  ],
+  "activePageIds": [
+    "3091b0ee-7974-47c1-8f67-28bc2e806e0f",
+    "bbda0bf0-a5cd-4fee-a491-a54d30d8de93",
+    "8b89de96-4a35-48ac-9252-89604374301f",
+    "d8db79dc-bbb2-4a0e-8077-bcd8ad042313",
+    "ebaf2b76-3f7a-4aa7-941a-98f7ef23ff21",
+    "3cb55c22-3469-41cd-bef9-17070d9b3933",
+    "50a62d32-2bb1-425c-9aa6-07c62968197a",
+    "836b01bb-acb7-4849-ac4a-9dc9c841adab",
+    "66628462-4879-4f38-b42e-68836a5a95bc",
+    "68269c69-3e0f-44c8-8f59-c70f2808c7f9",
+    "0d828185-41f2-40f2-83fb-28fdd3a89807",
+    "40884652-b124-4d29-8b2b-6f5ede1cbb90",
+    "be846774-160c-4bdc-876b-dde13aa153ac",
+    "139123cc-1fed-4194-89fb-b25737119239",
+    "fed37f06-398d-42a1-b8c9-8918c63e6a2c"
+  ]
+}

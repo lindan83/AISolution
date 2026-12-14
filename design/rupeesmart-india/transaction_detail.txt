@@ -1,0 +1,21 @@
+页面名称：资金流水详情页(transaction_detail)
+页面职责：展示当前登录用户指定资金流水的详情信息。
+入口来源：transaction_list 点击某条流水记录进入。
+页面参数：transaction对象，由列表项传入。
+页面状态：default。
+页面加载：进入页面后根据 transaction对象 渲染流水详情。
+用户动作：
+- 点击左上角返回箭头：关闭当前页。
+接口意图：无业务接口。
+UI 备注：字段包括流水单号、交易日期、出金账户、入金账户、交易状态、资金流向、交易金额等；交易状态使用不同颜色标签。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：transaction_detail.onLoad
+  动作：noBusinessApi
+  接口意图：无业务接口。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：更新资金流水详情。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

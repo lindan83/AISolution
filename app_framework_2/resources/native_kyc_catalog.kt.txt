@@ -1,0 +1,52 @@
+// Generated KYC catalog. Owned by app_framework_2.
+package __PACKAGE__
+
+object KycFormOptions {
+    data class Choice(val label: String, val value: String)
+
+    private class ChoiceRow(
+        val screen: String, val field: String, val parentField: String, val parentValue: String,
+        label: String, value: String,
+    ) {
+        val choice = Choice(label, value)
+    }
+
+    private data class YearRow(val screen: String, val field: String, val first: Int, val last: Int)
+    private data class ResetRow(val screen: String, val parent: String, val child: String)
+
+    fun options(screenId: String, field: String): List<Choice> = options(screenId, field, emptyMap())
+
+    fun options(screenId: String, field: String, confirmedValues: Map<String, String>): List<Choice> =
+        choices.filter { row ->
+            row.screen == screenId && row.field == field &&
+                (row.parentField.isEmpty() || confirmedValues[row.parentField] == row.parentValue)
+        }.map { it.choice }
+
+    fun choiceForValue(screenId: String, field: String, value: String): Choice? =
+        choiceForValue(screenId, field, value, emptyMap())
+
+    fun choiceForValue(
+        screenId: String, field: String, value: String, confirmedValues: Map<String, String>,
+    ): Choice? = options(screenId, field, confirmedValues).singleOrNull { it.value == value }
+
+    fun birthYears(screenId: String, field: String): IntRange? =
+        dates.firstOrNull { it.screen == screenId && it.field == field }?.let { it.first..it.last }
+
+    fun fieldsToClear(screenId: String, field: String, previousValue: String?, confirmedValue: String): Set<String> {
+        if (previousValue == confirmedValue) return emptySet()
+        val found = linkedSetOf(field)
+        val pending = java.util.ArrayDeque<String>().apply { add(field) }
+        while (pending.isNotEmpty()) {
+            val parent = pending.removeFirst()
+            for (row in resets) {
+                if (row.screen == screenId && row.parent == parent && found.add(row.child)) {
+                    pending.addLast(row.child)
+                }
+            }
+        }
+        found.remove(field)
+        return found
+    }
+
+__DATA__
+}

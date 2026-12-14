@@ -1,0 +1,296 @@
+// Business port owned by app_framework_2.
+package __PACKAGE__
+
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.util.Base64
+import com.google.protobuf.Descriptors.FieldDescriptor
+import com.google.protobuf.Message
+import java.math.BigInteger
+import java.security.MessageDigest
+import java.util.concurrent.Executors
+import kotlinx.coroutines.runBlocking
+
+object Builder2Business {
+    interface Result {
+        fun onSuccess(values: Map<String, Any?>)
+        fun onFailure(message: String)
+    }
+
+    private val worker = Executors.newFixedThreadPool(2)
+    private val main = Handler(Looper.getMainLooper())
+    private val country = __COUNTRY__
+    private var account: Pair<String, Map<String, Any?>>? = null
+    private var profile: Pair<String, Map<String, Any?>>? = null
+
+    private fun prefs(context: Context) =
+        context.getSharedPreferences("integration_session", Context.MODE_PRIVATE)
+
+    fun readToken(context: Context): String? = prefs(context).getString("auth_token", null)
+
+    fun invoke(context: Context, interactionId: String, values: Map<String, Any?>, result: Result) {
+        val app = context.applicationContext
+        val input = values.toMap()
+        worker.execute {
+            try {
+                val outcome = runBlocking { dispatch(app, interactionId, input) }
+                main.post { result.onSuccess(outcome) }
+            } catch (error: ServerError) {
+                main.post { result.onFailure(error.message.orEmpty()) }
+            } catch (error: Exception) {
+                main.post { result.onFailure("") }
+            }
+        }
+    }
+
+    private class ServerError(message: String?) : Exception(message)
+
+    private suspend fun dispatch(context: Context, id: String, values: Map<String, Any?>): Map<String, Any?> = when (id) {
+__ACTIONS__
+        else -> throw IllegalArgumentException("Unavailable business operation")
+    }
+
+    private suspend fun operation(
+        context: Context, values: Map<String, Any?>, role: String, first: String, second: String,
+        fields: Map<String, String>,
+    ): Map<String, Any?> {
+        when (role) {
+            "permission_notice_load" -> return mapOf("html" to call(context, first, mapOf("pageType" to "permission")))
+            "mobile_registration_check" -> {
+                val result = objectData(call(context, first, mapOf("mobile" to required(values, "mobile"), "country" to country)))
+                require(result["registerFlag"] is Boolean)
+                return result
+            }
+            "app_version_check" -> {
+                @Suppress("DEPRECATION")
+                val installed = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+                if (installed.isBlank()) return emptyMap()
+                val result = call(context, first, mapOf("version" to installed)) as? Map<*, *> ?: return emptyMap()
+                val next = result["version"] as? String ?: return emptyMap()
+                return if (isNewer(next, installed)) mapOf("version" to next, "isForce" to (result["isForce"] == true)) else emptyMap()
+            }
+            "auth.otp.send" -> {
+                val mobile = required(values, "mobile")
+                val scene = required(values, "scenes")
+                val channel = required(values, "smsType")
+                require(scene in setOf("login", "register") && channel in setOf("1", "2", "3", "4"))
+                val device = device(context)
+                val seed = try {
+                    required(objectData(call(context, first, mapOf("deviceId" to device))), "seed")
+                } catch (error: ServerError) {
+                    throw IllegalStateException("OTP setup is unavailable", error)
+                }
+                val time = (System.currentTimeMillis() / 1000).toString()
+                val digest = MessageDigest.getInstance("SHA-1").digest((context.packageName + seed + time).toByteArray(Charsets.UTF_8))
+                val payload = linkedMapOf("mobile" to mobile, "country" to country, "scenes" to scene,
+                    "deviceId" to device, "time" to time, "anonymousToken" to Base64.encodeToString(digest, Base64.NO_WRAP),
+                    "smsType" to channel)
+                smsHash(context)?.let { payload["smsHashCode"] = it }
+                call(context, second, payload)
+                return emptyMap()
+            }
+            "auth.otp.authenticate" -> {
+                val scene = required(values, "scenes")
+                val payload = linkedMapOf("mobile" to required(values, "mobile"), "country" to country,
+                    "smsCode" to required(values, "smsCode"))
+                val result = when (scene) {
+                    "login" -> call(context, first, payload + ("deviceId" to device(context)))
+                    "register" -> {
+                        require(objectData(call(context, second, payload))["flag"] == true)
+                        call(context, __REGISTER_API__, payload + ("notPasswordReq" to "1"))
+                    }
+                    else -> throw IllegalArgumentException("Unknown OTP scene")
+                }
+                val token = required(objectData(result), "token")
+                check(prefs(context).edit().putString("auth_token", token).commit())
+                return refreshProfile(context, __PROFILE_API__).also { require(it["rewrite"] is String) }
+            }
+            "kyc_submit" -> {
+                val payload = linkedMapOf<String, Any?>()
+                for ((name, path) in fields) {
+                    val value = values[name] ?: continue
+                    if (path.startsWith("ddmmyyyy:")) putPath(payload, path.substringAfter(':'), birthday(value.toString()))
+                    else putPath(payload, path, value)
+                }
+                call(context, first, payload)
+                if (second.isNotBlank()) {
+                    call(context, second, emptyMap())
+                    synchronized(this) { profile = null }
+                }
+                return emptyMap()
+            }
+            "kyc_profile_load", "kyc_cached_profile" -> {
+                val token = readToken(context)
+                val data = if (role == "kyc_cached_profile") {
+                    synchronized(this) { profile?.takeIf { it.first == token }?.second }.orEmpty()
+                } else refreshProfile(context, first)
+                return fields.mapNotNull { (name, path) -> readPath(data, path)?.toString()?.takeIf { it.isNotBlank() }?.let { name to it } }.toMap()
+            }
+            "personal_profile_load", "home_profile_load" -> {
+                val token = readToken(context) ?: return emptyMap()
+                val cached = synchronized(this) { account?.takeIf { it.first == token }?.second }
+                val result = cached ?: objectData(call(context, first, emptyMap())).also {
+                    synchronized(this) { if (readToken(context) == token) account = token to it }
+                }
+                return if (role == "personal_profile_load") identityDisplay(result, fields) else result
+            }
+            "repayment" -> return mapOf("items" to (call(context, first, emptyMap()) as? List<*> ?: error("Invalid repayments")))
+            else -> return objectData(call(context, first, emptyMap()))
+        }
+    }
+
+    private fun identityDisplay(profile: Map<String, Any?>, fields: Map<String, String>): Map<String, Any?> {
+        val name = profile[fields["greetingField"] ?: "firstName"]?.toString()?.trim().orEmpty()
+        val prefix = fields["greetingPrefix"] ?: "Hello"
+        val greeting = if (name.isBlank()) prefix else prefix + " " + name
+        val mobile = profile["mobile"]?.toString().orEmpty()
+        val visible = fields["maskPrefix"]?.toIntOrNull()
+        val groups = fields["maskGroups"].orEmpty().split(',').mapNotNull { it.toIntOrNull() }
+        val masked = if (visible == null || groups.isEmpty()) mobile else {
+            var local = mobile.filter { it.isDigit() }
+            val dial = fields["dialCode"].orEmpty()
+            val trunk = fields["trunkPrefix"].orEmpty()
+            if (dial.isNotEmpty() && local.startsWith(dial)) {
+                local = local.removePrefix(dial)
+                if (trunk.isNotEmpty() && !local.startsWith(trunk)) local = trunk + local
+            }
+            if (local.isEmpty()) "" else local.take(visible) + groups.joinToString("", prefix = " ") {
+                "•".repeat(it) + " "
+            }.trimEnd()
+        }
+        return profile + mapOf("profileGreeting" to greeting, "maskedPhone" to masked)
+    }
+
+    private suspend fun refreshProfile(context: Context, origin: String): Map<String, Any?> {
+        val token = readToken(context)
+        val result = objectData(call(context, origin, emptyMap()))
+        synchronized(this) { if (token != null && readToken(context) == token) profile = token to result }
+        return result
+    }
+
+    private fun required(values: Map<String, Any?>, key: String): String =
+        values[key]?.toString()?.trim()?.takeIf { it.isNotEmpty() } ?: throw IllegalArgumentException(key)
+
+    private fun device(context: Context): String =
+        Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID).orEmpty().also { require(it.isNotEmpty()) }
+
+    @Suppress("DEPRECATION")
+    private fun smsHash(context: Context): String? {
+        val signature = context.packageManager.getPackageInfo(context.packageName, 64).signatures?.firstOrNull()
+            ?: return null
+        val digest = MessageDigest.getInstance("SHA-256")
+            .digest((context.packageName + " " + signature.toCharsString()).toByteArray(Charsets.UTF_8))
+        return Base64.encodeToString(digest.copyOf(9), Base64.NO_PADDING or Base64.NO_WRAP).take(11)
+    }
+
+    private fun isNewer(next: String, current: String): Boolean {
+        val format = Regex("[0-9]+(\\.[0-9]+)*")
+        if (!format.matches(next) || !format.matches(current)) return false
+        val left = next.split('.').map(::BigInteger)
+        val right = current.split('.').map(::BigInteger)
+        for (index in 0 until maxOf(left.size, right.size)) {
+            val order = (left.getOrNull(index) ?: BigInteger.ZERO).compareTo(right.getOrNull(index) ?: BigInteger.ZERO)
+            if (order != 0) return order > 0
+        }
+        return false
+    }
+
+    private fun birthday(value: String): String {
+        val pattern = when {
+            Regex("[0-9]{2}/[0-9]{2}/[0-9]{4}").matches(value) -> "dd/MM/yyyy"
+            Regex("[0-9]{4}-[0-9]{2}-[0-9]{2}").matches(value) -> "yyyy-MM-dd"
+            else -> throw IllegalArgumentException("Invalid birthday")
+        }
+        val parser = java.text.SimpleDateFormat(pattern, java.util.Locale.ROOT).apply { isLenient = false }
+        return java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.ROOT).format(requireNotNull(parser.parse(value)))
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun putPath(root: MutableMap<String, Any?>, path: String, value: Any?) {
+        var current = root
+        val parts = path.split('.')
+        for (part in parts.dropLast(1)) {
+            val indexed = part.split('[', limit = 2)
+            val name = indexed[0]
+            current = if (indexed.size == 1) {
+                current.getOrPut(name) { linkedMapOf<String, Any?>() } as MutableMap<String, Any?>
+            } else {
+                val index = indexed[1].dropLast(1).toInt()
+                val entries = current.getOrPut(name) { mutableListOf<MutableMap<String, Any?>>() } as MutableList<MutableMap<String, Any?>>
+                while (entries.size <= index) entries.add(linkedMapOf())
+                entries[index]
+            }
+        }
+        current[parts.last()] = value
+    }
+
+    private fun readPath(root: Any?, path: String): Any? {
+        var value = root
+        for (part in path.split('.')) {
+            val indexed = part.split('[', limit = 2)
+            value = (value as? Map<*, *>)?.get(indexed[0]) ?: return null
+            if (indexed.size > 1) value = (value as? List<*>)?.getOrNull(indexed[1].dropLast(1).toInt()) ?: return null
+        }
+        return value
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    private fun objectData(data: Any?): Map<String, Any?> =
+        data as? Map<String, Any?> ?: throw IllegalStateException("Unavailable response data")
+
+    private fun schema(name: String): Map<String, String> = when (name) {
+__SCHEMA__
+        else -> emptyMap()
+    }
+
+    private fun request(builder: Message.Builder, values: Map<*, *>): Message {
+        val descriptor = builder.descriptorForType
+        val keys = schema(descriptor.name)
+        for (field in descriptor.fields) {
+            val key = keys[field.name] ?: continue
+            val value = values[key] ?: continue
+            if (field.isRepeated) {
+                for (item in value as List<*>) if (item != null) builder.addRepeatedField(field, wireValue(builder, field, item))
+            } else {
+                builder.setField(field, wireValue(builder, field, value))
+            }
+        }
+        return builder.build()
+    }
+
+    private fun wireValue(builder: Message.Builder, field: FieldDescriptor, value: Any): Any = when (field.javaType) {
+        FieldDescriptor.JavaType.MESSAGE -> request(builder.newBuilderForField(field), value as Map<*, *>)
+        FieldDescriptor.JavaType.STRING -> value.toString()
+        FieldDescriptor.JavaType.INT -> value.toString().toInt()
+        FieldDescriptor.JavaType.LONG -> value.toString().toLong()
+        FieldDescriptor.JavaType.FLOAT -> value.toString().toFloat()
+        FieldDescriptor.JavaType.DOUBLE -> value.toString().toDouble()
+        FieldDescriptor.JavaType.BOOLEAN -> value.toString().toBooleanStrict()
+        else -> throw IllegalArgumentException("Unsupported request type")
+    }
+
+    private fun decode(value: Any?): Any? = when (value) {
+        is Message -> {
+            val keys = schema(value.descriptorForType.name)
+            value.allFields.entries.associate { (field, content) -> (keys[field.name] ?: field.name) to decode(content) }
+        }
+        is List<*> -> value.map(::decode)
+        else -> value
+    }
+
+    private suspend fun call(context: Context, origin: String, values: Map<String, Any?>): Any? {
+        val client = __CLIENT__
+        client.setRequestHeadersProvider {
+            readToken(context)?.let { mapOf(__SDK_PACKAGE__.generated.SdkDefaultHeaders.authorizationHeaderName to ("Bearer " + it)) }.orEmpty()
+        }
+        val response: Message = when (origin) {
+__SDK_CASES__
+            else -> throw IllegalArgumentException("Unavailable SDK operation")
+        }
+        val envelope = objectData(decode(response))
+        if (envelope["code"] != "0000") throw ServerError(envelope["msg"] as? String)
+        return envelope["data"] ?: if (response.descriptorForType.fields.any { it.isRepeated && schema(response.descriptorForType.name)[it.name] == "data" }) emptyList<Any>() else null
+    }
+}

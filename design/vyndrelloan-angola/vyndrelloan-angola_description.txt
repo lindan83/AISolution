@@ -1,0 +1,77 @@
+开发 VyndrelLoan Angola 金融借贷 Android APP。
+
+项目总体要求：
+- 使用 Kotlin + Jetpack Compose + Material3 + MVVM + ViewModel，页面导航使用 Navigation Compose；不得混用 androidx.compose.material 控件或因参考 AnchorFin 而改成 XML/ViewBinding。
+- 网络使用 Retrofit + OkHttp + Gson，通过 Repository/绑定层对接正式 API SDK；按 package 分模块，不新增未要求的第三方框架。
+- 同目录 PNG 同名 txt 定义各页面交互；PNG 仅作为视觉参考。保留深蓝背景、蓝色圆角卡片、文字层级和间距关系，使用自适应语义布局，不使用截图绝对坐标、固定整屏高度或运行时解释设计 JSON。
+- Logo、奖杯、闹钟等设计切图使用矩形色块，不引用未提供的 R.drawable 或远程插画。接口返回的真实图形验证码不是装饰切图，按登录页规范展示，不用色块替代。
+- 文案集中为字符串资源，保留设计稿英语界面；手机号为 9 位本地 ASCII 数字，国家区号独立读取 localConfig.countryDialCode，不猜默认值；OTP 为 4 位 ASCII 数字，发送成功后倒计时 60 秒；密码最少 8 位，日期 yyyy-MM-dd。
+- 图片中的 KSH/KES、M-Pesa、金额、费率、天数、示例手机号、版本、邮箱和网址是视觉样例，不代表 Angola 的真实配置。货币、收付款渠道、额度、费用和产品规则由已确认的本 APP 配置/API 提供；缺少配置时显示不可用并禁止对应金融提交，不照搬 Kenya 数据。
+
+需求层次与 API 边界：
+- 每个页面规范应明确职责、入口、状态、输入校验、用户动作、加载/提交成功与失败处理及 AI_BINDING_HINTS。
+- 保留页面已有候选 originUri、请求字段、scenes、captcha 条件及 anonymousToken 算法。候选仅供匹配正式 SDK，空 originUri 表示业务接口待匹配，不等于无需接口；不能照抄参考 APP endpoint，也不能凭动作名称编造接口或服务端状态码。
+- UI 框架阶段仅提供状态和事件入口；API 集成阶段接入真实 Repository。未接入时显示未配置/可重试状态，不返回假 token、伪造客户资料、审批结果或支付成功。
+- 各页面实现遵循请求中提供的应用要求与页面描述；历史模拟流程、随意联系方式不能覆盖真实数据约束，不因此新增未设计页面。一次生成仅使用请求中明确指定的技术栈及已提供的技术规则，不混用不同平台的实现。
+
+一、启动与权限声明
+- splash 展示 2 秒后替换根页面；未同意声明进入 permission，已同意且会话有效进入 main/home，否则进入 mobile_input。不能仅因启动过 APP 就跳过尚未同意的声明。
+- permission 从既有接口读取 HTML，使用原生富文本而非 WebView；基础 UI 就绪即启动原规范的 3 秒计时，不依赖网络成功。已渲染内容滚动到底部或该计时结束时启用 Agree；加载失败展示错误和重试，不能伪称声明已加载。
+- 仅用户点击 Agree 才写入声明同意标记；Disagree/退出不写同意。声明同意不等于系统权限授权，不自动采集短信、通讯录等敏感数据。
+
+二、登录、注册与密码重置
+- mobile_input 检查注册状态：registerFlag=true 进入 login_by_otp，false 进入 register，传递同一 mobile；结果缺失/未知不能按未注册处理。
+- login_by_otp 输入 4 位 OTP 自动登录，可切换 login_by_password；密码页首次不展示 captcha，仅按原接口 code=10002/10003 等条件加载。验证码刷新不触发登录、不无限自动重试。
+- register 发送注册 OTP -> 验证 OTP -> 无密码注册成功 -> register_set_password 设置密码 -> 保存正式会话 -> kyc。不能绕过设置密码直接宣称注册流程完成；KYC 完成或明确退出后进入 main/home。
+- reset_password_otp -> reset_password_new_password -> 返回 login_by_password，保留 mobile 并清除重置验证码和密码，不把重置成功当作登录成功。
+- OTP 发送/重发复用一个动作，发送成功才启动倒计时；Compose 重组、旋转和切换登录方式不能重复发短信。自动验证去重，失败允许修改或明确重试，不在同一完整验证码未变化时循环请求。
+- 路由与日志不能暴露密码、OTP、token；临时凭证限当前流程内存持有并及时清理。协议同意和可选营销授权独立，营销未勾选不能阻止注册/重置。
+
+三、KYC 与个人资料
+- 保留 kyc 单页 Personal Information / Working Information / Family Information 三分区，支持折叠和滚动；默认只展开 Personal Information，不拆成 AnchorFin 的三步页面。
+- 加载当前账号资料/草稿与选项配置，label 用于显示、key 用于提交；未确认选项不猜国家地区、枚举或证件规则。晚到的加载响应不得覆盖用户已经修改的字段。
+- 必填校验成功后提交，只有服务端确认整体完成才更新 kycCompleted；草稿或请求受理不等于通过认证。成功返回 main/home 并刷新资料与状态；借款仍要执行资格检查，不跳过门槛。
+- 返回/明确取消 KYC 保留适当的当前账号草稿并进入 main/home；未完成 KYC 不能申请贷款，退出账号必须清理私人资料。
+- personal_detail 为只读资料展示页，按现有已确认字段分组并支持滚动，不新增图片未展示的折叠控件；不得自行增加编辑、保存或额外采集字段。
+
+四、Main 与 Home 状态
+- main 容器唯一承载 home/personal 内容与 Quick/Personal 底部 Tab。两个内容页不重复创建底栏；普通业务详情、认证、设置页不显示 main 底栏。
+- home#no_loan、home#reviewing、home#disbursing、home#amount_due、home#overdue、home#rejected 是同一 home 路由的六种视觉状态，不能生成六个首页或六份 ViewModel/加载请求。
+- 状态根据确认后的转换器映射真实后端值。未知状态、放款失败、数据缺失不能回退成可借款；显示真实原因或安全不可用状态，不猜状态码。
+- no_loan 显示最高可借额度和 Check my credit；先验证登录、KYC 与资格，通过后进入 loan_apply。审核中/放款中显示金额、期次、期限和不可提交的状态条。
+- amount_due/overdue 显示真实待还金额、期次、到期日或逾期天数；Repay Now 传递当前 loanId/orderId。逾期保留设计蓝色卡片，以提示文案突出风险，不自创红色整页。
+- rejected 展示拒绝说明和真实可再次申请时间；Try again later 是否可用由服务端资格决定，不能仅本地计时结束就保证重新申请。
+- 进入 Quick、下拉刷新、借款/还款/KYC 返回复用同一首页加载动作并去重，只有真实响应更新金融状态，不用 delay 模拟审批、放款或结清。
+
+五、借款申请
+- loan_apply 加载合法金额范围/step、产品、期限、到账账户及正式费用试算；金额通过设计的编辑入口修改，不同时自创滑块与多套输入控件。
+- 保留 Loan days 选择、Receive amount 明细、Repayment plan 分期展开、首期到期日、收款账户和协议入口。图片 M-Pesa 不作为真实支付渠道。
+- 金额/期限变化使旧试算失效，去抖并忽略过期响应；仅有正式公式与舍入规则时才允许本地计算。金额、产品、账户、协议及当前有效试算全部齐备才允许提交。
+- 提交受理成功返回 main/home 刷新，不直接写死 reviewing 或放款成功；失败/结果不明保留表单并按契约查询，禁止自动重试金融提交。
+
+六、还款
+- loan_repay 按当前订单加载待还金额、期次、到期日、费用与可用渠道。保留顶部金额编辑、分期选择、费用展开；已还清期次不可选。
+- 支持契约允许的多次部分还款；金额范围、最低额、剩余余额不足最低额时的结清例外由服务端控制，不写死 100 或自己推算税费。
+- 创建还款订单/打开支付渠道/请求受理不等于支付成功。返回或渠道回调后查询真实状态；部分还款保留余额，只有服务端确认结清才切换 no_loan。
+- 支付取消、失败、超时/未知保留可恢复入口，不把它们当作还清或立即重新扣款。
+
+七、Personal、记录与详情
+- personal#guest/personal#logged 是同一 personal 路由的两种状态；已登录显示真实昵称/手机号，未登录不显示样例用户数据、不查询私人接口。
+- 未登录点击资料、Borrow history、Transactions、Setting 等私人入口先进入 mobile_input；公共 FAQ、Privacy Policy、About us 可按已配置链接访问，不新增没有设计的 FAQ 路由。
+- borrow_history/transaction_list 使用日期范围筛选，校验 fromDate <= toDate；筛选/刷新重置首屏，分页成功后才推进页码，按稳定标识去重，失败保留现有数据并允许重试。
+- 筛选条件改变后忽略旧请求，加载更多不并发、不超出 hasMore；返回列表保留日期、分页、数据和滚动位置。
+- borrow_history_detail 使用原 loanId/orderId 加载订单和 Installment 1-n 明细；transaction_detail 保留列表传入 transaction 对象的只读展示，不凭空新增详情接口。
+- 金额、日期、订单号和状态来自当前账号真实数据；空列表、缺参数、错误、加载中分别展示，不把 PNG 占位卡片当作默认订单。
+
+八、设置、注销与 About
+- setting 改密传当前 mobile 到 reset_password_otp；Delete account 二次确认后打开已配置官方销户 H5，打开链接不代表已销户，不编造注销成功或本地清账号。
+- Log out 二次确认，清除会话、用户缓存、金融状态与私人草稿，清空路由栈进入 mobile_input，保留声明同意标记和非敏感公开配置。
+- about 从 Android 系统读取应用名称/versionName；联系方式、Facebook、Messenger、WhatsApp、官网、条款隐私和更新地址来自正式公开配置。公开配置为 APP 级进程内内存缓存，缺失时请求并缓存，不为每页建立重复私有缓存，也不写磁盘。
+- 禁止随便填邮箱、网址、热线或更新链接；缺失时隐藏/禁用对应项并提示不可用。外部打开 mailto/tel/https/聊天/商店都处理无客户端和无合法链接的失败，不使用未配置 URL。
+
+全局状态与布局要求：
+- 加载、刷新、提交状态分开；失败停止对应 loading，保留输入和有效数据，提供明确重试。后端错误保留原错误语义，不编造成功。
+- 请求只由生命周期/用户事件触发，不在 Composable 函数体内直接发送；导航和 toast 为一次性事件，消费后不能因重组重复执行。
+- 表单、长声明、分期详情可滚动；处理系统栏、安全区域、IME 与大字号，按钮小屏/键盘弹出后仍可到达，不能靠不可滚动的 Spacer(weight=1f) 强行压到底部。
+- 跨页通用组件与行为使用一份实现，页面间传业务标识和必要参数，不传截图状态或可变全局页面对象；用户缓存按账号隔离。
+- 会话失效清空私人状态进入 mobile_input；退出流程清理异步任务、计时器及临时凭证，防止返回 splash/已完成认证流程。

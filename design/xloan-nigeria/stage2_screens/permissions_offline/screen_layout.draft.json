@@ -1,0 +1,478 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "permissions_offline",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "权限加载失败",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "permissions_offline",
+    "name": "权限加载失败",
+    "prdId": "H03",
+    "purpose": "个人资料",
+    "userGoal": "个人资料",
+    "request": {
+      "source": "user",
+      "raw": "### H03｜权限页/无网络\n\n- **页面目标**：在权限内容无法加载时提供恢复入口。\n- **状态文案**：`Try again`。\n- **交互要求**：点击 `Try again` 重新加载权限内容；失败期间不应伪装成已成功加载。\n- **待产品确认**：网络错误识别、自动重试策略、是否保留同意/拒绝操作。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "navigation",
+        "action"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "navigation",
+      "name": "navigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "offline": "",
+            "retrying": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "offline": "Permissions",
+            "retrying": "Permissions"
+          },
+          "textSourcesByState": {
+            "offline": {
+              "origin": "prd",
+              "ref": "H02.标题",
+              "verbatim": true
+            },
+            "retrying": {
+              "origin": "prd",
+              "ref": "H02.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H02.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "offlineArtwork",
+          "type": "illustration",
+          "fromRequest": false,
+          "addedReason": "装饰性技术状态插画，附于现有导航/恢复界面，不新增业务区块。",
+          "textByState": {
+            "offline": "",
+            "retrying": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "tryAgain",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "offline": "Try again",
+            "retrying": "Try again"
+          },
+          "textSourcesByState": {
+            "offline": {
+              "origin": "prd",
+              "ref": "H03.**状态文案**",
+              "verbatim": true
+            },
+            "retrying": {
+              "origin": "prd",
+              "ref": "H03.**状态文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H03.**状态文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "offline",
+      "name": "offline",
+      "visibleSections": [
+        "navigation",
+        "action"
+      ],
+      "description": "权限内容加载失败，保留Try again恢复入口，不展示成功加载正文。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "tryAgain",
+          "label": "Try again",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "retrying",
+      "name": "retrying",
+      "visibleSections": [
+        "navigation",
+        "action"
+      ],
+      "description": "权限内容重试处理中，恢复按钮禁用，避免重复请求。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "tryAgain",
+          "label": "Try again",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-H03-01",
+      "source": [
+        "H03-offline"
+      ],
+      "trigger": "点击 Try again",
+      "guard": "当前失败且未重试中",
+      "response": "重新加载权限正文，显示重试中并防连点。",
+      "target": [
+        "H03-retrying"
+      ],
+      "boundary": "确定",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H03",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "tryAgain"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "permissions_offline",
+          "stateId": "offline",
+          "elementId": "tryAgain",
+          "selector": "[data-element-id=\"tryAgain\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/permissions_offline/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#offline"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H03-02",
+      "source": [
+        "H03-retrying"
+      ],
+      "trigger": "再次点击 Try again",
+      "guard": "重试未结束",
+      "response": "不创建第二次重试，保持加载。",
+      "target": [
+        "H03-retrying"
+      ],
+      "boundary": "确定",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H03",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "tryAgain"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "permissions_offline",
+          "stateId": "retrying",
+          "elementId": "tryAgain",
+          "selector": "[data-element-id=\"tryAgain\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/permissions_offline/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H03-03",
+      "source": [
+        "H03-retrying"
+      ],
+      "trigger": "重试成功（模拟事件）",
+      "guard": "正文可展示",
+      "response": "恢复完整可读的模拟权限正文，不等于用户同意。",
+      "target": [
+        "H02-default"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H03",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/permissions/screen.html#default"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H03-04",
+      "source": [
+        "H03-retrying"
+      ],
+      "trigger": "重试仍失败（模拟事件）",
+      "guard": "正文不可用",
+      "response": "恢复失败状态和可点 Try again，不伪装成功。",
+      "target": [
+        "H03-offline"
+      ],
+      "boundary": "确定",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H03",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#offline"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H03-05",
+      "source": [
+        "H03-offline",
+        "H03-retrying"
+      ],
+      "trigger": "触发返回或尝试 Agree/Refused",
+      "guard": "H03 返回及保留两操作未定",
+      "response": "不新建业务按钮/路由；是否保留 Agree/Refused、自动重试与间隔待确认。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "H03",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/permissions_offline/screen.html#offline",
+        "stage2_screens/permissions_offline/screen.html#retrying"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "permissions_offline",
+      "sourceElementIds": [
+        "back",
+        "tryAgain"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "permissions_offline",
+      "sourceElementIds": [
+        "pageTitle"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.illustration",
+      "name": "Reusable illustration presentation",
+      "type": "illustration",
+      "usedInScreen": "permissions_offline",
+      "sourceElementIds": [
+        "offlineArtwork"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/permissions_offline/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

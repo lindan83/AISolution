@@ -1,0 +1,57 @@
+页面名称：权限声明页(permission)
+页面职责：向首次启动用户展示 APP 权限声明文本，并引导用户同意或拒绝。
+入口来源：splash 判断为首次启动后进入。
+页面状态：default。
+页面加载：调用 /security/getWebPageContent 获取权限声明 HTML 文本；不使用 WebView 加载，而是按当前生成技术栈选择对应的原生文本组件渲染 HTML 内容。
+用户动作：
+- 页面加载完成：渲染 HTML 权限声明文本。
+- 用户向下滚动声明文本到底部：Agree 按钮变为启用状态。
+- 页面加载成功后等待 3 秒：Agree 按钮变为启用状态；即使接口请求失败导致文本无法渲染，也不能阻塞用户继续。
+- 点击 Agree：记录权限声明已同意/首次启动已完成；根据登录状态决定跳转 home 或 mobile_input；跳转必须清空 permission 及其之前的路由栈，禁止返回 splash 或 permission。
+- 点击 Disagree：退出 APP。
+UI 备注：
+- 展示后端返回的权限声明 HTML 文本，不能用 WebView；需按当前技术栈渲染为原生富文本/HTML 样式，例如 Android View 使用 TextView，Jetpack Compose 使用 Compose Text/AnnotatedString，Flutter 使用 Text.rich/RichText 或等价组件。
+- Agree 按钮默认禁用；只有“用户滚动长文本到底部”或“页面加载成功满 3 秒”任一条件达成后才启用。
+- Disagree 按钮始终启用。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：permission.onLoad
+  动作：loadPermissionContent
+  接口意图：获取权限声明 HTML 文本。
+  候选 originUri：/security/getWebPageContent
+  调用时机：进入 permission 页面后自动调用。
+  页面计时：permission 页面基础 UI 加载成功后立即启动 3 秒计时器，不依赖 /security/getWebPageContent 成功或 HTML 渲染成功。
+  请求参数：
+    - pageType <- constant('permission')
+  成功处理：读取响应 data 字符串作为 HTML 内容；按当前技术栈将 HTML 转换为对应原生文本组件可渲染的富文本；渲染完成后设置 state.contentRendered=true。
+  失败处理：toast error.message；保留 Agree 按钮禁用；Disagree 按钮仍可点击退出 APP。
+
+- 事件：permission_content.onScrollToBottom
+  动作：enableAgreeAfterContentRead
+  接口意图：无业务接口；用户已滚动到权限声明底部。
+  候选 originUri：
+  前置条件：state.contentRendered=true。
+  成功处理：设置 state.hasReadToBottom=true；设置 state.agreeEnabled=true。
+
+- 事件：permission.loadedAfter3Seconds
+  动作：enableAgreeAfterDelay
+  接口意图：无业务接口；页面加载成功后等待 3 秒自动允许继续，避免接口请求失败或文本渲染失败导致用户无法点击 Agree。
+  候选 originUri：
+  前置条件：permission 页面已完成基础 UI 加载。
+  成功处理：设置 state.minDisplayTimeReached=true；设置 state.agreeEnabled=true。
+
+- 事件：agree_button.onClick
+  动作：acceptPermissionDeclaration
+  接口意图：无业务接口；记录用户同意权限声明，并根据登录状态导航。
+  候选 originUri：
+  前置条件：state.agreeEnabled=true。
+  成功处理：保存 localConfig.permissionDeclarationAccepted=true 或 cache.permissionDeclarationAccepted=true；如果 session.token 存在且有效，跳转 home；否则跳转 mobile_input；本次跳转必须清空 permission 及其之前的路由栈，目标页作为新的根页面，禁止用户通过系统返回键或导航返回 splash 或 permission。
+
+- 事件：disagree_button.onClick
+  动作：exitApp
+  接口意图：无业务接口；用户拒绝权限声明。
+  候选 originUri：
+  调用时机：点击 Disagree，按钮始终启用。
+  成功处理：退出 APP；不请求接口，不跳转其他页面。
+--- AI_BINDING_HINTS_END ---

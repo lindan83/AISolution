@@ -1,0 +1,928 @@
+{
+  "schemaVersion": 1,
+  "prdPath": "PRD.md",
+  "pathBase": ".",
+  "items": [
+    {
+      "id": "brand-splash",
+      "name": "品牌启动页",
+      "type": "page",
+      "prdSections": [
+        "3/H01"
+      ],
+      "states": [
+        {
+          "name": "default",
+          "description": "展示 AlinCash 品牌标识与名称，无手动业务操作。",
+          "relativeHtmlPath": "html/h01-splash/screen.html",
+          "prdSections": [
+            "3/H01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "name": "权限说明",
+      "type": "page",
+      "prdSections": [
+        "3/H02",
+        "3/H03"
+      ],
+      "states": [
+        {
+          "name": "content",
+          "description": "展示权限说明、返回入口以及 Refused 和 Agree 操作；未展示加载失败或重试。",
+          "relativeHtmlPath": "html/h02-permissions/screen.html",
+          "prdSections": [
+            "3/H02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewallet-phone-entry",
+      "name": "电子钱包手机号输入",
+      "type": "page",
+      "prdSections": [
+        "3/H04"
+      ],
+      "states": [
+        {
+          "name": "empty",
+          "description": "手机号为空，Confirm 禁用。",
+          "relativeHtmlPath": "html/h04-phone-empty/screen.html",
+          "prdSections": [
+            "3/H04"
+          ]
+        },
+        {
+          "name": "error",
+          "description": "手机号已有输入，展示内联错误，Confirm 禁用。",
+          "relativeHtmlPath": "html/h04-phone-error/screen.html",
+          "prdSections": [
+            "3/H04"
+          ]
+        },
+        {
+          "name": "input",
+          "description": "展示已输入的手机号，样例 Confirm 仍禁用。",
+          "relativeHtmlPath": "html/h04-phone-input/screen.html",
+          "prdSections": [
+            "3/H04"
+          ]
+        },
+        {
+          "name": "submitting",
+          "description": "提示词指定提交中；HTML 仅确认手机号已填、Confirm 禁用，未提供明确忙碌或只读语义。",
+          "relativeHtmlPath": "html/h04-phone-submitting/screen.html",
+          "prdSections": [
+            "3/H04"
+          ]
+        }
+      ],
+      "commonDescriptionPath": "prompt/phone.txt"
+    },
+    {
+      "id": "login-registration-otp",
+      "name": "共用登录与注册验证码",
+      "type": "page",
+      "prdSections": [
+        "3/H05"
+      ],
+      "states": [
+        {
+          "name": "countdown",
+          "description": "验证码为空，Resend 显示 58s 且禁用，语音入口可用。",
+          "relativeHtmlPath": "html/h05-code-countdown/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        },
+        {
+          "name": "empty",
+          "description": "验证码未填充，同时展示禁用的 58s 重发倒计时； supplied 语义与 countdown 相同。",
+          "relativeHtmlPath": "html/h05-code-empty/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        },
+        {
+          "name": "error",
+          "description": "保留四位验证码样例并展示错误提示，Resend 可用；错误与重发冷却是独立状态维度。",
+          "relativeHtmlPath": "html/h05-code-error/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        },
+        {
+          "name": "resend",
+          "description": "验证码为空，Resend 无倒计时且可用。",
+          "relativeHtmlPath": "html/h05-code-resend/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        },
+        {
+          "name": "typing",
+          "description": "已输入两位验证码，其余位置为空，重发处于倒计时禁用状态。",
+          "relativeHtmlPath": "html/h05-code-typing/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        },
+        {
+          "name": "verifying",
+          "description": "展示完整验证码及 Verifying 状态，重发与语音入口禁用。",
+          "relativeHtmlPath": "html/h05-code-verifying/screen.html",
+          "prdSections": [
+            "3/H05"
+          ],
+          "variant": "shared-login-register"
+        }
+      ],
+      "commonDescriptionPath": "prompt/code.txt"
+    },
+    {
+      "id": "personal-information-entry",
+      "name": "个人信息填写",
+      "type": "page",
+      "prdSections": [
+        "4/H06"
+      ],
+      "states": [
+        {
+          "name": "empty",
+          "description": "资料流程第一步，文本为空、选择字段待选，Next 禁用。",
+          "relativeHtmlPath": "html/h06-personal-empty/screen.html",
+          "prdSections": [
+            "4/H06"
+          ]
+        },
+        {
+          "name": "error",
+          "description": "部分姓名已填写，姓氏字段显示标准错误，Next 禁用。",
+          "relativeHtmlPath": "html/h06-personal-error/screen.html",
+          "prdSections": [
+            "4/H06"
+          ]
+        },
+        {
+          "name": "partially-filled",
+          "description": "姓名和邮箱已有值，生日与性别已选择；贷款状态仍待选，Next 禁用，不代表填写完成。",
+          "relativeHtmlPath": "html/h06-personal-filled/screen.html",
+          "prdSections": [
+            "4/H06"
+          ]
+        },
+        {
+          "name": "typing",
+          "description": "名字段已有部分输入及清除入口，其他字段待填或待选，Next 禁用。",
+          "relativeHtmlPath": "html/h06-personal-typing/screen.html",
+          "prdSections": [
+            "4/H06"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "working-information-entry",
+      "name": "工作资料填写",
+      "type": "page",
+      "prdSections": [
+        "4/H07"
+      ],
+      "states": [
+        {
+          "name": "empty",
+          "description": "资料流程第二步，工作内容为空，各枚举字段待选，Next 禁用。",
+          "relativeHtmlPath": "html/h07-working-empty/screen.html",
+          "prdSections": [
+            "4/H07"
+          ]
+        },
+        {
+          "name": "typing",
+          "description": "工作内容已有部分输入及清除入口，各选择字段未完成，Next 禁用。",
+          "relativeHtmlPath": "html/h07-working-typing/screen.html",
+          "prdSections": [
+            "4/H07"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family-emergency-contacts-entry",
+      "name": "家庭与紧急联系人填写",
+      "type": "page",
+      "prdSections": [
+        "4/H08"
+      ],
+      "states": [
+        {
+          "name": "additional-contact",
+          "description": "家庭信息及主联系人之外出现其他联系人分组与删除入口；新增分组未提供编辑字段，Confirm 禁用。",
+          "relativeHtmlPath": "html/h08-family-added/screen.html",
+          "prdSections": [
+            "4/H08"
+          ],
+          "variant": "additional-contact"
+        },
+        {
+          "name": "base",
+          "description": "展示家庭信息、主联系人字段及新增联系人入口，Confirm 禁用。",
+          "relativeHtmlPath": "html/h08-family-base/screen.html",
+          "prdSections": [
+            "4/H08"
+          ],
+          "variant": "primary-contact-only"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "name": "首页",
+      "type": "page",
+      "prdSections": [
+        "5/首页状态矩阵",
+        "5/H09",
+        "5/H10",
+        "5/H11",
+        "7/H27",
+        "7/H28",
+        "7/H29",
+        "7/H30"
+      ],
+      "states": [
+        {
+          "name": "uncredited",
+          "description": "展示可申请上限、借款入口、设备数据同意说明及信用建议。",
+          "relativeHtmlPath": "html/h09-home-uncredited/screen.html",
+          "prdSections": [
+            "5/H09"
+          ],
+          "businessState": "uncredited"
+        },
+        {
+          "name": "credited-not-borrowed",
+          "description": "展示可借额度及实际额度说明，借款入口可用，保留数据同意说明及信用建议。",
+          "relativeHtmlPath": "html/h10-home-credited/screen.html",
+          "prdSections": [
+            "5/H10"
+          ],
+          "businessState": "credited-not-borrowed"
+        },
+        {
+          "name": "credit-declined",
+          "description": "展示贷款金额、期限及三天等待提示，Refused 禁用。",
+          "relativeHtmlPath": "html/h11-home-refused/screen.html",
+          "prdSections": [
+            "5/H11"
+          ],
+          "businessState": "credit-declined"
+        },
+        {
+          "name": "reviewing",
+          "description": "首页贷款卡显示申请审核中，Reviewing 禁用。",
+          "relativeHtmlPath": "html/h27-home-reviewing/screen.html",
+          "prdSections": [
+            "7/H27"
+          ],
+          "businessState": "reviewing"
+        },
+        {
+          "name": "disbursing",
+          "description": "首页贷款卡显示放款中，Disbursing 禁用。",
+          "relativeHtmlPath": "html/h28-home-disbursing/screen.html",
+          "prdSections": [
+            "7/H28"
+          ],
+          "businessState": "disbursing"
+        },
+        {
+          "name": "repayment-due",
+          "description": "展示待还金额及到期日，Go to repay 可用；普通无错误还款目标仍待确认。",
+          "relativeHtmlPath": "html/h29-home-repayment/screen.html",
+          "prdSections": [
+            "7/H29"
+          ],
+          "businessState": "repayment-due-not-overdue"
+        },
+        {
+          "name": "overdue",
+          "description": "展示待还金额及逾期二十天提示，Go to repay 可用，交互片段指向 H32。",
+          "relativeHtmlPath": "html/h30-home-overdue/screen.html",
+          "prdSections": [
+            "7/H30"
+          ],
+          "businessState": "overdue"
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "name": "个人中心",
+      "type": "page",
+      "prdSections": [
+        "6/H16"
+      ],
+      "states": [
+        {
+          "name": "default",
+          "description": "展示脱敏账户问候、协议、关于、优惠券、注销及退出入口，保留三项底部导航。",
+          "relativeHtmlPath": "html/h16-profile/screen.html",
+          "prdSections": [
+            "6/H16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "submitted-information-detail",
+      "name": "已提交资料详情",
+      "type": "page",
+      "prdSections": [
+        "6/H17"
+      ],
+      "states": [
+        {
+          "name": "readonly",
+          "description": "只读展示个人资料标签及遮蔽值，工作和家庭分组仅有标题。",
+          "relativeHtmlPath": "html/h17-information/screen.html",
+          "prdSections": [
+            "6/H17"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "name": "关于我们",
+      "type": "page",
+      "prdSections": [
+        "6/H18"
+      ],
+      "states": [
+        {
+          "name": "default",
+          "description": "展示品牌、版本、客服电话及邮箱入口；电话入口后续行为存在来源分歧。",
+          "relativeHtmlPath": "html/h18-aboutus/screen.html",
+          "prdSections": [
+            "6/H18"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-deactivation-eligibility",
+      "name": "账户注销资格",
+      "type": "page",
+      "prdSections": [
+        "6/H19",
+        "6/H20"
+      ],
+      "states": [
+        {
+          "name": "blocked",
+          "description": "展示未结清贷款警告及注销条件，Deactivate 禁用。",
+          "relativeHtmlPath": "html/h19-deactivate-blocked/screen.html",
+          "prdSections": [
+            "6/H19"
+          ],
+          "businessState": "ineligible-outstanding-loan"
+        },
+        {
+          "name": "eligible",
+          "description": "展示相同注销条件，Deactivate 可用并链接至注销验证码页。",
+          "relativeHtmlPath": "html/h20-deactivate-eligible/screen.html",
+          "prdSections": [
+            "6/H20"
+          ],
+          "businessState": "eligible"
+        }
+      ]
+    },
+    {
+      "id": "account-deactivation-verification",
+      "name": "账户注销验证码",
+      "type": "page",
+      "prdSections": [
+        "6/H21",
+        "6/H22"
+      ],
+      "states": [
+        {
+          "name": "code-entry",
+          "description": "展示脱敏手机号、空验证码输入、Send code 及注销提交操作；提交按钮未禁用。",
+          "relativeHtmlPath": "html/h21-deactivation-code-default/screen.html",
+          "prdSections": [
+            "6/H21"
+          ]
+        },
+        {
+          "name": "incorrect-code",
+          "description": "验证码下方显示错误，重发显示 58s 且禁用；输入未提供保留值，注销提交按钮仍可用。",
+          "relativeHtmlPath": "html/h22-deactivation-code-error/screen.html",
+          "prdSections": [
+            "6/H22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borrow-history-list",
+      "name": "贷款历史列表",
+      "type": "page",
+      "prdSections": [
+        "6/H23"
+      ],
+      "states": [
+        {
+          "name": "records",
+          "description": "展示日期筛选及多种状态的记录卡；金额和日期为破折号占位，记录链接无 data-element-id。",
+          "relativeHtmlPath": "html/h23-borrow-history-default/screen.html",
+          "prdSections": [
+            "6/H23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borrow-transaction-detail",
+      "name": "贷款交易详情",
+      "type": "page",
+      "prdSections": [
+        "6/H24"
+      ],
+      "states": [
+        {
+          "name": "detail",
+          "description": "展示单笔交易字段及一期费用明细，多数动态字段未填具体样例。",
+          "relativeHtmlPath": "html/h24-borrow-history-detail-default/screen.html",
+          "prdSections": [
+            "6/H24"
+          ]
+        }
+      ]
+    }
+  ],
+  "missingDesigns": [
+    {
+      "id": "permissions",
+      "name": "权限说明加载失败与重试",
+      "type": "page",
+      "prdSections": [
+        "3/H03"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供失败或 Try again 设计；页面提示词明确取消该操作，与 PRD 冲突。"
+    },
+    {
+      "id": "credit-application-result",
+      "name": "信审结果",
+      "type": "page",
+      "prdSections": [
+        "5/H12",
+        "5/H13",
+        "5/H14",
+        "5/H15",
+        "9/H42"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供审核中、拒绝、放款中、放款成功或拒绝后反馈的独立全屏结果设计；首页状态不能替代。"
+    },
+    {
+      "id": "loan-application",
+      "name": "借款申请",
+      "type": "page",
+      "prdSections": [
+        "7/H25",
+        "7/H26",
+        "8/H39"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供默认产品、多产品与到账明细展开或优惠券入口设计。"
+    },
+    {
+      "id": "repayment",
+      "name": "还款",
+      "type": "page",
+      "prdSections": [
+        "7/H31",
+        "7/H32",
+        "8/H40",
+        "7/H52"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供金额异常、逾期、优惠券入口或满足展期条件的还款设计。"
+    },
+    {
+      "id": "repayment-checkout",
+      "name": "还款方式确认",
+      "type": "page",
+      "prdSections": [
+        "7/H33"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供 Checkout 设计。"
+    },
+    {
+      "id": "repayment-result",
+      "name": "还款结果",
+      "type": "page",
+      "prdSections": [
+        "7/H34",
+        "7/H35",
+        "7/H36",
+        "10/H51"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供处理中、失败、完成或循环额度处理中变体的独立全屏设计。"
+    },
+    {
+      "id": "coupon-list",
+      "name": "优惠券列表",
+      "type": "page",
+      "prdSections": [
+        "8/H37",
+        "8/H38"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供可用或不可用 Tab 设计。"
+    },
+    {
+      "id": "home",
+      "name": "首页反馈入口与循环额度权益变体",
+      "type": "page",
+      "prdSections": [
+        "9/H41",
+        "10/H48"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "已提供普通首页状态，但未提供反馈入口、未读提示或循环额度权益设计。"
+    },
+    {
+      "id": "feedback-entry",
+      "name": "用户反馈",
+      "type": "page",
+      "prdSections": [
+        "9/H43",
+        "9/H44",
+        "9/H45"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供未读回复提示、反馈编辑或提交完成设计。"
+    },
+    {
+      "id": "feedback-response-list",
+      "name": "反馈记录",
+      "type": "page",
+      "prdSections": [
+        "9/H46"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供已读与未读回复通知列表设计。"
+    },
+    {
+      "id": "feedback-conversation-detail",
+      "name": "回复详情",
+      "type": "page",
+      "prdSections": [
+        "9/H47"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供用户与客服会话详情设计。"
+    },
+    {
+      "id": "revolving-repayment-orders",
+      "name": "循环额度还款订单",
+      "type": "page",
+      "prdSections": [
+        "10/H49",
+        "10/H50"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供 Current 与 Overdue 订单列表或无待还订单空态设计。"
+    },
+    {
+      "id": "loan-extension-request",
+      "name": "展期详情",
+      "type": "page",
+      "prdSections": [
+        "7/H53"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供展期天数、费用、还款计划与提交设计。"
+    },
+    {
+      "id": "terms-of-use",
+      "name": "用户协议正文",
+      "type": "page",
+      "prdSections": [
+        "6/H54"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "仅提供个人中心入口，未提供正文设计。"
+    },
+    {
+      "id": "privacy-policy",
+      "name": "隐私政策正文",
+      "type": "page",
+      "prdSections": [
+        "6/H55"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "仅提供个人中心入口，未提供正文设计。"
+    },
+    {
+      "id": "application-information-confirmation",
+      "name": "资料提交二次确认",
+      "type": "component",
+      "prdSections": [
+        "4/O01"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "家庭页提示词引用确认与提交中组件，但未提供对应 HTML。"
+    },
+    {
+      "id": "single-choice-picker",
+      "name": "单选选择器",
+      "type": "component",
+      "prdSections": [
+        "4/O02"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "资料页具备调用字段并引用组件，但未提供选择器 HTML。"
+    },
+    {
+      "id": "date-picker",
+      "name": "日期选择器",
+      "type": "component",
+      "prdSections": [
+        "4/O03"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "生日与历史日期筛选提示词引用组件，但未提供日期选择器 HTML。"
+    },
+    {
+      "id": "credit-evaluation-progress",
+      "name": "授信倒计时提示",
+      "type": "component",
+      "prdSections": [
+        "5/O04"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供授信评估倒计时组件设计。"
+    },
+    {
+      "id": "data-consent-reminder",
+      "name": "数据同意提醒",
+      "type": "component",
+      "prdSections": [
+        "5/O05"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "首页提示词引用组件，但未提供提醒弹窗 HTML。"
+    },
+    {
+      "id": "app-update-notification",
+      "name": "更新通知",
+      "type": "component",
+      "prdSections": [
+        "5/O06"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供全局更新弹窗设计；显示时机待确认。"
+    },
+    {
+      "id": "logout-confirmation",
+      "name": "退出登录确认",
+      "type": "component",
+      "prdSections": [
+        "6/O07"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "个人中心具备 Log out 入口，但未提供确认弹窗 HTML。"
+    },
+    {
+      "id": "service-phone-picker",
+      "name": "客服电话选择",
+      "type": "component",
+      "prdSections": [
+        "6/O08"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供电话选择抽屉；关于页提示词直接拨号，与 PRD 调用抽屉的要求存在分歧。"
+    },
+    {
+      "id": "repayment-schedule-sheet",
+      "name": "还款计划抽屉",
+      "type": "component",
+      "prdSections": [
+        "7/O09",
+        "7/O10"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供折叠或单期明细展开设计。"
+    },
+    {
+      "id": "ewallet-account-confirmation",
+      "name": "电子钱包账号确认",
+      "type": "component",
+      "prdSections": [
+        "7/O11"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供账号核对或编辑弹窗设计。"
+    },
+    {
+      "id": "repayment-amount-editor",
+      "name": "修改还款金额",
+      "type": "component",
+      "prdSections": [
+        "7/O12"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供金额输入、校验或确认弹窗设计。"
+    },
+    {
+      "id": "coupon-selection-sheet",
+      "name": "选择优惠券",
+      "type": "component",
+      "prdSections": [
+        "8/O13",
+        "8/O14"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供可选择、使用中或无可用券空态抽屉设计。"
+    },
+    {
+      "id": "revolving-credit-explanation",
+      "name": "循环额度说明",
+      "type": "component",
+      "prdSections": [
+        "10/O15"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供循环额度说明弹窗设计。"
+    },
+    {
+      "id": "loan-extension-explanation",
+      "name": "展期介绍",
+      "type": "component",
+      "prdSections": [
+        "7/O16"
+      ],
+      "relativeHtmlPath": null,
+      "reason": "未提供展期介绍弹窗设计；触发顺序与候选文案仍待确认。"
+    }
+  ],
+  "excludedDesigns": [],
+  "issues": [
+    {
+      "relativeHtmlPath": "html/h02-permissions/screen.html",
+      "prdSections": [
+        "3/H02",
+        "3/H03"
+      ],
+      "reason": "权限正文仅有一段简短说明，未覆盖完整模拟长文；提示词明确不提供离线状态或 Try again，与 PRD 的失败恢复要求冲突。保留权限页面及其缺失失败状态。"
+    },
+    {
+      "relativeHtmlPath": "html/h04-phone-error/screen.html",
+      "prdSections": [
+        "1.2",
+        "3/H04"
+      ],
+      "reason": "错误区域把 message pending confirmation 渲染为用户可见文案；实际错误文案仍待确认。"
+    },
+    {
+      "relativeHtmlPath": "html/h04-phone-submitting/screen.html",
+      "prdSections": [
+        "1.5",
+        "3/H04"
+      ],
+      "reason": "提示词指定提交中、输入只读及忙碌反馈，但 supplied HTML 语义只有禁用按钮，无只读输入或明确处理中标识；不根据目录名补造加载反馈。"
+    },
+    {
+      "relativeHtmlPath": "html/h05-code-verifying/screen.html",
+      "prdSections": [
+        "1.5",
+        "3/H05"
+      ],
+      "reason": "验证中状态可由 Verifying 与 role=status 确认，但输入未提供 readonly 或 disabled 语义，无法确认提示词要求的锁定编辑。"
+    },
+    {
+      "relativeHtmlPath": "html/h06-personal-filled/screen.html",
+      "prdSections": [
+        "1.4",
+        "4/H06"
+      ],
+      "reason": "贷款状态仍待选择，不能按提示词 filled 名称归为完成状态；证件输入使用遮蔽字符串而非具体编辑样例。"
+    },
+    {
+      "relativeHtmlPath": "html/h08-family-added/screen.html",
+      "prdSections": [
+        "4/H08"
+      ],
+      "reason": "其他联系人仅有分组标题与删除按钮，没有新增联系人可编辑字段；字段映射待产品确认，不能自行补齐。"
+    },
+    {
+      "relativeHtmlPath": "html/h16-profile/screen.html",
+      "prdSections": [
+        "6/H16"
+      ],
+      "reason": "可见内容及元素未提供页面标题 Profile；底部导航标签和文档标题不能替代页面标题。"
+    },
+    {
+      "relativeHtmlPath": "html/h17-information/screen.html",
+      "prdSections": [
+        "1.4",
+        "6/H17"
+      ],
+      "reason": "个人资料仅有全遮蔽值，工作与家庭分组无资料行；未形成完整具体的只读模拟资料展示。"
+    },
+    {
+      "relativeHtmlPath": "html/h18-aboutus/screen.html",
+      "prdSections": [
+        "6/H18",
+        "6/O08"
+      ],
+      "reason": "PRD 要求 Service phone 可打开电话选择抽屉，页面提示词改为直接系统拨号；HTML 仅有 #service-phone 链接，不能确认实际后续行为。"
+    },
+    {
+      "relativeHtmlPath": "html/h21-deactivation-code-default/screen.html",
+      "prdSections": [
+        "1.5",
+        "6/H21"
+      ],
+      "reason": "验证码为空但 Deactivate 未禁用，与字段未完成时禁用 CTA 的全局要求不一致；具体验证码长度和校验规则不作推断。"
+    },
+    {
+      "relativeHtmlPath": "html/h22-deactivation-code-error/screen.html",
+      "prdSections": [
+        "1.5",
+        "6/H22"
+      ],
+      "reason": "展示验证码错误但 Deactivate 仍可用，且输入无保留值，未体现提示词要求的保留输入。"
+    },
+    {
+      "relativeHtmlPath": "html/h23-borrow-history-default/screen.html",
+      "prdSections": [
+        "1.4",
+        "6/H23",
+        "4/O03"
+      ],
+      "reason": "金额和日期为破折号占位；提示词设计路径未对应 supplied 文件，并要求复用日期组件，而 HTML 使用原生 date 输入。记录链接无 data-element-id，不能补造触发 ID。"
+    },
+    {
+      "relativeHtmlPath": "html/h24-borrow-history-detail-default/screen.html",
+      "prdSections": [
+        "1.4",
+        "6/H24"
+      ],
+      "reason": "多数金额、日期和交易字段为占位，仅提供一期明细，未覆盖多期详情；提示词设计路径未对应 supplied 文件，保留实际文件路径。"
+    },
+    {
+      "relativeHtmlPath": "html/h29-home-repayment/screen.html",
+      "prdSections": [
+        "7/H29",
+        "7/H31",
+        "7/H32"
+      ],
+      "reason": "PRD 指向 H31/H32，提示词指出二者分别是错误态与逾期态，HTML 仅发出 Repayment 意图；普通未逾期无错误还款目标待确认，不自动绑定到任一状态。"
+    },
+    {
+      "relativeHtmlPath": "html/h30-home-overdue/screen.html",
+      "prdSections": [
+        "7/H30",
+        "7/H32"
+      ],
+      "reason": "Go to repay 的交互片段可确认 H32，但 supplied repayNav 处理片段不完整，不能据此确认 Repay Tab 的目标。"
+    },
+    {
+      "relativeHtmlPath": null,
+      "prdSections": [
+        "1.4",
+        "12.1",
+        "12.2"
+      ],
+      "reason": "页面提示词补充真实接口、时长、校验和路由，并存在脱敏位数自相矛盾的表述；这些仅作为来源证据，不转化为已批准的 PRD 后端规则或用于修复设计。"
+    }
+  ],
+  "kind": "html_design_manifest",
+  "statistics": {
+    "htmlFileCount": 36,
+    "pageCount": 15,
+    "componentCount": 0,
+    "pageDesignCount": 36,
+    "componentDesignCount": 0,
+    "commonComponentCount": 0,
+    "excludedDesignCount": 0
+  },
+  "sourceFingerprint": "70cc487ed6c701ab525111e5ac65198186af532383908606d9d1316070adf408"
+}

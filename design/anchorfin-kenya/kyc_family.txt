@@ -1,0 +1,51 @@
+页面名称：KYC 家庭信息页(kyc_family)
+页面职责：保存居住、婚姻和紧急联系人信息并完成三步资料提交。
+入口来源：kyc_work 保存成功。
+用户输入：
+- County：必选，加载 Kenya 地区配置。没有正式配置时选项为空并允许重试；开发样例必须标记为样例且不得提交。
+- Address：必填详细地址，去除首尾空格后不得为空。
+- Marital status：Single / Married / Divorce / Widow/Widower，展示文案并保存配置 key。
+- 紧急联系人：至少 2 位，最多 5 位；每位必填姓名、9 位本地手机号和关系。
+- 关系：parent / children / brother / sister / friend / colleague / classmate。
+联系人交互：默认两位空联系人；不足 5 位时显示 Add an emergency contact；第 3 位开始可删除，至少保留两位。手机号按与登录相同格式规范化后判重，不允许重复联系人号码；不新增通讯录读取权限。
+用户动作：返回 kyc_work；Next 校验本页和前两步保存状态，提交本页并确认整体 KYC 状态，成功进入 main/home，失败保留输入。
+页面分区：本页只编辑 Family Information；若设计稿展示三个分区摘要，可折叠查看已保存个人/工作资料，默认展开当前家庭分区，不再次创建三套编辑表单。
+
+页面状态：default。
+页面加载：优先读取当前用户已有资料/草稿和选项配置；资料加载失败不能覆盖用户已输入内容。
+数据规则：每一步独立保存且仅成功后前进。服务端确认三步完成之前，kycCompleted 不得为 true；本地草稿不等于认证通过。
+选项规则：展示 label，保存 key；候选值保留本页列出的文案，真实 key 来自配置或已确认的 API 契约，不能猜测。
+交互规则：页面纵向滚动，键盘不遮挡 Next；提交前校验所有必填项，提交中禁用重复操作。
+退出规则：返回上一步保留草稿；用户明确退出整个 KYC 流程时进入 main/home，未完成状态仍限制借款。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：kyc_family.onLoad
+  动作：loadFamilyKyc
+  接口意图：加载家庭草稿、地区和关系选项。
+  候选 originUri：
+  请求参数：当前会话。
+  成功处理：更新地区配置及家庭表单。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+- 事件：add_contact_link.onClick
+  动作：addEmergencyContact
+  接口意图：无业务接口；增加空联系人。
+  候选 originUri：
+  请求参数：无。
+  成功处理：联系人少于 5 位时增加一项。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+- 事件：remove_contact_button.onClick
+  动作：removeEmergencyContact
+  接口意图：无业务接口；移除对应联系人。
+  候选 originUri：
+  请求参数：contactId <- 本地稳定标识。
+  成功处理：仅允许删除第三位及以后联系人，保留其余输入。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+- 事件：next_step_button.onClick
+  动作：saveFamilyAndCompleteKyc
+  接口意图：提交家庭资料并确认完整 KYC 状态。
+  候选 originUri：
+  请求参数：family <- state.family；contacts <- state.contacts；仅提交已确认字段。
+  成功处理：服务端确认完成后更新当前用户 KYC 状态，返回 main/home 并刷新。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+--- AI_BINDING_HINTS_END ---

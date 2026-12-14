@@ -1,0 +1,298 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h18-about-us",
+    "screenName": "About us",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:05:36.228671+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H18",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h17-information/screen_layout.approved.json",
+      "PRD.md H18｜关于我们：展示品牌、版本与服务相关入口；标准文案 About us、v1.0、Service phone、Service email。展示品牌标识和版本；Service phone 可打开 O08，Service email 可触发联系能力。品牌介绍正文、服务邮箱、服务电话、工作时间及其他服务入口待产品确认。用户要求直接出页面、不先确认布局；不得凭空编造真实品牌标识或联系方式。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "品牌资产未提供，以仅用于预览的抽象品牌标识呈现，不宣称为正式 Logo。",
+      "服务号码和邮箱未提供；只显示 PRD 指定入口，不展示虚构联系方式或直接拨号/写信。",
+      "沿用 H17 已批准的原生返回标题与 STYLE_D 卡片；返回落点未设定。"
+    ]
+  },
+  "screen": {
+    "screenId": "h18-about-us",
+    "name": "About us",
+    "purpose": "Show brand, app version and customer-service entry points",
+    "userGoal": "Find version and access the service phone or email",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Account About us details reached from Profile; return destination not specified",
+    "primaryActions": [
+      "Service phone → O08",
+      "Service email → corresponding contact capability when configured"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD.md H18｜关于我们：展示品牌、版本与服务相关入口；标准文案 About us、v1.0、Service phone、Service email。展示品牌标识和版本；Service phone 可打开 O08，Service email 可触发联系能力。品牌介绍正文、服务邮箱、服务电话、工作时间及其他服务入口待产品确认。用户要求直接出页面、不先确认布局；不得凭空编造真实品牌标识或联系方式。",
+      "sections": [
+        "页面标题与返回",
+        "品牌与版本",
+        "服务入口"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare native-style information page without status bar/device/browser chrome or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "back-and-title navigation, branded version card with abstract preview mark, then two service rows; no invented brand introduction or contact information",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "mobile content vertically scrollable with hidden scroll indicator; no system/device/browser chrome"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "页面标题与返回",
+      "role": "navigation",
+      "layout": "left Back icon and Information heading; no device status bar",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backButton",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Back"
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "About us",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "brandVersion",
+      "name": "品牌与版本",
+      "role": "brand and application version",
+      "layout": "brand mark preview above product name and exact PRD version; no brand description",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "brandMark",
+          "type": "image",
+          "content": "AlinCash brand mark (abstract preview only)",
+          "accessibleLabel": "AlinCash",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "color": "$color.background.surface"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "appVersion",
+          "type": "text",
+          "content": "v1.0",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "serviceEntries",
+      "name": "服务入口",
+      "role": "service contact navigation",
+      "layout": "two compact labelled rows with clear trailing chevron; no numbers or addresses until product supplies them",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "servicePhone",
+          "type": "navigationItem",
+          "content": "Service phone",
+          "trailingIcon": "chevron-right",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "serviceEmail",
+          "type": "navigationItem",
+          "content": "Service email",
+          "trailingIcon": "chevron-right",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "aboutUs",
+      "name": "关于我们",
+      "trigger": "open About us",
+      "content": [
+        "appHeader",
+        "brandVersion",
+        "serviceEntries"
+      ],
+      "primaryInteraction": "Service phone or Service email",
+      "differenceFromDefault": "one PRD-defined About us page; contact values not supplied"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "Return to previous context; exact destination not specified in H18 PRD"
+    },
+    {
+      "trigger": "Tap Service phone",
+      "behavior": "Open O08 as specified by PRD; do not invent numbers"
+    },
+    {
+      "trigger": "Tap Service email",
+      "behavior": "Trigger corresponding contact capability after service email is provided; no address fabricated"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "informationHeader",
+      "name": "Information Header",
+      "type": "navigation",
+      "usedInScreen": "h18-about-us",
+      "sourceElementIds": [
+        "backButton",
+        "pageTitle"
+      ],
+      "reason": "Same back-and-title anatomy as approved H17",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "serviceEntryRow",
+      "name": "Service Entry Row",
+      "type": "navigation",
+      "usedInScreen": "h18-about-us",
+      "sourceElementIds": [
+        "servicePhone",
+        "serviceEmail"
+      ],
+      "reason": "Two service destination rows with same label and trailing chevron geometry",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.aboutBrandVersion",
+      "name": "About us brand and version",
+      "sourceElementIds": [
+        "brandMark",
+        "brandName",
+        "appVersion"
+      ],
+      "reason": "About-us-specific grouping; abstract preview mark is not a formal brand asset",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "background": "$color.brand.primary"
+      },
+      "notes": [
+        "Do not treat abstract mark as provided corporate logo."
+      ]
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "ink": "$color.text.primary",
+    "muted": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Abstract preview brand mark is labelled AlinCash and does not carry indispensable information.",
+    "Service rows have visible text, accessible labels, trailing decorative icons and comfortable touch targets.",
+    "No unavailable service number, email address or company description is fabricated.",
+    "No OS bars, browser/device shell, virtual navigation or visible scrollbar."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h18-about-us/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "aboutUs"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "品牌介绍正文、服务邮箱、服务电话、工作时间、其他服务入口和实际品牌标识资产待产品提供。"
+    ],
+    "assumptions": [
+      "抽象标识仅供预览，不代表真实商标；未提供联系方式时服务入口不显示号码/邮箱值。"
+    ]
+  }
+}

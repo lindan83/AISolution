@@ -1,0 +1,1734 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "submission",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "资料提交二次确认",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "submission",
+    "name": "资料提交二次确认",
+    "prdId": "O01",
+    "purpose": "家庭资料",
+    "userGoal": "家庭资料",
+    "request": {
+      "source": "user",
+      "raw": "### O01｜资料提交二次确认\n\n- **触发入口**：H08 点击 `Confirm` 后。\n- **标准界面文案**：\n  - 标题：`Verify Loan Application Info`\n  - 说明：`Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.`\n  - 次操作：`Cancel`\n  - 主操作：`Submit`\n- **交互要求**：取消后保留已填写资料；提交时进入加载状态并阻止重复提交。\n- **待产品确认**：提交成功去向、提交失败重试、是否允许提交后返回修改。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n\n\n### H06｜个人信息\n\n- **页面目标**：收集个人基础资料，作为三步资料填写的第一步。\n- **页面结构**：返回导航、三段进度条、资料准确性提示、表单区、底部 `Next`。\n- **字段与文案**：\n\n| 字段/区域 | 标准文案 | 状态与交互要求 |\n| --- | --- | --- |\n| 页面标题 | `Personal information` | 顶部导航标题。 |\n| 提示条 | `Make sure your information is accurate — it will be used to assess your loan application.` | 固定说明，可换行。 |\n| 名 | `First name` | 支持文本输入与清除。 |\n| 中间名 | `Middle name` | 支持文本输入；必填性待确认。 |\n| 姓 | `Last name` / `Fill in your last name` | 支持错误状态。 |\n| 生日 | `Date of birth` / `Select your birthday` | 打开日期选择器。 |\n| 性别 | `Gender` | 单选选择器，选项包括 `Male`、`Female`。 |\n| 邮箱 | `Email` / `Fill in your personal email address` | 文本输入。 |\n| 证件号 | `National ID Number` / `Fill in your National ID` | 文本输入。 |\n| 未结清贷款 | `Do you have any outstanding loans` / `Select your loan status` | 单选选择器。 |\n| 错误文案 | `Please input the correct information` | 显示在对应字段下方。 |\n| 主操作 | `Next` | 未满足条件时禁用。 |\n\n- **交互要求**：文本字段应覆盖待输入、输入中、已输入、错误；选择字段应覆盖待选择、选择完成；填写内容在上下步骤返回时应保留。\n- **待产品确认**：必填字段清单、姓名字符集与长度、邮箱和证件校验、是否必须填写中间名、错误触发时机、步骤完成标准。\n\n### H07｜工作资料\n\n- **页面目标**：收集工作与收入资料，作为三步资料填写的第二步。\n- **页面结构**：返回导航、三段进度条、文本输入/单选字段、底部 `Next`。\n- **字段与文案**：\n  - `Working information`\n  - `Work content` / `Fill in your company content`\n  - `Work status` / `Select your work status`\n  - `Frequency of Salary Paid` / `Select your frequency of salary Paid`\n  - `Monthly Income` / `Select your monthly income`\n  - `Payday`\n  - CTA：`Next`\n- **交互要求**：选择类字段必须通过选择器完成；当前步骤未满足填写条件时 CTA 禁用。\n- **待产品确认**：`Work content` 的准确业务含义、`Payday` 选项、收入档位、工作状态选项、必填性、校验规则。\n\n### H08｜家庭信息与紧急联系人\n\n- **页面目标**：填写家庭与紧急联系人资料，并在提交前完成核对。\n- **页面结构**：返回导航、三段进度条、联系人分组、文本/选择字段、可新增联系人区域、底部 `Confirm`。\n- **字段与文案**：\n  - 标题：`Family information`\n  - 分组：`Primary emergency contact`、`Other emergency contact`\n  - `County` / `Select your county`\n  - `Address` / `Fill in your address`\n  - `Marital status` / `Select your marital status`\n  - `1st Emergency contact-phone no.` / `Fill in the 9-digit number`\n  - `1st Emergency contact-name` / `Fill in contact name`\n  - `1st Emergency contact-relation` / `Select your relationship`\n  - 操作：`Add more emergency contacts`\n  - CTA：`Confirm`\n- **交互要求**：\n  - `Other emergency contact` 卡片提供删除入口；\n  - `Add more emergency contacts` 可增加联系人卡片；\n  - 选择字段必须可以打开选择器；\n  - 点击 `Confirm` 后弹出 O01。\n- **待产品确认**：主联系人数量、可新增联系人上限、不同联系人组的字段定义、删除是否二次确认、必填性、去重规则。\n\n### O01｜资料提交二次确认\n\n- **触发入口**：H08 点击 `Confirm` 后。\n- **标准界面文案**：\n  - 标题：`Verify Loan Application Info`\n  - 说明：`Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.`\n  - 次操作：`Cancel`\n  - 主操作：`Submit`\n- **交互要求**：取消后保留已填写资料；提交时进入加载状态并阻止重复提交。\n- **待产品确认**：提交成功去向、提交失败重试、是否允许提交后返回修改。\n\n### O02｜单选选择器\n\n- **用途**：承载枚举字段选择，如性别、工作状态、收入档位、婚姻状态、联系人关系等。\n- **功能要求**：底部抽屉形式；包含标题、选项列表、当前选中状态、关闭动作；选中后回填调用字段。性别选项包括 `Male`、`Female`。\n- **待产品确认**：其他字段的选项集、默认项、是否选中后自动关闭、空数据和加载失败状态。\n\n### O03｜日期选择器\n\n- **用途**：承载生日等日期字段选择。\n- **功能要求**：底部抽屉内使用年、月、日三列滚轮，顺序为年／月／日；用户可分别滚动选择年份、月份和日期，当前选中值需清晰可辨，并根据所选年份和月份限制有效日期。支持取消、确认和回填；选择结果需以统一日期格式展示。\n- **待产品确认**：可选日期范围、未成年/未来日期限制、默认日期、显示格式。\n\n---\n\n---\n\n",
+      "sections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "navigation",
+      "name": "navigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "",
+            "submitting": "",
+            "failed": "",
+            "closed-family": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Family information",
+            "submitting": "Family information",
+            "failed": "Family information",
+            "closed-family": "Family information"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "progress",
+      "name": "progress",
+      "role": "content",
+      "elements": [
+        {
+          "id": "stepProgress",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Step 3 of 3",
+            "submitting": "Step 3 of 3",
+            "failed": "Step 3 of 3",
+            "closed-family": "Step 3 of 3"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "form",
+      "name": "form",
+      "role": "content",
+      "elements": [
+        {
+          "id": "labelHomedetails",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Home details",
+            "submitting": "Home details",
+            "failed": "Home details",
+            "closed-family": "Home details"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "countyLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "County",
+            "submitting": "County",
+            "failed": "County",
+            "closed-family": "County"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "county",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "County",
+            "submitting": "County",
+            "failed": "County",
+            "closed-family": "County"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "addressLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Address",
+            "submitting": "Address",
+            "failed": "Address",
+            "closed-family": "Address"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "address",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "12 Sample Street, Lagos",
+            "submitting": "12 Sample Street, Lagos",
+            "failed": "12 Sample Street, Lagos",
+            "closed-family": "12 Sample Street, Lagos"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "maritalStatusLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Marital status",
+            "submitting": "Marital status",
+            "failed": "Marital status",
+            "closed-family": "Marital status"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.5",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "maritalStatus",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Marital status",
+            "submitting": "Marital status",
+            "failed": "Marital status",
+            "closed-family": "Marital status"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "contacts",
+      "name": "contacts",
+      "role": "content",
+      "elements": [
+        {
+          "id": "primaryContactTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Primary emergency contact",
+            "submitting": "Primary emergency contact",
+            "failed": "Primary emergency contact",
+            "closed-family": "Primary emergency contact"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.分组",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactPhoneLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "1st Emergency contact-phone no.",
+            "submitting": "1st Emergency contact-phone no.",
+            "failed": "1st Emergency contact-phone no.",
+            "closed-family": "1st Emergency contact-phone no."
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.7",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactPhone",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "*** *** 321",
+            "submitting": "*** *** 321",
+            "failed": "*** *** 321",
+            "closed-family": "700654321"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactNameLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "1st Emergency contact-name",
+            "submitting": "1st Emergency contact-name",
+            "failed": "1st Emergency contact-name",
+            "closed-family": "1st Emergency contact-name"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.9",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactName",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "I. O.",
+            "submitting": "I. O.",
+            "failed": "I. O.",
+            "closed-family": "Ife Okafor"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactRelationLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "1st Emergency contact-relation",
+            "submitting": "1st Emergency contact-relation",
+            "failed": "1st Emergency contact-relation",
+            "closed-family": "1st Emergency contact-relation"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.11",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactRelation",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "1st Emergency contact-relation",
+            "submitting": "1st Emergency contact-relation",
+            "failed": "1st Emergency contact-relation",
+            "closed-family": "1st Emergency contact-relation"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "addContact",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Add more emergency contacts",
+            "submitting": "Add more emergency contacts",
+            "failed": "Add more emergency contacts",
+            "closed-family": "Add more emergency contacts"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "next",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Confirm",
+            "submitting": "Confirm",
+            "failed": "Confirm",
+            "closed-family": "Confirm"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.**触发入口**",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "O01.**触发入口**",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "O01.**触发入口**",
+              "verbatim": true
+            },
+            "closed-family": {
+              "origin": "prd",
+              "ref": "O01.**触发入口**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.**触发入口**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "submitSheet",
+      "name": "submitSheet",
+      "role": "content",
+      "elements": [
+        {
+          "id": "submitTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Verify Loan Application Info",
+            "submitting": "Verify Loan Application Info",
+            "failed": "Verify Loan Application Info"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.标题",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "O01.标题",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "O01.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "submitNote",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.",
+            "submitting": "Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.",
+            "failed": "Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible."
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.说明",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "O01.说明",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "O01.说明",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.说明",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "cancelSubmit",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Cancel",
+            "submitting": "Cancel",
+            "failed": "Cancel"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.次操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "submitButton",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Submit",
+            "submitting": "Submit",
+            "failed": "Submit"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.主操作",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "O01.主操作",
+              "verbatim": true
+            },
+            "failed": {
+              "origin": "prd",
+              "ref": "O01.主操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.主操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "submissionFailed",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "Failure snapshot retained with explicit product-review recovery boundary; no invented backend or success route.",
+          "textByState": {
+            "failed": ""
+          },
+          "textNote": "提交失败类别、错误文案及恢复方式未定；错误位置仅作图形示意。",
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "提交失败类别、错误文案及恢复方式未定；错误位置仅作图形示意。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "open",
+      "name": "open",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ],
+      "description": "浮层打开，显示原调用页面作为背景，取消前不修改暂存数据。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": true
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": true
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": true
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        },
+        {
+          "elementId": "cancelSubmit",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "submitButton",
+          "label": "Submit",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "submitting",
+      "name": "submitting",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ],
+      "description": "提交请求等待态；禁用重复提交，保留原数据，不伪造成功去向。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": true
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": true
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": true
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        },
+        {
+          "elementId": "cancelSubmit",
+          "label": "Cancel",
+          "disabled": true
+        },
+        {
+          "elementId": "submitButton",
+          "label": "Submit",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "name": "failed",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ],
+      "description": "提交失败反馈位置示意，保留资料；正式错误文案、重试策略仍待确认。",
+      "reviewNotes": [
+        "提交失败类别、错误文案及恢复方式未定；错误位置仅作图形示意。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": true
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": true
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": true
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        },
+        {
+          "elementId": "cancelSubmit",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "submitButton",
+          "label": "Submit",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "closed-family",
+      "name": "closed-family",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "关闭浮层后的调用页面样例；实际应还原调用前值、主状态和滚动位置。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-O01-01",
+      "source": [
+        "O01-open",
+        "O01-failed"
+      ],
+      "trigger": "点击 Cancel",
+      "guard": "非提交中",
+      "response": "关闭浮层，恢复 H08 调用前主状态/位置；保留三步所有输入/选择及联系人增删结果。",
+      "target": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "boundary": "确定",
+      "note": "按原调用状态择一恢复；Once submitted, modifications will not be possible. 原说明保留，但成功后修改规则仍待确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "cancelSubmit"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "submission",
+          "stateId": "open",
+          "elementId": "cancelSubmit",
+          "selector": "[data-element-id=\"cancelSubmit\"]",
+          "disabled": false,
+          "localOpens": "closed-family",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        },
+        {
+          "screenId": "submission",
+          "stateId": "failed",
+          "elementId": "cancelSubmit",
+          "selector": "[data-element-id=\"cancelSubmit\"]",
+          "disabled": false,
+          "localOpens": "closed-family",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#open",
+        "stage2_screens/submission/screen.html#failed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-02",
+      "source": [
+        "O01-open",
+        "O01-failed"
+      ],
+      "trigger": "点击遮罩或触发系统返回",
+      "guard": "采用额外本地关闭方式；未提交中",
+      "response": "与 Cancel 一致，不提交、不清资料。",
+      "target": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "PRD 确定 Cancel/Submit，不要求新增关闭按钮。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "O01",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#open",
+        "stage2_screens/submission/screen.html#failed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-03",
+      "source": [
+        "O01-open"
+      ],
+      "trigger": "点击 Submit",
+      "guard": "浮层已打开；生产提交校验未定",
+      "response": "Submit 加载并防重复；保留全部资料，演示暂禁取消避免处理中误离开。",
+      "target": [
+        "O01-submitting"
+      ],
+      "boundary": "确定",
+      "note": "加载防重复确定，取消锁定为本地展示选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "submitButton"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "submission",
+          "stateId": "open",
+          "elementId": "submitButton",
+          "selector": "[data-element-id=\"submitButton\"]",
+          "disabled": false,
+          "localOpens": "submitting",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#open"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-04",
+      "source": [
+        "O01-submitting"
+      ],
+      "trigger": "再次点击 Submit",
+      "guard": "提交未结束",
+      "response": "不创建第二次提交；资料/加载保持。",
+      "target": [
+        "O01-submitting"
+      ],
+      "boundary": "确定",
+      "note": "未定义规则待确认；仅本地演示，无真实 API/持久存储。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "submitButton"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "submission",
+          "stateId": "submitting",
+          "elementId": "submitButton",
+          "selector": "[data-element-id=\"submitButton\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-05",
+      "source": [
+        "O01-submitting"
+      ],
+      "trigger": "点击 Cancel/遮罩/系统返回",
+      "guard": "处理中",
+      "response": "演示不关闭、不清空、不把离开当作撤回请求。",
+      "target": [
+        "O01-submitting"
+      ],
+      "boundary": "本地展示选择",
+      "note": "真实提交可取消性、后台继续处理和导航策略待确认。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "O01",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [
+        "cancelSubmit"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "submission",
+          "stateId": "submitting",
+          "elementId": "cancelSubmit",
+          "selector": "[data-element-id=\"cancelSubmit\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-06",
+      "source": [
+        "O01-submitting"
+      ],
+      "trigger": "提交失败（模拟事件）",
+      "guard": "分类/失败文案未定",
+      "response": "解除加载、保留全部资料；显示失败位置，恢复 Cancel/Submit 出口，不伪装成功。",
+      "target": [
+        "O01-failed"
+      ],
+      "boundary": "本地展示选择",
+      "note": "失败文案及重试策略未知，本地恢复出口不代表生产重试已批准。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#failed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-07",
+      "source": [
+        "O01-failed"
+      ],
+      "trigger": "点击 Submit 再试",
+      "guard": "本地失败态；真实重试许可未定",
+      "response": "重入演示加载并防重复，保留原提交资料，不新增失败结果页。",
+      "target": [
+        "O01-submitting"
+      ],
+      "boundary": "本地展示选择",
+      "note": "次数、间隔、幂等、是否重新核对待确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "submitButton"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "submission",
+          "stateId": "failed",
+          "elementId": "submitButton",
+          "selector": "[data-element-id=\"submitButton\"]",
+          "disabled": false,
+          "localOpens": "submitting",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/submission/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#failed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O01-08",
+      "source": [
+        "O01-submitting"
+      ],
+      "trigger": "提交成功（模拟事件）",
+      "guard": "成功判定/去向未定",
+      "response": "不假定进入 H09、不创建成功页/申请页；本地展示不代表真实送审。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "成功路由及是否允许提交后返回修改待确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "O01",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/submission/screen.html#submitting"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "preview-cancelSubmit-closed-family",
+      "trigger": "cancelSubmit",
+      "opens": "closed-family",
+      "sourceStateIds": [
+        "open",
+        "failed"
+      ],
+      "result": "本页固定快照切换到closed-family；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-submitButton-submitting",
+      "trigger": "submitButton",
+      "opens": "submitting",
+      "sourceStateIds": [
+        "open",
+        "failed"
+      ],
+      "result": "本页固定快照切换到submitting；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "submission",
+      "sourceElementIds": [
+        "back",
+        "county",
+        "maritalStatus",
+        "contactRelation",
+        "addContact",
+        "next",
+        "cancelSubmit",
+        "submitButton"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "submission",
+      "sourceElementIds": [
+        "pageTitle",
+        "stepProgress",
+        "labelHomedetails",
+        "countyLabel",
+        "addressLabel",
+        "maritalStatusLabel",
+        "primaryContactTitle",
+        "contactPhoneLabel",
+        "contactNameLabel",
+        "contactRelationLabel",
+        "submitTitle",
+        "submitNote",
+        "submissionFailed"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "submission",
+      "sourceElementIds": [
+        "address",
+        "contactPhone",
+        "contactName"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/submission/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

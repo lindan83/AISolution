@@ -1,0 +1,23 @@
+页面名称：贷款记录详情页(borrow_history_detail)
+页面职责：展示当前登录用户指定贷款订单的详细信息和分期信息。
+入口来源：从贷款记录页(borrow_history)点击某条记录进入。
+页面参数：loanId 或 orderId，由列表项传入。
+页面状态：default。
+页面加载：进入页面后根据 loanId/orderId 请求贷款记录详情。
+用户动作：
+- 点击左上角返回箭头：关闭当前页。
+接口意图：
+- loadBorrowHistoryDetail：查询贷款订单详情。
+UI 备注：页面内容较多，需要纵向滚动；根据分期状况展示 Installment 1-n；字段包括贷款编号、贷款状态、申请日期、贷款金额、贷款人姓名、放款时间、放款金额、贷款天数、还款日期、服务费、利息、逾期费等。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：borrow_history_detail.onLoad
+  动作：loadBorrowHistoryDetail
+  接口意图：查询指定贷款记录详情。
+  候选 originUri：
+  调用时机：进入页面后。
+  请求参数：loanId/orderId <- route.loanId 或 route.orderId。
+  成功处理：更新贷款详情和分期信息。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

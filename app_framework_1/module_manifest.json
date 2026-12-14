@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "package": "app_framework_1",
+  "entries": [
+    "app_builder.py"
+  ],
+  "modules": [
+    {
+      "path": "android_utils.py",
+      "sourceSha256": "26e92b87767316d5247e1b2ca444d6d8fb1f0f1144c89e0c18a77c70f9b30b9c"
+    },
+    {
+      "path": "app_builder.py",
+      "sourceSha256": "11078b4487b224e2ed0712fb2e0a1bc51f46cf054a855c8f9bad8e854baf1bd6"
+    },
+    {
+      "path": "app_builder_utils.py",
+      "sourceSha256": "baa2714b27e42401e66336c35ccb3834542f7bc157e88ab6c760837678686215"
+    },
+    {
+      "path": "app_config.py",
+      "sourceSha256": "cbfa4bfb17e956a316fe5523c19720d532eb3d26dc8ef3c3e9e837d4d63435ee"
+    },
+    {
+      "path": "build_repair_utils.py",
+      "sourceSha256": "a9b7556a8c7bf981296984d86ce55b5882efd0992dced90511440fcc52935816"
+    },
+    {
+      "path": "claude_code_provider.py",
+      "sourceSha256": "d9bc4ad714666de5113297ce8d785b481033574695b6366c6d5000940de6ad24"
+    },
+    {
+      "path": "common_utils.py",
+      "sourceSha256": "000b3c6eab7b7987e4c597d2aeed2ddf72ce69b2651ef78a4ea65d32639affe7"
+    },
+    {
+      "path": "compose_utils.py",
+      "sourceSha256": "b3e658baeba6e183b5ffd53dfdf142d375f39fef1e0310299ddedd6b72f5fdb9"
+    },
+    {
+      "path": "flutter_utils.py",
+      "sourceSha256": "4f6a0227a443ce24cdc37c510b9774bddc3f4b12afc3c83f51ca5f483cb39086"
+    },
+    {
+      "path": "gemini_provider.py",
+      "sourceSha256": "9bb572b8cea58d25a0156cb775dc0d52899aacbe5672877595e08fe90a9bae51"
+    },
+    {
+      "path": "git_utils.py",
+      "sourceSha256": "ace1d4c9eca9859a5f335b5ce98517c69ac3000c6237e7e8ed02152ae360bb51"
+    },
+    {
+      "path": "job_scheduler.py",
+      "sourceSha256": "4445090444cf11bc0cc6217afe3520465468b4e51151b751bf0bf44a500f4925"
+    },
+    {
+      "path": "litellm_provider.py",
+      "sourceSha256": "47918b3d3478785bf6d92ea9567dc86215f2f42e97b6b8657948dcc408209c9c"
+    },
+    {
+      "path": "llm_provider.py",
+      "sourceSha256": "d0704d50b157ca6bfa5d580be45a2525eeeb97c8f4c1a90a3827c8f0a9ed4527"
+    },
+    {
+      "path": "llm_request.py",
+      "sourceSha256": "5083211eaad9a5aabfdc606a3e1a695d145f3121d9418437ba8c7fb0701924ab"
+    },
+    {
+      "path": "log_utils.py",
+      "sourceSha256": "89fd69700053c08c5c7679c0372a06d1ad7305b5e5278e11531ca087a945bafd"
+    },
+    {
+      "path": "openhands_utils.py",
+      "sourceSha256": "7dbaaa8e763c1de899639706c6f01699e42f67b90e42a80a8ba11fbe041363c7"
+    },
+    {
+      "path": "ui_binding_report.py",
+      "sourceSha256": "2ba5864ad831c88c4717467c73ee41adf0423bdf5f6b4c2c5404596959e7f268"
+    },
+    {
+      "path": "ui_codegen_contracts.py",
+      "sourceSha256": "4e252fc50fe72ce0313ecfe23c95a86a5deb8ecb1d66eca3371dac898778f50d"
+    }
+  ]
+}

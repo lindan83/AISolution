@@ -1,0 +1,26 @@
+============================================================
+【about_us】
+============================================================
+
+页面名称：关于我们页（about_us）
+页面描述：展示 App 版本信息与各渠道联系方式及支持入口。
+
+页面内容：
+页面整体浅灰背景（约 #F5F5F5），顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「About us」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面顶部展示 App Logo（白色圆角正方形背景内嵌绿色盾牌「W」图标，约 60×60pt），水平居中，下方版本号文案「V1.0.1」，字号约 13sp，颜色深灰 #666666，水平居中，与 Logo 间距约 8pt。
+
+Logo 版本区下方为白色功能列表（圆角约 0pt，宽度撑满），各列表项右侧带箭头「>」，文案字号约 15sp，颜色深黑 #1A1A1A，行高约 52pt，行间有浅灰分隔线，左右内边距约 16pt。共 7 个功能入口：「Facebook」、「Official website」、「Support email」、「Helpline」、「Facebook Messenger support」、「Assistance via WhatsApp」、「Check for app updates」，各项点击跳转对应外部链接或触发对应功能（预留路由出口）。
+
+页面底部有协议链接文案「Terms of use and Privacy policy」，字号约 12sp，颜色品牌绿 #3DB54A，水平居中，为可点击链接，点击分别跳转 terms_of_use 与 privacy_policy 页面。
+
+页面跳转：点击各功能入口跳转对应页面或外部链接；点击底部协议链接跳转对应协议页；点击返回箭头返回 mine。
+  - Facebook：唤起浏览器打开对应地址
+  - Website：唤起浏览器打开对应地址
+  - Support Email：唤起邮箱应用并带入邮件地址
+  - Support Hotline：显示弹窗，弹窗内显示配置的手机号码，可能有多个，点击对应号码时唤起拨号器并带入电话号码
+  - Facebook messenger support：唤起浏览器打开对应地址
+  - Whatsapp support：唤起浏览器打开对应地址
+  - 点击更新：业务来判断是否最新版本
+    - 否：toast提示“It's already the latest version”
+    - 是：显示版本更新弹窗；

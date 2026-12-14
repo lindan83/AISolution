@@ -1,0 +1,21 @@
+页面名称：个人资料详情页(personal_detail)
+入口：已登录的 personal 点击问候语或手机号区域。
+页面元素：
+- 返回箭头和 Personal information 标题。
+- 左侧字段名、右侧字段值的信息行，行间分隔线。
+- 展示已有姓名、手机号、证件、地址、工作、联系人及认证资料；内容较长时可上下滑动。
+交互与跳转：
+- 所有信息只读，不提供编辑或保存按钮。
+- 返回：回到 personal。
+- 资料加载失败提示错误；缺失信息显示“未提供”。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：personal_detail.onLoad
+  动作：loadUserProfileDetail
+  接口意图：查询用户完整个人资料详情。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：更新个人资料详情。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

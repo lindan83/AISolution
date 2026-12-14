@@ -1,0 +1,39 @@
+页面名称：资金流水列表页(transaction_list)
+入口：personal 点击 Transactions。
+页面元素：
+- 返回箭头和 Transactions 标题。
+- From、To 日期选择框，日期格式 yyyy-MM-dd。
+- 流水卡片：Successful / Fail / Processing 等状态、资金方向、Amount、Date；状态使用不同颜色文字。
+交互与跳转：
+- 点击 From、To：打开日期选择器，选定后回显并刷新列表。
+- 开始日期晚于结束日期时提示范围错误。
+- 下拉刷新；上拉查看更多，没有更多时停止加载。
+- 点击流水卡片：进入对应的 transaction_detail。
+- 详情返回时保留筛选日期和浏览位置。
+- 返回：回到 personal。
+- 无记录显示空提示；失败提示错误并保留已有记录。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：transaction_list.onLoad
+  动作：loadTransactionList
+  接口意图：查询当前登录用户资金流水列表。
+  候选 originUri：
+  调用时机：进入页面后默认加载第一页。
+  请求参数：fromDate <- state.fromDate；toDate <- state.toDate；pageNo <- paging.pageNo；pageSize <- paging.pageSize。
+  成功处理：更新资金流水列表和分页状态。
+  失败处理：toast error.message。
+- 事件：from_date_selector.onSelect / to_date_selector.onSelect
+  动作：filterTransactionListByDate
+  接口意图：按日期范围重新查询资金流水列表。
+  候选 originUri：
+  前置操作：pageNo 重置为 1。
+  成功处理：替换当前列表。
+  失败处理：toast error.message。
+- 事件：transaction_list_container.onRefresh / transaction_list_container.onLoadMore
+  动作：refreshOrLoadMoreTransactionList
+  接口意图：刷新或加载更多资金流水列表。
+  候选 originUri：
+  成功处理：刷新时替换列表，加载更多时追加列表。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

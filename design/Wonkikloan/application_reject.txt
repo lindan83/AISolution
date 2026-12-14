@@ -1,0 +1,13 @@
+============================================================
+【application_reject】
+============================================================
+
+页面名称：申请结果-申请拒绝页（application_reject）
+页面描述：申请发起就被拒绝时展示本页，即点击首页待申请的按钮时，存在跳转此页面的可能，内容为动态配置的拒绝原因。
+
+页面内容：
+页面结构与 reviewing 一致。顶部 NavigationBar 标题为「Application was reject」。页面中央展示红色虚线圆圈内含红色「×」图标，水平居中。图标下方标题「Application was reject」，字号约 20sp，字重 Bold，颜色深黑 #1A1A1A，水平居中。描述文案为「Placeholder text for rejection reason and additional information.」，为动态配置占位文案，由业务层下发实际拒绝原因替换，字号约 14sp，颜色浅灰 #999999，水平居中。
+
+底部「Confirm」按钮与 reviewing 页样式一致。
+
+页面跳转：点击「Confirm」或左上角返回按钮，跳转至首页待申请状态；

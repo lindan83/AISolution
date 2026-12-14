@@ -1,0 +1,149 @@
+页面名称：工作资料页(working)
+适用范围：同一逻辑页面的全部设计状态；状态文件仅补充明确差异，未提及项继承本文件。
+页面职责：三步资料流程的第二步，编辑工作与收入资料。
+入口来源：H06 个人信息保存后的工作资料流程；返回 H06 并保留草稿。
+页面归属：working；同一业务页面的设计状态复用布局与状态持有者，设计目录名用于定位样例，不自动创建独立业务路由。
+
+页面结构与文案：
+- 返回导航（appHeader）：图标/结构元素（无可见文字；可访问名称：Back）；Working information
+- 三段进度条（stepProgress）：图标/结构元素（无可见文字；可访问名称：Step 2 of 3）
+- Work status（workStatusField）：Work status；Select your work status
+- Frequency of Salary Paid（salaryFrequencyField）：Frequency of Salary Paid；Select your frequency of salary Paid
+- Monthly Income（monthlyIncomeField）：Monthly Income；Select your monthly income
+- Payday（paydayField）：Payday
+- 固定底部操作（nextAction）：Next
+
+用户动作：
+- 显示 Work content、Work status、Frequency of Salary Paid、Monthly Income、Payday；文本可编辑/清除，选择项弹出复用选择组件。未提供的选项不编造，不假定 Payday 必须为 1–31。Next 样例禁用；真实完成条件满足并保存成功后进入 H08。
+
+事件槽与组件标识：
+- backAction.onClick：Back。
+- workContent.onValueChange：Work content。
+- workStatus.onClick：Work status。
+- salaryFrequency.onClick：Frequency of Salary Paid。
+- monthlyIncome.onClick：Monthly Income。
+- payday.onClick：Payday。
+- nextButton.onClick：Next；禁用。
+
+复用组件：
+- o02-gender-unselected：作为页面内组件，使用请求中提供的该组件设计、交互规则及状态定义；同组设计状态合并，不执行组件页面跳转。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 表单主体纵向滚动，顶部导航与步骤进度、底部 Next 操作区保持独立；小屏和键盘弹出后最后字段与按钮仍可访问。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- Work content 业务含义、Payday 选项、收入档位、工作状态选项、必填性和校验规则待确认。
+资料绑定契约：页面加载/保存的业务语义已经明确；候选接口已结合已有 SDK 契约补齐，实际接入时核对当前 manifest 与字段配置。当前页面的字段与组件保持 AlinCash 设计，不引入其他字段；每一步保存成功才前进，整体完成以服务端状态为准。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+绑定范围：仅下列显式事件参与后续绑定；字段、接口、目标及阈值不明确时保留待确认，不从设计样例猜测。
+接口约束：填写的候选与已有 SDK 契约逐项比对；留空的纯本地动作不调用接口，留空且标注待确认的业务回调仍需补充。候选不等于已完成运行时集成。
+状态约束：同一业务页面的设计状态共享动作与缓存；同一组件任务由归属宿主持有，不因显示、切换状态重复请求。
+
+- 事件：working.onLoad
+  动作：loadWorkKyc
+  接口意图：获取客户个人完全信息（基本信息+工作信息）；按当前页面职责接入。
+  候选 originUri：/user/getUserFullInfo
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    无业务请求字段；登录态和公共请求头由 SDK 提供，不添加未定义的 userId 或 session 字段。
+  成功处理：缓存完整真实用户信息；个人字段来自 firstName、middleName、lastName、birthday、gender、email、nationalId、debt；工作字段来自 jobInfo；家庭字段来自 province、currentAddress、maritalStatus、contactInfo。仅回填页面已有字段，不覆盖编辑中的草稿。整体资料状态按 itemInputStatus 和实际完成契约判断，不以缓存或单步成功认定 KYC 完成。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：backAction.onClick
+  动作：navigateBack
+  接口意图：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：workContent.onValueChange
+  动作：updateWorkContent
+  接口意图：无业务接口；更新对应输入草稿，保留其他输入，不将输入变化当作业务提交。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  参数传递：value <- state.workContent
+  成功处理：无业务接口；更新对应输入草稿，保留其他输入，不将输入变化当作业务提交。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：workStatus.onClick
+  动作：openFieldPicker
+  接口意图：无业务接口；在当前页面内打开字段选择器，传入字段 ID、当前值和真实选项/日期规则。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：非 Gender 的 O02 结构复用属于候选方案；没有真实选项时不编造数据。
+  参数传递：fieldId <- 当前字段 workStatus；currentValue <- state.workStatus
+  成功处理：选择结果仅回填调用字段，取消保留旧值；Gender 的候选数据不能移植到其他字段。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：salaryFrequency.onClick
+  动作：openFieldPicker
+  接口意图：无业务接口；在当前页面内打开字段选择器，传入字段 ID、当前值和真实选项/日期规则。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：非 Gender 的 O02 结构复用属于候选方案；没有真实选项时不编造数据。
+  参数传递：fieldId <- 当前字段 salaryFrequency；currentValue <- state.salaryFrequency
+  成功处理：选择结果仅回填调用字段，取消保留旧值；Gender 的候选数据不能移植到其他字段。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：monthlyIncome.onClick
+  动作：openFieldPicker
+  接口意图：无业务接口；在当前页面内打开字段选择器，传入字段 ID、当前值和真实选项/日期规则。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：非 Gender 的 O02 结构复用属于候选方案；没有真实选项时不编造数据。
+  参数传递：fieldId <- 当前字段 monthlyIncome；currentValue <- state.monthlyIncome
+  成功处理：选择结果仅回填调用字段，取消保留旧值；Gender 的候选数据不能移植到其他字段。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：payday.onClick
+  动作：openFieldPicker
+  接口意图：无业务接口；在当前页面内打开字段选择器，传入字段 ID、当前值和真实选项/日期规则。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：非 Gender 的 O02 结构复用属于候选方案；没有真实选项时不编造数据。
+  参数传递：fieldId <- 当前字段 payday；currentValue <- state.payday
+  成功处理：选择结果仅回填调用字段，取消保留旧值；Gender 的候选数据不能移植到其他字段。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：nextButton.onClick
+  动作：saveWorkKyc
+  接口意图：更新客户的职业信息；按当前页面职责接入。
+  候选 originUri：/user/updateJobInfo
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    - workContent <- state.workContent；提交前去除首尾空格；类型 String
+    - workStatus <- state.workStatusKey；类型 String
+    - payrollCycle <- state.salaryFrequencyKey；Frequency of Salary Paid 的真实 key；类型 String
+    - income <- state.monthlyIncomeKey；收入区间对应的真实 key；类型 String
+    - payDay <- state.payday；按 SDK 字符串格式转换；类型 String
+  成功处理：记录工作资料保存成功，跳转 family；不标记整体 KYC 完成。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：working.onLoadOptions
+  动作：loadKycOptions
+  接口意图：根据类型获取枚举接口；按当前页面职责接入。
+  候选 originUri：/security/getConstantInfoV2
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：页面加载选项的语义回调，由当前 KYC 宿主接入；明确 type 编码且缓存缺失时按字段去重查询，不新增 UI 控件。
+  请求参数：
+    - type <- config.kycEnumTypes[currentField]；真实字段对应的枚举类型；具体 type 值待项目配置确认，未确认时不发送；类型 String
+  成功处理：以 code、values 构建真实 label 与 key；仅回填当前页面已有字段，O02、O03 接收宿主选项，无需重复请求。地区层级映射和 type 值缺失时保留待配置，不按英文标签猜编码。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,15 @@
+============================================================
+【verify_otp】
+============================================================
+
+页面名称：银行卡验证-OTP 验证页（verify_otp）
+页面描述：绑定银行卡流程中，用于输入银行预留手机号收到的 OTP 验证码。
+
+页面内容：
+页面整体白色背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Verify Your Card」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt。顶部标题「Verify OTP」，字号约 16sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，顶部间距约 24pt。标题下方为 OTP 输入框，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder「Enter OTP」，为普通单行文本输入框（非分格样式）。输入框下方提示文案「Verify your card using OTP. Please enter the OTP sent to your mobile phone number reserved by the bank.」，字号约 13sp，颜色浅灰 #999999，左对齐。
+
+底部全宽圆角按钮「Confirm」，样式与 verify_number 一致。
+
+页面跳转：输入 OTP 后点击「Confirm」跳转至 verify_pin或者直接返回bank card list页面；点击返回箭头返回 bind_bank_card。

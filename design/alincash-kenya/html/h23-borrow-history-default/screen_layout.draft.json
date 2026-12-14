@@ -1,0 +1,474 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h23-borrow-history",
+    "screenName": "Borrow History",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:17:29.191138+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H23",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h17-information/screen_layout.approved.json",
+      "PRD.md H23｜贷款历史：按时间筛选和查看借款记录。标题 Borrow History；筛选 From、To；卡片字段 Borrowed amount、Due date、Application date；状态示例 Reject、Disbursement Successful、Reviewing、Loan Disbursing；分期 Installment 1、Installment 2、Installment 3。支持日期范围筛选、记录列表和详情跳转；每张卡清晰显示状态、金额、到期日和申请日。默认时间范围、最大查询区间、分页/加载更多、空历史、状态枚举均待产品确认。用户指示直接出页面，每五张一批供审核。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "没有提供贷款金额和日期数据；预览中只用非数据占位符 —，不编造交易事实。",
+      "四种 PRD 状态作为示例卡并排在同一纵向列表展示；分期标签仅为 PRD 提供的示例。",
+      "日期过滤控件留空，不假设默认范围或日期计算规则；详情跳转指向尚待制作的 H24。"
+    ]
+  },
+  "screen": {
+    "screenId": "h23-borrow-history",
+    "name": "Borrow History",
+    "purpose": "Filter and inspect loan history",
+    "userGoal": "Find loan records by date range and inspect their details",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Loan history with back entrance; precise entry route pending confirmation",
+    "primaryActions": [
+      "From / To date-range filtering",
+      "Open loan record detail → H24"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD.md H23｜贷款历史：按时间筛选和查看借款记录。标题 Borrow History；筛选 From、To；卡片字段 Borrowed amount、Due date、Application date；状态示例 Reject、Disbursement Successful、Reviewing、Loan Disbursing；分期 Installment 1、Installment 2、Installment 3。支持日期范围筛选、记录列表和详情跳转；每张卡清晰显示状态、金额、到期日和申请日。默认时间范围、最大查询区间、分页/加载更多、空历史、状态枚举均待产品确认。用户指示直接出页面，每五张一批供审核。",
+      "sections": [
+        "页面标题与返回",
+        "日期筛选",
+        "借款记录列表"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare native-style information page without status bar/device/browser chrome or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "approved native back-and-title header, From/To date fields, four compact example history cards with PRD statuses, an installment sample within the first card",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "vertical scrolling with invisible scrollbar; no system/device/browser/virtual navigation"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "页面标题与返回",
+      "role": "navigation",
+      "layout": "left Back icon and Information heading; no device status bar",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backButton",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Back"
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Borrow History",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "dateFilter",
+      "name": "日期筛选",
+      "role": "filter",
+      "layout": "From and To empty date fields, no preset date range",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "fromDate",
+          "type": "input",
+          "content": "From",
+          "value": "",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body",
+            "radius": "$radius.input"
+          }
+        },
+        {
+          "id": "toDate",
+          "type": "input",
+          "content": "To",
+          "value": "",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body",
+            "radius": "$radius.input"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "historyRecords",
+      "name": "借款记录列表",
+      "role": "loan record list",
+      "layout": "four PRD example status cards, each showing labelled borrowed amount, due date and application date with blank-data placeholders; first card of successful type shows three installment labels; each card navigates to H24 when actual record data is available",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "rejectStatus",
+          "type": "badge",
+          "content": "Reject",
+          "tokenUsage": {
+            "color": "$color.status.error",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "rejectAmount",
+          "type": "summaryRow",
+          "content": "Borrowed amount",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "rejectDueDate",
+          "type": "summaryRow",
+          "content": "Due date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "rejectApplicationDate",
+          "type": "summaryRow",
+          "content": "Application date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "successfulStatus",
+          "type": "badge",
+          "content": "Disbursement Successful",
+          "tokenUsage": {
+            "color": "$color.status.success",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "successfulAmount",
+          "type": "summaryRow",
+          "content": "Borrowed amount",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "successfulDueDate",
+          "type": "summaryRow",
+          "content": "Due date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "successfulApplicationDate",
+          "type": "summaryRow",
+          "content": "Application date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "installment1",
+          "type": "listRow",
+          "content": "Installment 1",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "installment2",
+          "type": "listRow",
+          "content": "Installment 2",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "installment3",
+          "type": "listRow",
+          "content": "Installment 3",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "reviewingStatus",
+          "type": "badge",
+          "content": "Reviewing",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "reviewingAmount",
+          "type": "summaryRow",
+          "content": "Borrowed amount",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "reviewingDueDate",
+          "type": "summaryRow",
+          "content": "Due date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "reviewingApplicationDate",
+          "type": "summaryRow",
+          "content": "Application date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "disbursingStatus",
+          "type": "badge",
+          "content": "Loan Disbursing",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "disbursingAmount",
+          "type": "summaryRow",
+          "content": "Borrowed amount",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "disbursingDueDate",
+          "type": "summaryRow",
+          "content": "Due date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "disbursingApplicationDate",
+          "type": "summaryRow",
+          "content": "Application date",
+          "value": "—",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "history",
+      "name": "借款历史示例",
+      "trigger": "borrow history opened with PRD-specified status examples",
+      "content": [
+        "appHeader",
+        "dateFilter",
+        "historyRecords"
+      ],
+      "primaryInteraction": "choose date range and open a record",
+      "differenceFromDefault": "no inferred empty/loading or default date state"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "Return to prior context; history entry route remains unconfirmed"
+    },
+    {
+      "trigger": "Choose From / To",
+      "behavior": "Filter history by date range; default/max range and dates are not prescribed"
+    },
+    {
+      "trigger": "Tap a record card",
+      "behavior": "Open H24 transaction detail when the record and route are available"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "informationHeader",
+      "name": "Information Header",
+      "type": "navigation",
+      "usedInScreen": "h23-borrow-history",
+      "sourceElementIds": [
+        "backButton",
+        "pageTitle"
+      ],
+      "reason": "Approved H17 and H18 back-and-title header",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "historyRecordCard",
+      "name": "History record card",
+      "type": "card",
+      "usedInScreen": "h23-borrow-history",
+      "sourceElementIds": [
+        "rejectStatus",
+        "successfulStatus",
+        "reviewingStatus",
+        "disbursingStatus",
+        "rejectAmount",
+        "successfulAmount",
+        "reviewingAmount",
+        "disbursingAmount",
+        "rejectDueDate",
+        "successfulDueDate",
+        "reviewingDueDate",
+        "disbursingDueDate",
+        "rejectApplicationDate",
+        "successfulApplicationDate",
+        "reviewingApplicationDate",
+        "disbursingApplicationDate"
+      ],
+      "reason": "Four PRD statuses share record fields; reusable with status variant",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "reject",
+        "successful",
+        "reviewing",
+        "disbursing"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.historyInstallments",
+      "name": "Installment labels in history example",
+      "sourceElementIds": [
+        "installment1",
+        "installment2",
+        "installment3"
+      ],
+      "reason": "Three PRD-specific labels in this example only; H24 will define real detail rows",
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "ink": "$color.text.primary",
+    "muted": "$color.text.secondary",
+    "border": "$color.border.default",
+    "success": "$color.status.success",
+    "error": "$color.status.error",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "inputRadius": "$radius.input",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Status is expressed with the exact PRD wording, not by color alone.",
+    "Empty date fields have visible From and To labels; no invented default range.",
+    "Amount and dates are placeholders, not invented financial records.",
+    "Cards have clear text hierarchy and 48px or larger touch targets when linked; scroll indicator remains hidden."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h23-borrow-history/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "history"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "默认时间范围、最大查询区间、分页/加载更多、空历史、状态枚举和历史入口路由待产品确认。"
+    ],
+    "assumptions": [
+      "四张卡用于展示 PRD 的四种状态样例，非真实交易；金额日期占位符不代表数据。"
+    ]
+  }
+}

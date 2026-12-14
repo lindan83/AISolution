@@ -1,0 +1,15 @@
+页面名称：短信验证码输入页(h05-code-verifying)
+设计来源：html/h05-code-verifying/screen.html。
+页面状态：verifying（验证中）。
+
+页面结构与文案：
+- 验证码输入（codeEntry）：按顺序显示本次提交验证的用户实际输入验证码；Verifying 为验证进行中的状态提示。
+- 重发操作（resendAction）：Resend ({remainingSeconds}s)，秒数由公共倒计时规则动态计算。
+
+用户输入与选择：
+- code：Verification code；类型 text；键盘提示 numeric；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供；只读；忙碌状态。
+
+事件槽与组件标识：
+- code.onValueChange：Verification code；只读；忙碌状态。
+- resendButton.onClick：冷却期间禁用，文案与可用性由公共倒计时规则更新。
+- voiceButton.onClick：Send a voice verification code.；禁用。

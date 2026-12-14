@@ -1,0 +1,22 @@
+页面名称：短信验证码输入页(h05-code-error)
+设计来源：html/h05-code-error/screen.html。
+页面状态：error（验证码错误）。
+
+页面结构与文案：
+- 验证码输入（codeEntry）：显示用户实际输入的验证码；错误提示为 Please check the verification code and try again.。
+- 重发操作（resendAction）：倒计时结束时显示 Resend；冷却尚未结束时按公共规则显示剩余秒数。
+
+用户输入与选择：
+- code：Verification code；类型 text；键盘提示 numeric；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供；错误状态。
+
+事件槽与组件标识：
+- code.onValueChange：Verification code；错误状态。
+- resendButton.onClick：按剩余冷却时间与当前请求状态决定可用性。
+- voiceButton.onClick：Send a voice verification code.。
+
+错误提示触发规则：
+- otpScene=login：调用 /security/loginBySmsCode 报错时，在验证码输入区显示上述错误提示，并进入本页 error 视觉状态。
+- otpScene=register：第一步 /security/verifySmsCodeForOTP 返回错误时显示上述错误提示；flag=false 按校验未通过处理，停止流程，不调用 /security/register。
+- 停止对应验证 loading，保留真实手机号、验证码和 otpScene，解除验证中的重复操作保护；不自动重新验证或注册。
+- /security/getSmsCode 发送失败、以及 OTP 校验通过后的 /security/register 注册失败，不使用这条验证码错误提示，按各自绑定动作显示实际错误信息。
+- error HTML 仅展示错误状态的样式；运行时未发生上述错误时不预先显示该提示。

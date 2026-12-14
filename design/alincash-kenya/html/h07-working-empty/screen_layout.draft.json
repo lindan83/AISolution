@@ -1,0 +1,532 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h07-working-empty",
+    "screenName": "工作资料／待填写",
+    "version": "draft",
+    "generatedAt": "2026-11-02T10:15:55.704570+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H07",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h06-personal-empty/screen_layout.approved.json",
+      "用户明确确认 H07 区块：返回导航与三段进度；Work content、Work status、Frequency of Salary Paid、Monthly Income、Payday；固定底部 Next。工作状态、收入档位及 Payday 选项尚未定义，不编造；Next 暂时禁用。",
+      "用户要求：去除其他页面可见滚动指示条，保留内容可滚动"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "工作状态、收入档位、Payday 选项及所有字段必填性待产品确认；不编造选项或校验。",
+      "只展示 Work content 输入中示例，不推断其业务含义。"
+    ]
+  },
+  "screen": {
+    "screenId": "h07-working-empty",
+    "name": "工作资料／待填写",
+    "purpose": "收集第二步工作与收入资料",
+    "userGoal": "填写或选择 PRD 所列五个字段",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "H06 个人信息后；返回上一步并保留已输入内容",
+    "primaryActions": [
+      "Next（完成条件未知，禁用）"
+    ],
+    "secondaryActions": [
+      "Back",
+      "打开单选字段选择器",
+      "清除 Work content"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "用户明确确认 H07 区块：返回导航与三段进度；Work content、Work status、Frequency of Salary Paid、Monthly Income、Payday；固定底部 Next。工作状态、收入档位及 Payday 选项尚未定义，不编造；Next 暂时禁用。",
+      "sections": [
+        "返回导航",
+        "三段进度条",
+        "Work content",
+        "Work status",
+        "Frequency of Salary Paid",
+        "Monthly Income",
+        "Payday",
+        "固定底部操作"
+      ],
+      "confirmedAt": "2026-11-02T10:15:55.704570+00:00"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only; no system/device/browser chrome",
+    "structure": "H06 同款应用内导航、第二段高亮的进度条、五个可滚动工作字段与固定禁用 Next；无资料提示条",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "long form scrolls independently and never hides last row behind fixed footer; scroll remains usable, scrollbar indicators hidden"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "返回导航",
+      "role": "app navigation",
+      "layout": "56px approved H02 header: back + centered title",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backAction",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Working information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "stepProgress",
+      "name": "三段进度条",
+      "role": "step progress",
+      "layout": "3 equal segments; first completed, second current, third inactive",
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "elements": [
+        {
+          "id": "progressSegments",
+          "type": "progress",
+          "content": "Step 2 of 3",
+          "tokenUsage": {
+            "brand": "$color.brand.primary",
+            "border": "$color.border.default"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "workContentField",
+      "name": "Work content",
+      "role": "form field",
+      "layout": "label over full-width editable text field",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "workContentLabel",
+          "type": "text",
+          "content": "Work content",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "workContent",
+          "type": "input",
+          "content": "",
+          "placeholder": "Fill in your company content",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "role": "text input with clear action"
+        }
+      ]
+    },
+    {
+      "sectionId": "workStatusField",
+      "name": "Work status",
+      "role": "form field",
+      "layout": "label over full-width picker trigger",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "workStatusLabel",
+          "type": "text",
+          "content": "Work status",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "workStatus",
+          "type": "select",
+          "content": "",
+          "placeholder": "Select your work status",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "role": "open picker, options pending product confirmation"
+        }
+      ]
+    },
+    {
+      "sectionId": "salaryFrequencyField",
+      "name": "Frequency of Salary Paid",
+      "role": "form field",
+      "layout": "label over full-width picker trigger",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "salaryFrequencyLabel",
+          "type": "text",
+          "content": "Frequency of Salary Paid",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "salaryFrequency",
+          "type": "select",
+          "content": "",
+          "placeholder": "Select your frequency of salary Paid",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "role": "open picker, options pending product confirmation"
+        }
+      ]
+    },
+    {
+      "sectionId": "monthlyIncomeField",
+      "name": "Monthly Income",
+      "role": "form field",
+      "layout": "label over full-width picker trigger",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "monthlyIncomeLabel",
+          "type": "text",
+          "content": "Monthly Income",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "monthlyIncome",
+          "type": "select",
+          "content": "",
+          "placeholder": "Select your monthly income",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "role": "open picker, options pending product confirmation"
+        }
+      ]
+    },
+    {
+      "sectionId": "paydayField",
+      "name": "Payday",
+      "role": "form field",
+      "layout": "label over full-width picker trigger",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "paydayLabel",
+          "type": "text",
+          "content": "Payday",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "payday",
+          "type": "select",
+          "content": "",
+          "placeholder": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "role": "open picker, options pending product confirmation"
+        }
+      ]
+    },
+    {
+      "sectionId": "nextAction",
+      "name": "固定底部操作",
+      "role": "advance action",
+      "layout": "sticky footer after scrollable fields; disabled until unknown completion criteria defined",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.button"
+      },
+      "elements": [
+        {
+          "id": "nextButton",
+          "type": "button",
+          "content": "Next",
+          "disabled": true,
+          "role": "disabled until product-defined field requirements are met",
+          "tokenUsage": {
+            "background": "$color.background.canvas",
+            "color": "$color.text.secondary",
+            "border": "$color.border.default",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "name": "待填写",
+      "trigger": "查看工作资料待填写状态；实际提交规则待产品确认",
+      "content": [
+        "appHeader",
+        "stepProgress",
+        "workContentField",
+        "workStatusField",
+        "salaryFrequencyField",
+        "monthlyIncomeField",
+        "paydayField",
+        "nextAction"
+      ],
+      "primaryInteraction": "编辑 Work content 与打开选择器",
+      "differenceFromDefault": "工作字段均未填，Next 禁用"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap backAction",
+      "behavior": "返回 H06，保留表单值"
+    },
+    {
+      "trigger": "Edit workContent / Tap workContentClear",
+      "behavior": "编辑或清除文本，内容业务含义仍待确认"
+    },
+    {
+      "trigger": "Tap workStatus / salaryFrequency / monthlyIncome / payday",
+      "behavior": "打开相应选择器；未定义选项不展示或编造"
+    },
+    {
+      "trigger": "Tap Next",
+      "behavior": "步骤完成标准未确认，禁用"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "h07-working-empty",
+      "sourceElementIds": [
+        "backAction",
+        "pageTitle"
+      ],
+      "reason": "沿用 H06 已批准应用内导航",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.stepProgress",
+      "name": "Step Progress",
+      "type": "display",
+      "usedInScreen": "h07-working-empty",
+      "sourceElementIds": [
+        "progressSegments"
+      ],
+      "reason": "三步资料进度共用，第二步高亮",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formInput",
+      "name": "Form Input",
+      "type": "input",
+      "usedInScreen": "h07-working-empty",
+      "sourceElementIds": [
+        "workContentLabel",
+        "workContent"
+      ],
+      "reason": "复用 H06 带清除操作的文本输入",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "empty",
+        "focused"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formSelect",
+      "name": "Form Select",
+      "type": "input",
+      "usedInScreen": "h07-working-empty",
+      "sourceElementIds": [
+        "workStatusLabel",
+        "workStatus",
+        "salaryFrequencyLabel",
+        "salaryFrequency",
+        "monthlyIncomeLabel",
+        "monthlyIncome",
+        "paydayLabel",
+        "payday"
+      ],
+      "reason": "复用 H06 不预设枚举值的选择器入口",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "empty",
+        "selected"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryButton",
+      "name": "Primary Button",
+      "type": "action",
+      "usedInScreen": "h07-working-empty",
+      "sourceElementIds": [
+        "nextButton"
+      ],
+      "reason": "沿用 H06 禁用 Next 操作区",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "disabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "primaryText": "$color.text.primary",
+    "secondaryText": "$color.text.secondary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "sectionGap": "$spacing.6",
+    "fieldRadius": "$radius.input",
+    "buttonRadius": "$radius.button",
+    "screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "应用内返回按钮具可访问标签；滚动区与固定操作区互不遮挡。",
+    "所有选择字段均为有显式标签的按钮入口，不展示未确认选项。",
+    "Next 使用实际 disabled 属性，触控目标至少 48px。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h07-working-empty/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "empty"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "Work content 业务含义、Payday 选项、收入档位、工作状态选项、必填性和校验规则待确认。"
+    ],
+    "assumptions": [
+      "输入中示例只作文本交互预览，不表明工作内容格式或合法性。"
+    ]
+  }
+}

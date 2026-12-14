@@ -1,0 +1,16 @@
+页面名称：电子钱包手机号输入页(h04-phone-submitting)
+设计来源：html/h04-phone-submitting/screen.html。
+页面状态：submitting（提交中）。
+
+页面结构与文案：
+- 手机号输入字段（phoneField）：Phone number (e-wallet)；+254
+
+用户输入与选择：
+- phoneNumberInput：Phone number (e-wallet)；类型 tel；键盘提示 numeric；占位文案 Enter phone number；HTML 初始值仅用于该状态的设计预览，运行时由真实数据或用户输入提供；只读。
+
+用户动作：
+- 国家码 +254 与号码分区分离，不可编辑。
+
+事件槽与组件标识：
+- phoneNumberInput.onValueChange：Phone number (e-wallet)；只读。
+- confirmButton.onClick：Confirm；禁用；忙碌状态。

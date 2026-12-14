@@ -1,0 +1,17 @@
+============================================================
+【loan_history】
+============================================================
+
+页面名称：借款历史列表页（loan_history）
+页面描述：展示用户所有借款记录，支持按日期范围筛选，各记录显示当前状态。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Loan history」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+NavigationBar 下方为日期筛选区，两个并排白色圆角选择框（圆角约 8pt，高度约 36pt，各占约一半宽度，间距约 8pt，左右边距约 12pt）：左侧「From DD/MM/YYYY」，右侧「to DD/MM/YYYY」，各自右侧有下拉箭头，点击唤起日期选择器（预留出口）。
+
+筛选区下方为借款记录列表，支持垂直滚动。每条记录为白色卡片（圆角约 8pt，左右边距约 12pt，卡片间距约 4pt），卡片内部左右边距约 16pt。每张卡片顶部为状态标签行：左侧状态图标（不同状态对应不同颜色图标）与状态文案（不同状态颜色不同），字号约 13sp，字重 Bold。状态文案下方为贷款信息行：左侧「Loan amount」标签与金额（如「₦ 10,000」，字号约 16sp，字重 Bold，颜色深黑），右侧「Due date」标签与日期；底部行左侧「Apply time:」与日期，右侧「Period:」与期数值。卡片顶部有细分隔线。
+
+状态类型包含：Refuse（红色「⊗」图标）、Disburse Failed Repeatedly（红色）、Signing Contract（蓝色文件图标）、Sign Failed（红色）、Reviewing（蓝色时钟图标）、Loan Approved（绿色勾选图标）、Review Failed（黄色警告图标）、Loan Disbursing（蓝色时钟图标）、Disbursement Successful（绿色勾选图标）、Disbursement failed（红色）、Repayment Processing（蓝色时钟）、Overdue（橙色警告）、Paid-off（绿色勾选）。各状态图标颜色与文案颜色对应。
+
+页面跳转：点击任意借款记录卡片跳转至 loan_history_detail；点击返回箭头返回 mine。 

@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h24-borrow-history-detail",
+    "screenName": "Borrow History",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:26:44+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H24",
+      "/workspace/upload/PRD.md#H23",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h23-borrow-history/screen_layout.approved.json",
+      "approved/stage2_screens/h17-information/screen_layout.approved.json"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "No transaction data was supplied: all unknown values use —; Lend Number and Receive Account use masked placeholders instead of invented IDs or accounts.",
+      "Installment 1 is an illustrative grouping label from PRD H23, not a confirmed count or actual installment record.",
+      "Both Paying and Pay off fee label variants are shown solely to review PRD wording; actual fee rows must be conditionally shown or hidden by business rules, not treated as simultaneous or always due."
+    ]
+  },
+  "screen": {
+    "screenId": "h24-borrow-history-detail",
+    "name": "Borrow History",
+    "purpose": "Show a single loan's installment and fee details",
+    "userGoal": "Inspect a loan transaction and its conditional installment fees",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Detail opened from H23 loan history; Back returns to previous context",
+    "primaryActions": ["Review installment details"],
+    "secondaryActions": ["Back"],
+    "request": {
+      "source": "user",
+      "raw": "Implement ONLY H24 loan history transaction detail working draft using PRD.md H24 and DESIGN.md STYLE_D (exact PRD wording). Show Borrow History; Lend Number, Apply Time, Loan Transfers Time, Borrower, Receive Account, Loan amount, Period, Due Date, Service Fee, Receive Amount, Interest, and Paying/Pay off variants of Penalty Interest, Late payment fee, Excise duty. No invented values; masked identifiers. Group by installment, no invented Installment 4. Do not approve.",
+      "sections": ["Header and Back", "Transaction details", "Illustrative installment detail"]
+    }
+  },
+  "layout": {
+    "root": "bare mobile application content without device, status, browser or navigation shell",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "Back-and-title header matching H17/H23, compact transaction card, illustrative installment card with separately grouped conditional fee label variants",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "vertical scrolling inside the application with invisible scrollbar"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "Header and Back",
+      "role": "navigation",
+      "layout": "approved back icon and page heading",
+      "tokenUsage": {"surface": "$color.background.canvas", "spacing": "$spacing.4"},
+      "elements": [
+        {"id": "backButton", "type": "iconButton", "content": "Back", "accessibleLabel": "Back", "tokenUsage": {"color": "$color.text.primary"}},
+        {"id": "pageTitle", "type": "text", "content": "Borrow History", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.header"}}
+      ]
+    },
+    {
+      "sectionId": "transactionDetails",
+      "name": "Transaction details",
+      "role": "loan transaction detail",
+      "layout": "compact labelled rows with masked identifiers and unknown values blank",
+      "tokenUsage": {"surface": "$color.background.surface", "border": "$color.border.default", "radius": "$radius.card", "spacing": "$spacing.4"},
+      "elements": [
+        {"id": "lendNumber", "type": "detailRow", "content": "Lend Number", "value": "••••", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "applyTime", "type": "detailRow", "content": "Apply Time", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "loanTransfersTime", "type": "detailRow", "content": "Loan Transfers Time", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "borrower", "type": "detailRow", "content": "Borrower", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "receiveAccount", "type": "detailRow", "content": "Receive Account", "value": "••••", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "loanAmount", "type": "detailRow", "content": "Loan amount", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "period", "type": "detailRow", "content": "Period", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "serviceFee", "type": "detailRow", "content": "Service Fee", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "receiveAmount", "type": "detailRow", "content": "Receive Amount", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}}
+      ]
+    },
+    {
+      "sectionId": "installmentDetail",
+      "name": "Illustrative installment detail",
+      "role": "installment detail and conditional fee label examples",
+      "layout": "one H23-provided installment label; Due Date and Interest rows, followed by separate Paying and Pay off fee examples with no amounts or claims of applicability",
+      "tokenUsage": {"surface": "$color.background.surface", "border": "$color.border.default", "radius": "$radius.card", "spacing": "$spacing.4"},
+      "elements": [
+        {"id": "installmentHeading", "type": "heading", "content": "Installment 1", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.header"}},
+        {"id": "dueDate", "type": "detailRow", "content": "Due Date", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "interest", "type": "detailRow", "content": "Interest", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "penaltyInterestPaying", "type": "conditionalFeeRow", "content": "Penalty Interest (Paying)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "latePaymentFeePaying", "type": "conditionalFeeRow", "content": "Late payment fee (Paying)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "exciseDutyPaying", "type": "conditionalFeeRow", "content": "Excise duty (Paying)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "penaltyInterestPayOff", "type": "conditionalFeeRow", "content": "Penalty Interest (Pay off)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "latePaymentFeePayOff", "type": "conditionalFeeRow", "content": "Late payment fee (Pay off)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}},
+        {"id": "exciseDutyPayOff", "type": "conditionalFeeRow", "content": "Excise duty (Pay off)", "value": "—", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}}
+      ]
+    }
+  ],
+  "states": [
+    {"id": "detail", "name": "Illustrative transaction detail", "trigger": "Open loan history detail", "content": ["appHeader", "transactionDetails", "installmentDetail"], "primaryInteraction": "Review transaction and installment fields", "differenceFromDefault": "Fee variants are design examples only, not actual or concurrent charges"}
+  ],
+  "interactions": [
+    {"trigger": "Tap Back", "behavior": "Return to loan history / previous context"},
+    {"trigger": "Display transaction", "behavior": "Render actual installment rows and only fee labels applicable under confirmed business rules; mask ID and account"}
+  ],
+  "componentCandidates": [
+    {"id": "informationHeader", "name": "Information Header", "type": "navigation", "usedInScreen": "h24-borrow-history-detail", "sourceElementIds": ["backButton", "pageTitle"], "reason": "Matches approved H17/H23 back-and-title header", "expectedReusability": "high", "suggestedVariants": [], "suggestedStates": ["default"], "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.header"}, "notes": []},
+    {"id": "loanDetailRow", "name": "Loan detail row", "type": "detailRow", "usedInScreen": "h24-borrow-history-detail", "sourceElementIds": ["lendNumber", "applyTime", "loanTransfersTime", "borrower", "receiveAccount", "loanAmount", "period", "serviceFee", "receiveAmount", "dueDate", "interest"], "reason": "Shared label-and-value pattern for transaction and installment", "expectedReusability": "high", "suggestedVariants": ["masked", "unknown"], "suggestedStates": ["default"], "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}, "notes": []}
+  ],
+  "localOnlyElements": [
+    {"id": "local.installmentFeeExamples", "name": "Illustrative conditional fee labels", "sourceElementIds": ["installmentHeading", "penaltyInterestPaying", "latePaymentFeePaying", "exciseDutyPaying", "penaltyInterestPayOff", "latePaymentFeePayOff", "exciseDutyPayOff"], "reason": "H23 provides the installment label; H24 specifies the conditional Paying / Pay off fee labels", "tokenUsage": {"color": "$color.text.primary", "typography": "$typography.body"}, "notes": ["Variants are not simultaneous obligations; actual visibility awaits business rules."]}
+  ],
+  "tokenUsage": {"canvas": "$color.background.canvas", "surface": "$color.background.surface", "ink": "$color.text.primary", "muted": "$color.text.secondary", "border": "$color.border.default", "brand": "$color.brand.primary", "header": "$typography.header", "body": "$typography.body", "gap": "$spacing.4", "cardRadius": "$radius.card", "padding": "$layout.screenPadding"},
+  "accessibilityNotes": ["Back is a labelled 48px target.", "Masked identifiers are announced as masked placeholders.", "Fee variants are annotated as conditional examples and do not represent amounts due; scrollbar is hidden but content remains scrollable."],
+  "htmlOutput": {"path": "working/stage2_screens/h24-borrow-history-detail/screen.html", "format": "bare single-state HTML", "states": ["detail"]},
+  "qualityCheck": {"status": "pending", "missingRequiredFields": [], "invalidTokenReferences": [], "accessibilityWarnings": [], "hardcodedStyleValues": [], "unresolvedIssues": ["Fee algorithm and visibility conditions, settlement certificate export, time format, and copying transaction number await product confirmation."], "assumptions": ["Masked identifiers and — denote unknown values; Installment 1 is an H23 sample; Paying and Pay off rows are conditional alternatives, not simultaneous charges."]}
+}

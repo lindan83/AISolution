@@ -1,0 +1,69 @@
+package __NAMESPACE__.builder2
+
+import android.content.Context
+import android.content.pm.PackageManager
+import android.provider.Settings
+import android.util.Base64
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
+import java.io.IOException
+import java.security.MessageDigest
+
+object Builder2BusinessHost {
+    fun attach(context: Context, engine: FlutterEngine) {
+        val app = context.applicationContext
+        val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "app_framework_2/business")
+        channel.setMethodCallHandler { call, reply ->
+            try {
+                when (call.method) {
+                    "apiReadToken" -> reply.success(session(app).getString("auth_token", null))
+                    "apiSaveToken" -> {
+                        val token = call.arguments as? String
+                        require(!token.isNullOrBlank())
+                        if (!session(app).edit().putString("auth_token", token).commit()) {
+                            throw IOException("Could not save authentication session.")
+                        }
+                        reply.success(null)
+                    }
+                    "apiDeviceInfo" -> reply.success(deviceInfo(app))
+                    "apiAppInfo" -> reply.success(appInfo(app))
+                    "apiSignSeed" -> {
+                        val seed = requireNotNull(call.argument<String>("seed"))
+                        val time = requireNotNull(call.argument<Number>("time")).toLong()
+                        val digest = MessageDigest.getInstance("SHA-1")
+                            .digest("${app.packageName}$seed$time".toByteArray(Charsets.UTF_8))
+                        reply.success(Base64.encodeToString(digest, Base64.NO_WRAP))
+                    }
+                    else -> reply.notImplemented()
+                }
+            } catch (error: Exception) {
+                reply.error("business_host_failed", error.message, null)
+            }
+        }
+    }
+
+    private fun session(app: Context) =
+        app.getSharedPreferences("integration_session", Context.MODE_PRIVATE)
+
+    @Suppress("DEPRECATION")
+    private fun appInfo(app: Context): Map<String, String> = mapOf(
+        "appId" to app.packageName,
+        "appName" to app.applicationInfo.loadLabel(app.packageManager).toString(),
+        "versionName" to app.packageManager.getPackageInfo(app.packageName, 0).versionName.orEmpty(),
+    )
+
+    @Suppress("DEPRECATION")
+    private fun deviceInfo(app: Context): Map<String, String?> {
+        val signature = app.packageManager.getPackageInfo(app.packageName, PackageManager.GET_SIGNATURES)
+            .signatures?.firstOrNull()
+        val hash = signature?.let {
+            val digest = MessageDigest.getInstance("SHA-256")
+                .digest("${app.packageName} ${it.toCharsString()}".toByteArray(Charsets.UTF_8)).copyOf(9)
+            Base64.encodeToString(digest, Base64.NO_PADDING or Base64.NO_WRAP).take(11)
+        }
+        return mapOf(
+            "deviceId" to Settings.Secure.getString(app.contentResolver, Settings.Secure.ANDROID_ID),
+            "smsHashCode" to hash,
+        )
+    }
+}

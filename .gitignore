@@ -1,0 +1,8 @@
+/outputs
+/result
+.venv
+gemini_auth.json
+/openai_key
+/openai_credentials
+/integration
+/reports/

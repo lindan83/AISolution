@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlinCash</title>
+  <style>
+    :root {
+      --brand: #00A86B;
+      --canvas: #F2F7F4;
+      --surface: #FFFFFF;
+      --ink: #102019;
+      --space-6: 24px;
+      --screen-padding: 16px;
+      --card-radius: 16px;
+      --mobile-shadow: 0 6px 18px rgba(16, 32, 25, 0.10);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body { background: var(--canvas); color: var(--ink); }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: var(--screen-padding);
+    }
+    .identity { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      height: 88px;
+      color: var(--surface);
+      background: var(--brand);
+      border-radius: var(--card-radius);
+      box-shadow: var(--mobile-shadow);
+    }
+    .mark svg { width: 53px; height: 53px; display: block; }
+    .name {
+      margin: 0;
+      font: 700 32px/40px "IBM Plex Sans", system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .identity { animation: arrive 280ms ease-out both; }
+      @keyframes arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main data-screen-id="h01-splash">
+    <section class="identity" data-section-id="brandIdentity" aria-label="AlinCash">
+      <div class="mark" data-element-id="brandLogo" data-brand-mark-size="large" role="img" aria-label="AlinCash logo concept">
+        <svg viewBox="0 0 53 53" fill="none" aria-hidden="true" focusable="false">
+          <path d="M8 43 22.2 11.4c1.7-3.8 6.9-3.8 8.6 0L45 43" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17 32h19" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="name" data-element-id="brandName">AlinCash</h1>
+    </section>
+  </main>
+</body>
+</html>

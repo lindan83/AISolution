@@ -1,0 +1,14 @@
+============================================================
+【bind_bank_account】
+============================================================
+
+页面名称：绑定银行卡页（bind_bank_account）
+页面描述：用户完成家庭信息填写后进入本页，用于绑定收款银行账户，完成后提交整体资料进入审核流程。
+页面内容：
+页面整体为白色背景，顶部为品牌绿 NavigationBar 区（颜色约 #3DB54A），高度约 56pt。NavigationBar 左侧有返回箭头「<」，颜色白色，点击返回首页；中间标题文案为「Bind Bank Account」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+NavigationBar 下方为页面内容区，左右边距约 16pt。包含两个表单项，表单项结构与前序页面一致，标签字号约 13sp，字重 Regular，颜色深灰 #333333，左对齐，各表单项间距约 16pt。
+第一项标签「Bank name」，输入框为下拉选择器类型，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder 文案「Select your bank name」，颜色浅灰 #BBBBBB，右侧有下拉箭头「∨」图标，颜色浅灰，点击后唤起银行名称选择弹窗（预留出口）。
+第二项标签「Account number」，输入框为文字输入类型，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder 文案「Fill in your account number」，颜色浅灰 #BBBBBB，右侧展示字符计数「0/10」，字号约 12sp，颜色浅灰，随用户输入实时更新，唤起数字键盘，当输入超出10位时不展示输入内容，即最多输入10位数字。
+页面底部区域包含提示文案与确认按钮。提示文案为「Please ensure that you have linked a valid bank account. Otherwise, you may not receive the loan. Verification does not incur any charges.」，字号约 12sp，字重 Regular，颜色浅灰 #999999，左对齐，位于按钮正上方，距按钮约 12pt。
+底部为全宽圆角按钮，文案「Confirm」，字重 Bold，字号约 16sp，颜色白色 #FFFFFF，背景品牌绿 #3DB54A，圆角约 28pt，高度约 52pt，宽度撑满内容区，固定在页面底部，距底部安全区约 16pt，不随页面内容滚动。未完整填写表单时按钮为禁用态，背景浅绿约 #A8D5A2；表单填写完整后按钮激活为正常态。
+页面跳转：表单填写完整后点击「Confirm」按钮提交信息，跳转至首页待申请home_page，并展示Permission_popup（预留路由出口）；点击 NavigationBar 左侧返回箭头返回 首页待申请home_page。

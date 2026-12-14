@@ -1,0 +1,25 @@
+页面名称：账户注销可申请状态(h20-deactivate-eligible)
+页面职责：展示满足申请资格后的注销入口。
+设计来源：html/h20-deactivate-eligible/screen.html。
+入口来源：个人中心 Deactivate 入口，真实资格判定为可申请。
+页面状态：eligible（Eligible）。
+
+用户动作：
+- Back 返回上一上下文；Deactivate 打开 H21 的注销验证码流程。可申请不等于已经注销，不复用登录 OTP 为注销成功逻辑。
+
+事件槽与组件标识：
+- deactivateButton.onClick：Deactivate。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：deactivateButton.onClick
+  动作：openDeactivationVerification
+  接口意图：无业务接口；仅真实资格允许时进入独立注销验证码流程。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：当前资格确认为可申请；H19 的禁用入口不执行任何注销操作。
+  目标页面：deactivation
+  目标状态：code
+  成功处理：无业务接口；仅真实资格允许时进入独立注销验证码流程。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

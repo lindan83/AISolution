@@ -1,0 +1,110 @@
+页面名称：借款历史页(h23-borrow-history)
+页面职责：按日期范围查看借款记录并打开单条详情。
+设计来源：html/h23-borrow-history/screen.html。
+入口来源：借款历史入口，具体入口待确认；Back 返回调用页。
+页面状态：default（借款历史）。
+页面归属：h23-borrow-history；同一业务页面的设计状态复用布局与状态持有者，设计目录名用于定位样例，不自动创建独立业务路由。
+
+页面结构与文案：
+- 页面标题与返回（appHeader）：图标/结构元素（无可见文字；可访问名称：Back）；Borrow History
+- 日期筛选（dateFilter）：From；To
+- 借款记录列表（historyRecords）：Reject；Borrowed amount —；Due date —；Application date —；Disbursement Successful；Installment 1；Installment 2；Installment 3；Reviewing；Loan Disbursing
+
+用户输入与选择：
+- fromDate：From；类型 date。
+- toDate：To；类型 date。
+
+用户动作：
+- From/To 使用复用日期选择器，确认后请求按实际范围加载记录。点击记录携带真实记录 ID 进入 H24。默认时间范围、分页、空列表和状态枚举待确认，样例记录不作为生产数据。
+
+事件槽与组件标识：
+- backButton.onClick：Back。
+- fromDate.onValueChange：From。
+- toDate.onValueChange：To。
+- 无 data-element-id 的控件（CSS .record）.onClick：Reject — Borrow History。
+
+复用组件：
+- o03-date-unselected：作为页面内组件，使用请求中提供的该组件设计、交互规则及状态定义；同组设计状态合并，不执行组件页面跳转。
+- o03-date-selected：作为页面内组件，使用请求中提供的该组件设计、交互规则及状态定义；同组设计状态合并，不执行组件页面跳转。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 日期筛选与记录列表位于同一纵向滚动内容区，顶部返回导航保持独立；从详情返回时保留筛选条件与列表位置。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- 默认时间范围、最大查询区间、分页/加载更多、空历史、状态枚举和历史入口路由待产品确认。
+
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+绑定范围：仅下列显式事件参与后续绑定；字段、接口、目标及阈值不明确时保留待确认，不从设计样例猜测。
+接口约束：填写的候选与已有 SDK 契约逐项比对；留空的纯本地动作不调用接口，留空且标注待确认的业务回调仍需补充。候选不等于已完成运行时集成。
+状态约束：同一业务页面的设计状态共享动作与缓存；同一组件任务由归属宿主持有，不因显示、切换状态重复请求。
+
+- 事件：h23-borrow-history.onLoad
+  动作：loadBorrowHistory
+  接口意图：获取借据列表接口（返回 list）；按当前页面职责接入。
+  候选 originUri：/loan/listLoanSummary
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    - startDate <- state.fromDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - endDate <- state.toDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - pageNo <- state.pageNo；从 1 开始，日期改变时重置；类型 Integer
+    - pageSize <- state.pageSize；分页大小由项目配置提供，默认 20；类型 Integer
+  成功处理：回填真实借款记录，保留 paymentId、paymentStatus、金额与日期；筛选范围校验通过才请求，日期变化取消旧请求并重置分页。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：backButton.onClick
+  动作：navigateBack
+  接口意图：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：fromDate.onValueChange
+  动作：changeHistoryDateFilter
+  接口意图：获取借据列表接口（返回 list）；按当前页面职责接入。
+  候选 originUri：/loan/listLoanSummary
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    - startDate <- state.fromDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - endDate <- state.toDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - pageNo <- state.pageNo；从 1 开始，日期改变时重置；类型 Integer
+    - pageSize <- state.pageSize；分页大小由项目配置提供，默认 20；类型 Integer
+  成功处理：回填真实借款记录，保留 paymentId、paymentStatus、金额与日期；筛选范围校验通过才请求，日期变化取消旧请求并重置分页。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：toDate.onValueChange
+  动作：changeHistoryDateFilter
+  接口意图：获取借据列表接口（返回 list）；按当前页面职责接入。
+  候选 originUri：/loan/listLoanSummary
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    - startDate <- state.fromDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - endDate <- state.toDate；按 yyyy-MM-dd 格式化，无筛选时省略；类型 String
+    - pageNo <- state.pageNo；从 1 开始，日期改变时重置；类型 Integer
+    - pageSize <- state.pageSize；分页大小由项目配置提供，默认 20；类型 Integer
+  成功处理：回填真实借款记录，保留 paymentId、paymentStatus、金额与日期；筛选范围校验通过才请求，日期变化取消旧请求并重置分页。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：h23-borrow-history.onRecordClick
+  动作：openBorrowHistoryDetail
+  接口意图：无业务接口；页面级记录点击回调携带真实借款记录进入详情；此回调由最终列表实现显式接入。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：仅实际存在的记录可触发；此事件是页面语义回调，不声称 HTML 已提供名为 recordCard 的组件 ID。
+  参数传递：recordId <- 当前真实记录标识
+  目标页面：h24-borrow-history-detail
+  成功处理：无业务接口；页面级记录点击回调携带真实借款记录进入详情；此回调由最终列表实现显式接入。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

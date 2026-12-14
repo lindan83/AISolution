@@ -1,0 +1,26 @@
+页面名称：账户注销不可用状态(h19-deactivate-blocked)
+页面职责：展示注销条件及存在未还贷款时的限制。
+设计来源：html/h19-deactivate-blocked/screen.html。
+入口来源：个人中心 Deactivate 入口，真实资格判定为不可申请注销。
+页面状态：blocked（Blocked）。
+
+页面结构与文案：
+- Outstanding loan notice（outstandingLoanNotice）：You have an outstanding loan.
+
+用户动作：
+- Back 返回上一上下文；Deactivate 在存在未还贷款的状态禁用。资格计算、宽限单位和正式说明由真实契约提供，不在 UI 中清除账户或制造资格通过。
+
+事件槽与组件标识：
+- deactivateButton.onClick：Deactivate；禁用。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：deactivateButton.onClick
+  动作：openDeactivationVerification
+  接口意图：无业务接口；仅真实资格允许时进入独立注销验证码流程。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：当前资格确认为可申请；H19 的禁用入口不执行任何注销操作。
+  成功处理：无业务接口；仅真实资格允许时进入独立注销验证码流程。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

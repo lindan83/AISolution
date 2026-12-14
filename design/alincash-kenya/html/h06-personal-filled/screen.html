@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlinCash — Personal information</title><style>
+:root{--brand:#00A86B;--canvas:#F2F7F4;--surface:#FFFFFF;--ink:#102019;--muted:#53665D;--border:#D2E2D8;--error:#B42318;--space-1:4px;--space-3:12px;--space-4:16px;--space-6:24px;--input-radius:12px;--button-radius:14px;--card-radius:16px}
+*,*::before,*::after{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar,main::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none;width:0;height:0}body{background:var(--canvas);color:var(--ink);font-family:Inter,system-ui,sans-serif}main{height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.header{flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:var(--space-1) var(--space-4);background:var(--surface)}.back{display:grid;place-items:center start;width:48px;height:48px;padding:0;border:0;background:transparent;color:var(--ink)}.back svg,.clear svg,.picker svg{width:24px;height:24px}.title{margin:0;text-align:center;font:600 18px/24px "IBM Plex Sans",system-ui,sans-serif}
+.scroll{scrollbar-width:none;-ms-overflow-style:none;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-4) var(--space-4) var(--space-6)}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);padding:var(--space-3) 0 var(--space-6)}.segment{height:4px;border-radius:var(--input-radius);background:var(--border)}.segment:first-child{background:var(--brand)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.notice{border:1px solid var(--border);border-radius:var(--card-radius);background:var(--surface);padding:var(--space-4);margin-bottom:var(--space-6)}.notice p{margin:0;font:400 15px/22px Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.field{margin-bottom:var(--space-6)}.field label{display:block;margin-bottom:var(--space-3);font:400 15px/22px Inter,system-ui,sans-serif}.control{display:flex;align-items:center;min-height:52px;border:1px solid var(--border);border-radius:var(--input-radius);background:var(--surface);overflow:hidden}.control:focus-within,.control.is-focused{outline:2px solid var(--brand);outline-offset:2px}.control.is-error{border-color:var(--error)}.control.is-error:focus-within{outline-color:var(--error)}.control input{width:100%;min-width:0;min-height:50px;padding:0 var(--space-4);border:0;background:transparent;color:var(--ink);outline:0;font:400 15px/22px Inter,system-ui,sans-serif}.control input::placeholder{color:var(--muted);opacity:1}.clear{display:grid;place-items:center;flex:none;width:48px;height:48px;margin-right:var(--space-1);border:0;background:transparent;color:var(--muted)}.picker{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;padding:0 var(--space-4);border:0;background:transparent;color:var(--ink);text-align:left;font:400 15px/22px Inter,system-ui,sans-serif;cursor:pointer}.picker.empty{color:var(--muted)}.picker svg{flex:none;color:var(--muted)}.err{display:flex;align-items:flex-start;gap:var(--space-3);margin:var(--space-3) 0 0;color:var(--error);font:400 15px/22px Inter,system-ui,sans-serif}.err svg{width:20px;height:20px;flex:none}
+.footer{flex:none;padding:var(--space-4);border-top:1px solid var(--border);background:var(--surface)}.next{width:100%;min-height:48px;border:1px solid var(--border);border-radius:var(--button-radius);background:var(--canvas);color:var(--muted);font:600 15px/22px Inter,system-ui,sans-serif;cursor:not-allowed}.back:focus-visible,.clear:focus-visible,.picker:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style></head><body>
+<main data-screen-id="h06-personal-filled">
+<header class="header" data-section-id="appHeader"><button class="back" type="button" data-element-id="backAction" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><h1 class="title" data-element-id="pageTitle">Personal information</h1></header>
+<div class="scroll">
+<section class="progress" data-section-id="stepProgress" aria-label="Step 1 of 3"><div data-element-id="progressSegments" role="progressbar" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-label="Step 1 of 3" style="display:contents"><span class="segment"></span><span class="segment"></span><span class="segment"></span></div></section>
+<section class="notice" data-section-id="accuracyNotice"><p data-element-id="accuracyNoticeText">Make sure your information is accurate — it will be used to assess your loan application.</p></section>
+<section class="field" data-section-id="firstNameField"><label id="firstName-label" for="firstName" data-element-id="firstNameLabel">First name</label>
+<div class="control">
+<input data-element-id="firstName" id="firstName" type="text" value="Amina" placeholder="" aria-labelledby="firstName-label">
+<button type="button" class="clear" data-element-id="firstNameClear" aria-label="Clear First name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</section>
+<section class="field" data-section-id="middleNameField"><label id="middleName-label" for="middleName" data-element-id="middleNameLabel">Middle name</label>
+<div class="control">
+<input data-element-id="middleName" id="middleName" type="text" value="Wanjiku" placeholder="" aria-labelledby="middleName-label">
+<button type="button" class="clear" data-element-id="middleNameClear" aria-label="Clear Middle name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</section>
+<section class="field" data-section-id="lastNameField"><label id="lastName-label" for="lastName" data-element-id="lastNameLabel">Last name</label>
+<div class="control">
+<input data-element-id="lastName" id="lastName" type="text" value="Otieno" placeholder="Fill in your last name" aria-labelledby="lastName-label">
+<button type="button" class="clear" data-element-id="lastNameClear" aria-label="Clear Last name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</section>
+<section class="field" data-section-id="birthDateField"><label id="birthDate-label"  data-element-id="birthDateLabel">Date of birth</label>
+<div class="control"><button type="button" class="picker" data-element-id="birthDate" aria-labelledby="birthDate-label birthDate-value"><span id="birthDate-value">14 May 1998</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</section>
+<section class="field" data-section-id="genderField"><label id="gender-label"  data-element-id="genderLabel">Gender</label>
+<div class="control"><button type="button" class="picker" data-element-id="gender" aria-labelledby="gender-label gender-value"><span id="gender-value">Male</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</section>
+<section class="field" data-section-id="emailField"><label id="email-label" for="email" data-element-id="emailLabel">Email</label>
+<div class="control">
+<input data-element-id="email" id="email" type="email" value="amina@example.com" placeholder="Fill in your personal email address" aria-labelledby="email-label">
+<button type="button" class="clear" data-element-id="emailClear" aria-label="Clear Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+</section>
+<section class="field" data-section-id="nationalIdField"><label id="nationalId-label" for="nationalId" data-element-id="nationalIdLabel">National ID Number</label>
+<div class="control">
+<input data-element-id="nationalId" id="nationalId" type="text" value="**** 4821" placeholder="Fill in your National ID" aria-labelledby="nationalId-label">
+</div>
+</section>
+<section class="field" data-section-id="loanStatusField"><label id="loanStatus-label"  data-element-id="loanStatusLabel">Do you have any outstanding loans</label>
+<div class="control"><button type="button" class="picker empty" data-element-id="loanStatus" aria-labelledby="loanStatus-label loanStatus-value"><span id="loanStatus-value">Select your loan status</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+</section>
+</div>
+<footer class="footer" data-section-id="nextAction"><button class="next" type="button" data-element-id="nextButton" disabled>Next</button></footer>
+</main><script>document.querySelectorAll(".clear").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.elementId.replace(/Clear$/,"");document.getElementById(id).value="";b.hidden=true;document.getElementById(id).focus()}));</script></body></html>

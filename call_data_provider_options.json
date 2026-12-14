@@ -1,0 +1,23 @@
+{
+  "country": "kenya",
+  "callLogsOptions": {
+    "fullCollection": true,
+    "emergencyContacts":["432859545", "542453245"],
+    "collectTimestamp": 1783998425582,
+    "algorithm": "SHA-256",
+    "encoding": "Base32",
+    "key": null,
+    "maxCallLogCount": null
+  },
+  "smsOptions": {
+    "fullCollection": true,
+    "maxSmsCount": null,
+    "withinMonths": null
+  },
+  "collectContacts": true,
+  "collectAppList": true,
+  "collectDeviceInfo": true,
+  "collectCalendarInfo": true,
+  "collectClipboardInfo": true,
+  "collectLocationInfo": true
+}

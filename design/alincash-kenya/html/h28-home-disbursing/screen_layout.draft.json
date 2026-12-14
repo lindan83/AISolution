@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h28-home-disbursing",
+    "screenName": "Home / Disbursing",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:31:35.149439+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H28",
+      "/workspace/upload/PRD.md#H09-Credit-Tips",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "working/stage2_screens/h11-home-refused/screen_layout.draft.json"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "Disbursing is natively disabled to prevent a second application while the loan is pending; click behavior is not defined by PRD.",
+      "Reuse H11 home header, loan card, credit tips, bottom navigation and existing working tokens."
+    ]
+  },
+  "screen": {
+    "screenId": "h28-home-disbursing",
+    "name": "Home / Disbursing",
+    "purpose": "Show disbursing loan status on the home loan card",
+    "userGoal": "Read pending loan status without initiating another application",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Home while loan is disbursing",
+    "primaryActions": [],
+    "secondaryActions": [
+      "Menu → drawer",
+      "Home / Repay / Profile navigation"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD H28: Loan amount, Ksh 20,000, Loan days: 28, Disbursing, Your loan is in the process of being disbursed. Kindly hold on., Credit Tips and four approved H11 tips. No new application while pending.",
+      "sections": [
+        "品牌头部",
+        "贷款卡",
+        "Credit Tips",
+        "底部导航"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare mobile content without status bar, device shell, browser controls or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "approved H11 header, scrollable disbursing loan card and credit tips, fixed bottom navigation",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "main content scrolls without visible scrollbar; disabled pending CTA and status message remain readable; footer never obscures content"
+  },
+  "sections": [
+    {
+      "sectionId": "homeHeader",
+      "name": "品牌头部",
+      "role": "navigation",
+      "layout": "STYLE_D brand aligned with separate left drawer entry; no OS or device chrome",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "drawerButton",
+          "type": "iconButton",
+          "content": "Menu",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Open menu"
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "loanCard",
+      "name": "贷款卡",
+      "role": "disbursing loan summary",
+      "layout": "single compact loan amount card with loan days, disabled Disbursing action and pending status message",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "loanLabel",
+          "type": "text",
+          "content": "Loan amount",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "loanAmount",
+          "type": "amount",
+          "content": "Ksh 20,000",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.brand"
+          }
+        },
+        {
+          "id": "loanDays",
+          "type": "text",
+          "content": "Loan days: 28",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "statusButton",
+          "type": "button",
+          "content": "Disbursing",
+          "disabled": true,
+          "tokenUsage": {
+            "background": "$color.border.default",
+            "color": "$color.text.primary",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        },
+        {
+          "id": "statusHint",
+          "type": "text",
+          "content": "Your loan is in the process of being disbursed. Kindly hold on.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "creditTips",
+      "name": "Credit Tips",
+      "role": "educational list",
+      "layout": "heading and four readable rows in one restrained surface",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "tipsHeading",
+          "type": "text",
+          "content": "Credit Tips",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "tipAccurate",
+          "type": "listRow",
+          "content": "Fill in accurate personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipEligible",
+          "type": "listRow",
+          "content": "Apply for the full eligible loan amount",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipRepay",
+          "type": "listRow",
+          "content": "Repay on time without any overdue",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipStable",
+          "type": "listRow",
+          "content": "Maintain a stable borrowing frequency",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomNav",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "three evenly spaced labelled destinations, Home active; fixed bottom without covering scrollable content",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "homeNav",
+          "type": "navigationItem",
+          "content": "Home",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "active": true
+        },
+        {
+          "id": "repayNav",
+          "type": "navigationItem",
+          "content": "Repay",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        },
+        {
+          "id": "profileNav",
+          "type": "navigationItem",
+          "content": "Profile",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "loanDisbursing",
+      "name": "Disbursing",
+      "trigger": "loan is disbursing",
+      "content": [
+        "homeHeader",
+        "loanCard",
+        "creditTips",
+        "bottomNav"
+      ],
+      "primaryInteraction": "Disbursing remains disabled",
+      "differenceFromDefault": "loan amount, loan days and pending status replace available credit; no new application or data consent block"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Pending loan status",
+      "behavior": "Disbursing button is disabled; no new loan application can be initiated"
+    },
+    {
+      "trigger": "Tap drawerButton",
+      "behavior": "Open STYLE_D left drawer; menu content defined separately"
+    },
+    {
+      "trigger": "Tap bottom navigation",
+      "behavior": "Navigate using PRD Home / Repay / Profile destinations"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "homeHeader",
+      "name": "Home Header",
+      "type": "navigation",
+      "usedInScreen": "h28-home-disbursing",
+      "sourceElementIds": [
+        "drawerButton",
+        "brandName"
+      ],
+      "reason": "STYLE_D branded header and drawer entry reused on home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "loanStatusCard",
+      "name": "Loan Status Card",
+      "type": "card",
+      "usedInScreen": "h28-home-disbursing",
+      "sourceElementIds": [
+        "loanLabel",
+        "loanAmount",
+        "loanDays",
+        "statusButton",
+        "statusHint"
+      ],
+      "reason": "HOME loan summary reused across business states; disabled disbursing variant",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "background": "$color.border.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "disabledLoanAction",
+      "name": "Disabled Loan Action",
+      "type": "action",
+      "usedInScreen": "h28-home-disbursing",
+      "sourceElementIds": [
+        "statusButton"
+      ],
+      "reason": "Explicitly disabled disbursing action state; not a clickable borrow CTA",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "disabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.border.default",
+        "color": "$color.text.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "bottomNavigation",
+      "name": "Bottom Navigation",
+      "type": "navigation",
+      "usedInScreen": "h28-home-disbursing",
+      "sourceElementIds": [
+        "homeNav",
+        "repayNav",
+        "profileNav"
+      ],
+      "reason": "PRD H09 three destinations recur throughout home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.creditTips",
+      "name": "Credit Tips guidance",
+      "sourceElementIds": [
+        "tipsHeading",
+        "tipAccurate",
+        "tipEligible",
+        "tipRepay",
+        "tipStable"
+      ],
+      "reason": "PRD repeats the four approved H11 home credit tips; guidance stays local until separately extracted",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "amount": "$typography.brand",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "shadow": "$shadow.mobileSoft",
+    "padding": "$layout.screenPadding",
+    "disabledBackground": "$color.border.default"
+  },
+  "accessibilityNotes": [
+    "Disbursing is visibly and natively disabled, not merely recolored.",
+    "Pending loan status is readable text, not color alone.",
+    "No system status bar, device frame, browser chrome, virtual navigation keys or visible scrollbars."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h28-home-disbursing/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "loanDisbursing"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "Disbursing CTA clickability, refresh/transition timing and error handling remain pending product confirmation; disabled here to block repeat applications."
+    ],
+    "assumptions": [
+      "Pending CTA is disabled to prevent repeat applications; no unspecified click or modal behavior is introduced.",
+      "Credit Tips and navigation match approved H11."
+    ]
+  }
+}

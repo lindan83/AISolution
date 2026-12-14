@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screen",
+  "checkedAt": "2026-11-18T09:45:43.034973Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 10
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "REQUESTED_SECTIONS",
+      "message": "用户点名的区块 8 个，实际生成 8 个。"
+    },
+    {
+      "code": "ASSISTANT_ADDITIONS",
+      "message": "助手补充：元素 ['labelYourname', 'firstNameLabel', 'middleNameLabel', 'lastNameLabel', 'labelPersonaldetails', 'birthdayLabel', 'genderLabel', 'labelContactID', 'emailLabel', 'nationalIdLabel', 'labelLoanstatus', 'outstandingLoansLabel', 'labelWork', 'workContentLabel', 'workStatusLabel', 'labelIncome', 'salaryFrequencyLabel', 'monthlyIncomeLabel', 'labelPayday', 'labelHomedetails', 'countyLabel', 'addressLabel', 'maritalStatusLabel', 'choicePending', 'contactPhoneLabel', 'contactNameLabel', 'contactRelationLabel', 'clearFirstName']",
+      "suggestion": "出预览时在同一条回复里把这些列给用户，让用户在看图时决定留不留。"
+    },
+    {
+      "code": "FABRICATED_COPY",
+      "message": "这些文案是助手写的，PRD 里没有：['labelContactID', 'labelHomedetails', 'labelIncome', 'labelLoanstatus', 'labelPersonaldetails', 'labelWork', 'labelYourname', 'payday']",
+      "suggestion": "出预览时在同一条回复里把它们列给用户确认措辞，别等到交付。"
+    },
+    {
+      "code": "SCREEN_HTML_PRESENT",
+      "message": "Screen HTML found: working/stage2_screens/single_choice/screen.html"
+    },
+    {
+      "code": "HTML_NO_EXTERNAL_REQUEST",
+      "message": "预览页没有任何外部请求。"
+    },
+    {
+      "code": "HTML_COPY_VERBATIM",
+      "message": "281 条逐字文案与 Screen Layout 一致。"
+    },
+    {
+      "code": "PROTO_LINKS",
+      "message": "5 处可以点击切换状态（点击预览里可用）。"
+    },
+    {
+      "code": "HTML_TOKEN_COLORS_USED",
+      "message": "HTML 使用了 333 个 token 颜色值。"
+    },
+    {
+      "code": "HTML_STATES_TILED",
+      "message": "14 个状态区块，覆盖全部 14 个状态；设备框与平铺由评审服务生成。"
+    },
+    {
+      "code": "OFFLINE_PAGE",
+      "message": "不开评审服务也能看：用浏览器直接打开 offline/single_choice.html（主题已写进文件，点控件能切状态）。它按这次校验时的页面和 tokens 生成，改了要重新 validate。"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/single_choice/screen_layout.draft.json",
+    "working/design_tokens/design_tokens.draft.json",
+    "working/stage2_screens/single_choice/screen.html"
+  ],
+  "nextActions": [
+    "Wait for the user to confirm, then approve-screen."
+  ],
+  "screenId": "single_choice"
+}

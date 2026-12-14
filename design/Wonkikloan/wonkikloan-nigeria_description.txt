@@ -1,0 +1,242 @@
+开发一个金融借贷类 android APP。
+项目总体要求：
+- 按 package 分模块化管理。
+- 不要引入并使用未提到的任何第三方框架库。
+- 对于设计稿中的切图，一律使用矩形的颜色填充块代替，不要自行生成assets资源引用。
+
+============================================================
+Wonkik Loan App 功能说明文档
+============================================================
+
+文档用途：从页面路由跳转维度进行说明，供 UI 框架与页面代码生成使用。本文档不涉及具体业务逻辑实现。
+
+────────────────────────────────────────────────────────────
+一、App 整体概述
+────────────────────────────────────────────────────────────
+
+App 名称：Wonkik Loan
+产品定位：面向个人用户的移动端贷款 App，提供贷款申请、还款管理、个人信息管理等核心功能。
+主色调：品牌绿 #3DB54A
+底部导航：全局 TabBar，共 3 个标签——Apply（贷款首页）、Repay（还款）、Personal（个人中心）。
+
+────────────────────────────────────────────────────────────
+二、路由跳转说明
+────────────────────────────────────────────────────────────
+
+
+【模块一】启动模块
+──────────────────────────
+
+① App 冷启动 → splash
+② splash 倒计时 2 秒后自动跳转 → mobile_input
+
+
+【模块二】登录注册模块
+──────────────────────────
+
+① splash → mobile_input
+② mobile_input 输入满 9 位 → 点击「Next Step」→ 弹出 permission_page（Bottom Sheet）
+③ permission_page 点击「Agree」或「Disagree」→ 弹窗收起 → 跳转 otp_page
+④ otp_page 输入满 4 位 → 点击「Confirm」验证成功 → 跳转 personal_info（新用户）或首页（预留路由出口）
+⑤ otp_page 点击返回按钮 → 返回 mobile_input
+⑥ otp_page 重发倒计时归零 → 点击「Resend OTP」→ 重发验证码，重置倒计时
+⑦ mobile_input 点击「Terms of Service」→ 跳转 terms_of_use
+⑧ mobile_input 点击「Privacy Policy」→ 跳转 privacy_policy
+
+
+【模块三】KYC 信息填写模块
+──────────────────────────
+
+① otp_page 验证成功（新用户）→ 跳转 personal_info
+② personal_info 填写完整 → 点击「Next step」→ 跳转 woking_info
+③ woking_info 填写完整 → 点击「Next stop」→ 跳转 family_info
+④ family_info 填写完整 → 校验通过 → 点击「Next Step」→ 跳转 bind_bank_account（校验失败则 toast 提示，停留原页）
+⑤ bind_bank_account 填写完整 → 点击「Confirm」→ 跳转首页待申请（homepage_apply）+ 触发 permission_popup 弹窗
+⑥ 各页面点击返回箭头：
+   personal_info 返回 → 返回首页待申请 homepage_apply
+   woking_info 返回 → 返回 personal_info
+   family_info 返回 → 返回 woking_info
+   bind_bank_account 返回 → 返回首页待申请 homepage_apply
+
+
+【模块四】首页模块
+──────────────────────────
+
+① 登录成功 / KYC 完成后 → 进入首页，根据后台贷款状态渲染对应状态页
+② homepage_apply 点击「Check my credit →」→ 弹出 permission_popup（Dialog）
+③ homepage_apply Banner 点击 → 跳转 App 内指定路径或唤起浏览器（预留路由出口）
+④ homepage_reviewing 点击「Reviewing」按钮 → 跳转 reviewing 页
+⑤ homepage_disbursing 点击「Disbursing」按钮 → 跳转 disbursing 页
+⑥ homepage_reject 点击「Try again later」→ 跳转 credit_reject 页
+⑦ 首页加载时检测是否为最新版本：非最新版本 → 弹出 update_popup
+⑧ TabBar 切换 → 对应标签页
+
+
+【模块五】贷款申请模块
+──────────────────────────
+
+① homepage_apply 点击「Check my credit →」→ 弹出 permission_popup
+② permission_popup 点击「Agree」且用户授权通过 → 跳转 getresult（同时预留跳转 auto_apply_success 的出口）
+③ getresult 倒计时结束 → 根据业务判断跳转：
+   - 需要用户手动申请 → apply_page
+   - 自动申请成功 → auto_apply_success
+④ apply_page 点击金额编辑图标 → 弹出 apply_page_amount
+⑤ apply_page 点击「Total days」→ 弹出 apply_page_period
+⑥ apply_page 点击「Coupon」→ 弹出 apply_page_coupon
+⑦ apply_page 点击「Receive amount」→ 弹出 apply_page_received
+⑧ apply_page 点击「Received account」→ 弹出 apply_page_account
+⑨ apply_page 点击「Repayment Plan」→ 弹出 apply_page_plan
+⑩ 各弹窗点击「Confirm」→ 关闭弹窗，选中值回填至 apply_page；点击「×」→ 关闭弹窗不保存
+⑪ apply_page 勾选协议 + 点击「Apply」→ 提交申请 → 跳转 reviewing
+⑫ apply_page 点击返回箭头 → 返回 homepage_apply
+⑬ reviewing 点击「Confirm」或返回箭头 → 跳转 homepage_reviewing
+⑭ disbursing 点击「Confirm」或返回箭头 → 跳转 homepage_disbursing
+⑮ credit_reject 点击「Confirm」或返回箭头 → 跳转 homepage_reject
+⑯ application_reject 点击「Confirm」或返回箭头 → 跳转 homepage_apply
+⑰ auto_apply_success 点击「Loan Disbursement...」或返回箭头 → 跳转 homepage_reviewing
+
+
+【模块六】还款模块
+──────────────────────────
+
+① TabBar 点击「Repay」→ 进入 repaylist（无数据则 repaylist_null）
+② repaylist 点击「Pay Now」→ 跳转 repay_detail
+③ repay_detail 点击金额编辑图标 → 弹出 repay_fix_amount_popup（Bottom Sheet）
+④ repay_fix_amount_popup 点击「Confirm」→ 关闭，金额回填；点击「×」→ 关闭不保存
+⑤ repay_detail 点击「Coupon」行 → 弹出优惠券选择弹窗（样式同 apply_page_coupon）
+⑥ 特定场景 repay_detail 弹出 repay_nointerest_popup：
+   点击「Pay」→ 关闭弹窗，跳转还款方式页
+   点击「Need」→ 关闭弹窗，保留贷款
+⑦ repay_detail 点击「Repay」→ 跳转 repay_method_reconmmend（按业务判断展示推荐/非推荐布局）
+⑧ repay_method_reconmmend 选择支付方式 → 点击「Confirm」：
+   - 「Repay with Band card」→ 跳转 repaying
+   - 「Bank transfer」→ 跳转 bank_transfer
+   - 「USSD repayment」→ 跳转 ussd_repayment
+   - 「Repay with Monnify」/「Repay with Paystack」→ 跳转 repaying，同时预留唤起浏览器打开还款链接的功能
+⑨ repay_method_reconmmend 点击「+ Add a new card」→ 跳转银行卡列表页（预留路由出口）
+⑩ bank_transfer / ussd_repayment 点击「Return」→ 跳转 repaying
+⑪ ussd_repayment 点击拨号图标 → 调起系统拨号盘并带入 USSD 码
+⑫ repaying 点击「Confirm」→ 跳转 repaylist
+⑬ repay_detail 点击「Extend」→ 跳转 extend_repayment
+⑭ extend_repayment 点击「Extend」→ 提交展期，跳转还款方式页（预留路由出口）
+⑮ 各页面点击返回箭头 → 返回上一页
+
+
+【模块七】个人中心模块
+──────────────────────────
+
+个人中心主入口：
+① TabBar 点击「Personal」→ 进入 mine（已登录）或 mine_not_logged_in（未登录）
+② 进入 mine 时检测通知权限 → 未开启则弹出 notification_popup
+③ mine_not_logged_in 点击 Header 区或「Not logged in」→ 跳转 mobile_input
+④ mine / mine_not_logged_in Header 右侧箭头 → 跳转 infomation
+⑤ mine 点击「Borrow History」→ 跳转 loan_history（无数据则 loan_history_null）
+⑥ mine 点击「Transaction History」→ 跳转 transaction_history（无数据则 transaction_history_null）
+⑦ mine 点击「Coupon」→ 跳转 coupon_list_available
+⑧ mine 点击「Feed back」→ 跳转 feedback_history
+⑨ mine 点击「Bank account」→ 跳转 bank_account_list
+⑩ mine 点击「Bank card」→ 跳转 bank_card_list
+⑪ mine 点击「Privacy Policy」→ 跳转 privacy_policy
+⑫ mine 点击「Setting」→ 跳转 Setting
+⑬ mine 点击「About us」→ 跳转 about_us
+
+借款历史子流程：
+⑭ loan_history 点击列表项 → 跳转 loan_history_detail
+⑮ loan_history_detail 点击返回 → 返回 loan_history
+
+交易记录子流程：
+⑯ transaction_history 点击列表项 → 跳转 transaction_history_detail
+⑰ transaction_history_detail 点击返回 → 返回 transaction_history
+
+优惠券子流程：
+⑱ coupon_list_available 点击「Unavailable」Tab → 切换至 coupon_list_unavailable
+⑲ 任意 Tab 无数据 → 展示 coupon_list_null 空态
+
+反馈子流程：
+⑳ feedback_history 点击「What problems do you face?」→ 弹出 feedback_choose（Bottom Sheet）
+㉑ feedback_choose 点击「Confirm」→ 关闭弹窗，回填 feedback_history；点击「×」→ 关闭不保存
+㉒ feedback_history 点击「Feedback History」→ 跳转 feedback
+㉓ feedback 点击返回 → 返回 feedback_history
+
+银行卡绑定子流程：
+㉔ bank_card_list 点击「+ Add a new card」→ 跳转 bind_bank_card
+㉕ bind_bank_card 填写完整 → 点击「Confirm」→ 根据业务判断跳转：
+   - verify_number → verify_otp 或 verify_pin（视业务决定）→ 跳转 bank_card_list
+   - 或不需验证，直接返回 bank_card_list
+㉖ verify_number / verify_otp / verify_pin 点击返回 → 返回 bind_bank_card
+
+银行账户绑定子流程：
+㉗ bank_account_list 点击「+ Add a new account」→ 跳转 bind_bank_account（见模块三）
+
+评分子流程（触发条件：repaylist 存在逾期贷款）：
+㉘ 触发条件满足 → 弹出 score（Bottom Sheet）
+㉙ score 选择星级 → 展示 score_comentnull（输入框出现）
+㉚ score_comentnull 点击「Submit」（未填评论）→ 跳转 score_end
+㉛ score_comentnull 点击输入框输入 → 切换为 score_comment 状态
+㉜ score_comment 点击「Submit」→ 跳转 score_end
+㉝ score_end 点击「OK」→ 关闭弹窗，返回当前页
+㉞ score / score_comentnull / score_comment 点击「Not now」/「Cancel」→ 关闭弹窗
+
+
+【模块八】账户管理模块
+──────────────────────────
+
+设置子流程：
+① mine 点击「Setting」→ 跳转 Setting
+② Setting 点击「Delete account」→ 跳转 delete_account
+③ Setting 点击「Logout」→ 弹出退出确认对话框，确认后清除用户凭据并跳转 mobile_input（预留路由出口）
+④ Setting 点击返回 → 返回 mine
+
+关于页子流程：
+⑤ mine 点击「About us」→ 跳转 about_us
+⑥ about_us 点击「Facebook」/「Official website」/「Facebook Messenger support」/「Assistance via WhatsApp」→ 唤起浏览器
+⑦ about_us 点击「Support email」→ 唤起邮箱应用并带入邮件地址
+⑧ about_us 点击「Helpline」→ 显示弹窗（含配置的电话号码列表），点击号码唤起拨号器
+⑨ about_us 点击「Check for app updates」→ 已最新：toast「It's already the latest version」；有更新：弹出 update_popup
+⑩ about_us 点击「Terms of use」→ 跳转 terms_of_use；点击「Privacy policy」→ 跳转 privacy_policy
+⑪ about_us 点击返回 → 返回 mine
+
+协议页子流程：
+⑫ privacy_policy / terms_of_use 点击返回 → 返回上一页
+
+账户注销子流程：
+⑬ delete_account 点击「Confirm」→ 跳转 delete_app_verify_null
+⑭ delete_app_verify_null 点击「Send SMS」→ 发送验证码，切换为 delete_app_verify 状态（倒计时启动）
+⑮ delete_app_verify 倒计时归零 → 「Send SMS」恢复可点击
+⑯ delete_app_verify 填写完整 → 点击「Confirm」→ 提交验证：
+   - 验证成功 → delete_success
+   - 验证失败 → delete_failed
+⑰ delete_success 点击「Confirm」或返回箭头 → 跳转 mobile_input（清除登录凭据）
+⑱ delete_failed 点击「Confirm」或返回箭头 → 返回 Setting
+⑲ delete_app_verify_null / delete_app_verify 点击返回 → 返回 delete_account
+
+
+【模块九】全局弹窗模块
+──────────────────────────
+
+permission_popup：
+① 触发条件满足 → 弹出 permission_popup
+② 点击「Agree」→ 关闭弹窗，发起系统权限申请：
+   用户同意所有权限且定位开关已开启 → 跳转 auto_apply_success 或 apply_page（视业务判断）
+   条件不满足 → 停留首页
+③ 点击「Disagree」→ 关闭弹窗，停留首页
+
+update_popup：
+④ App 启动时检测到新版本 → 弹出 update_popup
+⑤ 点击「Update now」→ 跳转应用商店 App 详情页
+⑥ 点击「×」→ 关闭弹窗，继续使用当前版本
+
+notification_popup：
+⑦ 进入 mine 时检测到通知权限未开启 → 弹出 notification_popup
+⑧ 点击「Go to Settings」→ 跳转系统通知权限设置页
+⑨ 点击「×」→ 关闭弹窗
+
+setting_popup：
+⑩ 检测到 SMS 或位置权限未开启 → 弹出 setting_popup
+⑪ 点击「Go to Settings」→ 跳转系统应用权限设置页
+⑫ 点击「×」→ 关闭弹窗
+
+gps_popup：
+⑬ 检测到 GPS 定位开关未开启 → 弹出 gps_popup
+⑭ 点击「Go to Settings」→ 跳转系统定位设置页
+⑮ 点击「×」→ 关闭弹窗

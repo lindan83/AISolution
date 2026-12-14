@@ -1,0 +1,1173 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h007-home-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T13:36:32.505943+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p07-home/screen_layout.approved.json",
+      "archived/stage2_screens/P07/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P07",
+    "renamedFromScreenId": "P07"
+  },
+  "screen": {
+    "screenId": "h007-home-all-states",
+    "name": "首页",
+    "purpose": "首页",
+    "userGoal": "待申请／已授信未申请／已结清、信审处理中、放款处理中、信审拒绝；有／无待还订单、授权选中／未选中、顶部下拉刷新、更新失败／退出 `Toast`；待还款模块空状态插画",
+    "route": "home",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Signed in; original floating bottom capsule now holds Apply, Repay and Personal. P12 successful bank binding enters this screen with home state countingDown; host provides countdown duration and subsequent result.",
+    "primaryActions": [
+      "Check my credit (uncredited)",
+      "Apply (credited)",
+      "Repay (public repayment summary)"
+    ],
+    "secondaryActions": [
+      "Feedback P45",
+      "Repay P29",
+      "Personal P60"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "首页顶部栏",
+        "金额与状态卡",
+        "申请合规信息",
+        "状态辅助说明",
+        "主要操作",
+        "公共待还款模块",
+        "用户反馈 Banner",
+        "底部 Apply / Repay / Personal 悬浮导航"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P07",
+    "artifactKind": "page",
+    "ownerScreenId": "h007-home-all-states"
+  },
+  "layout": {
+    "root": "Full-screen two-color background gradient; its bottom color anchor lies below the white lower card top corners. White section extends to screen bottom; floating tabs are independent.",
+    "background": "$color.redesign.heroBlue",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Original avatar, shadowless loan amount and 24px CTA top gap; 12px muted hint and centered consent copy with fully opaque checkbox. Pill actions; rounded white lower area starts with repayment card. During credit preparation display a blocking centered modal on top of the unchanged home, without replacing the underlying home layout. White lower area top corners and top inset are now both 24px.",
+    "alignment": "Blue upper: header, shadowless loan card, CTA and fully opaque checkbox with muted label. White lower: repayment card with a top-right Repay action aligned to card padding independently of the amount; feedback Banner follows. Feedback banner shows text left and uploaded illustration right; no-orders repayment card grows only as needed.",
+    "responsiveBehavior": "The rounded white lower section fills all remaining viewport height and extends to the bottom edge, growing with scrollable content when needed; floating tabbar stays fixed independently.",
+    "headerSurface": "Original Zambia homepage avatar at original 48px position next to Hello👋 and Xtingo Credit text; no replacement logo.",
+    "amountSurface": "Original left-aligned loan content over the full-viewport two-stop gradient; hero area bottom padding 24px, checkbox 16px below main CTA.",
+    "eligibleActionOrder": "Header → loan amount → eligibility hint → white main CTA → inline checkbox (16px gap) → blue hero bottom padding 24px → rounded white lower area: repayment card then feedback Banner.",
+    "complianceTextColor": "$color.redesign.onNavy",
+    "actionPlacement": "Full-width 56px-high white main CTA: top gap 24px from preceding text and right edge flush with the hero/card right content padding (16px inset), pill radius. Other status button styling remains.",
+    "actionTopPadding": "$spacing.group",
+    "navigation": "Original floating white capsule, now three equal-width tabs labelled Apply / Repay / Personal; retain all active/inactive visual treatments.",
+    "amountHintSpacing": "$spacing.compact",
+    "backgroundTransition": "Keep the full-screen gradient background with the same two colors: top #2C53D6, bottom #508EF0. The bottom color anchor is positioned just below the rounded top corners of the white lower section (at its top plus corner radius); that color continues to the screen bottom behind the white section.",
+    "loanCardTopPadding": "$spacing.group",
+    "dueDetailSpacing": "$spacing.brandGap",
+    "declinedIllustrationSize": "$layout.homeRejectedIllustrationCompactSize",
+    "lowerSurfaceRadius": "$radius.homeLowerAreaCompact",
+    "lowerSurfaceTopPadding": "$spacing.group",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "homeHeader",
+      "name": "首页顶部栏",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "brandAvatar",
+          "type": "image",
+          "content": "assets/img_avatar.png",
+          "source": "working/stage2_screens/p07-home/assets/img_avatar.png",
+          "alt": "",
+          "role": "decorative brand avatar before Xtingo Credit",
+          "tokenUsage": {
+            "size": "$layout.homeAvatarSize",
+            "trailingGap": "$spacing.compact"
+          },
+          "notes": [
+            "Reuse the original approved Zambia homepage avatar PNG, embedded as a data URI; keep its original size and position."
+          ]
+        },
+        {
+          "id": "greeting",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.label"
+          },
+          "notes": "Existing small white greeting above Xtingo Credit retained in original header position.",
+          "text": "Hello👋",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "appName",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.headerTitle"
+          },
+          "text": "Xtingo Credit",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "refreshLoading",
+          "type": "text",
+          "role": "pull-to-refresh status, only visible in pullRefresh preview state",
+          "tokenUsage": {
+            "background": "$color.redesign.heroBlue",
+            "color": "$color.redesign.onNavy",
+            "radius": "$radius.pill",
+            "paddingVertical": "$spacing.compact",
+            "paddingHorizontal": "$spacing.brandGap"
+          },
+          "notes": "Centered floating pill over the upper page. Arrow is decorative; status label remains readable by assistive technology.",
+          "text": "↑ Loading",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Keep original 48×48px avatar before Hello👋 and Xtingo Credit text, with original header alignment, padding and compact gap.",
+      "tokenUsage": {
+        "topPadding": "$spacing.group",
+        "horizontalPadding": "$spacing.brandGap"
+      },
+      "stateBehavior": "On pullRefresh, show a centered floating pill with an upward arrow before Loading; it does not displace header or hero content."
+    },
+    {
+      "sectionId": "loanCard",
+      "name": "金额与状态卡",
+      "role": "primary",
+      "elements": [
+        {
+          "id": "rejectedIllustration",
+          "type": "image",
+          "content": "assets/img_rejected.png",
+          "source": "/workspace/upload/img_rejected.png",
+          "alt": "",
+          "role": "Decorative refusal image above declined status title, visible only in declined state",
+          "tokenUsage": {
+            "size": "$layout.homeRejectedIllustrationCompactSize",
+            "bottomSpacing": "$spacing.brandGap"
+          },
+          "notes": "Original declined illustration asset, rendered at 90×90px only on this page; other approved uses of the 120px size token are unchanged."
+        },
+        {
+          "id": "amountLabel",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.label"
+          },
+          "notes": "400 weight and 68% white opacity to preserve the full-opacity 42px amount as visual anchor.",
+          "textByState": {
+            "uncredited": "Loan amount up to",
+            "credited": "Available amount",
+            "consentUnchecked": "Loan amount up to",
+            "reviewing": "Loan amount",
+            "disbursing": "Loan amount",
+            "noOrders": "Loan amount up to",
+            "pullRefresh": "Available amount",
+            "updateFailure": "Available amount",
+            "exitToast": "Available amount"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "amountValue",
+          "type": "amount",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.homeAmount"
+          },
+          "textByState": {
+            "uncredited": "₦ 150,000",
+            "credited": "₦ 80,000",
+            "consentUnchecked": "₦ 150,000",
+            "reviewing": "₦ 60,000",
+            "disbursing": "₦ 60,000",
+            "noOrders": "₦ 150,000",
+            "pullRefresh": "₦ 80,000",
+            "updateFailure": "₦ 80,000",
+            "exitToast": "₦ 80,000"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "loanStatus",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.headerTitle"
+          },
+          "text": "Unfortunately",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.状态文案",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "loanDetails",
+          "type": "summaryRow",
+          "content": "Two side-by-side cards in reviewing/disbursing: Loan installment / 2 Installments; Total loan days / 30 Days (illustrative). Each shows label above value; use the singular unit only when count is 1.",
+          "tokenUsage": {
+            "surface": "$color.surface.default",
+            "spacing": "$spacing.brandGap",
+            "gap": "$spacing.compact",
+            "radius": "$radius.button"
+          },
+          "notes": "Each card background uses the white surface token at 15% opacity; text remains fully visible."
+        },
+        {
+          "id": "loanInstallmentTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.redesign.onNavy"
+          },
+          "notes": "Subdued title above the installment value.",
+          "text": "Loan installment",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.*页面内容**.5",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "loanInstallmentValue",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "2 Installments",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "loanDaysTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.caption",
+            "color": "$color.redesign.onNavy"
+          },
+          "notes": "Subdued title above the loan days value.",
+          "text": "Total loan days",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.*页面内容**.7",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "loanDaysValue",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.homeButton",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "30 Days",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Exactly one mutually exclusive main status; hide amount where PRD only specifies decline and countdown.",
+      "layout": "Left-aligned 42px bold amount; 8px compact gap below Up to and equal 8px gap above hint copy; other state-specific details retain previous typography. Declined state only: uploaded refusal illustration appears above centered Declined title. In declined state, use 16px between the rejected illustration and Declined title. Loan-card top padding is 24px in every state; no shadow or elevated surface. Reviewing and disbursing states: loan installment and total days are two equal-width cards in a row, with 15%-opacity white surfaces; subdued 12px titles above 16px values. Unit labels use singular for count 1 and plural for all other counts; never show literal (s).",
+      "tokenUsage": {
+        "amountHintGap": "$spacing.compact",
+        "topPadding": "$spacing.group"
+      }
+    },
+    {
+      "sectionId": "compliance",
+      "name": "申请合规信息",
+      "role": "disclosure",
+      "stateBehavior": "Eligible states only; default checked",
+      "elements": [
+        {
+          "id": "eligibilityHint",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.caption"
+          },
+          "notes": "Use reduced opacity white (0.56) to soften the eligibility hint.",
+          "text": "Please subject to the actual result",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.提示",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dataConsent",
+          "type": "checkbox",
+          "content": "Accepted the authorization statement.",
+          "interaction": "Default checked; when unchecked and Apply is tapped, show Agree / Disagree dialog",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.caption",
+            "accent": "$color.surface.default",
+            "background": "$color.redesign.heroBlue",
+            "checkbox": "$color.redesign.heroBlue",
+            "checkedBackground": "$color.surface.default",
+            "checkmark": "$color.redesign.heroBlue",
+            "uncheckedOutline": "$color.surface.default"
+          },
+          "notes": "12px white label with reduced opacity (0.68) but fully opaque white checkbox and checkmark; whole-label interaction, horizontal centering and 16px CTA gap remain."
+        }
+      ],
+      "layout": "12px subdued eligibility hint; center the authorization row 16px below main CTA on blue, with muted copy but fully opaque checkbox icon and no background card.",
+      "tokenUsage": {
+        "hintTopGap": "$spacing.compact",
+        "consentTopGap": "$spacing.brandGap",
+        "consentColor": "$color.redesign.onNavy"
+      }
+    },
+    {
+      "sectionId": "statusNote",
+      "name": "状态辅助说明",
+      "role": "feedback",
+      "stateBehavior": "Only text for current status; not shown for eligible status which has compliance hint",
+      "elements": [
+        {
+          "id": "statusDescription",
+          "type": "text",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.homeHint"
+          },
+          "text": "Your application was not approved. Sign up later. Please try again later",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.提示.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Left-aligned status hint starts 8px after amount content, matching the Up to/amount gap; existing hint opacity and typography remain unchanged. In due state only, the hint starts 16px below the Due date row. Declined state only: center the cooldown message beneath Declined title. Status hint copy is 14px/20px at weight 400.",
+      "tokenUsage": {
+        "hintTopGap": "$spacing.compact",
+        "dueHintTopGap": "$spacing.brandGap"
+      }
+    },
+    {
+      "sectionId": "mainAction",
+      "name": "主要操作",
+      "role": "action",
+      "elements": [
+        {
+          "id": "homeAction",
+          "type": "button",
+          "interaction": "KYC if incomplete before Apply; credit evaluation with blocking modal if complete; reviewing or disbursing opens information dialog; Refused goes to decline result; Repay opens outstanding loan details",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "color": "$color.redesign.actionBlack",
+            "radius": "$radius.pill",
+            "typography": "$typography.homeButton",
+            "minHeight": "$layout.homeButtonHeight"
+          },
+          "textByState": {
+            "uncredited": "Check my credit",
+            "credited": "Apply",
+            "consentUnchecked": "Check my credit",
+            "reviewing": "Reviewing",
+            "disbursing": "Disbursing",
+            "declined": "Try again later",
+            "noOrders": "Check my credit",
+            "pullRefresh": "Apply",
+            "updateFailure": "Apply",
+            "exitToast": "Apply"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "Primary button is full width between the hero/card 16px side paddings, with its top and right edges aligned to that padding; 24px space above it from the eligibility hint. Both primary and repayment actions are pill-shaped. Other states retain their CTA copy and behavior.",
+      "tokenUsage": {
+        "topSpacing": "$spacing.group"
+      }
+    },
+    {
+      "sectionId": "dueSummary",
+      "name": "公共待还款模块",
+      "role": "repayment summary",
+      "elements": [
+        {
+          "id": "dueTitle",
+          "type": "text",
+          "tokenUsage": {
+            "body": "$typography.body"
+          },
+          "text": "Total Due Amount",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.标题.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "dueAmount",
+          "type": "amount",
+          "tokenUsage": {
+            "body": "$typography.body",
+            "typography": "$typography.homeDueAmount"
+          },
+          "textByState": {
+            "uncredited": "₦ 48,000",
+            "credited": "₦ 48,000",
+            "consentUnchecked": "₦ 48,000",
+            "reviewing": "₦ 48,000",
+            "disbursing": "₦ 48,000",
+            "declined": "₦ 48,000",
+            "noOrders": "₦ 0",
+            "pullRefresh": "₦ 48,000",
+            "updateFailure": "₦ 48,000",
+            "exitToast": "₦ 48,000"
+          },
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original state copy; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "nearestDue",
+          "type": "text",
+          "tokenUsage": {
+            "body": "$typography.body",
+            "color": "$color.redesign.tabInactive"
+          },
+          "text": "The nearest due date is 2026-11-12",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "emptyText",
+          "type": "text",
+          "tokenUsage": {
+            "body": "$typography.body"
+          },
+          "text": "No orders requiring payment",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.无待还订单提示",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "repayEntry",
+          "type": "button",
+          "tokenUsage": {
+            "body": "$typography.body",
+            "background": "$color.redesign.heroBlue",
+            "text": "$color.redesign.onNavy",
+            "radius": "$radius.pill"
+          },
+          "text": "Repay",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.底部导航.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "text": "$color.redesign.ink",
+        "border": "$color.redesign.outline",
+        "radius": "$radius.card",
+        "amount": "$typography.homeDueAmount",
+        "date": "$color.redesign.tabInactive",
+        "button": "$color.redesign.heroBlue",
+        "titleGap": "$spacing.homeDueTitleGap"
+      },
+      "interactionBehavior": "Repay action sits at the upper-right of the repayment card aligned to its top/side inner padding; amount is laid out independently below the title. Other repayment entry behavior unchanged.",
+      "layout": "Flat bordered repayment card without drop shadow; repayment action aligned to the top-right inner padding independently of the amount. In no-orders state show empty-state copy without a calendar icon. Due amount is 20px/600 with 4px below the title. In noOrders, card height follows its actual content without any fixed height or minimum; empty copy has a compact top gap."
+    },
+    {
+      "sectionId": "feedbackBanner",
+      "name": "用户反馈 Banner",
+      "role": "feedback entry",
+      "elements": [
+        {
+          "id": "feedbackTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle",
+            "color": "$color.redesign.blue"
+          },
+          "text": "Xtingo Credit values your feedback!",
+          "textSource": {
+            "origin": "user",
+            "ref": "User-selected original UI; inputs/legacy_reference/home_info_snapshots/P07-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "feedbackCopy",
+          "type": "text",
+          "tokenUsage": {
+            "body": "$typography.caption",
+            "color": "$color.redesign.muted",
+            "blueTint": "$color.redesign.blue",
+            "topGap": "$spacing.fieldErrorGap"
+          },
+          "notes": "Blue-tinted secondary copy rendered at 68% opacity; title and illustration remain fully opaque.",
+          "text": "Share your thoughts, complaints, or suggestions to help improve.",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P07.正文",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "feedbackImage",
+          "type": "image",
+          "content": "Uploaded img_feedback.png shown to the right of the banner text",
+          "source": "/workspace/upload/img_feedback.png",
+          "alt": "",
+          "role": "decorative feedback illustration",
+          "tokenUsage": {
+            "size": "$layout.homeFeedbackImageSize"
+          },
+          "notes": [
+            "Uploaded 180×180 RGBA PNG embedded in standalone preview; display at 120×120px, absolutely positioned at the right and centered vertically without overlapping text."
+          ]
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.redesign.phoneFlowGradientTop",
+        "text": "$color.redesign.ink",
+        "titleColor": "$color.redesign.blue",
+        "copyBlueTint": "$color.redesign.blue",
+        "titleGap": "$spacing.fieldErrorGap"
+      },
+      "interactionBehavior": "Entry and content according to PRD P08",
+      "layout": "18px blue title with a 4px gap to 12px blue-tinted body copy at 68% opacity. Text fills all available banner content width up to the reserved 120px right-side image area; the image stays vertically centered outside normal flow without overlapping text."
+    },
+    {
+      "sectionId": "bottomTabs",
+      "name": "底部 Apply / Repay / Personal 悬浮导航",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "tabApply",
+          "type": "tab",
+          "content": "Apply",
+          "tokenUsage": {
+            "textColor": "$color.redesign.tabInactive",
+            "surface": "$color.redesign.tabSelected"
+          }
+        },
+        {
+          "id": "tabRepay",
+          "type": "tab",
+          "content": "Repay (outlined bill icon when unselected, matching P29 Repay tab)",
+          "tokenUsage": {
+            "textColor": "$color.redesign.tabInactive",
+            "surface": "$color.redesign.tabSelected"
+          }
+        },
+        {
+          "id": "tabPersonal",
+          "type": "tab",
+          "content": "Personal",
+          "tokenUsage": {
+            "textColor": "$color.redesign.tabInactive",
+            "surface": "$color.redesign.tabSelected"
+          }
+        }
+      ],
+      "layout": "White floating capsule aligns left/right to screen safe-area insets; selected tab has light-gray inset surface with black solid icon and black label, other tab uses light-gray outline icon and label; scroll content does not overlap. Capsule shadow retains its geometry and dark token, with opacity reduced from 25% to 8%. All tab labels use regular font weight (400) in selected and unselected states. Use the same receipt/bill outline for the inactive Repay icon as P29; keep Home Apply icon selected, Repay neutral, and existing tab positions. Use recognizable full SVG home, receipt and user silhouette icons at the same tab icon size; selected tab uses a filled SVG variant (including readable receipt details); unselected tabs keep the outlined SVG variant."
+    }
+  ],
+  "states": [
+    {
+      "id": "uncredited",
+      "name": "未授信",
+      "trigger": "未授信",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Check my credit",
+      "differenceFromDefault": "Loan amount up to; ₦ 150,000; with repayment orders; authorization True",
+      "preview": {
+        "heading": "Loan amount up to",
+        "amount": "₦ 150,000",
+        "action": "Check my credit",
+        "orders": "with",
+        "checked": true
+      }
+    },
+    {
+      "id": "credited",
+      "name": "已授信",
+      "trigger": "已授信",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Apply",
+      "differenceFromDefault": "Available amount; ₦ 80,000; with repayment orders; authorization True",
+      "preview": {
+        "heading": "Available amount",
+        "amount": "₦ 80,000",
+        "action": "Apply",
+        "orders": "with",
+        "checked": true
+      }
+    },
+    {
+      "id": "consentUnchecked",
+      "name": "授权未勾选",
+      "trigger": "授权未勾选",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Check my credit",
+      "differenceFromDefault": "Loan amount up to; ₦ 150,000; with repayment orders; authorization False",
+      "preview": {
+        "heading": "Loan amount up to",
+        "amount": "₦ 150,000",
+        "action": "Check my credit",
+        "orders": "with",
+        "checked": false
+      }
+    },
+    {
+      "id": "reviewing",
+      "name": "信审处理中",
+      "trigger": "信审处理中",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Reviewing",
+      "differenceFromDefault": "Loan amount; ₦ 60,000; with repayment orders; authorization None",
+      "preview": {
+        "heading": "Loan amount",
+        "amount": "₦ 60,000",
+        "action": "Reviewing",
+        "orders": "with",
+        "checked": null
+      }
+    },
+    {
+      "id": "disbursing",
+      "name": "放款处理中",
+      "trigger": "放款处理中",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Disbursing",
+      "differenceFromDefault": "Loan amount; ₦ 60,000; with repayment orders; authorization None",
+      "preview": {
+        "heading": "Loan amount",
+        "amount": "₦ 60,000",
+        "action": "Disbursing",
+        "orders": "with",
+        "checked": null
+      }
+    },
+    {
+      "id": "declined",
+      "name": "信审拒绝",
+      "trigger": "信审拒绝",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "statusNote",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Try again later",
+      "differenceFromDefault": "Unfortunately; ; with repayment orders; authorization None",
+      "preview": {
+        "heading": "Unfortunately",
+        "amount": "",
+        "action": "Try again later",
+        "orders": "with",
+        "checked": null
+      }
+    },
+    {
+      "id": "noOrders",
+      "name": "无待还订单",
+      "trigger": "无待还订单",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Check my credit",
+      "differenceFromDefault": "Loan amount up to; ₦ 150,000; empty repayment orders; authorization True",
+      "preview": {
+        "heading": "Loan amount up to",
+        "amount": "₦ 150,000",
+        "action": "Check my credit",
+        "orders": "empty",
+        "checked": true
+      }
+    },
+    {
+      "id": "pullRefresh",
+      "name": "顶部刷新 Loading",
+      "trigger": "顶部刷新 Loading",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Apply",
+      "differenceFromDefault": "Available amount; ₦ 80,000; with repayment orders; authorization True; centered floating ↑ Loading pill above content",
+      "preview": {
+        "heading": "Available amount",
+        "amount": "₦ 80,000",
+        "action": "Apply",
+        "orders": "with",
+        "checked": true,
+        "refreshIndicator": "↑ Loading"
+      }
+    },
+    {
+      "id": "updateFailure",
+      "name": "更新失败 Toast",
+      "trigger": "更新失败 Toast",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Apply",
+      "differenceFromDefault": "Available amount; ₦ 80,000; with repayment orders; authorization True",
+      "preview": {
+        "heading": "Available amount",
+        "amount": "₦ 80,000",
+        "action": "Apply",
+        "orders": "with",
+        "checked": true
+      }
+    },
+    {
+      "id": "exitToast",
+      "name": "退出提示 Toast",
+      "trigger": "退出提示 Toast",
+      "visibleSections": [
+        "homeHeader",
+        "loanCard",
+        "compliance",
+        "mainAction",
+        "dueSummary",
+        "feedbackBanner",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "Apply",
+      "differenceFromDefault": "Available amount; ₦ 80,000; with repayment orders; authorization True",
+      "preview": {
+        "heading": "Available amount",
+        "amount": "₦ 80,000",
+        "action": "Apply",
+        "orders": "with",
+        "checked": true
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "homeAction",
+      "action": "Check my credit for uncredited; Apply for credited; status labels for reviewing, disbursing and rejected per PRD"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "dataConsent",
+      "action": "Toggle authorization appearance; permission declaration belongs to P09"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "repayEntry",
+      "action": "Repay entry to P29 when applicable"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "feedbackTitle",
+      "action": "Feedback entry P45"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "tabApply",
+      "action": "Home Apply"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "tabRepay",
+      "action": "Repayment list P29"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "tabPersonal",
+      "action": "Personal P60"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.homeAmountCard",
+      "name": "Home amount card",
+      "type": "finance",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "amountLabel",
+        "amountValue",
+        "loanStatus"
+      ],
+      "reason": "Compact finance hero on saturated blue background; shared state-dependent label and amount without optional illustration or decorative card.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "eligible",
+        "review",
+        "repayment",
+        "declined"
+      ],
+      "suggestedStates": [
+        "uncredited",
+        "credited",
+        "reviewing",
+        "disbursing",
+        "declined",
+        "due",
+        "overdue"
+      ],
+      "tokenUsage": {
+        "canvas": "$color.redesign.pale",
+        "text": "$color.redesign.onNavy",
+        "amount": "$typography.amount",
+        "surface": "$color.redesign.blue"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryCTA",
+      "name": "Primary CTA",
+      "type": "action",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "homeAction"
+      ],
+      "reason": "Shared blue brand action for application and repayment flows (re-extraction required after redesign).",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "Apply",
+        "Repay",
+        "status"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.surface.default",
+        "radius": "$radius.button",
+        "text": "$color.redesign.heroBlue"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.consentCheckbox",
+      "name": "Consent checkbox",
+      "type": "input",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "dataConsent"
+      ],
+      "reason": "Checkbox with linked consent copy is also used for terms acceptance on P09.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "data-consent",
+        "terms-acceptance"
+      ],
+      "suggestedStates": [
+        "checked",
+        "unchecked"
+      ],
+      "tokenUsage": {
+        "color": "$color.redesign.blue",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryTabs",
+      "name": "Apply / Repay / Personal floating tabs",
+      "type": "navigation",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "tabApply",
+        "tabRepay",
+        "tabPersonal"
+      ],
+      "reason": "Three primary destinations reuse the existing floating capsule and active/inactive visual styling.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "applyActive",
+        "repayActive",
+        "personalActive"
+      ],
+      "suggestedStates": [
+        "default",
+        "selected"
+      ],
+      "tokenUsage": {
+        "background": "$color.surface.default",
+        "surface": "$color.surface.default",
+        "text": "$color.redesign.ink",
+        "radius": "$radius.pill",
+        "selectedSurface": "$color.redesign.tabSelected",
+        "inactive": "$color.redesign.tabInactive",
+        "selectedText": "$color.redesign.actionBlack",
+        "screenInset": "$layout.screenPadding"
+      },
+      "notes": [
+        "Original floating white capsule and active black icon + gray inset remain unchanged; add one equal-width navigation item."
+      ]
+    },
+    {
+      "id": "candidate.feedbackBanner",
+      "name": "Feedback banner",
+      "type": "display",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "feedbackTitle",
+        "feedbackCopy",
+        "feedbackImage"
+      ],
+      "reason": "Repeated presentation pattern in the Nigerian app flow",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default",
+        "empty"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.dueSummary",
+      "name": "Public repayment summary",
+      "type": "display",
+      "usedInScreen": "h007-home-all-states",
+      "sourceElementIds": [
+        "dueTitle",
+        "dueAmount",
+        "nearestDue",
+        "emptyText",
+        "repayEntry"
+      ],
+      "reason": "Repeated presentation pattern in the Nigerian app flow",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default",
+        "empty"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.homeStatusCaption",
+      "name": "Home status messaging",
+      "sourceElementIds": [
+        "statusDescription"
+      ],
+      "reason": "Home state-specific PRD text rather than reusable UI component.",
+      "tokenUsage": {
+        "text": "$color.redesign.muted"
+      },
+      "notes": []
+    },
+    {
+      "id": "local.homeRejectedIllustration",
+      "name": "Declined illustration",
+      "sourceElementIds": [
+        "rejectedIllustration"
+      ],
+      "reason": "Uploaded image and composition belong only to declined home status.",
+      "tokenUsage": {
+        "size": "$layout.homeRejectedIllustrationCompactSize"
+      },
+      "notes": []
+    },
+    {
+      "id": "local.homeRefreshLoading",
+      "name": "Pull-to-refresh loading badge",
+      "sourceElementIds": [
+        "refreshLoading"
+      ],
+      "reason": "P08 pull-to-refresh overlay is tied to this screen and only appears in its preview state.",
+      "tokenUsage": {
+        "background": "$color.redesign.heroBlue",
+        "radius": "$radius.pill"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.homeHint": "$typography.homeHint",
+    "layout.homeFeedbackImageSize": "$layout.homeFeedbackImageSize",
+    "layout.homeAvatarSize": "$layout.homeAvatarSize",
+    "color.redesign.ink": "$color.redesign.ink",
+    "layout.homeButtonHeight": "$layout.homeButtonHeight",
+    "typography.homeDueAmount": "$typography.homeDueAmount",
+    "layout.screenPadding": "$layout.screenPadding",
+    "color.redesign.outline": "$color.redesign.outline",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "typography.label": "$typography.label",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "spacing.brandGap": "$spacing.brandGap",
+    "color.redesign.phoneFlowGradientTop": "$color.redesign.phoneFlowGradientTop",
+    "layout.homeRejectedIllustrationCompactSize": "$layout.homeRejectedIllustrationCompactSize",
+    "color.redesign.tabInactive": "$color.redesign.tabInactive",
+    "color.redesign.pale": "$color.redesign.pale",
+    "color.redesign.tabSelected": "$color.redesign.tabSelected",
+    "typography.amount": "$typography.amount",
+    "spacing.group": "$spacing.group",
+    "color.surface.default": "$color.surface.default",
+    "typography.homeAmount": "$typography.homeAmount",
+    "radius.pill": "$radius.pill",
+    "spacing.fieldErrorGap": "$spacing.fieldErrorGap",
+    "radius.card": "$radius.card",
+    "radius.button": "$radius.button",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "typography.body": "$typography.body",
+    "spacing.compact": "$spacing.compact",
+    "typography.headerTitle": "$typography.headerTitle",
+    "spacing.homeDueTitleGap": "$spacing.homeDueTitleGap",
+    "typography.caption": "$typography.caption",
+    "color.redesign.muted": "$color.redesign.muted",
+    "radius.homeLowerAreaCompact": "$radius.homeLowerAreaCompact",
+    "color.redesign.blue": "$color.redesign.blue",
+    "typography.homeButton": "$typography.homeButton"
+  },
+  "accessibilityNotes": [
+    "Only one primary loan state per render; status is text, never color alone.",
+    "For Apply states data consent remains readable and explicitly labeled. For no consent, only Agree continues.",
+    "Personal center menu is named and large enough; overlays have accessible dialog labeling and no system status bar.",
+    "Long English strings/amounts wrap without clipping; app content scrolls above action."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h007-home-all-states/screen.html",
+    "states": [
+      "uncredited",
+      "credited",
+      "consentUnchecked",
+      "reviewing",
+      "disbursing",
+      "declined",
+      "noOrders",
+      "pullRefresh",
+      "updateFailure",
+      "exitToast"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

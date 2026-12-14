@@ -1,0 +1,19 @@
+============================================================
+【bind_bank_card】
+============================================================
+
+页面名称：绑定银行卡页（bind_bank_card）
+页面描述：用户在银行卡列表点击添加新卡后进入本页，用于填写银行卡信息完成绑定。
+
+页面内容：
+页面整体白色背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Bind Bank Card」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt。第一个字段标签「Card number」，字号约 13sp，颜色深灰，左对齐。卡号输入框高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder「Enter Card number」，右侧字符计数「0/10」实时更新，唤起数字键盘。
+
+卡号输入框下方为三个并排输入框，宽度均等，间距约 8pt，高度约 44pt，圆角约 8pt，背景浅灰：第一个 Placeholder「MM」（月份）、第二个 Placeholder「YY」（年份）、第三个 Placeholder「CVV」（安全码），均为数字键盘输入类型。
+
+三个输入框下方有提示文案「Note: We will make a refundable payment of ₦50 to verify your account. Please ensure that there is at least ₦50 in your account. Don't worry, you'll get the refund within 24 hours.」，字号约 12sp，颜色浅灰 #999999，左对齐，左右边距约 0pt。
+
+底部全宽圆角按钮「Confirm」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt，固定底部，距底部安全区约 16pt。未完整填写时禁用态背景浅绿 #A8D5A2；全部填写后激活。
+
+页面跳转：填写完整后点击「Confirm」跳转至 verify_number或 verify otp或verify pin验证流程（视具体业务决定跳转）或者不用验证直接返回bank card list页面；点击返回箭头返回 bank_card_list。 

@@ -1,0 +1,17 @@
+============================================================
+【apply_page】
+============================================================
+
+页面名称：贷款申请主页（apply_page）
+页面描述：用户在授信结束getresult后进入本页，确认贷款金额、期限、收款账户、还款计划等信息并提交申请。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Apply for a loan」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+顶部绿色金额展示卡片，圆角约 12pt，左侧展示当前选择金额「₦8000」，字号约 32sp，字重 Bold，颜色白色；右侧有编辑图标，点击可修改金额（唤起 apply_page_amount 弹窗）。
+
+下方表单列表，各项为白色卡片行（圆角约 8pt），右侧带箭头图标「>」，点击唤起对应选择弹窗，各行间距约 8pt。共 5 个字段：「Total days」展示当前选中值「180 Days」，点击唤起 apply_page_period 弹窗；「Coupon」展示当前选中值「₦ 500」，点击唤起 apply_page_coupon 弹窗；「Receive amount」展示「₦ 8000」，点击唤起 apply_page_received 弹窗（展示金额明细）；「Received account」展示账号「889675888」，点击唤起 apply_page_account 弹窗；「Repayment Plan」展示「Pay in 2 installments」，点击唤起 apply_page_plan 弹窗。
+
+底部协议勾选行：绿色勾选框（已选中状态），文案「Accept the terms of use and privacy policy」，其中「terms of use」与「privacy policy」为品牌绿可点击链接。全宽圆角按钮「Apply」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt。按钮下方提示文案说明逾期利息政策，字号约 11sp，颜色浅灰，左右边距约 16pt。
+
+页面跳转：点击「Apply」提交申请跳转至信审处理中reviewing；各字段点击唤起对应弹窗；点击返回箭头返回首页待申请页面；

@@ -1,0 +1,13 @@
+============================================================
+【mine】
+============================================================
+
+页面名称：我的页-已登录状态（mine）
+页面描述：底部 TabBar「Personal」标签对应的个人中心页，用户已登录时展示用户信息与功能入口列表。
+
+页面内容：
+页面顶部为品牌绿 Header 区（约 #3DB54A），高度约 80pt。Header 左侧有品牌 Logo（白色圆角正方形背景内嵌绿色盾牌「W」图标，约 40×40pt）；Logo 右侧展示 App 名称「WonKik Loan」（字号约 16sp，字重 Bold，颜色白色）与已登录手机号「+234 731929122」（字号约 13sp，颜色白色透明度约 85%）；Header 右侧有右箭头「>」图标，点击进入个人信息详情页 infomation（预留出口）。
+
+Header 下方为白色功能列表卡片区，圆角约 16pt，左右外边距约 0pt（与屏幕等宽），列表项从上至下依次排列，各项高度约 52pt，左右内边距约 16pt，之间有细浅灰分隔线。每个列表项由左侧绿色线框图标、中间文案与右侧箭头「>」组成，文案字号约 15sp，颜色深黑 #1A1A1A，左对齐。共 9 个功能入口：「Borrow History」（跳转 loan_history）、「Transaction History」（跳转 transaction_history）、「Coupon」（跳转 coupon_list_available）、「Feed back」（跳转 feedback_history）、「Bank account」（跳转 bank_account_list）、「Bank card」（跳转 bank_card_list）、「Privacy Policy」（跳转 privacy_policy）、「Setting」（跳转 Setting）、「About us」（跳转 about_us）。
+
+页面跳转：点击各功能入口跳转对应页面；点击 Header 右侧箭头跳转 infomation；底部 TabBar 切换对应标签页。 

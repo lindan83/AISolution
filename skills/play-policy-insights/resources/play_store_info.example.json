@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "package_name": "com.example.app",
+  "is_published": true,
+  "title": "Example App",
+  "developer": "Example Developer",
+  "privacy_policy_url": "https://example.com/privacy",
+  "data_safety": {
+    "data_collected": [
+      {
+        "category": "Personal info",
+        "types": [
+          {
+            "type": "Email address",
+            "purposes": ["App functionality"],
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "data_shared": []
+  }
+}

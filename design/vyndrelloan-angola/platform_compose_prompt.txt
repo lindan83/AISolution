@@ -1,0 +1,167 @@
+Generate Android Jetpack Compose Kotlin code.
+
+Use:
+- MVVM
+- ViewModel
+- Navigation Compose
+
+STRICT API RULES:
+
+1. Only use VALID Jetpack Compose Material3 APIs
+2. DO NOT invent parameters or properties
+3. If unsure, use minimal valid parameters
+4. Avoid advanced or uncommon APIs unless necessary
+
+Alignment:
+- DO NOT use Alignment.Baseline
+- Use Alignment.CenterVertically or Alignment.CenterHorizontally
+
+TextField:
+- Match defaults to the component and declared Material3 version: TextFieldDefaults.colors for TextField; OutlinedTextFieldDefaults.colors for OutlinedTextField. Use only parameters available in that version.
+- DO NOT use unsupported parameters
+
+The code MUST compile without modification
+
+Valid examples:
+
+Row(
+    verticalAlignment = Alignment.CenterVertically
+)
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it },
+    colors = OutlinedTextFieldDefaults.colors()
+)
+
+TEXTFIELD RULES (STRICT):
+
+- DO NOT use:
+  - TextFieldDefaults.outlinedTextFieldColors
+  - custom colors parameters
+
+- If unsure, use minimal valid version:
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it }
+)
+
+- Prefer default styling over custom colors
+
+VALID TextField example:
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it },
+    modifier = Modifier.fillMaxWidth()
+)
+
+For password fields:
+
+- Use:
+  visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None
+
+- DO NOT use:
+  PasswordVisualTransformation.None (this API does NOT exist)
+
+- Always import:
+  import androidx.compose.ui.text.input.VisualTransformation
+  import androidx.compose.ui.text.input.PasswordVisualTransformation
+
+DECORATIVE IMAGE HANDLING RULES (STRICT; FUNCTIONAL CAPTCHA EXCLUDED):
+
+1. DO NOT use R.drawable or any local image resources
+2. DO NOT reference drawable, mipmap, or external images
+3. Replace all images with placeholders using Compose
+
+Use the following replacements:
+
+- Use Box with background color for images
+- Use Icon(Icons.Default.*) for icons
+- Use Spacer for empty image areas
+
+Example:
+
+Instead of:
+Image(painterResource(R.drawable.banner))
+
+Use:
+Box(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(180.dp)
+        .background(Color.Gray)
+)
+
+FORBIDDEN:
+
+- R.drawable.*
+- painterResource(...)
+- AsyncImage(...)
+- Coil / Glide usage
+
+Valid image placeholder examples:
+
+Box(
+    modifier = Modifier
+        .size(64.dp)
+        .background(Color.LightGray)
+)
+
+Box(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(200.dp)
+        .background(Color(0xFFE5E7EB))
+)
+
+MATERIAL3 RULES (STRICT):
+
+- If using TopAppBar, CenterAlignedTopAppBar, or any Material3 experimental API,
+  you MUST add:
+
+@OptIn(ExperimentalMaterial3Api::class)
+
+- The annotation MUST be placed directly above the @Composable function
+
+Valid example:
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExampleScreen() {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Title") }
+            )
+        }
+    ) {}
+}
+
+Component reuse rules:
+
+- If a UI component is repeated across multiple screens:
+  → DO NOT redefine it
+  → Extract it into a shared component
+
+- Shared components must:
+  - Be placed in: ui/components/
+  - Be public (no private modifier)
+  - Use consistent parameter order
+
+- NEVER duplicate the same composable in multiple files
+
+APP-SPECIFIC GENERATION CONTRACT:
+- Apply this file only for the selected Compose target. The Android View and Flutter prompt files are alternative targets, not additional dependencies.
+- Keep VyndrelLoan on Kotlin + Material3 + MVVM + Navigation Compose, with Retrofit + OkHttp + Gson in the integration layer. Do not import androidx.compose.material components or invent SDK models, endpoints or dependencies.
+- Generate deterministic native source from the page specifications; do not ship or interpret design JSON at runtime. Use semantic Row/Column/Box/LazyColumn layouts, shared theme tokens, responsive spacing and real text wrapping rather than screenshot coordinates.
+- main owns the only Quick/Personal bottom bar; home/personal are content composables. home#* and personal#* name visual states, not separate routes or independent implementations.
+- Apply Scaffold content padding and system/IME insets without double padding. Forms and long detail pages must scroll on small screens and with the keyboard visible; do not force a bottom button with a non-scrollable Spacer(weight=1f).
+- Keep state in the existing ViewModel pattern; run network work through Repository and lifecycle/user events, never directly in the composable body. Key initial effects to the route/flow, deduplicate requests, and consume navigation/toast events once. Recomposition must not send SMS or repeat a financial submission.
+- Loading, refresh and submission have separate states. Keep valid input/data on failure; cancel or ignore stale responses after filters, amounts or terms change. Never automatically retry financial submissions or indefinitely refresh captcha.
+- Preserve AI_BINDING_HINTS event/action IDs and original request mappings. Empty candidate originUri means pending integration, not a fabricated successful local API.
+- Decorative images remain color-block placeholders. The real /captcha/getCaptcha binary response is a functional security challenge and is an explicit exception: decode/display it using platform APIs, clear stale input and handle decode failure; do not replace it with a color block or invent a captcha.
+- Use only icons available in declared dependencies; do not assume every Icons.Default name exists or add an icon library without authorization. Confirm all imports and APIs against the generated project's actual versions.
+- Use server/config currency, amount limits, fee rules and payment channels; PNG KSH/KES/M-Pesa and sample numbers are not Angola configuration. Missing configuration disables corresponding submissions instead of using guessed defaults.
+- Before delivery, run the selected project's actual compile checks and exercise small-screen/IME layout, shared-tab navigation, OTP request deduplication and loading/error/empty states. Do not claim compilation without real build output.

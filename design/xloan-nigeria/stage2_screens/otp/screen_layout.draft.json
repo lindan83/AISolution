@@ -1,0 +1,2618 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "otp",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "验证码输入",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "otp",
+    "name": "验证码输入",
+    "prdId": "H05",
+    "purpose": "验证码",
+    "userGoal": "验证码",
+    "request": {
+      "source": "user",
+      "raw": "### H05｜验证码输入页\n\n- **页面目标**：输入并验证短信验证码。\n- **页面结构**：品牌、号码提示、4 格验证码输入、重发操作、语音验证码入口。\n- **标准界面文案**：\n  - `A verification code has been sent to your phone number +254 700 *** 456.`（虚构且脱敏的示例号码）\n  - `Resend (58s)`\n  - `Send a voice verification code.`\n- **必须覆盖的状态**：\n  - 输入格的填充/未填充；\n  - 倒计时内重发禁用；\n  - 倒计时结束后可重发；\n  - 验证码错误；\n  - 验证中。\n- **待产品确认**：验证码位数是否固定为 4、校验触发时机、错误文案、重发冷却时长、语音验证码流程、首次与已注册用户的成功去向。\n\n---\n\n---\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "brand",
+      "name": "brand",
+      "role": "content",
+      "elements": [
+        {
+          "id": "brandMark",
+          "type": "icon",
+          "fromRequest": false,
+          "addedReason": "未提供正式品牌Logo；可替换的X矢量标记，只用于视觉稿。",
+          "textByState": {
+            "empty": "",
+            "partial": "",
+            "resend-ready": "",
+            "error": "",
+            "verifying": "",
+            "resending": "",
+            "voice": "",
+            "focus-digit1": "",
+            "focus-digit2": "",
+            "focus-digit3": "",
+            "focus-digit4": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "XLOAN",
+            "partial": "XLOAN",
+            "resend-ready": "XLOAN",
+            "error": "XLOAN",
+            "verifying": "XLOAN",
+            "resending": "XLOAN",
+            "voice": "XLOAN",
+            "focus-digit1": "XLOAN",
+            "focus-digit2": "XLOAN",
+            "focus-digit3": "XLOAN",
+            "focus-digit4": "XLOAN"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "partial": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "user",
+            "reason": "已批准A品牌名称XLOAN",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "brandArt",
+          "type": "illustration",
+          "fromRequest": false,
+          "addedReason": "沿用已选A候选的装饰性手绘图形，不新增业务信息。",
+          "textByState": {
+            "empty": "",
+            "partial": "",
+            "resend-ready": "",
+            "error": "",
+            "verifying": "",
+            "resending": "",
+            "voice": "",
+            "focus-digit1": "",
+            "focus-digit2": "",
+            "focus-digit3": "",
+            "focus-digit4": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "numberNotice",
+      "name": "numberNotice",
+      "role": "content",
+      "elements": [
+        {
+          "id": "numberNotice",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "partial": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "resend-ready": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "error": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "verifying": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "resending": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "voice": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "focus-digit1": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "focus-digit2": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "focus-digit3": "A verification code has been sent to your phone number +234 801 *** 5678.",
+            "focus-digit4": "A verification code has been sent to your phone number +234 801 *** 5678."
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "partial": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "code",
+      "name": "code",
+      "role": "content",
+      "elements": [
+        {
+          "id": "digit1",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "partial": "4",
+            "resend-ready": "4",
+            "error": "4",
+            "verifying": "4",
+            "resending": "4",
+            "voice": "4",
+            "focus-digit1": "4",
+            "focus-digit2": "4",
+            "focus-digit3": "4",
+            "focus-digit4": "4"
+          },
+          "textSourcesByState": {
+            "partial": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "digit2",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "partial": "2",
+            "resend-ready": "2",
+            "error": "2",
+            "verifying": "2",
+            "resending": "2",
+            "voice": "2",
+            "focus-digit1": "2",
+            "focus-digit2": "2",
+            "focus-digit3": "2",
+            "focus-digit4": "2"
+          },
+          "textSourcesByState": {
+            "partial": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "digit3",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "partial": "",
+            "resend-ready": "",
+            "error": "7",
+            "verifying": "7",
+            "resending": "",
+            "voice": "",
+            "focus-digit1": "",
+            "focus-digit2": "",
+            "focus-digit3": "",
+            "focus-digit4": ""
+          },
+          "textSourcesByState": {
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "digit4",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "partial": "",
+            "resend-ready": "",
+            "error": "9",
+            "verifying": "9",
+            "resending": "",
+            "voice": "",
+            "focus-digit1": "",
+            "focus-digit2": "",
+            "focus-digit3": "",
+            "focus-digit4": ""
+          },
+          "textSourcesByState": {
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "resendActions",
+      "name": "resendActions",
+      "role": "content",
+      "elements": [
+        {
+          "id": "verificationStatus",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "验证码验证中与错误的状态位置；PRD未提供错误文案，不捏造文本。",
+          "textByState": {
+            "empty": "",
+            "partial": "",
+            "resend-ready": "",
+            "error": "Incorrect verification code. Please try again.",
+            "verifying": "",
+            "resending": "",
+            "voice": "",
+            "focus-digit1": "",
+            "focus-digit2": "",
+            "focus-digit3": "",
+            "focus-digit4": ""
+          },
+          "textSourcesByState": {
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD要求错误反馈但未提供正式措辞；用户同意修复后提出候选，等待确认。",
+              "verbatim": true,
+              "approvalStatus": "pending"
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD要求错误反馈但未提供正式措辞；用户同意修复后提出候选，等待确认。",
+            "verbatim": true,
+            "approvalStatus": "pending"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "resend",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Resend (58s)",
+            "partial": "Resend (58s)",
+            "resend-ready": "Resend",
+            "error": "Resend (58s)",
+            "verifying": "Resend (58s)",
+            "resending": "Resend",
+            "voice": "Resend (58s)",
+            "focus-digit1": "Resend (58s)",
+            "focus-digit2": "Resend (58s)",
+            "focus-digit3": "Resend (58s)",
+            "focus-digit4": "Resend (58s)"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "partial": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "voiceCode",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Send a voice verification code.",
+            "partial": "Send a voice verification code.",
+            "resend-ready": "Send a voice verification code.",
+            "error": "Send a voice verification code.",
+            "verifying": "Send a voice verification code.",
+            "resending": "Send a voice verification code.",
+            "voice": "Send a voice verification code.",
+            "focus-digit1": "Send a voice verification code.",
+            "focus-digit2": "Send a voice verification code.",
+            "focus-digit3": "Send a voice verification code.",
+            "focus-digit4": "Send a voice verification code."
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "partial": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "resend-ready": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "verifying": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "resending": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "voice": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "focus-digit1": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "focus-digit2": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "focus-digit3": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            },
+            "focus-digit4": {
+              "origin": "prd",
+              "ref": "H05.**标准界面文案**.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H05.**标准界面文案**.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "name": "empty",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "字段尚未输入/选择；保留PRD提示，主CTA禁用。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "name": "partial",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "验证码部分已填，未填格与当前焦点可辨认。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "resend-ready",
+      "name": "resend-ready",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "倒计时结束的重发可用样例；点击的真实冷却和请求规则待确认。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend",
+          "disabled": false
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "name": "error",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "保留输入，显示错误图形及候选说明，允许编辑恢复；具体校验和正式措辞待确认。",
+      "reviewNotes": [
+        "候选文案待确认：Incorrect verification code. Please try again."
+      ],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "verifying",
+      "name": "verifying",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "验证码验证处理中；四格内容保持，重发和语音操作禁用。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "resending",
+      "name": "resending",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "重发请求处理中；不假定实际成功或冷却时长。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "voice",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "语音验证码请求/反馈位置示意；真实流程与反馈文案尚未确定。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "focus-digit1",
+      "name": "focus-digit1",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "仅 digit1 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "focus-digit2",
+      "name": "focus-digit2",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "仅 digit2 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "focus-digit3",
+      "name": "focus-digit3",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "仅 digit3 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "focus-digit4",
+      "name": "focus-digit4",
+      "visibleSections": [
+        "brand",
+        "numberNotice",
+        "code",
+        "resendActions"
+      ],
+      "description": "仅 digit4 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "resend",
+          "label": "Resend (58s)",
+          "disabled": true
+        },
+        {
+          "elementId": "voiceCode",
+          "label": "Send a voice verification code.",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-H05-01",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "点击验证码第 1 格",
+      "guard": "非验证/重发中",
+      "response": "第 1 格获得焦点；其余格、号码与倒计时保持，无系统键盘。",
+      "target": [
+        "H05-focus-digit1"
+      ],
+      "boundary": "本地展示选择",
+      "note": "逐格独立焦点画面。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit1"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#focus-digit1"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-02",
+      "source": [
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "在第 1 格输入或替换字符",
+      "guard": "字符集未定",
+      "response": "仅更新第 1 格；演示移焦点到第 2 格，其余格保持，第 4 格不越界。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "自动移焦点/每格一个字符是展示选择，非服务端位数校验。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "input",
+      "triggerElementIds": [
+        "digit1"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-03",
+      "source": [
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "焦点在第 1 格按退格",
+      "guard": "当前格有值/为空",
+      "response": "有值只删除当前格；空格则演示退至第 1 格并删除该格值，第 1 格不越界；其余格保留。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "backspace",
+      "triggerElementIds": [
+        "digit1"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-04",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "点击验证码第 2 格",
+      "guard": "非验证/重发中",
+      "response": "第 2 格获得焦点；其余格、号码与倒计时保持，无系统键盘。",
+      "target": [
+        "H05-focus-digit2"
+      ],
+      "boundary": "本地展示选择",
+      "note": "逐格独立焦点画面。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit2"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#focus-digit2"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-05",
+      "source": [
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "在第 2 格输入或替换字符",
+      "guard": "字符集未定",
+      "response": "仅更新第 2 格；演示移焦点到第 3 格，其余格保持，第 4 格不越界。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "自动移焦点/每格一个字符是展示选择，非服务端位数校验。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "input",
+      "triggerElementIds": [
+        "digit2"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-06",
+      "source": [
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "焦点在第 2 格按退格",
+      "guard": "当前格有值/为空",
+      "response": "有值只删除当前格；空格则演示退至第 1 格并删除该格值，第 1 格不越界；其余格保留。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "backspace",
+      "triggerElementIds": [
+        "digit2"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-07",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "点击验证码第 3 格",
+      "guard": "非验证/重发中",
+      "response": "第 3 格获得焦点；其余格、号码与倒计时保持，无系统键盘。",
+      "target": [
+        "H05-focus-digit3"
+      ],
+      "boundary": "本地展示选择",
+      "note": "逐格独立焦点画面。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit3"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#focus-digit3"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-08",
+      "source": [
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "在第 3 格输入或替换字符",
+      "guard": "字符集未定",
+      "response": "仅更新第 3 格；演示移焦点到第 4 格，其余格保持，第 4 格不越界。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "自动移焦点/每格一个字符是展示选择，非服务端位数校验。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "input",
+      "triggerElementIds": [
+        "digit3"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-09",
+      "source": [
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "焦点在第 3 格按退格",
+      "guard": "当前格有值/为空",
+      "response": "有值只删除当前格；空格则演示退至第 2 格并删除该格值，第 1 格不越界；其余格保留。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "backspace",
+      "triggerElementIds": [
+        "digit3"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-10",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "点击验证码第 4 格",
+      "guard": "非验证/重发中",
+      "response": "第 4 格获得焦点；其余格、号码与倒计时保持，无系统键盘。",
+      "target": [
+        "H05-focus-digit4"
+      ],
+      "boundary": "本地展示选择",
+      "note": "逐格独立焦点画面。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit4"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#focus-digit4"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-11",
+      "source": [
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "在第 4 格输入或替换字符",
+      "guard": "字符集未定",
+      "response": "仅更新第 4 格；演示移焦点到第 4 格，其余格保持，第 4 格不越界。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "自动移焦点/每格一个字符是展示选择，非服务端位数校验。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "input",
+      "triggerElementIds": [
+        "digit4"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-12",
+      "source": [
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "焦点在第 4 格按退格",
+      "guard": "当前格有值/为空",
+      "response": "有值只删除当前格；空格则演示退至第 3 格并删除该格值，第 1 格不越界；其余格保留。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "backspace",
+      "triggerElementIds": [
+        "digit4"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-13",
+      "source": [
+        "H05-partial"
+      ],
+      "trigger": "验证码输入完成，进入验证中的状态位置（实际触发时机待确认）",
+      "guard": "PRD图示4格，但是否固定4位、是否自动验证、字符集及触发条件尚未确定。",
+      "response": "保留验证码并进入验证加载；防重复，不新增验证按钮。",
+      "target": [
+        "H05-verifying"
+      ],
+      "boundary": "待产品确认",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#verifying"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-14",
+      "source": [
+        "H05-verifying"
+      ],
+      "trigger": "验证中点击验证码格、重发或语音入口",
+      "guard": "处理尚未结束",
+      "response": "演示锁定互斥操作，保持四格、号码和计时。",
+      "target": [
+        "H05-verifying"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4",
+        "resend",
+        "voiceCode"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "verifying",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#verifying"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#verifying"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-15",
+      "source": [
+        "H05-verifying"
+      ],
+      "trigger": "验证码验证失败（模拟事件）",
+      "guard": "条件/次数限制/错误文案未定",
+      "response": "保留验证码，显示候选错误文案Incorrect verification code. Please try again.；正式措辞及触发规则待确认。",
+      "target": [
+        "H05-error"
+      ],
+      "boundary": "待产品确认",
+      "note": "H05 错误文案只在规格说明标注待确认，不借用 H06 的 Please input the correct information；保留而非清空为展示选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#verifying"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-16",
+      "source": [
+        "H05-error"
+      ],
+      "trigger": "点击错误格并重新编辑",
+      "guard": "消错触发未定",
+      "response": "恢复焦点，保留其他格和号码，补齐后可重入演示验证。",
+      "target": [
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-17",
+      "source": [
+        "H05-verifying"
+      ],
+      "trigger": "验证码验证成功（模拟事件）",
+      "guard": "首次/已注册路由未定",
+      "response": "成功去向待确认，不宣称必然进入 H06 或 H09，不生成结果页。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#verifying"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-18",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "点击 Resend (58s) 或剩余秒数入口",
+      "guard": "倒计时大于零",
+      "response": "重发禁用，无请求；倒计时递减，输入不清空。",
+      "target": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error"
+      ],
+      "boundary": "确定",
+      "note": "按当前主状态原位保持；58s 是示例，非正式冷却时长。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "resend"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-19",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error"
+      ],
+      "trigger": "倒计时递减至零（本地事件）",
+      "guard": "演示计时结束",
+      "response": "重发变可用，保留已有验证码；不是验证成功。",
+      "target": [
+        "H05-resend-ready"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-20",
+      "source": [
+        "H05-resend-ready"
+      ],
+      "trigger": "点击 Resend",
+      "guard": "本地冷却结束；实际限流未定",
+      "response": "显示重发加载，防连点，保留四格和脱敏号码。",
+      "target": [
+        "H05-resending"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "resend"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#resending"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-21",
+      "source": [
+        "H05-resending"
+      ],
+      "trigger": "再次点击 Resend 或尝试验证/语音",
+      "guard": "正在重发",
+      "response": "演示阻止互斥和重复请求，保留数据。",
+      "target": [
+        "H05-resending"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "resend",
+        "voiceCode"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "resending",
+          "elementId": "resend",
+          "selector": "[data-element-id=\"resend\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resending",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#resending"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#resending"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-22",
+      "source": [
+        "H05-resending"
+      ],
+      "trigger": "重发成功（模拟事件）",
+      "guard": "实际发送判定未定",
+      "response": "演示重启冷却、重发禁用；保留已有四格；按原输入状态恢复空/部分输入。",
+      "target": [
+        "H05-empty",
+        "H05-partial"
+      ],
+      "boundary": "本地展示选择",
+      "note": "重发时长、旧码失效、是否清空输入待确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#resending"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-23",
+      "source": [
+        "H05-resending"
+      ],
+      "trigger": "重发失败（模拟事件）",
+      "guard": "失败分类未定",
+      "response": "解除加载，演示恢复可重试入口并保留数据；不提示已重新发送。",
+      "target": [
+        "H05-resend-ready"
+      ],
+      "boundary": "本地展示选择",
+      "note": "失败文案、重试次数/间隔待确认，既有板表达恢复出口不新增结果页。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#resending"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-24",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "trigger": "点击 Send a voice verification code.",
+      "guard": "语音流程未定",
+      "response": "仍在 H05，高亮原语音入口；保留验证码、号码、倒计时，不新增语音页面/弹窗/成功提示。",
+      "target": [
+        "H05-voice"
+      ],
+      "boundary": "待产品确认",
+      "note": "voice 板仅为同一 H05 原入口高亮。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "voiceCode"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "empty",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "partial",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "error",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "resend-ready",
+          "elementId": "voiceCode",
+          "selector": "[data-element-id=\"voiceCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#voice"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-25",
+      "source": [
+        "H05-voice"
+      ],
+      "trigger": "取消高亮或重新点击验证码格",
+      "guard": "仅本地入口高亮",
+      "response": "恢复进入前主状态及内容/计时；不是撤销真实语音请求。",
+      "target": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready"
+      ],
+      "boundary": "本地展示选择",
+      "note": "按原状态择一恢复，无新增关闭控件。",
+      "implementationStatus": "specification-only",
+      "prdId": "H05",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "otp",
+          "stateId": "voice",
+          "elementId": "digit1",
+          "selector": "[data-element-id=\"digit1\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "voice",
+          "elementId": "digit2",
+          "selector": "[data-element-id=\"digit2\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "voice",
+          "elementId": "digit3",
+          "selector": "[data-element-id=\"digit3\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        },
+        {
+          "screenId": "otp",
+          "stateId": "voice",
+          "elementId": "digit4",
+          "selector": "[data-element-id=\"digit4\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/otp/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#voice"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H05-26",
+      "source": [
+        "H05-empty",
+        "H05-partial",
+        "H05-error",
+        "H05-resend-ready",
+        "H05-verifying",
+        "H05-resending",
+        "H05-voice"
+      ],
+      "trigger": "触发系统返回或寻找应用内返回箭头",
+      "guard": "H05 未定义业务返回",
+      "response": "不新增返回按钮；返回 H04、修改号码和验证码保留/作废待确认。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "未定义业务规则待确认；本地展示不请求真实接口。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "H05",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/otp/screen.html#empty",
+        "stage2_screens/otp/screen.html#partial",
+        "stage2_screens/otp/screen.html#error",
+        "stage2_screens/otp/screen.html#resend-ready",
+        "stage2_screens/otp/screen.html#verifying",
+        "stage2_screens/otp/screen.html#resending",
+        "stage2_screens/otp/screen.html#voice"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.icon",
+      "name": "Reusable icon presentation",
+      "type": "icon",
+      "usedInScreen": "otp",
+      "sourceElementIds": [
+        "brandMark"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "otp",
+      "sourceElementIds": [
+        "brandName",
+        "numberNotice",
+        "verificationStatus"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.illustration",
+      "name": "Reusable illustration presentation",
+      "type": "illustration",
+      "usedInScreen": "otp",
+      "sourceElementIds": [
+        "brandArt"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "otp",
+      "sourceElementIds": [
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "otp",
+      "sourceElementIds": [
+        "resend",
+        "voiceCode"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/otp/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "候选错误文案待确认：Incorrect verification code. Please try again."
+    ]
+  }
+}

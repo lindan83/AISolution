@@ -1,0 +1,23 @@
+页面名称：个人信息页(h06-personal-empty)
+设计来源：html/h06-personal-empty/screen.html。
+页面状态：empty（待输入）。
+
+页面结构与文案：
+- First name（firstNameField）：First name
+- Middle name（middleNameField）：Middle name
+- Last name（lastNameField）：Last name
+- Date of birth（birthDateField）：Date of birth；Select your birthday
+- Gender（genderField）：Gender
+- Email（emailField）：Email
+
+用户输入与选择：
+- firstName：First name；类型 text。
+- middleName：Middle name；类型 text。
+- lastName：Last name；类型 text；占位文案 Fill in your last name。
+- email：Email；类型 email；占位文案 Fill in your personal email address。
+- nationalId：National ID Number；类型 text；占位文案 Fill in your National ID。
+
+事件槽与组件标识：
+- lastName.onValueChange：Last name。
+- birthDate.onClick：Date of birth / Select your birthday。
+- gender.onClick：Gender / 。

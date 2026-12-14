@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "package_name": "com.hypera.zambia.quick",
+  "is_published": true,
+  "title": "Hypera Cash",
+  "developer": "Hyperiom Limited",
+  "privacy_policy_url": "https://hyperacash-zm.com/privacy-policy",
+  "data_safety": {
+    "data_collected": [
+      {
+        "category": "Personal info",
+        "types": [
+          {
+            "type": "Name",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "Email address",
+            "purposes": [
+              "App functionality",
+              "Developer communications",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "User IDs",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "Address",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "Phone number",
+            "purposes": [
+              "App functionality",
+              "Developer communications",
+              "Advertising or marketing",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "Other info",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "App info and performance",
+        "types": [
+          {
+            "type": "Crash logs",
+            "purposes": ["Analytics"],
+            "optional": false
+          },
+          {
+            "type": "Diagnostics",
+            "purposes": ["Analytics"],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "App activity",
+        "types": [
+          {
+            "type": "App interactions",
+            "purposes": ["Analytics"],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "Contacts",
+        "types": [
+          {
+            "type": "Contacts",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "Financial info",
+        "types": [
+          {
+            "type": "User payment info",
+            "purposes": [
+              "App functionality",
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          },
+          {
+            "type": "Other financial info",
+            "purposes": [
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "Device or other IDs",
+        "types": [
+          {
+            "type": "Device or other IDs",
+            "purposes": [
+              "Fraud prevention, security, and compliance"
+            ],
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "data_shared": [
+      {
+        "category": "App info and performance",
+        "types": [
+          {
+            "type": "Crash logs",
+            "purposes": ["Analytics"],
+            "optional": false
+          },
+          {
+            "type": "Diagnostics",
+            "purposes": ["Analytics"],
+            "optional": false
+          }
+        ]
+      },
+      {
+        "category": "App activity",
+        "types": [
+          {
+            "type": "App interactions",
+            "purposes": ["Analytics"],
+            "optional": false
+          }
+        ]
+      }
+    ]
+  }
+}

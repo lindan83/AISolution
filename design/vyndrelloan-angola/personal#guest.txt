@@ -1,0 +1,30 @@
+页面名称：个人中心页(personal)
+页面状态：guest，未登录。
+入口：点击底部 Personal。
+页面元素：
+- 顶部 Hello～ 问候语、宣传文案和奖杯图片。
+- Borrow history、Transactions 两个快捷入口。
+- FAQ、Privacy Policy、Setting、About us 菜单，右侧箭头。
+- 底部 Quick、Personal，Personal 选中；不显示用户昵称和手机号。
+交互与跳转：
+- 点击顶部问候区域：进入 mobile_input 登录或注册。
+- 点击 Borrow history、Transactions：先进入 mobile_input 登录。
+- 点击 FAQ、Privacy Policy：打开对应帮助或隐私页面。
+- 点击 Setting：进入 setting；需要账号的操作先登录。
+- 点击 About us：进入 about。
+- 点击 Quick：切换到 home；点击 Personal 保持当前页。
+- 链接不可用时提示“暂不可用”。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：personal.onLoad
+  动作：noBusinessApiForGuest
+  接口意图：未登录状态不请求用户接口。
+  候选 originUri：
+  成功处理：展示 Guest 状态。
+- 事件：login_entry.onClick
+  动作：goLogin
+  接口意图：无直接业务接口，跳转 mobile_input。
+  候选 originUri：
+  成功处理：navigate mobile_input。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlinCash — Phone number</title>
+  <style>
+    :root {
+      --brand: #00A86B;
+      --canvas: #F2F7F4;
+      --surface: #FFFFFF;
+      --ink: #102019;
+      --muted: #53665D;
+      --border: #D2E2D8;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --input-radius: 12px;
+      --card-radius: 16px;
+      --button-radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { color: var(--ink); background: var(--canvas); font-family: Inter, system-ui, sans-serif; }
+    main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--space-6); }
+    .brand { display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4); }
+    .mark { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--card-radius); background: var(--brand); color: var(--surface); }
+    .mark svg { width: 30px; height: 30px; }
+    .brand-name { margin: 0; font: 600 18px/24px "IBM Plex Sans", system-ui, sans-serif; }
+    .country { display: flex; align-items: center; min-height: 52px; padding: 0 var(--space-4); border-right: 1px solid var(--border); background: var(--canvas); white-space: nowrap; font: 400 15px/22px Inter, system-ui, sans-serif; }
+    .form { padding: var(--space-6) var(--space-4); }
+    .field-label { display: block; margin-bottom: var(--space-3); font: 400 15px/22px Inter, system-ui, sans-serif; }
+    .phone-row { display: flex; align-items: stretch; overflow: hidden; border: 1px solid var(--border); border-radius: var(--input-radius); background: var(--surface); }
+    .phone-input { flex: 1; width: 100%; min-width: 0; min-height: 52px; border: 0; padding: 0 var(--space-4); outline: 0; background: var(--surface); color: var(--ink); font: 400 15px/22px Inter, system-ui, sans-serif; }
+    .phone-input::placeholder { color: var(--muted); opacity: 1; }
+    .phone-row.is-focused, .phone-row:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+    .confirm-area { margin-top: auto; padding: var(--space-4); border-top: 1px solid var(--border); background: var(--surface); }
+    .confirm { display: block; width: 100%; min-height: 48px; border: 1px solid var(--border); border-radius: var(--button-radius); background: var(--canvas); color: var(--muted); font: 600 15px/22px Inter, system-ui, sans-serif; }
+    .confirm:disabled { cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <main data-screen-id="h04-phone-input">
+    <section class="brand" data-section-id="brandIdentity" aria-label="AlinCash">
+      <div class="mark" data-element-id="brandLogo" data-brand-mark-size="compact" role="img" aria-label="AlinCash logo concept">
+        <svg viewBox="0 0 53 53" fill="none" aria-hidden="true" focusable="false"><path d="M8 43 22.2 11.4c1.7-3.8 6.9-3.8 8.6 0L45 43" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 32h19" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>
+      </div>
+      <h1 class="brand-name" data-element-id="brandName">AlinCash</h1>
+    </section>
+    <section class="form" data-section-id="phoneField">
+      <label class="field-label" for="phone" data-element-id="phoneLabel">Phone number (e-wallet)</label>
+      <div class="phone-row is-focused">
+        <div data-section-id="countryCode" aria-label="Country code"><span class="country" data-element-id="countryCodeValue">+254</span></div>
+        <input class="phone-input" data-element-id="phoneNumberInput" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" value="700 000 000" placeholder="Enter phone number" aria-label="Phone number" data-example="fictional-preview-only">
+      </div>
+    </section>
+    <footer class="confirm-area" data-section-id="confirmAction">
+      <button class="confirm" data-element-id="confirmButton" type="button" disabled>Confirm</button>
+    </footer>
+  </main>
+</body>
+</html>

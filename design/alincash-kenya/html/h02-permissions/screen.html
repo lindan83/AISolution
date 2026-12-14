@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Permissions — AlinCash</title>
+  <style>
+    :root {
+      --brand: #00A86B;
+      --canvas: #F2F7F4;
+      --surface: #FFFFFF;
+      --ink: #102019;
+      --muted: #53665D;
+      --border: #D2E2D8;
+      --space-1: 4px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --card-radius: 16px;
+      --button-radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { background: var(--canvas); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+    main { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+    .header { flex: none; display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: var(--space-1) var(--space-4); background: var(--surface); }
+    .back { display: grid; place-items: center start; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+    .back svg { width: 24px; height: 24px; }
+    .title { margin: 0; text-align: center; font: 600 18px/24px "IBM Plex Sans", system-ui, sans-serif; }
+    .reading { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: var(--space-6) var(--space-4); }
+    .notice { scrollbar-width: none; -ms-overflow-style: none; flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--card-radius); background: var(--surface); }
+    .notice-text { margin: 0; font: 400 15px/22px Inter, system-ui, sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .actions { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-4); border-top: 1px solid var(--border); background: var(--surface); }
+    .action { min-height: 48px; padding: var(--space-3); border-radius: var(--button-radius); font: 600 15px/22px Inter, system-ui, sans-serif; cursor: pointer; }
+    .secondary { border: 1px solid var(--border); background: var(--surface); color: var(--brand); }
+    .primary { border: 1px solid var(--brand); background: var(--brand); color: var(--surface); }
+    .action:focus-visible, .back:focus-visible, .notice:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .notice::-webkit-scrollbar { display: none; }</style>
+</head>
+<body>
+  <main data-screen-id="h02-permissions">
+    <header class="header" data-section-id="appHeader">
+      <button class="back" type="button" aria-label="Back" data-element-id="backAction">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <h1 class="title" data-element-id="pageTitle">Permissions</h1>
+    </header>
+    <section class="reading" data-section-id="permissionExplanation" aria-label="Permissions">
+      <div class="notice" tabindex="0" aria-label="Permission notice">
+        <p class="notice-text" data-element-id="explanationRegion">We may collect device, app, and SMS data to verify your loan eligibility. By continuing, you agree to this.</p>
+      </div>
+    </section>
+    <footer class="actions" data-section-id="permissionActions">
+      <button class="action secondary" type="button" data-element-id="refusedButton">Refused</button>
+      <button class="action primary" type="button" data-element-id="agreeButton">Agree</button>
+    </footer>
+  </main>
+</body>
+</html>

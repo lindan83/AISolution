@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screen",
+  "checkedAt": "2026-11-18T09:45:42.807347Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 9
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "REQUESTED_SECTIONS",
+      "message": "用户点名的区块 3 个，实际生成 3 个。"
+    },
+    {
+      "code": "LAYOUT_FROM_REQUEST",
+      "message": "区块与元素全部来自用户输入，无需回读。"
+    },
+    {
+      "code": "SCREEN_HTML_PRESENT",
+      "message": "Screen HTML found: working/stage2_screens/permissions/screen.html"
+    },
+    {
+      "code": "HTML_NO_EXTERNAL_REQUEST",
+      "message": "预览页没有任何外部请求。"
+    },
+    {
+      "code": "HTML_COPY_VERBATIM",
+      "message": "16 条逐字文案与 Screen Layout 一致。"
+    },
+    {
+      "code": "PROTO_LINKS",
+      "message": "2 处可以点击切换状态（点击预览里可用）。"
+    },
+    {
+      "code": "HTML_TOKEN_COLORS_USED",
+      "message": "HTML 使用了 64 个 token 颜色值。"
+    },
+    {
+      "code": "HTML_STATES_TILED",
+      "message": "4 个状态区块，覆盖全部 4 个状态；设备框与平铺由评审服务生成。"
+    },
+    {
+      "code": "OFFLINE_PAGE",
+      "message": "不开评审服务也能看：用浏览器直接打开 offline/permissions.html（主题已写进文件，点控件能切状态）。它按这次校验时的页面和 tokens 生成，改了要重新 validate。"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/permissions/screen_layout.draft.json",
+    "working/design_tokens/design_tokens.draft.json",
+    "working/stage2_screens/permissions/screen.html"
+  ],
+  "nextActions": [
+    "Wait for the user to confirm, then approve-screen."
+  ],
+  "screenId": "permissions"
+}

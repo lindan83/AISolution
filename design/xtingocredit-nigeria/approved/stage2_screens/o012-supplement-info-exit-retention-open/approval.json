@@ -1,0 +1,247 @@
+{
+  "stage": "stage2",
+  "screenId": "o012-supplement-info-exit-retention-open",
+  "versionId": "v001",
+  "approvedAt": "2026-11-25T08:58:10.915657Z",
+  "upstream": {
+    "styleVersionId": "v001",
+    "tokensVersionId": "v002",
+    "tokenUsage": {
+      "color.login.p11Black": "#000000",
+      "color.login.p11Blue": "#3569E1",
+      "color.login.p11Border": "#DBE5F1",
+      "color.login.p11Dark": "#10172C",
+      "color.login.p11Error": "#B42318",
+      "color.login.p11Hint": "#8291A8",
+      "color.login.p11InfoSurface": "#EFF7FF",
+      "color.login.p11Ink": "#111C32",
+      "color.login.p11Muted": "#465572",
+      "color.login.p11Pressed": "#244EA9",
+      "color.login.p11Surface": "#FFFFFF",
+      "color.redesign.actionBlack": "#000000",
+      "color.redesign.actionDark": "#10172C",
+      "color.redesign.applicationHint": "#8291A8",
+      "color.redesign.blue": "#3569E1",
+      "color.redesign.ink": "#111C32",
+      "color.redesign.muted": "#465572",
+      "color.redesign.outline": "#DBE5F1",
+      "color.redesign.phoneFlowGradientTop": "#EFF7FF",
+      "color.surface.default": "#FFFFFF",
+      "layout.applicationSafeIllustrationSize": "54px",
+      "layout.screenPadding": "16px",
+      "radius.card": "16px",
+      "radius.input": "12px",
+      "radius.login.p11CardRadius": "16px",
+      "radius.login.p11InputRadius": "12px",
+      "radius.login.p11PillRadius": "999px",
+      "radius.login.p11SheetRadius": "24px",
+      "radius.pill": "999px",
+      "radius.sheet": "24px",
+      "shadow.login.p11FooterShadow": "0 -6px 20px rgba(17, 28, 50, 0.08)",
+      "spacing.brandGap": "16px",
+      "spacing.group": "24px",
+      "spacing.login.p11Compact": "8px",
+      "spacing.login.p11ErrorGap": "4px",
+      "spacing.login.p11Group": "24px",
+      "spacing.login.p11Page": "16px",
+      "typography.applicationLabel": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.applicationTitle": {
+        "fontFamily": "IBM Plex Sans, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 700
+      },
+      "typography.headerTitle": {
+        "fontFamily": "IBM Plex Sans, sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.homeButton": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.homeHint": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.loanProductBody": {
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font1": {
+        "fontFamily": "'IBM Plex Sans',system-ui,sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font10": {
+        "fontFamily": "'IBM Plex Sans',system-ui,sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font11": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "24px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font12": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font13": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font14": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font15": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font16": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font17": {
+        "fontFamily": "'IBM Plex Sans',system-ui,sans-serif",
+        "fontSize": "18px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font18": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font19": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font2": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font20": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font21": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font22": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font23": {
+        "fontFamily": "'IBM Plex Sans',system-ui,sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font24": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font25": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font26": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "21px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font3": {
+        "fontFamily": "'IBM Plex Sans',system-ui,sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 700
+      },
+      "typography.login.p11Font4": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.login.p11Font5": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font6": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font7": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "22px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font8": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "12px",
+        "lineHeight": "18px",
+        "fontWeight": 400
+      },
+      "typography.login.p11Font9": {
+        "fontFamily": "Inter,system-ui,sans-serif",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "fontWeight": 600
+      },
+      "typography.phoneBrandName": {
+        "fontFamily": "IBM Plex Sans, sans-serif",
+        "fontSize": "20px",
+        "lineHeight": "28px",
+        "fontWeight": 600
+      }
+    }
+  }
+}

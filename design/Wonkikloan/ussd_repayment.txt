@@ -1,0 +1,15 @@
+============================================================
+【ussd_repayment】
+============================================================
+
+页面名称：USSD 还款页（ussd_repayment）
+页面描述：用户选择「USSD repayment」还款方式后进入本页，展示 USSD 拨号码供用户拨打完成还款。
+
+页面内容：
+页面整体白色背景，右上角有浅绿色装饰图形，不可交互。顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「USSD Repayment」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt，包含两个字段，标签字号约 13sp，颜色深灰，各字段间距约 16pt。第一项标签「Bank」，下拉选择器，Placeholder「Select your bank」，右侧有下拉箭头「∨」，点击唤起银行选择弹窗（预留出口）。第二项标签「USSD code」，展示框高度约 48pt，圆角约 8pt，白色背景，品牌绿描边，展示动态 USSD 码（示例「XXXXXXXXXX」），右侧有拨号图标（电话听筒+箭头图标），点击直接调起系统拨号盘并填入 USSD 码。字段下方提示文案「Please do not change the dialing number, otherwise you may fail in the repayment and will be responsible for the result.」，字号约 12sp，颜色浅灰 #999999，左对齐。
+
+底部全宽圆角按钮「Return」，样式与 bank_transfer 一致。
+
+页面跳转：点击拨号图标调起系统拨号盘；点击「Return」跳转至还款结果页（预留路由出口）；点击返回箭头返回上一页。 

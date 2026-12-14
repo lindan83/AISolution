@@ -1,0 +1,15 @@
+页面名称：短信验证码输入页(h05-code-resend)
+设计来源：html/h05-code-resend/screen.html。
+页面状态：resend（可重发）。
+
+页面结构与文案：
+- 验证码输入（codeEntry）：按 HTML 保留结构、图标或数据槽；无文案时不新增说明文字。
+- 重发操作（resendAction）：倒计时结束时显示 Resend；冷却尚未结束时按公共规则显示剩余秒数。
+
+用户输入与选择：
+- code：Verification code；类型 text；键盘提示 numeric。
+
+事件槽与组件标识：
+- code.onValueChange：Verification code。
+- resendButton.onClick：按剩余冷却时间与当前请求状态决定可用性。
+- voiceButton.onClick：Send a voice verification code.。

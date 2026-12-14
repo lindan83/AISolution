@@ -1,0 +1,22 @@
+页面名称：家庭与紧急联系人页(h08-family-added)
+设计来源：html/h08-family-added/screen.html。
+页面状态：added（已新增其他联系人）。
+
+页面结构与文案：
+- Other emergency contact（otherContact）：Other emergency contact；图标/结构元素（无可见文字；可访问名称：Remove Other emergency contact）
+
+事件槽与组件标识：
+- removeOtherContact.onClick：Remove Other emergency contact。
+
+--- AI_BINDING_HINTS_START ---
+- 事件：removeOtherContact.onClick
+  动作：removeEmergencyContact
+  接口意图：无业务接口；在本地草稿中新增/删除对应联系人，保留稳定 ID 和其他联系人输入。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：数量上限、可删除范围和二次确认采用真实配置，当前设计未确认具体数字。
+  参数传递：contactId <- 当前本地稳定联系人标识（删除时）
+  成功处理：无业务接口；在本地草稿中新增/删除对应联系人，保留稳定 ID 和其他联系人输入。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

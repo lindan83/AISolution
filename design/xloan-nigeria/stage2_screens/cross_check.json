@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screens",
+  "checkedAt": "2026-11-18T09:45:43.258782Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "COMPONENT_STYLES_CONSISTENT",
+      "message": "80 个 app- 组件类在多张页面里写法一致。"
+    },
+    {
+      "code": "SCREENS_CHECKED",
+      "message": "checked: data_reminder(working), date_picker(working), evaluation(working), family(working), home(working), home_credited(working), home_disbursing(working), home_due(working), home_overdue(working), home_refused(working), home_reviewing(working), login(working), otp(working), permissions(working), permissions_offline(working), personal(working), single_choice(working), startup(working), submission(working), working(working)"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/data_reminder/screen_layout.draft.json",
+    "working/stage2_screens/date_picker/screen_layout.draft.json",
+    "working/stage2_screens/evaluation/screen_layout.draft.json",
+    "working/stage2_screens/family/screen_layout.draft.json",
+    "working/stage2_screens/home/screen_layout.draft.json",
+    "working/stage2_screens/home_credited/screen_layout.draft.json",
+    "working/stage2_screens/home_disbursing/screen_layout.draft.json",
+    "working/stage2_screens/home_due/screen_layout.draft.json",
+    "working/stage2_screens/home_overdue/screen_layout.draft.json",
+    "working/stage2_screens/home_refused/screen_layout.draft.json",
+    "working/stage2_screens/home_reviewing/screen_layout.draft.json",
+    "working/stage2_screens/login/screen_layout.draft.json",
+    "working/stage2_screens/otp/screen_layout.draft.json",
+    "working/stage2_screens/permissions/screen_layout.draft.json",
+    "working/stage2_screens/permissions_offline/screen_layout.draft.json",
+    "working/stage2_screens/personal/screen_layout.draft.json",
+    "working/stage2_screens/single_choice/screen_layout.draft.json",
+    "working/stage2_screens/startup/screen_layout.draft.json",
+    "working/stage2_screens/submission/screen_layout.draft.json",
+    "working/stage2_screens/working/screen_layout.draft.json"
+  ],
+  "nextActions": [
+    "Cross-screen consistency looks fine."
+  ]
+}

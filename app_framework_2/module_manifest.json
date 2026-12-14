@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "package": "app_framework_2",
+  "entries": [
+    "app_builder2.py"
+  ],
+  "modules": [
+    {
+      "path": "agp9_kotlin.py",
+      "sourceSha256": "733b2db688f90187541a718db29be7661eb84636b807379489594d5a27822862"
+    },
+    {
+      "path": "android_app_identity.py",
+      "sourceSha256": "a8fa3a3d5bcbff5b68294e274e7765f7e351493b509f5012909e718b528b681c"
+    },
+    {
+      "path": "android_business_ownership.py",
+      "sourceSha256": "184225e784ef4b84c777b77653a0ba850173f5c2d1c28a8d2f935ed2eb12d17f"
+    },
+    {
+      "path": "android_main_tabs.py",
+      "sourceSha256": "a70d41f89961fd7623de326f67a2ad0074697cd004356dfabd7d192353688e81"
+    },
+    {
+      "path": "android_manifest_rules.py",
+      "sourceSha256": "b87c3816dacdb2c460b106fe076800a7a534420e720c852b83b8805919d0d4f8"
+    },
+    {
+      "path": "android_phone_input.py",
+      "sourceSha256": "67e9c83590f12b5cf095788337e12d389f586ffe341b45008bab62532a0df9da"
+    },
+    {
+      "path": "android_runtime_wiring.py",
+      "sourceSha256": "225fbe56797a29792b227465ce5a7b38d182a125798d895ba4ce5fffd4b25c24"
+    },
+    {
+      "path": "android_text_resources.py",
+      "sourceSha256": "cf62cb9f275a748c57b04bf947ffad6e147583d340510de739306a04680be22d"
+    },
+    {
+      "path": "android_ui_rules.py",
+      "sourceSha256": "65ff657d154641662ab07dee2deee7a9d640c7dac7957baca9d65ec2c3f7bbf0"
+    },
+    {
+      "path": "android_utils.py",
+      "sourceSha256": "23f44a9c59552efa5b585a09c28fb99e760fb6f2688cf327f2e00ffbb9e5b7ca"
+    },
+    {
+      "path": "android_wheel.py",
+      "sourceSha256": "a68d03fe3b9bdff6c237149db940d50690978f179263f88bbba731d35c788e3e"
+    },
+    {
+      "path": "app_builder2.py",
+      "sourceSha256": "fa4d95cfbb0536a5b6e5728a33958e978c65b77db85f5985df2539c1fa4e204f"
+    },
+    {
+      "path": "app_config.py",
+      "sourceSha256": "fa4b3c5b86f83d13541c0d53593028cf199be99d84d6482f1af1658383febabf"
+    },
+    {
+      "path": "assess_interaction_delivery.py",
+      "sourceSha256": "d6dde56a559d2f317cac6a0c50c1c0b6818068c5c19d138024dcd664f43c9276"
+    },
+    {
+      "path": "build_repair_utils.py",
+      "sourceSha256": "854596308415fdd83079fd71768d74465ef10617bb1143230c8ab194a68609eb"
+    },
+    {
+      "path": "builder2_utils.py",
+      "sourceSha256": "fc326121fd5375b165d11ea16f04ae6f03b3cf0c52a93ca7ff85dfd258ddfcf6"
+    },
+    {
+      "path": "claude_code_provider.py",
+      "sourceSha256": "036b7ea7b440812ac861a609173c3ed522f2d8ca13a59c5184bbd926500f9007"
+    },
+    {
+      "path": "common_utils.py",
+      "sourceSha256": "9b6f353a1bdc571440dfaa67c325d11a1e464d9856918cc3120cf19261888e3f"
+    },
+    {
+      "path": "compose_lifecycle_contracts.py",
+      "sourceSha256": "fdb7d07481a15baedd70b367ca05344eb4a94913b9662ed6c1f1b16318a03580"
+    },
+    {
+      "path": "compose_utils.py",
+      "sourceSha256": "33a63541efb3af25c791b27b84c20466bcac21593ceb6776e133482f485dda5c"
+    },
+    {
+      "path": "flutter_business_ports.py",
+      "sourceSha256": "37770381c5fa13387025bb015389734a968701be81b3a31203a4d583e9ca2cd9"
+    },
+    {
+      "path": "flutter_local_catalogs.py",
+      "sourceSha256": "bbaac666e345691e942b93459ef4c0c64690ac18e02453c7b780428450b06a61"
+    },
+    {
+      "path": "flutter_utils.py",
+      "sourceSha256": "b08a6c000d7494e212076496fd68c846fb4f613276977a3d97aef903a5ff2914"
+    },
+    {
+      "path": "fragment_lifecycle.py",
+      "sourceSha256": "44de7630cb277bf39fccec21f70dfedfc6a1cc7efb9e12c3ba905fcdde1c72eb"
+    },
+    {
+      "path": "gemini_provider.py",
+      "sourceSha256": "99fbd888e5e8fdb8e8a87ee611afa8bcf31f838cb39fceb03e5747fcdbf8e667"
+    },
+    {
+      "path": "generation_protocol.py",
+      "sourceSha256": "fcc39b8d6e37d1f241f20cf054cedbfcc3da954a9815ac954a1cb284fba34593"
+    },
+    {
+      "path": "git_utils.py",
+      "sourceSha256": "c31b12fdc8f43ecd6f72ef2df8bc0aab2072804805be4709b3bbc27a6661780f"
+    },
+    {
+      "path": "interaction_inputs.py",
+      "sourceSha256": "30710921181f88efc77164498f5c48a96eda116f353a9756f2e5b4c0e0d0882b"
+    },
+    {
+      "path": "job_scheduler.py",
+      "sourceSha256": "29416bbce1ec7de1d6370e7dd6b394469312b9dc8b1a7080f043862d8fadc64f"
+    },
+    {
+      "path": "kotlin_source.py",
+      "sourceSha256": "0bc2f1dcfc3c55ddd6f7f32209401edeeb61a228690ca0a52e8f091916ce2aa1"
+    },
+    {
+      "path": "kyc_exit_navigation.py",
+      "sourceSha256": "0d5b96b53cd44ee924e0da1a342af8b57ff4c7257749958a961f37a0476b2004"
+    },
+    {
+      "path": "kyc_options.py",
+      "sourceSha256": "38f321b404e872b88cdccd816cbe8692bfc2a141eb5e79b0f4ec707393db06a0"
+    },
+    {
+      "path": "litellm_provider.py",
+      "sourceSha256": "ce0a9a9d56546b41d6f5acc18b81f600920304ba548f795b11b355cb675621dc"
+    },
+    {
+      "path": "llm_provider.py",
+      "sourceSha256": "3be2dfc895eefae457d064b9ce4ffe84f0d367d7f53dcec5f367a438f547a9c4"
+    },
+    {
+      "path": "llm_request.py",
+      "sourceSha256": "782118f437524892ba231115adf9172024abf779b0249b62ed8a6c1f632862c5"
+    },
+    {
+      "path": "local_option_catalogs.py",
+      "sourceSha256": "e8b4c2136aab4081d547a7bf5207367d507afd4c8d18d7057a7fec308eefce3a"
+    },
+    {
+      "path": "log_utils.py",
+      "sourceSha256": "69d8c125d89ec8be96b5ea8313548420d9233d7ef6e1ad9cbb6e0142ae86f61a"
+    },
+    {
+      "path": "main_container.py",
+      "sourceSha256": "3a33b30a3277f5c4df05c4ad7e2f73c12263e854b4de259f963c77c8c969dd52"
+    },
+    {
+      "path": "native_assets.py",
+      "sourceSha256": "74288691374f490e0d2eae39dc8fb3334cacc4076d6aebc4bdb0248f63654fdb"
+    },
+    {
+      "path": "native_business_ports.py",
+      "sourceSha256": "66d4b55c9e25761bc6501ce92e745431d74cfae67707805620df119aac9f3c09"
+    },
+    {
+      "path": "native_kyc_catalog.py",
+      "sourceSha256": "1ef84c27d0d9556ca96ebe266432da7aa75406c1f7975e0e4259d6c4e75daddb"
+    },
+    {
+      "path": "native_navigation.py",
+      "sourceSha256": "afb726df28c3d338ff30ebc380d3f25ee01b1435ad94477ed734b9ed435f7ca9"
+    },
+    {
+      "path": "openhands_utils.py",
+      "sourceSha256": "6740ad96a43c380dd12488dcee512bb72a9cc23e928ccaac58531256bfcc1d47"
+    },
+    {
+      "path": "operation_members.py",
+      "sourceSha256": "3b45d71bbf2e0f7897a06200e2814aab4fdc7c3e419e748498342dff888e379a"
+    },
+    {
+      "path": "platform_permissions.py",
+      "sourceSha256": "38d03d4bbf1f79855c5e5a06810797c8600efe6b6c762954958c2cb947c51ca4"
+    },
+    {
+      "path": "prompt_visual_inputs.py",
+      "sourceSha256": "d2608117a505364c7e5ba352e469a9fd954eea0ccaf51349b72486b002f575ac"
+    },
+    {
+      "path": "prototype_wiring.py",
+      "sourceSha256": "46445eca5e4d1e875ddb11f576439d29438e1e940f8dcecb9c7dc5b4c81df3c5"
+    },
+    {
+      "path": "technical_baselines.py",
+      "sourceSha256": "35d8392af3935d0de6581c1730ffe5d1d74a14f959e0258fd49c46b622adb927"
+    },
+    {
+      "path": "ui_render_evidence.py",
+      "sourceSha256": "aa073d0443402ce58ae0a1f7e27ef14883ab3c67873a0a13dd15c130fe9fd88d"
+    }
+  ],
+  "resources": [
+    {
+      "path": "requirements-bitmap.txt",
+      "sourceSha256": "b17d7e6127a65f05404fec03a6db7be819040eb4bbc5ddbac093b135b57b7e29"
+    },
+    {
+      "path": "requirements-kotlin.txt",
+      "sourceSha256": "a7247a310c7fc115e4f326381636a1f5aa107c283d09403957934b77c2bbbe28"
+    },
+    {
+      "path": "resources/Builder2WheelScrollView.java.txt",
+      "sourceSha256": "f10d63ba1bc3d9b3ddd7c43db023689c544c45f4bf598cde881040042066223b"
+    },
+    {
+      "path": "resources/android_main_tabs.kt.txt",
+      "sourceSha256": "40c386ca6ee507ea82fd24eec3ec173d20f01278110c580efef6fe22dff3b485"
+    },
+    {
+      "path": "resources/country_config.json",
+      "sourceSha256": "285ada94e4ae5baa98ba757f93951f998be9a8e08f255a534ad1db92cbaaff1e"
+    },
+    {
+      "path": "resources/country_kyc.json",
+      "sourceSha256": "926138a9b73a41c0f786abc3bc1e7ee714f90fd306836be56e8b2b8af96a154b"
+    },
+    {
+      "path": "resources/flutter_auth_ports.dart.txt",
+      "sourceSha256": "6ca652365382bcde74e72c1c57b53ab8d1763893122a2efbbdf0529813f8c866"
+    },
+    {
+      "path": "resources/flutter_business_host.kt.txt",
+      "sourceSha256": "710f30cf0248a1881b38a44b03d2c55f18d64a435d144add0f2967c536588d74"
+    },
+    {
+      "path": "resources/flutter_kyc_contract.dart",
+      "sourceSha256": "42dddc7cc2a82a497590a0417648ba74a242409922d32d9fe92273a51271fd09"
+    },
+    {
+      "path": "resources/flutter_main_ports.dart.txt",
+      "sourceSha256": "d2deec1f800b19c0cc580c2835184f2fd02367f4c5ebc060271081929e327654"
+    },
+    {
+      "path": "resources/flutter_root_ports.dart.txt",
+      "sourceSha256": "71288add3a5b10e483121c0761b80f4bd6ac7f5fafb0af3597c8a63a129b7905"
+    },
+    {
+      "path": "resources/native_kyc_catalog.java.txt",
+      "sourceSha256": "b574a80420cb4f1783da304716669bfa1218f221ba6b38709e712d3383d1126c"
+    },
+    {
+      "path": "resources/native_kyc_catalog.kt.txt",
+      "sourceSha256": "2e40b9fca2a0e6bd4533eddda2773fae40df08483d4d7cbf64360f5702b4749f"
+    },
+    {
+      "path": "resources/technical_baselines/android.txt",
+      "sourceSha256": "baefea1841667c4026d19f73dfce208152da0b6595e56f62b6072661e8680263"
+    },
+    {
+      "path": "resources/technical_baselines/compose.txt",
+      "sourceSha256": "1538ce7c7bd8c904a7b573ef32654b52c6708cddc2e48d42c5cf31f0c35d42b4"
+    },
+    {
+      "path": "resources/technical_baselines/flutter.txt",
+      "sourceSha256": "d0bf8359fd6fc7ed09f09e9dab20a285dd7e582da6dc60ab074f17c26a7ea553"
+    },
+    {
+      "path": "resources/technical_baselines/registry.json",
+      "sourceSha256": "d16f7177d580472191f1c066cb4b3531d9cb7c20ef20d9fe1465d7e4c4d00931"
+    }
+  ]
+}

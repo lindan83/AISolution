@@ -1,0 +1,41 @@
+页面名称：贷款记录页(borrow_history)
+入口：personal 点击 Borrow history。
+页面元素：
+- 返回箭头和 Borrow History 标题。
+- From、To 日期选择框，日期显示为 yyyy-MM-dd。
+- 贷款记录卡片：贷款状态、贷款金额、日期、申请时间、分期信息；状态使用不同颜色文字。
+交互与跳转：
+- 返回：回到 personal。
+- 点击 From 或 To：打开日期选择器，选定后回显并刷新记录。
+- 开始日期晚于结束日期时提示日期范围错误。
+- 下拉刷新记录；上拉查看更多记录，没有更多时停止加载。
+- 点击记录卡片：进入该笔贷款的 borrow_history_detail。
+- 从详情返回时保留筛选日期与列表浏览位置。
+- 没有记录时显示空提示；加载失败提示错误，保留已显示的记录。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：borrow_history.onLoad
+  动作：loadBorrowHistory
+  接口意图：查询当前登录用户贷款历史列表。
+  候选 originUri：
+  调用时机：进入页面后默认加载第一页。
+  请求参数：fromDate <- state.fromDate；toDate <- state.toDate；pageNo <- paging.pageNo；pageSize <- paging.pageSize。
+  成功处理：更新贷款记录列表和分页状态。
+  失败处理：toast error.message。
+- 事件：from_date_input.onSelect / to_date_input.onSelect
+  动作：filterBorrowHistoryByDate
+  接口意图：按日期范围重新查询贷款历史列表。
+  候选 originUri：
+  调用时机：日期选择完成后。
+  前置操作：pageNo 重置为 1。
+  成功处理：替换当前列表。
+  失败处理：toast error.message。
+- 事件：borrow_history_list.onRefresh / borrow_history_list.onLoadMore
+  动作：refreshOrLoadMoreBorrowHistory
+  接口意图：刷新或加载更多贷款历史列表。
+  候选 originUri：
+  调用时机：下拉刷新或上拉加载更多时。
+  成功处理：刷新时替换列表，加载更多时追加列表。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

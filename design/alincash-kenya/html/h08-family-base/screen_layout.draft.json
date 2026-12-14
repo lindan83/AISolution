@@ -1,0 +1,661 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h08-family-base",
+    "screenName": "家庭信息／基础联系人",
+    "version": "draft",
+    "generatedAt": "2026-11-03T02:18:36.497609+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H08",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h07-working-empty/screen_layout.approved.json",
+      "用户确认 H08 布局：返回导航、三段进度、County／Address／Marital status、Primary emergency contact 的姓名／电话／关系、可新增 Other emergency contact 卡片及删除、Add more emergency contacts、固定 Confirm；数量、额外联系人字段、必填和去重待确认。",
+      "用户要求：去除其他页面可见滚动指示条，保留内容可滚动"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "其他联系人字段与数量上限未定义，仅展示卡片标题及删除入口。",
+      "必填、去重与步骤完成条件未定义，Confirm 禁用。"
+    ]
+  },
+  "screen": {
+    "screenId": "h08-family-base",
+    "name": "家庭信息／基础联系人",
+    "purpose": "填写家庭与紧急联系人资料",
+    "userGoal": "填写家庭字段和主要联系人，并按需添加其他联系人",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "第三步；返回 H07 时保存已填写数据",
+    "primaryActions": [
+      "Confirm（完成条件未定义，禁用）"
+    ],
+    "secondaryActions": [
+      "Back",
+      "Add more emergency contacts",
+      "Remove Other emergency contact"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "用户确认 H08 布局：返回导航、三段进度、County／Address／Marital status、Primary emergency contact 的姓名／电话／关系、可新增 Other emergency contact 卡片及删除、Add more emergency contacts、固定 Confirm；数量、额外联系人字段、必填和去重待确认。",
+      "sections": [
+        "返回导航",
+        "三段进度条",
+        "County",
+        "Address",
+        "Marital status",
+        "Primary emergency contact",
+        "1st Emergency contact-phone no.",
+        "1st Emergency contact-name",
+        "1st Emergency contact-relation",
+        "Add more emergency contacts",
+        "固定底部 Confirm"
+      ],
+      "confirmedAt": "2026-11-03T02:18:36.497609+00:00"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only; no system/device/browser chrome",
+    "structure": "H07 同款导航与固定操作区；第三段进度高亮；家庭和主联系人字段；已新增状态显示其他联系人卡片",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "long form scrolls independently and never hides last row behind fixed footer; scroll remains usable, scrollbar indicators hidden"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "返回导航",
+      "role": "app navigation",
+      "layout": "56px approved H02 header: back + centered title",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backAction",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Family information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "stepProgress",
+      "name": "三段进度条",
+      "role": "step progress",
+      "layout": "three segments; first two complete, third active",
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "elements": [
+        {
+          "id": "progressSegments",
+          "type": "progress",
+          "content": "Step 3 of 3",
+          "tokenUsage": {
+            "brand": "$color.brand.primary",
+            "border": "$color.border.default"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "countyField",
+      "name": "County",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "countyLabel",
+          "type": "text",
+          "content": "County",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "county",
+          "type": "select",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Select your county"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "addressField",
+      "name": "Address",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "addressLabel",
+          "type": "text",
+          "content": "Address",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "address",
+          "type": "input",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in your address"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "maritalStatusField",
+      "name": "Marital status",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "maritalStatusLabel",
+          "type": "text",
+          "content": "Marital status",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "maritalStatus",
+          "type": "select",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Select your marital status"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "primaryContact",
+      "name": "Primary emergency contact",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "primaryContactTitle",
+          "type": "text",
+          "content": "Primary emergency contact",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "spacing": "$spacing.6",
+        "typography": "$typography.header"
+      },
+      "layout": "Heading for primary contact fields"
+    },
+    {
+      "sectionId": "primaryPhoneField",
+      "name": "1st Emergency contact-phone no.",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "primaryPhoneLabel",
+          "type": "text",
+          "content": "1st Emergency contact-phone no.",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "primaryPhone",
+          "type": "input",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in the 9-digit number"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "primaryNameField",
+      "name": "1st Emergency contact-name",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "primaryNameLabel",
+          "type": "text",
+          "content": "1st Emergency contact-name",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "primaryName",
+          "type": "input",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in contact name"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "primaryRelationField",
+      "name": "1st Emergency contact-relation",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "primaryRelationLabel",
+          "type": "text",
+          "content": "1st Emergency contact-relation",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "primaryRelation",
+          "type": "select",
+          "content": "",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Select your relationship"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "layout": "H07 full-width labelled form field"
+    },
+    {
+      "sectionId": "addContactAction",
+      "name": "Add more emergency contacts",
+      "role": "form region",
+      "elements": [
+        {
+          "id": "addContactButton",
+          "type": "button",
+          "content": "Add more emergency contacts",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.button"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "spacing": "$spacing.4",
+        "typography": "$typography.button"
+      },
+      "layout": "Non-primary add action after contact sections"
+    },
+    {
+      "sectionId": "confirmAction",
+      "name": "固定底部 Confirm",
+      "role": "advance action",
+      "layout": "sticky footer after scrollable fields; disabled until unknown completion criteria defined",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.button"
+      },
+      "elements": [
+        {
+          "id": "confirmButton",
+          "type": "button",
+          "content": "Confirm",
+          "disabled": true,
+          "role": "disabled until product-defined field requirements are met",
+          "tokenUsage": {
+            "background": "$color.background.canvas",
+            "color": "$color.text.secondary",
+            "border": "$color.border.default",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "base",
+      "name": "基础联系人",
+      "trigger": "H08 基础联系人独立预览",
+      "content": [
+        "appHeader",
+        "stepProgress",
+        "countyField",
+        "addressField",
+        "maritalStatusField",
+        "primaryContact",
+        "primaryPhoneField",
+        "primaryNameField",
+        "primaryRelationField",
+        "addContactAction",
+        "confirmAction"
+      ],
+      "primaryInteraction": "填写字段与添加联系人",
+      "differenceFromDefault": "仅显示 Primary emergency contact 字段"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap backAction",
+      "behavior": "返回 H07 并保留表单值"
+    },
+    {
+      "trigger": "Tap county / maritalStatus / primaryRelation",
+      "behavior": "打开选择器；不编造枚举选项"
+    },
+    {
+      "trigger": "Edit address / primaryPhone / primaryName",
+      "behavior": "文本输入；不推断校验规则"
+    },
+    {
+      "trigger": "Tap addContactButton",
+      "behavior": "新增 Other emergency contact 卡片；额外字段与数量待确认"
+    },
+    {
+      "trigger": "Tap removeOtherContact",
+      "behavior": "删除其他联系人卡片；是否二次确认待确定"
+    },
+    {
+      "trigger": "Tap confirmButton",
+      "behavior": "完成条件未知暂禁用；满足条件后进入独立 O01 弹窗"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "backAction",
+        "pageTitle"
+      ],
+      "reason": "沿用 H07 应用内导航",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.stepProgress",
+      "name": "Step Progress",
+      "type": "display",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "progressSegments"
+      ],
+      "reason": "三步进度第三步",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formInput",
+      "name": "Form Input",
+      "type": "input",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "addressLabel",
+        "address",
+        "primaryPhoneLabel",
+        "primaryPhone",
+        "primaryNameLabel",
+        "primaryName"
+      ],
+      "reason": "复用 H07 文本字段",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formSelect",
+      "name": "Form Select",
+      "type": "input",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "countyLabel",
+        "county",
+        "maritalStatusLabel",
+        "maritalStatus",
+        "primaryRelationLabel",
+        "primaryRelation"
+      ],
+      "reason": "复用 H07 选择入口",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.contactGroup",
+      "name": "Contact Group",
+      "type": "display",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "primaryContactTitle"
+      ],
+      "reason": "区分主联系人与其他联系人，额外字段尚未定义",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.addContactAction",
+      "name": "Add Contact Action",
+      "type": "action",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "addContactButton"
+      ],
+      "reason": "新增其他联系人的次操作",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryButton",
+      "name": "Primary Button",
+      "type": "action",
+      "usedInScreen": "h08-family-base",
+      "sourceElementIds": [
+        "confirmButton"
+      ],
+      "reason": "沿用固定底部禁用主按钮",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "primaryText": "$color.text.primary",
+    "secondaryText": "$color.text.secondary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "sectionGap": "$spacing.6",
+    "fieldRadius": "$radius.input",
+    "buttonRadius": "$radius.button",
+    "screenPadding": "$layout.screenPadding",
+    "cardRadius": "$radius.card"
+  },
+  "accessibilityNotes": [
+    "返回与添加/删除入口具有可访问名称和至少 48px 热区。",
+    "滚动区最后字段不被固定按钮遮挡。",
+    "选择器入口有显式字段标签；Confirm 使用 disabled 而非只改变颜色。",
+    "不模拟系统状态栏、键盘、设备外壳或浏览器栏。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h08-family-base/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "base"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "主联系人数量、其他联系人字段与上限、删除二次确认、必填和去重规则待产品确认。"
+    ],
+    "assumptions": [
+      "其他联系人卡片仅用于表示新增状态；不暗示字段与主联系人相同。"
+    ]
+  }
+}

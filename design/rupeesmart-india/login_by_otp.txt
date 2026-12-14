@@ -1,0 +1,82 @@
+页面名称：OTP登录页(login_by_otp)
+页面职责：对已注册手机号进行短信验证码登录。
+入口来源：mobile_input 检查手机号为已注册后进入。
+页面参数：mobile，由 mobile_input 传入，也可以保存在登录流程 flow.mobile 中。
+页面状态：default。
+页面加载：进入页面后自动发起登录 OTP 发送流程，并启动 60 秒倒计时；倒计时期间 Resend 按钮不可用。
+用户输入：
+- otpCode：4 位纯数字验证码。
+用户动作：
+- 点击左上角返回箭头：返回 mobile_input。
+- 点击 Resend：倒计时结束后重新发起登录 OTP 发送流程，并重启 60 秒倒计时。
+- 输入 4 位 OTP 完成：自动请求 OTP 登录。
+UI备注：页面需要展示当前手机号、验证码输入框、倒计时/Resend 文案、返回按钮；不要在 UI 框架阶段实现接口调用。
+成功处理：OTP 登录成功后保存 token/用户信息，清空登录流程路由栈并跳转 home；home 作为新的根页面，禁止返回 mobile_input、login_by_otp 或其他登录/注册流程页面。
+失败处理：toast 错误信息，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：login_by_otp.onLoad
+  动作：requestLoginOtp
+  接口意图：进入页面后请求发送登录短信验证码。
+  候选 originUri：/security/getSmsCode
+  调用时机：进入页面后自动调用。
+  执行方式：sequential
+  前置流程：
+    1. 获取全局唯一设备 ID，可缓存；Android 默认建议使用 AndroidID。如果 APP 开发在提示词中指定其他全局唯一 ID，则使用指定方案。
+    2. 检查本地是否已有可用 anonymousToken 缓存；如果存在且未过期，直接使用缓存值，跳过 initDeviceSeed 请求。
+    3. 如果没有可用 anonymousToken 缓存，构建请求体 {"deviceId":"xxx"} 调用匿名 token 种子接口。
+       候选 originUri：/security/initDeviceSeed
+       请求参数：deviceId <- device.androidId 或 device.globalUniqueId
+    4. 从 /security/initDeviceSeed 响应中读取 seed 字段，作为匿名 token 种子。
+    5. 获取当前时间戳，单位为秒。
+    6. 拼接字符串 <包名><seed><时间戳秒>。
+    7. 对拼接字符串进行 SHA-1 编码。
+    8. 将 SHA-1 结果转换为Base64编码算法字符串。
+    9. 得到的字符串即 anonymousToken，并可本地缓存。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - scenes <- constant('login')
+    - anonymousToken <- computed.anonymousToken
+  成功处理：启动 60 秒倒计时；记录本次 OTP 已发送时间；更新页面 resend 状态。
+  失败处理：toast error.message；Resend 按钮在倒计时结束后允许重试。
+
+- 事件：resend_otp_button.onClick
+  动作：requestLoginOtp
+  接口意图：重新发送登录短信验证码。
+  候选 originUri：/security/getSmsCode
+  调用时机：倒计时结束后点击 Resend。
+  执行方式：sequential
+  复用说明：与 login_by_otp.onLoad 使用同一个 requestLoginOtp 动作；仅触发来源为 resend_otp_button.onClick。
+  前置流程：与 login_by_otp.onLoad 的 requestLoginOtp 相同；优先复用本地缓存 anonymousToken，缺失时重新按 initDeviceSeed 流程生成。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - scenes <- constant('login')
+    - anonymousToken <- computed.anonymousToken
+  成功处理：重启 60 秒倒计时；更新页面 resend 状态。
+  失败处理：toast error.message。
+
+- 事件：otp_code_input.onValueChange
+  动作：loginByOtp
+  接口意图：使用短信验证码登录。
+  候选 originUri：/security/loginBySmsCode
+  调用时机：输入 4 位 OTP 后自动调用。
+  前置条件：otpCode 必须为 4 位纯数字；mobile 不为空。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - otpCode <- state.otpCode
+  成功处理：保存登录态，清空登录流程路由栈并跳转 home；home 作为新的根页面，禁止返回 mobile_input、login_by_otp 或其他登录/注册流程页面。
+  失败处理：toast error.message。
+
+- 事件：password_login_text.onClick
+  动作：navigateToPasswordLogin
+  接口意图：无业务接口；不请求接口；仅执行页面跳转。
+  候选 originUri：
+  触发文案：Password Login
+  调用时机：点击密码登录文本入口。
+  目标页面：login_by_password
+  参数传递：
+    - mobile <- route.mobile 或 flow.mobile
+  成功处理：跳转 login_by_password 并传递 mobile。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

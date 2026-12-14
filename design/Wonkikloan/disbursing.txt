@@ -1,0 +1,13 @@
+============================================================
+【disbursing】
+============================================================
+
+页面名称：申请结果-放款中页（disbursing）
+页面描述：贷款申请通过后跳转至本页，告知用户放款正在处理中。
+
+页面内容：
+页面结构与 reviewing 一致。顶部 NavigationBar 标题为「Apply Result」。页面中央展示蓝色虚线圆形时钟插画图标，水平居中。图标下方标题「Disbursement Processing」，字号约 20sp，字重 Bold，颜色深黑 #1A1A1A，水平居中。描述文案「Your request is already approved and we are working so that you have the money in your account as soon as possible. Keep in mind that this can take between 2 and 48 hours.」，字号约 14sp，颜色浅灰 #999999，水平居中，左右边距约 24pt。
+
+底部「Confirm」按钮与 reviewing 页样式一致。
+
+页面跳转：点击「Confirm」跳转至首页放款中，即homepage_disbursing；点击返回箭头与按钮一致。

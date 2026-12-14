@@ -1,0 +1,37 @@
+页面名称：KYC 个人信息页(kyc_personal)
+页面职责：填写并保存个人身份资料；三步流程为 kyc_personal -> kyc_work -> kyc_family。
+入口来源：新用户注册成功，或 home 的 KYC 补全入口。
+用户输入：
+- First name、Middle name、Last name、National ID：文本输入；Middle name 选填，其余必填；National ID 按真实契约校验，不指定长度。
+- Date of birth：DatePickerDialog，显示和提交格式 yyyy-MM-dd，不能选择未来日期；年龄门槛来自产品配置，不编造阈值。
+- Gender：Male / Female / Other。
+- Email：必填，校验邮箱格式；输入 @ 后可提供常见域名建议，不自动改写已输入地址。
+- Education degree：Primary school / Middle/high school / College/university / Master/dr. / None。
+- Outstanding loans：Yes / No。
+上述选项均必选，不预先选中替用户回答。
+用户动作：Next 校验并保存当前步骤，成功进入 kyc_work；失败保留表单。左上返回进入 main/home 并清空路由栈，表示暂时退出 KYC。
+
+页面状态：default。
+页面加载：优先读取当前用户已有资料/草稿和选项配置；资料加载失败不能覆盖用户已输入内容。
+数据规则：每一步独立保存且仅成功后前进。服务端确认三步完成之前，kycCompleted 不得为 true；本地草稿不等于认证通过。
+选项规则：展示 label，保存 key；候选值保留本页列出的文案，真实 key 来自配置或已确认的 API 契约，不能猜测。
+交互规则：页面纵向滚动，键盘不遮挡 Next；提交前校验所有必填项，提交中禁用重复操作。
+退出规则：返回上一步保留草稿；用户明确退出整个 KYC 流程时进入 main/home，未完成状态仍限制借款。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：kyc_personal.onLoad
+  动作：loadPersonalKyc
+  接口意图：加载个人资料及选项。
+  候选 originUri：
+  请求参数：当前会话；按接口要求提供用户标识。
+  成功处理：回填资料和选项，但不覆盖编辑中的字段。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+- 事件：next_step_button.onClick
+  动作：savePersonalKyc
+  接口意图：保存个人身份资料。
+  候选 originUri：
+  请求参数：personal <- state.personal；日期、枚举按契约映射。
+  成功处理：记录本步骤保存成功并进入 kyc_work；不设置整体 KYC 完成。
+  失败处理：停止对应 loading；toast error.message；保留有效数据和用户输入，不自动重复提交。
+--- AI_BINDING_HINTS_END ---

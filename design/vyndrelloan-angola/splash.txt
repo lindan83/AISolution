@@ -1,0 +1,22 @@
+页面名称：启动页(splash)
+入口：APP 启动。
+页面元素：
+- 品牌 Logo 和 VyndrelLoan 名称。
+- 底部品牌宣传语。
+- 无输入框或手动操作按钮。
+自动跳转：
+- 展示 2 秒后离开本页。
+- 尚未同意声明进入 permission。
+- 已同意声明且已登录进入 home；未登录进入 mobile_input。
+- 后续页面返回时不再回到 splash。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：splash.onLoad
+  动作：noBusinessApi
+  接口意图：无业务接口，仅读取本地首次启动标记和登录态。
+  候选 originUri：
+  调用时机：APP 冷启动。
+  成功处理：2 秒后跳转 permission、mobile_input 或 home。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

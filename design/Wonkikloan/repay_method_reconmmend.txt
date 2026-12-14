@@ -1,0 +1,22 @@
+============================================================
+【repay_method_reconmmend_1】
+============================================================
+
+页面名称：推荐还款方式页-有推荐方式（repay_method_reconmmend_1）
+页面描述：用户点击「Repay」后进入本页，展示支付方式列表，当前展示推荐方式（银行卡）在顶部的样式。
+
+页面内容：
+页面整体白色背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Payment Method」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。右上角有浅绿色装饰图形，不可交互。
+
+页面顶部展示待支付金额区域：「You need to pay (₦)」标签，字号约 13sp，颜色深灰，左对齐；主金额「10,000」，字号约 40sp，字重 Bold，颜色深黑，左对齐；下方浅灰分隔线。
+
+支付方式列表：共5个支付方式：「Repay with Band card」、「USSD repayment」、「Bank transfer」「Repay with Monnify」「Repay with Paystack」顶部推荐区域有标签「Recommended method」，左侧绿色竖条，右侧拇指点赞图标，文字颜色品牌绿。推荐方式卡片为白色圆角边框卡片（品牌绿描边），非推荐方式为普通列表项，哪些支付方式显示在推荐区域，哪些显示在非推荐区域视具体业务而定，非推荐支付方式默认隐藏，底部有「∨ More method」展开入口，点击展开非推荐的支付方式，有可能存在没有推荐的情况，则页面不展示推荐区域，默认所有还款方式全部展示；
+
+「Repay with Band card」，字号约 15sp，字重 Bold；子行展示已绑定卡号「****** 1234」，右侧绿色勾选图标；底部「+ Add a new card」子行，右侧箭头图标，点击跳转银行卡列表页面（预留出口）。「USSD repayment」、「Bank transfer」「Repay with Monnify」「Repay with Paystack」样式都为白色圆角背景，右侧空心圆形单选按钮；
+底部全宽圆角按钮「Confirm」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt，固定底部，距底部安全区约 16pt。
+
+页面跳转：列表只能单选，默认选中第一个支付方式，点击「Confirm」跳转对应支付流程；点击「+ Add a new card」跳转添加卡页（预留出口）；点击返回箭头返回 repay_detail。
+点击「Repay with Band card」 跳转还款处理中页面；
+点击「Repay with Monnify」、「Repay with Paystack」同样跳转还款处理中页面，但请保留唤起浏览器打开链接的功能，因为此时需要用户在特定的链接上还款；
+点击「USSD repayment」跳转ussd repayment页面；
+点击「Bank transfer」跳转bank Transfer页面；

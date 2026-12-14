@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o010-home-gps-prompt-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T13:36:32.505943+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p08-loan-confirmation/screen_layout.approved.json",
+      "archived/stage2_screens/P10/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original visuals and states; split by confirmed PRD numbering."
+    ],
+    "prdId": "P10",
+    "renamedFromScreenId": "P10"
+  },
+  "screen": {
+    "screenId": "o010-home-gps-prompt-all-states",
+    "name": "GPS 提示弹窗",
+    "purpose": "GPS 提示弹窗",
+    "userGoal": "取消关闭并提示 Toast／设置跳转系统设置",
+    "route": "home/loan-confirmation",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Modal over approved Home P08; Disagree returns to Home.",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Disagree"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "沿用原UI，按已确认尼日PRD编号拆分；历史只读；P09/P10/P12单独归编号，保留原背景，不增加状态或业务要求。",
+      "sections": [
+        "已批准首页遮罩背景",
+        "GPS 提示弹窗",
+        "GPS 取消提示"
+      ],
+      "confirmedAt": "2026-11-24T13:36:32.505943+00:00"
+    },
+    "prdId": "P10",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h007-home-all-states"
+  },
+  "layout": {
+    "root": "Centered white dialog above dark scrim and approved Home",
+    "viewport": "390x844",
+    "background": "$color.redesign.actionDark",
+    "dialogSurface": "$color.surface.default",
+    "dialogRadius": "$radius.sheet",
+    "hierarchy": [
+      "homeBackdrop",
+      "dialogHeader",
+      "permissions",
+      "fastOffer",
+      "dialogActions",
+      "validationFeedback (screen-centered overlay)",
+      "permissionSettingsGuide (P09 conditional dialog)",
+      "gpsSettingsPrompt (P10 conditional dialog)",
+      "gpsCancelFeedback (P10 Cancel toast)"
+    ],
+    "scrollBehavior": "Header and footer remain visible while permissions and Fast Offer scroll internally. P09 steps scroll within the dialog if needed, with actions fixed. P10 stays a compact dialog."
+  },
+  "sections": [
+    {
+      "sectionId": "homeBackdrop",
+      "name": "已批准首页遮罩背景",
+      "role": "decorative background",
+      "elements": [
+        {
+          "id": "homeBackdropFrame",
+          "type": "image",
+          "content": "Approved P08 credited Home preview",
+          "source": "approved/stage2_screens/p07-home/screen.html?state=credited",
+          "alt": "",
+          "tokenUsage": {
+            "scrim": "$color.redesign.actionDark"
+          }
+        }
+      ],
+      "layout": "Approved P08 preview below dark scrim; non-interactive."
+    },
+    {
+      "sectionId": "gpsSettingsPrompt",
+      "name": "GPS 提示弹窗",
+      "role": "conditional P10 overlay",
+      "layout": "Centered compact white modal on the same Home scrim; center-align the prompt body above a two-button footer.",
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "text": "$color.redesign.ink",
+        "radius": "$radius.sheet",
+        "primaryAction": "$color.redesign.actionDark",
+        "buttonRadius": "$radius.pill"
+      },
+      "elements": [
+        {
+          "id": "gpsPromptCopy",
+          "type": "text",
+          "role": "center-aligned GPS prompt",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Please turn on the location switch in your phone settings",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P10.正文",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "gpsCancel",
+          "type": "button",
+          "role": "dismiss and show GPS toast on P07",
+          "tokenUsage": {
+            "background": "$color.surface.default",
+            "color": "$color.redesign.ink",
+            "radius": "$radius.pill"
+          },
+          "text": "Cancel",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P10.按钮.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "gpsOpen",
+          "type": "button",
+          "role": "open phone system settings",
+          "tokenUsage": {
+            "background": "$color.redesign.actionDark",
+            "color": "$color.surface.default",
+            "radius": "$radius.pill"
+          },
+          "text": "Setting",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P10.按钮",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Display only when location switch must be enabled; Cancel closes and shows the exact specified Toast."
+    },
+    {
+      "sectionId": "gpsCancelFeedback",
+      "name": "GPS 取消提示",
+      "role": "conditional toast on P07",
+      "layout": "Centered transient feedback above Home after closing P10.",
+      "tokenUsage": {
+        "text": "$color.redesign.onNavy",
+        "background": "$color.redesign.actionDark",
+        "radius": "$radius.pill"
+      },
+      "elements": [
+        {
+          "id": "gpsCancelToast",
+          "type": "text",
+          "role": "P10 cancellation toast",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy",
+            "typography": "$typography.loanProductBody"
+          },
+          "text": "Sorry，Only open gps can apply",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P10.提示",
+            "verbatim": true
+          }
+        }
+      ],
+      "stateBehavior": "Visible only after P10 Cancel; no new business result.",
+      "addedReason": "P10 Cancel must show the user-specified GPS Toast over Home; this separate visible feedback section records that required result."
+    }
+  ],
+  "states": [
+    {
+      "id": "gpsPrompt",
+      "name": "GPS 设置提示",
+      "trigger": "Home needs location switch enabled",
+      "visibleSections": [
+        "homeBackdrop",
+        "gpsSettingsPrompt"
+      ],
+      "primaryInteraction": "Cancel closes and shows GPS Toast on P07; Setting requests system settings",
+      "differenceFromDefault": "P10 compact prompt replaces the P08 loan confirmation dialog."
+    },
+    {
+      "id": "gpsCancelled",
+      "name": "取消 GPS 提示",
+      "trigger": "Cancel on P10 GPS dialog",
+      "visibleSections": [
+        "homeBackdrop",
+        "gpsCancelFeedback"
+      ],
+      "primaryInteraction": "None; feedback on Home",
+      "differenceFromDefault": "P10 modal closed; exact Toast shown over P07 background."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "gpsCancel",
+      "action": "Dismiss P10 and show Sorry，Only open gps can apply Toast on P07."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "gpsOpen",
+      "action": "Request phone system settings; return recheck timing not specified."
+    },
+    {
+      "trigger": "gpsCancel",
+      "opens": "gpsCancelled",
+      "result": "Display the existing original in-page state; no live form or system settings call."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.settingsPromptDialog",
+      "name": "System settings prompt dialog",
+      "type": "overlay",
+      "usedInScreen": "o010-home-gps-prompt-all-states",
+      "sourceElementIds": [
+        "gpsPromptCopy",
+        "gpsCancel",
+        "gpsOpen"
+      ],
+      "reason": "P09 and P10 share a dialog surface, dismiss/setting footer and source screen; optional content and toast state differ.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "permissionGuide",
+        "gpsPrompt"
+      ],
+      "suggestedStates": [
+        "visible",
+        "dismissedWithToast"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.sheet",
+        "action": "$color.redesign.actionDark",
+        "buttonRadius": "$radius.pill"
+      },
+      "notes": [
+        "P09 and P10 remain P08-owned; Stage3 should decide whether to merge with candidate.loanConfirmationDialog."
+      ]
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.p09Backdrop",
+      "name": "P08 visual backdrop",
+      "sourceElementIds": [
+        "homeBackdropFrame"
+      ],
+      "reason": "Unique Home context for this modal.",
+      "tokenUsage": {
+        "scrim": "$color.redesign.actionDark"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.actionDark": "$color.redesign.actionDark",
+    "radius.sheet": "$radius.sheet",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "color.redesign.ink": "$color.redesign.ink",
+    "color.surface.default": "$color.surface.default",
+    "radius.pill": "$radius.pill"
+  },
+  "accessibilityNotes": [
+    "Modal labelled by Loan confirmation; backdrop hidden to assistive technologies.",
+    "Footer actions stay visible while long disclosure scrolls.",
+    "Toast has role=status and text label; tap targets at least 44px.",
+    "P09 and P10 are labelled dialogs; focusable buttons are at least 44px high. The P10 Cancel message uses a live status region and does not indicate granted GPS permission."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o010-home-gps-prompt-all-states/screen.html",
+    "states": [
+      "gpsPrompt",
+      "gpsCancelled"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original approved legacy copy, samples, backdrop and visual values retained. Text fields and toggles are static painted controls; no external calls."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

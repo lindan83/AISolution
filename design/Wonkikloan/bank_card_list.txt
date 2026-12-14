@@ -1,0 +1,11 @@
+============================================================
+【bank_card_list】
+============================================================
+
+页面名称：银行卡列表页（bank_card_list）
+页面描述：展示用户已绑定的银行卡列表，支持添加新银行卡。
+
+页面内容：
+页面结构与 bank_account_list 完全一致，区别在于：顶部 NavigationBar 标题为「Bank Card」；卡片内左上角文案为「Bank Card Name」；底部按钮文案为「+ Add a new card」，点击跳转至 bind_bank_card。其余卡片样式（绿色渐变背景、脱敏卡号、银行图标、芯片图标）与 bank_account_list 完全相同。
+
+页面跳转：点击「+ Add a new card」跳转至 bind_bank_card；点击返回箭头返回 mine。

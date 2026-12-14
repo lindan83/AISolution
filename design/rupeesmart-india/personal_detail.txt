@@ -1,0 +1,22 @@
+页面名称：个人资料详情页(personal_detail)
+页面职责：展示当前登录用户的个人资料、认证资料和联系信息。
+入口来源：personal 登录态点击用户信息区域进入。
+页面状态：default。
+页面加载：进入页面后请求完整个人资料详情。
+用户动作：
+- 点击左上角返回箭头：关闭当前页。
+- 如页面存在编辑入口：点击后进入 KYC 或资料编辑流程。
+接口意图：
+- loadUserProfileDetail：查询用户个人资料详情。
+UI 备注：页面内容可以滚动，字段包括姓名、手机号、证件信息、地址、工作信息、紧急联系人、认证状态等。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：personal_detail.onLoad
+  动作：loadUserProfileDetail
+  接口意图：查询用户完整个人资料详情。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：更新个人资料详情。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

@@ -1,0 +1,580 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h043-personal-center-default",
+    "version": "draft",
+    "generatedAt": "2026-11-25T10:05:04.159712+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/personal-center-request.json",
+      "inputs/legacy_reference/approved/stage2_screens/p43-personal-center/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Authorized changes: Hello Ada sample greeting; white lower-page underlay with upper-only gradient; retain native scrolling and16px menu clearance.",
+      "Preserve the source scroll-linked gradient using layout-only local script; no navigation requests or external resources."
+    ]
+  },
+  "screen": {
+    "screenId": "h043-personal-center-default",
+    "name": "个人中心",
+    "purpose": "汇集个人信息、交易、优惠券、账户及支持入口。",
+    "userGoal": "查看账户并访问个人中心的既有入口。",
+    "route": "personal-center",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Independent Personal primary tab within Apply / Repay / Personal navigation; settings owns logout and delete account.",
+    "primaryActions": [
+      "Personal information",
+      "Borrow history",
+      "Transactions",
+      "Coupon",
+      "Feed back",
+      "Bank account",
+      "Bank card",
+      "Privacy Policy",
+      "Setting",
+      "About us"
+    ],
+    "secondaryActions": [
+      "Apply",
+      "Repay",
+      "Personal"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "#### h043-personal-center-default｜个人中心\n\n**页面目的**：汇集个人信息、交易、优惠券、账户及支持入口。\n\n**页面内容**：\n\n- 顶部问候：`Hello {First name}`。\n- 手机号。\n- 基本信息入口。\n- 交易模块：`Borrow history`、`Transactions`。\n- 列表入口：`Coupon`、`Feed back`、`Bank account`、`Bank card`、`Privacy Policy`、`Setting`、`About us`。\n- 底部导航：`Apply`、`Repay`、`Personal`。\n\n**交互补充**：\n\n- 入口分别到 h044-personal-information-filled、h045-borrow-history-all-states、h047-transactions-all-states、h056-coupon-list-all-states、h057-feedback-all-states、h049-bank-account-list-default、h050-bank-card-list-default、隐私政策、h060-settings-all-states、h059-about-us-all-states；底部导航到 h007-home-all-states／h028-repayment-list-default／当前 h043-personal-center-default。\n\n**滚动补充**：保留个人中心内容的原生手势和滚轮滚动，不通过取消事件锁住内容。蓝色渐变只铺设在上方账户／快捷入口区域并延伸到白色列表的顶部圆角终点；根页面和底部露出区域保持白色，滑动时不得露出蓝色背景。最后一个 About us 菜单项在正常滚动到底时距固定底部导航 16px；底部导航保持固定。\n\n**需设计状态**：默认内容与已列出的提示、操作外观。\n\n---\n\n\n用户选择遵循 PRD：示例姓名为 Ada。用户澄清不是禁止内容移动，而是滑动时不要露出蓝色背景；保留正常手势和滚轮滚动，底部露出区域必须为白色。",
+      "sections": [
+        "drawerAccount",
+        "activityLinks",
+        "drawerLinks",
+        "bottomTabs"
+      ]
+    }
+  },
+  "layout": {
+    "root": "Standalone personal center with account header, activity shortcuts, account/support list and fixed primary tabs.",
+    "background": "$color.redesign.heroBlue",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Preserve transparent account/activity above an opaque rounded white list; gradient ends at the lower surface upper-corner endpoint.",
+    "alignment": "Centered account header; original left-aligned navigation rows.",
+    "responsiveBehavior": "390×844 Android-first screen, content scrollable beneath fixed navigation and accessible targets maintained.",
+    "navigation": "Personal selected; canonical destinations documented, no actual cross-page navigation in this single-page preview.",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollBehavior": "Native content scrolling with containment; do not cancel wheel or touchmove events. White root/body underlay, upper-only no-repeat gradient, fixed bottom tabs and16px final-menu clearance."
+  },
+  "sections": [
+    {
+      "sectionId": "drawerAccount",
+      "name": "Account information",
+      "role": "header",
+      "layout": "Reuse the historical source centered 68×68 avatar at 68px from top, greeting underneath, de-emphasized masked phone, in the transparent upper region above the page-root approved Home heroBlue-to-heroFade gradient, with the same historical source portrait arrangement. Only change the masked phone line into a Personal information navigation target by adding a chevron beside it; no separate information row or header card. Phone-and-chevron row has no top or bottom padding or height constraint; only horizontal padding remains. Bottom spacing from phone-and-chevron entry to the activity shortcuts is 16px.",
+      "elements": [
+        {
+          "id": "brandLogo",
+          "type": "image",
+          "tokenUsage": {
+            "size": "$layout.personal.avatarSize"
+          },
+          "fromRequest": true,
+          "textNote": "原头像素材",
+          "assetId": "legacy-home-avatar"
+        },
+        {
+          "id": "profileGreeting",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.personal.greeting",
+            "color": "$color.redesign.onNavy"
+          },
+          "fromRequest": true,
+          "text": "Hello Ada",
+          "textSource": {
+            "origin": "sample",
+            "ref": "inputs/personal-center-request.json#userApprovedVisualException",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "maskedPhone",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.login.p03Font5",
+            "color": "$color.redesign.onNavy"
+          },
+          "fromRequest": true,
+          "text": "080 •••• ••••",
+          "textSource": {
+            "origin": "sample",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p43-personal-center/screen.html#maskedPhone",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "personalInformation",
+          "type": "button",
+          "tokenUsage": {
+            "typography": "$typography.login.p03Font5",
+            "color": "$color.redesign.onNavy"
+          },
+          "fromRequest": true,
+          "textNote": "原手机号与右箭头的个人信息入口；导航目标记录在交互中。"
+        }
+      ]
+    },
+    {
+      "sectionId": "activityLinks",
+      "name": "Borrowing and transactions",
+      "role": "navigation",
+      "layout": "Two equal-size white activity shortcuts with functional labels and semantic icons, within the transparent upper region above the page-root gradient below the account header; no unverified amounts or status data.",
+      "elements": [
+        {
+          "id": "borrowHistory",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p07Font17",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Borrow history",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.交易模块",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "transactions",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p07Font17",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Transactions",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.交易模块.2",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "drawerLinks",
+      "name": "Account and support entries",
+      "role": "navigation",
+      "layout": "White lower surface beginning 16px below the blue region activity shortcuts, with the same 24px upper-corner radius as historical source Home. Two groups of full-width tappable account/support rows without row divider lines; no logout here, as Setting owns it. The page background gradient endpoint is aligned to the bottom edge of this surface’s upper-corner radius. Final About us row ends16px above fixed tabs. Native scroll gestures remain enabled; the background below the upper gradient is white, including any area exposed while scrolling.",
+      "elements": [
+        {
+          "id": "coupon",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Coupon",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "feedback",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Feed back",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bankAccount",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Bank account",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.3",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "bankCard",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Bank card",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.4",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "privacy",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Privacy Policy",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.5",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "setting",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Setting",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.6",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "aboutUs",
+          "type": "listRow",
+          "tokenUsage": {
+            "typography": "$typography.login.p02Font4",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "About us",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.列表入口.7",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomTabs",
+      "name": "Apply / Repay / Personal bottom navigation",
+      "role": "navigation",
+      "layout": "Fixed white floating capsule matching current historical source Home navigation; active Personal tab uses selected inset and filled icon; preserve scroll clearance.",
+      "elements": [
+        {
+          "id": "tabApply",
+          "type": "link",
+          "tokenUsage": {
+            "typography": "$typography.login.p03Font2",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Apply",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.底部导航",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "tabRepay",
+          "type": "link",
+          "tokenUsage": {
+            "typography": "$typography.login.p03Font2",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Repay",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.底部导航.2",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "tabPersonal",
+          "type": "link",
+          "tokenUsage": {
+            "typography": "$typography.login.p03Font2",
+            "color": "$color.redesign.ink"
+          },
+          "fromRequest": true,
+          "text": "Personal",
+          "textSource": {
+            "origin": "prd",
+            "ref": "h043-personal-center-default.底部导航.3",
+            "verbatim": true
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "个人中心默认状态",
+      "trigger": "进入个人中心",
+      "visibleSections": [
+        "drawerAccount",
+        "activityLinks",
+        "drawerLinks",
+        "bottomTabs"
+      ],
+      "primaryInteraction": "查看账户与导航入口；本地预览不跳转尚未生成的页面。",
+      "differenceFromDefault": "默认主状态，Hello Ada 为已确认示例值。"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "navigate-personalInformation",
+      "trigger": "personalInformation",
+      "result": "业务导航目标：h044-personal-information-filled；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h044-personal-information-filled"
+    },
+    {
+      "id": "navigate-borrowHistory",
+      "trigger": "borrowHistory",
+      "result": "业务导航目标：h045-borrow-history-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h045-borrow-history-all-states"
+    },
+    {
+      "id": "navigate-transactions",
+      "trigger": "transactions",
+      "result": "业务导航目标：h047-transactions-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h047-transactions-all-states"
+    },
+    {
+      "id": "navigate-coupon",
+      "trigger": "coupon",
+      "result": "业务导航目标：h056-coupon-list-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h056-coupon-list-all-states"
+    },
+    {
+      "id": "navigate-feedback",
+      "trigger": "feedback",
+      "result": "业务导航目标：h057-feedback-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h057-feedback-all-states"
+    },
+    {
+      "id": "navigate-bankAccount",
+      "trigger": "bankAccount",
+      "result": "业务导航目标：h049-bank-account-list-default；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h049-bank-account-list-default"
+    },
+    {
+      "id": "navigate-bankCard",
+      "trigger": "bankCard",
+      "result": "业务导航目标：h050-bank-card-list-default；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h050-bank-card-list-default"
+    },
+    {
+      "id": "navigate-privacy",
+      "trigger": "privacy",
+      "result": "业务导航目标：privacy-policy；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "privacy-policy"
+    },
+    {
+      "id": "navigate-setting",
+      "trigger": "setting",
+      "result": "业务导航目标：h060-settings-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h060-settings-all-states"
+    },
+    {
+      "id": "navigate-aboutUs",
+      "trigger": "aboutUs",
+      "result": "业务导航目标：h059-about-us-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h059-about-us-all-states"
+    },
+    {
+      "id": "navigate-tabApply",
+      "trigger": "tabApply",
+      "result": "业务导航目标：h007-home-all-states；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h007-home-all-states"
+    },
+    {
+      "id": "navigate-tabRepay",
+      "trigger": "tabRepay",
+      "result": "业务导航目标：h028-repayment-list-default；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h028-repayment-list-default"
+    },
+    {
+      "id": "navigate-tabPersonal",
+      "trigger": "tabPersonal",
+      "result": "业务导航目标：h043-personal-center-default；本次单页预览只记录导航意图，不跳转、不生成结果页。",
+      "navigationTarget": "h043-personal-center-default"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.accountRow",
+      "name": "Account navigation row",
+      "type": "navigation",
+      "usedInScreen": "h043-personal-center-default",
+      "sourceElementIds": [
+        "coupon",
+        "feedback",
+        "bankAccount",
+        "bankCard",
+        "privacy",
+        "setting",
+        "aboutUs"
+      ],
+      "reason": "Account list rows share icon, accessible label and chevron behavior.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "account",
+        "support"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "text": "$color.redesign.ink",
+        "surface": "$color.redesign.onNavy"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.activityShortcut",
+      "name": "Activity shortcut",
+      "type": "navigation",
+      "usedInScreen": "h043-personal-center-default",
+      "sourceElementIds": [
+        "borrowHistory",
+        "transactions"
+      ],
+      "reason": "Two equal activity shortcuts form a reusable navigation pattern.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "text": "$color.redesign.ink",
+        "surface": "$color.redesign.onNavy"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryTabs",
+      "name": "Apply / Repay / Personal primary tabs",
+      "type": "navigation",
+      "usedInScreen": "h043-personal-center-default",
+      "sourceElementIds": [
+        "tabApply",
+        "tabRepay",
+        "tabPersonal"
+      ],
+      "reason": "Matches approved P08 Home primary navigation.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "active"
+      ],
+      "suggestedStates": [
+        "selected",
+        "default"
+      ],
+      "tokenUsage": {
+        "text": "$color.redesign.ink",
+        "surface": "$color.redesign.onNavy"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.accountSummary",
+      "name": "P60 account introduction",
+      "sourceElementIds": [
+        "brandLogo",
+        "profileGreeting",
+        "maskedPhone",
+        "personalInformation"
+      ],
+      "reason": "Account-specific introduction, not a site-wide navigation component.",
+      "tokenUsage": {
+        "text": "$color.redesign.ink",
+        "surface": "$color.redesign.onNavy"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.redesign.pale",
+    "white": "$color.redesign.onNavy",
+    "hero": "$color.redesign.heroBlue",
+    "hero-fade": "$color.redesign.heroFade",
+    "lower-radius": "$radius.homeLowerAreaCompact",
+    "ink": "$color.redesign.ink",
+    "muted": "$color.redesign.muted",
+    "line": "$color.redesign.outline",
+    "blue": "$color.redesign.blue",
+    "dark": "$color.redesign.actionDark",
+    "pressed": "$color.login.p07Pressed",
+    "selected": "$color.redesign.tabSelected",
+    "inactive": "$color.redesign.tabInactive",
+    "black": "$color.redesign.actionBlack",
+    "page": "$layout.screenPadding",
+    "gap": "$spacing.group",
+    "card": "$radius.card",
+    "pill": "$radius.pill",
+    "greeting": "$typography.personal.greeting",
+    "caption": "$typography.login.p03Font5",
+    "shortcut": "$typography.login.p07Font17",
+    "row": "$typography.login.p02Font4",
+    "tab": "$typography.login.p03Font2",
+    "avatar": "$layout.personal.avatarSize"
+  },
+  "accessibilityNotes": [
+    "Phone is masked and uses a placeholder, not a real account number.",
+    "Icons remain decorative and all actions have readable text. The phone-and-chevron entry has no vertical padding as explicitly requested; its tap target is below the recommended 44px minimum.",
+    "Bottom navigation uses aria-current=page on Personal, and content remains scrollable.",
+    "Unimplemented destination pages have navigation-intent callbacks only; no invented destination UI."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h043-personal-center-default/screen.html",
+    "states": [
+      "default"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [
+      "Phone/chevron preserves the source 18px visual row with no vertical padding."
+    ],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "Navigation targets beyond this screen are not implemented in this preview."
+    ],
+    "assumptions": [
+      "Authorized changes: Hello Ada sample greeting; white lower-page underlay with upper-only gradient; retain native scrolling and16px menu clearance.",
+      "Preserve the source scroll-linked gradient using layout-only local script; no navigation requests or external resources."
+    ]
+  }
+}

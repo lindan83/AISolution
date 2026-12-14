@@ -1,0 +1,63 @@
+页面名称：电子钱包手机号输入页(phone)
+适用范围：同一逻辑页面的全部设计状态；状态文件仅补充明确差异，未提及项继承本文件。
+页面职责：采集电子钱包手机号，展示品牌、独立国家码分区、数字输入框和底部 Confirm。
+入口来源：登录/注册流程；后续验证码设计为 H05，跳转仍须由真实提交结果决定。
+页面归属：phone；同一业务页面的设计状态复用布局与状态持有者，设计目录名用于定位样例，不自动创建独立业务路由。
+
+页面结构与文案：
+- 品牌区（brandIdentity）：图标/结构元素（无可见文字；可访问名称：AlinCash logo concept）；AlinCash
+- 国家码区（countryCode）：+254
+- 底部主 CTA（confirmAction）：Confirm
+
+用户动作：
+- 保留 phoneNumberInput 的编辑状态，聚焦调用系统数字键盘；不绘制系统键盘。
+- 空值、未满足 9 位校验及错误状态的 Confirm 禁用；运行态满足校验且未请求时允许提交；提交中锁定输入与按钮并显示忙碌反馈。
+- 手机号按 9 位本地数字规范化及校验；通过检查接口 registerFlag 决定 OTP 登录/注册场景。
+
+登录注册流程：mobile 规范化为 9 位本地数字，country 来自真实国家码配置；检查成功后传入共用 OTP 页面 h05-code-empty，registerFlag=true 设置 otpScene=login，false 设置 otpScene=register；不为两种场景创建不同 UI。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 国家码分区与手机号输入框保持同一行；底部 Confirm 与输入区域分离，键盘弹出后输入框、错误提示与按钮仍可访问。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+绑定范围：仅下列显式事件参与后续绑定；字段、接口、目标及阈值不明确时保留待确认，不从设计样例猜测。
+接口约束：已明确的候选 originUri 交由 SDK manifest 匹配；留空的业务事件仍需接口文档补齐，纯本地/组件动作保持无接口。不得因地址留空把业务需求认定为已实现。
+状态约束：同一业务页面的多个设计状态共享动作实现并受当前状态保护，禁止每个设计状态重复发送验证码、提交、支付或发起加载。
+
+- 事件：phone.onLoad
+  动作：restorePhoneDraft
+  接口意图：无业务接口；恢复当前手机号草稿和真实流程状态，样例数字不作为真实输入。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：恢复当前手机号草稿和真实流程状态，样例数字不作为真实输入。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：phoneNumberInput.onValueChange
+  动作：updatePhoneNumberInput
+  接口意图：无业务接口；更新对应输入草稿，保留其他输入，不将输入变化当作业务提交。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  参数传递：value <- state.phoneNumberInput
+  成功处理：无业务接口；更新对应输入草稿，保留其他输入，不将输入变化当作业务提交。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：confirmButton.onClick
+  动作：checkMobileRegistered
+  接口意图：检查手机号是否已注册，决定共用 OTP 页的场景。
+  候选 originUri：/security/checkMobileRegister
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：用户点击可用的 Confirm 后。
+  前置条件：mobile 为规范化后的 9 位纯数字；未达到长度时提示手机号错误，不请求；提交中禁用重复操作。
+  请求参数：
+    - mobile <- computed.normalizedPhoneNumber
+    - country <- localConfig.countryDialCode
+  计算来源：computed.normalizedPhoneNumber 来自 state.phoneNumberInput 的本地手机号规范化；不将 +254 重复拼入 mobile，国家码通过 country 单独提交。
+  成功处理：保存 mobile 到 flow.mobile；读取 registerFlag；true 设置 otpScene=login，false 设置 otpScene=register；跳转 code 并传递 mobile、otpScene。
+  失败处理：toast error.message；停止对应 loading，保留手机号、验证码和当前场景，不自动重复提交。
+--- AI_BINDING_HINTS_END ---

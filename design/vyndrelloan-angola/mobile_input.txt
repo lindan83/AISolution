@@ -1,0 +1,25 @@
+页面名称：手机号输入页(mobile_input)
+入口：启动引导完成、退出登录或需要登录时进入。
+页面元素：
+- 顶部品牌标识、Help 入口、页面标题。
+- 手机号输入框。
+- 底部 Next step 按钮。
+交互与跳转：
+- 手机号只允许输入 9 位数字，支持粘贴；输入不足或格式错误时提示。
+- 点击 Help：打开帮助入口；不可用时提示“暂不可用”。
+- 点击 Next step：检查手机号是否已注册，检查中按钮不可重复点击。
+- 已注册进入 login_by_otp，未注册进入 register，两页均显示当前输入的手机号。
+- 检查失败提示错误并保留手机号；从下一页返回时保留输入。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：next_step_button.onClick
+  动作：checkMobileRegistered
+  接口意图：检查手机号是否已注册。
+  候选 originUri：/security/checkMobileRegister
+  调用时机：点击确认按钮后。
+  前置条件：mobile 必须为 9 位数字。
+  请求参数：mobile <- state.mobile；country <- localConfig.countryDialCode。
+  成功处理：保存 mobile 到 flow.mobile；读取响应 registerFlag；如果 registerFlag=true，跳转 login_by_otp；如果 registerFlag=false，跳转 register。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

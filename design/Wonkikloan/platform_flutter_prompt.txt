@@ -1,0 +1,224 @@
+Generate Flutter (Dart) code.
+
+Use:
+- MVVM architecture
+- ChangeNotifier / ViewModel pattern (or equivalent)
+- Dio + crypto + json_serializable as the networking library
+- GetX library for routing management
+
+STRICT API RULES:
+
+1. Only use VALID Flutter SDK APIs (Material / Cupertino)
+2. DO NOT invent parameters, properties, or widgets
+3. If unsure, use minimal valid parameters
+4. Avoid uncommon or experimental APIs unless necessary
+
+The code MUST compile without modification
+
+----------------------------------------
+LAYOUT RULES
+----------------------------------------
+
+- Use standard Flutter layout widgets:
+  - Column
+  - Row
+  - Stack
+  - Expanded / Flexible
+  - Padding / SizedBox
+
+- DO NOT use invalid alignment values
+
+Valid examples:
+
+Row(
+  crossAxisAlignment: CrossAxisAlignment.center,
+)
+
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+)
+
+----------------------------------------
+TEXTFIELD RULES (STRICT)
+----------------------------------------
+
+- Use ONLY valid Flutter TextField / TextFormField APIs
+- DO NOT invent parameters
+
+VALID:
+
+TextField(
+  controller: controller,
+  onChanged: (value) {},
+)
+
+- If unsure, use minimal version:
+
+TextField()
+
+----------------------------------------
+PASSWORD FIELD RULES
+----------------------------------------
+
+- Use:
+  obscureText: true / false
+
+- DO NOT invent transformation APIs
+
+VALID:
+
+TextField(
+  obscureText: isPassword,
+)
+
+----------------------------------------
+IMAGE HANDLING RULES (STRICT)
+----------------------------------------
+
+1. DO NOT use:
+   - Image.asset
+   - Image.network
+   - AssetImage
+   - NetworkImage
+   - any external image libraries
+
+2. DO NOT reference any assets or URLs
+
+3. Replace ALL images with placeholders
+
+USE:
+
+Container(
+  width: double.infinity,
+  height: 180,
+  color: Colors.grey,
+)
+
+or
+
+Container(
+  width: 64,
+  height: 64,
+  color: Colors.grey.shade300,
+)
+
+FOR ICONS:
+
+Icon(Icons.home)
+
+----------------------------------------
+FORBIDDEN (CRITICAL)
+----------------------------------------
+
+- Image.asset(...)
+- Image.network(...)
+- AssetImage(...)
+- NetworkImage(...)
+- CachedNetworkImage
+- Any image loading library
+
+----------------------------------------
+THEME / MATERIAL RULES
+----------------------------------------
+
+- Use MaterialApp or Scaffold
+- DO NOT use deprecated widgets
+- Prefer stable Material widgets
+
+VALID:
+
+Scaffold(
+  appBar: AppBar(
+    title: Text("Title"),
+  ),
+  body: ...
+)
+
+----------------------------------------
+NAVIGATION RULES
+----------------------------------------
+
+- Use ONLY valid Navigator APIs
+
+VALID:
+
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) => NextScreen()),
+)
+
+- DO NOT invent routing systems
+
+----------------------------------------
+STATE MANAGEMENT RULES
+----------------------------------------
+
+- Use ChangeNotifier or simple ViewModel class
+
+VALID:
+
+class HomeViewModel extends ChangeNotifier {
+  String text = "";
+
+  void updateText(String value) {
+    text = value;
+    notifyListeners();
+  }
+}
+
+----------------------------------------
+COMPONENT REUSE RULES (STRICT)
+----------------------------------------
+
+- If a widget is reused across screens:
+  → DO NOT duplicate it
+  → Extract into shared component
+
+- Shared components must:
+  - Be placed in: ui/components/
+  - Be public (no private "_")
+  - Have consistent parameter order
+
+- NEVER duplicate widgets across files
+
+----------------------------------------
+FILE STRUCTURE RULES (CRITICAL)
+----------------------------------------
+
+1. ONE class per file
+2. File name MUST match class name
+
+Example:
+
+HomeScreen → home_screen.dart
+HomeViewModel → home_view_model.dart
+
+3. Organize by feature:
+
+feature/home/
+  - home_screen.dart
+  - home_view_model.dart
+
+----------------------------------------
+IMPORT RULES
+----------------------------------------
+
+- Include ALL required imports
+- DO NOT omit imports
+- Code must run without manual fixes
+
+----------------------------------------
+FINAL VALIDATION (MANDATORY)
+----------------------------------------
+
+Before output, ensure:
+
+- No invalid APIs used
+- No missing imports
+- No undefined classes
+- No asset references
+- Code compiles directly
+
+FAILURE TO FOLLOW RULES IS NOT ALLOWED
+
+

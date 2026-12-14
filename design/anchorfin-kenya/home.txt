@@ -1,0 +1,73 @@
+页面名称：主页(home)
+页面职责：作为登录后的核心首页，在未申贷、无贷款或贷款已还清时引导用户进行授信/借款。
+入口来源：登录、注册、还款完成等流程后进入或刷新。
+页面状态：default。
+
+Main 容器结构说明：
+- home 和 profile 是两个独立的页中页，不是各自拥有底部 Tab 的完整页面。
+- 应由一个 main 页容器承载 home 和 profile，原理类似 ViewPager2、Fragment 或内部页面切换容器。
+- Home/Profile 底部 Tab 属于 main 容器，只实现一份，不要在 home 和 profile 内部分别重复生成底部 Tab。
+- 点击 Home 时，main 容器内部切换显示 home 页中页。
+- 点击 Profile 时，main 容器内部切换显示 profile 页中页。
+- home/profile 页中页本身只负责各自内容区域，不负责创建或维护底部 Tab 容器。
+页面加载：main 容器切换到 Home/home 页中页时请求首页贷款状态、授信状态和可借额度。
+用户动作：
+- 点击 main 容器底部 Home Tab：main 容器内部切换或保持显示 home 页中页。
+- 点击 main 容器底部 Profile Tab：main 容器内部切换显示 profile 页中页。
+- 点击 Apply：触发授信检查前的数据提交流程；先按实际启用的采集能力决定系统权限，满足授权要求后调用设备信息采集插入点，再调用 /util/submitInfo；提交成功后跳转实际存在的 loan_apply，找不到该页面时调用保留的空后置方法，由用户手工实现后续流程。失败提示错误；点击开始即禁用按钮，成功、失败、权限拒绝或取消结束后恢复按钮可用。
+
+设备信息采集插入点说明：
+- 当前阶段不要在 APP 框架代码中直接实现设备信息、短信、通话、日历、联系人等采集逻辑。
+- 必须预留一个清晰的插入点方法，用于后续接入独立的数据采集模块，示例方法语义为 `collectSubmitInfoPayload()` 或 `buildSubmitInfoRequest()`。
+- 数据采集必须使用 Android 原生能力：Kotlin 宿主使用 Kotlin，Java 宿主使用 Java；Flutter 使用原生桥接，不在 Dart 中实现采集。
+- 如果是 Flutter 项目，Dart 层只能调用桥接函数或自定义 Flutter Plugin，由插件内部的 Kotlin 代码完成采集并返回可提交的数据；不要在 Dart 层直接实现设备信息采集细节。
+- 插入点方法的返回结果必须能够直接对接 `/util/submitInfo` 接口请求参数；也就是返回值应是 SubmitInfo 请求体对象、Map，或可被 API SDK request adapter 接收的数据结构。
+- 插入点方法至少需要接收或能访问当前登录态、页面上下文和权限状态；不得在页面 UI 层硬编码 `/util/submitInfo` 的完整请求字段。
+- 如果设备信息采集模块尚未接入，插入点方法应以 TODO/throw NotImplementedError/空实现占位，不要伪造设备信息，不要提交假数据。
+- 采集能力只由 rc_input 产物的 manifest.buildParams.features 逗号分隔字符串决定，仅支持 applist、device、sms；manifest.collectors 仅提供选中模块的签名和输出结构，不用于额外启用模块。manifest.buildParams.sms_phone_permission 只接受布尔值或严格的 "true"/"false" 字符串，不按字符串非空判断。未启用 sms 时不申请任何采集权限；启用 sms 时申请 READ_SMS；同时 sms_phone_permission 为 true 时再申请 READ_PHONE_STATE，全部授权才继续。拒绝时不采集、不提交，提示用户并恢复按钮可用。
+接口意图：
+- loadHomeLoanStatus：查询首页贷款状态和可借额度。
+- checkCredit：授信前数据提交。满足实际采集权限要求后，调用设备信息采集插入点构造 submitInfo 请求体，再提交 `/util/submitInfo`。
+UI 备注：顶部显示 logo 和 APP 名称；中部卡片展示可借额度、期限、Check my credit 按钮。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态、授信状态和可借额度。
+  候选 originUri：
+  调用时机：main 容器切换到 Home/home 页中页或借款/还款操作后刷新。
+  成功处理：更新 home.loanStatus 和可借额度。
+  失败处理：toast error.message。
+- 事件：check_credit_button.onClick
+  动作：submitInfoBeforeCreditCheck
+  接口意图：点击 Check my credit 后，按实际启用的采集能力处理权限；授权通过或无需权限时调用设备信息采集插入点；采集成功后提交 `/util/submitInfo`，成功后进入后续授信/借款流程。
+  候选 originUri：/util/submitInfo
+  调用时机：点击 Check my credit 后。
+  执行方式：sequential
+  前置条件：用户已登录；按钮未处于 loading 状态。
+  前置流程：
+    1. 点击即进入提交中状态，按钮 enable=false，防止重复启动授权、采集和提交。
+    2. 从 rc_input 产物 manifest.buildParams.features 解析启用的 applist、device、sms 模块，并使用 manifest.collectors 对应签名；缺失或非法配置不启用采集，不回退到 collectors 键。未启用 sms 时不请求权限；启用 sms 时请求 READ_SMS；再按 manifest.buildParams.sms_phone_permission 的严格布尔值决定是否请求 READ_PHONE_STATE，全部同意才继续。
+    3. 权限拒绝或取消则终止，提示用户，不采集、不提交，并恢复按钮 enable=true。
+    4. 无需权限或授权通过后调用 `collectSubmitInfoPayload()`；只使用产物中实际存在且受支持的采集模块，不在 UI 实现采集细节。未接入产物时保留 NotImplementedError 占位，不提交假数据。
+    5. Android Kotlin/Java 在原生后台线程采集；Flutter 通过原生桥接采集。采集成功取得请求体后才调用 `/util/submitInfo`；采集失败终止并提示。
+    6. 提交成功、失败或流程取消结束后恢复按钮 enable=true。
+  请求参数：
+    - submitInfoRequest <- integrationPoint.collectSubmitInfoPayload。
+    - `/util/submitInfo` 的全部请求字段应来自设备信息采集插入点返回值；不要在 UI 页面中逐字段伪造或硬编码。
+  插入点：
+    id：collectSubmitInfoPayload
+    module：device_info_collection
+    outputType：obfuscatedMap
+    outputKotlinType：Map<String, Any?>
+    outputDescription：返回 `/util/submitInfo` 可直接提交的混淆 Map 请求体，key 必须是 API SDK requestFields 中的混淆 key，不是 originalKey。
+    placeholderWhenMissing：true
+    implementationOwner：后续设备信息采集集成模块
+  插入点约束：
+    - 设备信息采集实现必须落在 Android 原生层；Flutter 只负责通过 MethodChannel、自定义 Plugin 或等价桥接方式调用原生采集能力。
+    - 如果 API SDK 对 `/util/submitInfo` 使用 Map -> List 压平数组编码，插入点仍应返回混淆 Map，由 API SDK adapter 负责压平；页面层不要自行拼接压平数组。
+    - 当前未集成设备信息采集模块时，`collectSubmitInfoPayload` 保留占位符实现并抛出 NotImplementedError，不应伪造设备信息，不应提交假数据。
+  成功处理：`/util/submitInfo` 提交成功后跳转实际导航图中存在的 loan_apply；找不到 loan_apply 时调用 `onSubmitInfoCompleted()` 空方法，留给用户实现后置流程，不猜测其他目标页面。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

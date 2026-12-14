@@ -1,0 +1,876 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "screenId": "home_refused",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "screenName": "首页 · 授信拒绝",
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "home_refused",
+    "name": "首页 · 授信拒绝",
+    "prdId": "H11",
+    "purpose": "授信拒绝首页",
+    "userGoal": "授信拒绝首页",
+    "platform": "Android",
+    "viewport": "360x800",
+    "primaryActions": [
+      "borrow"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "### H11｜首页/授信拒绝\n\n- **页面目标**：展示拒绝后的冷却期，并阻止当前再次借款。\n- **标准界面文案**：\n  - `Loan amount`\n  - `Ksh 20,000`\n  - `Loan days: 28`\n  - 禁用 CTA：`Refused`\n  - `Please try again in 3 days.`\n  - `Credit Tips` 及四条信用建议。\n- **功能要求**：主 CTA 必须呈禁用状态；等待时间动态更新。\n- **待产品确认**：拒绝原因是否可见、冷却期计算、客服申诉入口。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "brand",
+        "amount",
+        "borrowAction",
+        "statusExplanation",
+        "tips",
+        "bottomNavigation"
+      ]
+    }
+  },
+  "layout": {
+    "viewport": "360x800",
+    "root": "app-home-screen",
+    "background": "$color.background.canvas",
+    "padding": "$layout.screenPadding",
+    "order": [
+      "brand",
+      "amount",
+      "borrowAction",
+      "statusExplanation",
+      "tips",
+      "bottomNavigation"
+    ],
+    "responsiveBehavior": "所有金额、CTA、导航和文案首屏可读；H10压缩间距不删文案；无渐变。",
+    "composition": {
+      "direction": "A v001",
+      "hero": "Full solid mint amount card with an adjacent grounded wallet illustration; action and consent/status explanation inside the card.",
+      "tips": "Two by two solid pastel illustrated cards.",
+      "navigation": "Home selected, Repay and Profile visual-only entries; Profile unread point.",
+      "surfaceDepth": "Solid surfaces, fine color-mix outlines and inset highlights; no gradients."
+    }
+  },
+  "sections": [
+    {
+      "sectionId": "brand",
+      "name": "brand",
+      "role": "content",
+      "elements": [
+        {
+          "id": "brandMark",
+          "type": "icon",
+          "fromRequest": false,
+          "addedReason": "未提供正式品牌Logo；可替换的X矢量标记，只用于视觉稿。",
+          "textByState": {
+            "default": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "XLOAN"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "user",
+            "reason": "已批准A品牌名称XLOAN",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "amount",
+      "name": "amount",
+      "role": "content",
+      "elements": [
+        {
+          "id": "amountLabel",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Loan amount"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H11.**标准界面文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H11.**标准界面文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "amountValue",
+          "type": "amount",
+          "fromRequest": true,
+          "textByState": {
+            "default": "₦ 20,000"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "amountArt",
+          "type": "illustration",
+          "fromRequest": false,
+          "addedReason": "A-wallet decorative variant uses the existing PRD status metaphor to distinguish states beyond color; no new business information.",
+          "textByState": {
+            "default": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        },
+        {
+          "id": "loanDetail",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Loan days: 28"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H11.**标准界面文案**.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H11.**标准界面文案**.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "borrowAction",
+      "name": "borrowAction",
+      "role": "content",
+      "elements": [
+        {
+          "id": "borrow",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Refused"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H11.禁用CTA",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H11.禁用CTA",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "statusExplanation",
+      "name": "statusExplanation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "statusText",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Please try again in 3 days."
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H11.**标准界面文案**.4",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H11.**标准界面文案**.4",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "tips",
+      "name": "tips",
+      "role": "content",
+      "elements": [
+        {
+          "id": "tipsTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Credit Tips"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H11.**标准界面文案**.5",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H11.**标准界面文案**.5",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip1",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Fill in accurate personal information"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.6",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.6",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip2",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Apply for the full eligible loan amount"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.7",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.7",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip3",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Repay on time without any overdue"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.8",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.8",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "tip4",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Maintain a stable borrowing frequency"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.**标准界面文案**.9",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.**标准界面文案**.9",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "bottomNavigation",
+      "name": "bottomNavigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "homeTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Home"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "repayTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Repay"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "profileTab",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "default": "Profile"
+          },
+          "textSourcesByState": {
+            "default": {
+              "origin": "prd",
+              "ref": "H09.底部导航.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H09.底部导航.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "default",
+      "visibleSections": [
+        "brand",
+        "amount",
+        "borrowAction",
+        "statusExplanation",
+        "tips",
+        "bottomNavigation"
+      ],
+      "description": "该页面或业务状态的主展示态；展示标准内容和当前操作。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "borrow",
+          "label": "Refused",
+          "disabled": true
+        },
+        {
+          "elementId": "homeTab",
+          "label": "Home",
+          "disabled": false
+        },
+        {
+          "elementId": "repayTab",
+          "label": "Repay",
+          "disabled": false
+        },
+        {
+          "elementId": "profileTab",
+          "label": "Profile",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "H11-default-Home-tab",
+      "source": [
+        "H11-default"
+      ],
+      "trigger": "点击底部 Home 图标或文字",
+      "guard": "当前首页，无浮层遮挡",
+      "response": "保持当前首页、数据同意与Home选中态；Profile未读红点保持。",
+      "target": [
+        "H11-default"
+      ],
+      "boundary": "确定",
+      "note": "未确定的业务去向不得编造",
+      "implementationStatus": "specification-only",
+      "prdId": "H11",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "homeTab"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "home_refused",
+          "stateId": "default",
+          "elementId": "homeTab",
+          "selector": "[data-element-id=\"homeTab\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/home_refused/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "H11-default-Repay-tab",
+      "source": [
+        "H11-default"
+      ],
+      "trigger": "点击底部 Repay 图标或文字",
+      "guard": "当前首页，无浮层遮挡",
+      "response": "只保留范围外入口；静态预览停留当前首页，不切换选中态，不构造目标页面。",
+      "target": [],
+      "boundary": "范围外",
+      "note": "未确定的业务去向不得编造",
+      "implementationStatus": "specification-only",
+      "prdId": "H11",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "repayTab"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "home_refused",
+          "stateId": "default",
+          "elementId": "repayTab",
+          "selector": "[data-element-id=\"repayTab\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/home_refused/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "H11-default-Profile-tab",
+      "source": [
+        "H11-default"
+      ],
+      "trigger": "点击底部 Profile 图标或文字",
+      "guard": "当前首页，无浮层遮挡",
+      "response": "只保留范围外入口；静态预览停留当前首页，不切换选中态，不构造目标页面。",
+      "target": [],
+      "boundary": "范围外",
+      "note": "未确定的业务去向不得编造",
+      "implementationStatus": "specification-only",
+      "prdId": "H11",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "profileTab"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "home_refused",
+          "stateId": "default",
+          "elementId": "profileTab",
+          "selector": "[data-element-id=\"profileTab\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/home_refused/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "H11-default-status",
+      "source": [
+        "H11-default"
+      ],
+      "trigger": "尝试点击主卡 Refused 状态胶囊",
+      "guard": "拒绝冷却期/审核中/放款中",
+      "response": "禁用或非操作外观；不响应点击、不创建新贷款；当前内容保持。",
+      "target": [
+        "H11-default"
+      ],
+      "boundary": "确定",
+      "note": "Refused明确禁用；Reviewing/Disbursing预览为非操作控件，是否可点击查看状态待确认；不得再次申请已确定。",
+      "implementationStatus": "specification-only",
+      "prdId": "H11",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "borrow"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "home_refused",
+          "stateId": "default",
+          "elementId": "borrow",
+          "selector": "[data-element-id=\"borrow\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/home_refused/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "H11-cooldown",
+      "source": [
+        "H11-default"
+      ],
+      "trigger": "系统更新再次申请等待天数（非用户点击）",
+      "guard": "处于拒绝冷却期",
+      "response": "当前快照保持Please try again in 3 days.；真实更新周期未定义。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "3 days为动态演示，冷却结束时点及重新开放规则未知，不自动启用Refused。",
+      "implementationStatus": "specification-only",
+      "prdId": "H11",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/home_refused/screen.html#default"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.icon",
+      "name": "Reusable icon presentation",
+      "type": "icon",
+      "usedInScreen": "home_refused",
+      "sourceElementIds": [
+        "brandMark"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "home_refused",
+      "sourceElementIds": [
+        "brandName",
+        "amountLabel",
+        "loanDetail",
+        "statusText",
+        "tipsTitle",
+        "tip1",
+        "tip2",
+        "tip3",
+        "tip4"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.amount",
+      "name": "Reusable amount presentation",
+      "type": "amount",
+      "usedInScreen": "home_refused",
+      "sourceElementIds": [
+        "amountValue"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.illustration",
+      "name": "Reusable illustration presentation",
+      "type": "illustration",
+      "usedInScreen": "home_refused",
+      "sourceElementIds": [
+        "amountArt"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "home_refused",
+      "sourceElementIds": [
+        "borrow",
+        "homeTab",
+        "repayTab",
+        "profileTab"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md",
+    "radius": "$radius.card",
+    "shadow": "$shadow.card"
+  },
+  "accessibilityNotes": [
+    "金额与CTA完整可见，重要文字不裁切；主操作目标至少54px。",
+    "正文与粉彩色块对比度至少4.5:1；三项底部导航完整。",
+    "不以颜色表示业务差异，四条建议均使用原文；页面不横向滚动。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/home_refused/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

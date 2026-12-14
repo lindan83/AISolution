@@ -1,0 +1,217 @@
+package __PACKAGE__
+
+import android.content.Context
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
+import android.os.Bundle
+import android.os.SystemClock
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentContainerView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import __RENDERER__
+import __ACTIVITY_BASE__
+
+abstract class MainTabPage<S> : Fragment(), PageRenderer<S> {
+    abstract val pageId: String
+    abstract val navigationBarId: Int
+    abstract val navigationIds: IntArray
+    private var content: View? = null
+    private val backCallbacks = mutableListOf<OnBackPressedCallback>()
+    val isFinishing get() = activity?.isFinishing != false
+    val isDestroyed get() = activity?.isDestroyed != false
+    val applicationContext get() = requireContext().applicationContext
+    val packageName get() = requireContext().packageName
+    fun runOnUiThread(block: () -> Unit) = requireActivity().runOnUiThread(block)
+    fun finishAffinity() = requireActivity().finishAffinity()
+    protected fun setContentView(view: View) { content = view }
+    protected abstract fun createPage(state: Bundle?)
+
+    val onBackPressedDispatcher: PageBackDispatcher = object : PageBackDispatcher {
+        override fun addCallback(owner: LifecycleOwner, callback: OnBackPressedCallback) {
+            backCallbacks.add(callback)
+            requireActivity().onBackPressedDispatcher.addCallback(owner, callback)
+        }
+    }
+
+    override fun onCreateView(inflater: LayoutInflater, parent: ViewGroup?, state: Bundle?): View {
+        createPage(state)
+        return requireNotNull(content)
+    }
+
+    override fun onViewCreated(view: View, state: Bundle?) {
+        super.onViewCreated(view, state)
+        (requireActivity() as MainTabsActivity).mountPageNavigation(this, view)
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        backCallbacks.forEach { it.isEnabled = !hidden }
+    }
+}
+
+interface PageBackDispatcher {
+    fun addCallback(owner: LifecycleOwner, callback: OnBackPressedCallback)
+}
+
+class MainTabsActivity : __BASE_SIMPLE__<Unit>() {
+    private val pages = arrayOf(__PAGES__)
+    private var selected = 0
+    private var lastBack = 0L
+    private lateinit var content: FragmentContainerView
+    private lateinit var root: FrameLayout
+    private var navigation: ViewGroup? = null
+    private var navigationIds = intArrayOf()
+    private var activeBackground: Drawable.ConstantState? = null
+    private var inactiveBackground: Drawable.ConstantState? = null
+    private var activeText: ColorStateList? = null
+    private var inactiveText: ColorStateList? = null
+    override val pageId get() = pages[0]
+    override fun render(state: Unit) = Unit
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        selected = pages.indexOf(state?.getString("selectedTab") ?: intent.getStringExtra("primaryPage"))
+            .coerceAtLeast(0)
+        root = FrameLayout(this)
+        content = FragmentContainerView(this).apply { id = __CONTENT_ID__ }
+        root.addView(content, FrameLayout.LayoutParams(-1, -1))
+        setContentView(root)
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                val now = SystemClock.elapsedRealtime()
+                if (__CONFIRM_BACK__ && (lastBack == 0L || now - lastBack > 2000L)) {
+                    lastBack = now
+                    Toast.makeText(this@MainTabsActivity, __BACK_MESSAGE__, Toast.LENGTH_SHORT).show()
+                } else finishAffinity()
+            }
+        })
+        select(selected)
+    }
+
+    fun openPage(page: String, inputs: Bundle, replaceRoot: Boolean) {
+        val index = pages.indexOf(page)
+        if (index >= 0) {
+            select(index)
+            return
+        }
+        val names = mapOf(__DESTINATIONS__)
+        val next = Intent().setClassName(this, requireNotNull(names[page])).putExtras(inputs)
+        if (replaceRoot) next.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        startActivity(next)
+    }
+
+    private fun select(index: Int) {
+        selected = index
+        val tag = pages[index]
+        val transaction = supportFragmentManager.beginTransaction()
+        supportFragmentManager.fragments.filterIsInstance<MainTabPage<*>>().forEach {
+            transaction.hide(it).setMaxLifecycle(it, Lifecycle.State.STARTED)
+        }
+        val existing = supportFragmentManager.findFragmentByTag(tag)
+        if (existing == null) {
+            val fragment: MainTabPage<*> = when (index) { __FACTORIES__ else -> error("Unknown tab") }
+            transaction.add(content.id, fragment, tag)
+        } else transaction.show(existing).setMaxLifecycle(existing, Lifecycle.State.RESUMED)
+        transaction.commitNow()
+        updateSelection()
+    }
+
+    fun mountPageNavigation(page: MainTabPage<*>, view: View) {
+        val ids = page.navigationIds
+        val bar = view.findViewById<ViewGroup>(page.navigationBarId)
+        (bar.parent as ViewGroup).removeView(bar)
+        if (navigation != null) return
+        fun firstText(view: View): TextView? {
+            if (view is TextView) return view
+            if (view is ViewGroup) for (i in 0 until view.childCount) {
+                firstText(view.getChildAt(i))?.let { return it }
+            }
+            return null
+        }
+        val originalSelected = pages.indexOf(page.pageId)
+        val active = bar.findViewById<View>(ids[originalSelected])
+        val inactive = bar.findViewById<View>(ids.indices.first { it != originalSelected }.let { ids[it] })
+        activeBackground = active.background?.constantState
+        inactiveBackground = inactive.background?.constantState
+        activeText = firstText(active)?.textColors
+        inactiveText = firstText(inactive)?.textColors
+        navigation = bar
+        navigationIds = ids
+        val previous = bar.layoutParams as? ViewGroup.MarginLayoutParams
+        val originalBottomMargin = previous?.bottomMargin ?: 0
+        root.addView(bar, FrameLayout.LayoutParams(-1, bar.layoutParams.height, Gravity.BOTTOM).apply {
+            leftMargin = previous?.leftMargin ?: 0
+            rightMargin = previous?.rightMargin ?: 0
+            bottomMargin = previous?.bottomMargin ?: 0
+        })
+        ids.forEachIndexed { index, id ->
+            bar.findViewById<View>(id).setOnClickListener { select(index) }
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            (bar.layoutParams as FrameLayout.LayoutParams).apply {
+                bottomMargin = maxOf(originalBottomMargin, bars.bottom)
+                bar.layoutParams = this
+            }
+            reserveNavigationSpace()
+            insets
+        }
+        bar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> reserveNavigationSpace() }
+        ViewCompat.requestApplyInsets(root)
+        updateSelection()
+    }
+
+    private fun reserveNavigationSpace() {
+        val bar = navigation ?: return
+        (content.layoutParams as FrameLayout.LayoutParams).apply {
+            bottomMargin = bar.height + (bar.layoutParams as FrameLayout.LayoutParams).bottomMargin
+            content.layoutParams = this
+        }
+    }
+
+    private fun updateSelection() {
+        val bar = navigation ?: return
+        navigationIds.forEachIndexed { index, id ->
+            val item = bar.findViewById<View>(id)
+            item.isSelected = index == selected
+            item.background = (if (item.isSelected) activeBackground else inactiveBackground)
+                ?.newDrawable(resources)?.mutate()
+            fun tint(view: View) {
+                val colors = if (item.isSelected) activeText else inactiveText
+                if (view is TextView) {
+                    if (colors != null) {
+                        view.setTextColor(colors)
+                        view.compoundDrawables.filterNotNull().forEach { it.setTintList(colors) }
+                    }
+                }
+                if (view is ViewGroup) for (i in 0 until view.childCount) tint(view.getChildAt(i))
+            }
+            tint(item)
+        }
+    }
+
+    override fun onSaveInstanceState(state: Bundle) {
+        state.putString("selectedTab", pages[selected])
+        super.onSaveInstanceState(state)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        val page = intent.getStringExtra("primaryPage") ?: return
+        val index = pages.indexOf(page)
+        if (index >= 0) select(index)
+    }
+}

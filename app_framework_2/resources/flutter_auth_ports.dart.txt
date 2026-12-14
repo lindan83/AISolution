@@ -1,0 +1,161 @@
+const builder2CountryDialCode = '__DIAL_CODE__';
+
+/// Read the integration provider's existing persisted token at the root.
+/// Do not create a second token store or expose the token as a route argument.
+typedef ReadPersistedLoginToken = String? Function();
+
+/// The only locally persisted startup flag owned by this notice flow.
+abstract interface class PermissionTransitionStore {
+  bool get permissionPageTransitionCompleted;
+  Future<void> markPermissionPageTransitionCompleted();
+}
+
+sealed class VersionCheckOutcome {
+  const VersionCheckOutcome();
+}
+
+final class NoNewerVersion extends VersionCheckOutcome {
+  const NoNewerVersion();
+}
+
+/// Returned only for a confirmed newer version that is configured to display.
+final class NewerVersion extends VersionCheckOutcome {
+  const NewerVersion({required this.canDismiss, this.versionLabel});
+  final bool canDismiss;
+  final String? versionLabel;
+}
+
+typedef CheckAppVersion = Future<VersionCheckOutcome> Function();
+
+final class StartupBindings {
+  const StartupBindings({required this.readPersistedLoginToken, this.checkVersion});
+  final ReadPersistedLoginToken readPersistedLoginToken;
+  final CheckAppVersion? checkVersion;
+}
+
+enum StartupDestination { home, permission, phone }
+
+final class StartupNavigation {
+  const StartupNavigation({required this.replaceRoot});
+  final void Function(StartupDestination destination) replaceRoot;
+}
+
+typedef PermissionNoticeLoader = Future<String> Function();
+
+final class PermissionNoticeBindings {
+  const PermissionNoticeBindings({this.loadNotice});
+  final PermissionNoticeLoader? loadNotice;
+}
+
+final class PermissionNoticeNavigation {
+  const PermissionNoticeNavigation({required this.pushPhone});
+  final void Function() pushPhone;
+}
+
+final class PhoneConfirmationInput {
+  const PhoneConfirmationInput({required this.digits});
+  final String digits;
+  String get dialCode => builder2CountryDialCode;
+}
+
+/// Preserve the SDK Boolean. Null is unknown, not an unregistered user.
+final class PhoneConfirmationResult {
+  const PhoneConfirmationResult({required this.registerFlag});
+  final bool? registerFlag;
+}
+
+typedef ConfirmPhone = Future<PhoneConfirmationResult> Function(PhoneConfirmationInput input);
+
+final class PhoneBindings {
+  const PhoneBindings({this.confirmPhone});
+  final ConfirmPhone? confirmPhone;
+}
+
+final class PhoneNavigation {
+  const PhoneNavigation({required this.pushOtp});
+  final void Function(OtpRouteInput input) pushOtp;
+}
+
+enum OtpScene { login, register }
+
+OtpScene? otpSceneForRegistration(bool? registerFlag) {
+  return switch (registerFlag) {
+    true => OtpScene.login,
+    false => OtpScene.register,
+    null => null,
+  };
+}
+
+enum OtpChannel {
+  sms(1), voice(2), whatsapp_link(3), whatsapp_sms(4);
+  const OtpChannel(this.smsType);
+  final int smsType;
+}
+
+/// In-memory route extra only. Empty input is valid for debug review; it cannot
+/// make a request or select a login/register scene. No challenge is required
+/// to render this route.
+final class OtpRouteInput {
+  const OtpRouteInput({this.phoneDigits, this.registerFlag, this.initialOtpChannel = OtpChannel.sms});
+  final String? phoneDigits;
+  final bool? registerFlag;
+  final OtpChannel initialOtpChannel;
+  OtpScene? get scene => otpSceneForRegistration(registerFlag);
+}
+
+final class OtpDeliveryInput {
+  const OtpDeliveryInput({required this.phoneDigits, required this.scene, required this.channel});
+  final String phoneDigits;
+  final OtpScene scene;
+  final OtpChannel channel;
+  String get dialCode => builder2CountryDialCode;
+  int get smsType => channel.smsType;
+}
+
+final class OtpVerificationInput {
+  const OtpVerificationInput({required this.phoneDigits, required this.scene, required this.code});
+  final String phoneDigits;
+  final OtpScene scene;
+  final String code;
+  String get dialCode => builder2CountryDialCode;
+}
+
+enum OtpDeliveryOutcome { sent }
+enum OtpVerificationOutcome { home, kyc }
+
+/// Only a real, nonblank server message may be toasted by the OTP page.
+final class OtpDeliveryRejected implements Exception {
+  const OtpDeliveryRejected(this.serverMessage);
+  final String? serverMessage;
+  @override
+  String toString() => serverMessage?.trim().isNotEmpty == true
+      ? serverMessage! : 'The verification code could not be sent.';
+}
+
+final class OtpVerificationRejected implements Exception {
+  const OtpVerificationRejected(this.serverMessage);
+  final String? serverMessage;
+  @override
+  String toString() => serverMessage?.trim().isNotEmpty == true
+      ? serverMessage! : 'The verification code could not be verified.';
+}
+
+typedef SendOtp = Future<OtpDeliveryOutcome> Function(OtpDeliveryInput input);
+typedef VerifyOtp = Future<OtpVerificationOutcome> Function(OtpVerificationInput input);
+
+/// Installed by the OTP binding owner. Navigation passes OtpRouteInput only
+/// and never installs, resets, or overwrites these operations.
+final class OtpBindings {
+  const OtpBindings({this.send, this.verify});
+  final SendOtp? send;
+  final VerifyOtp? verify;
+}
+
+final class OtpNavigation {
+  const OtpNavigation({required this.pushKyc, required this.pushHome, required this.returnToPhone});
+  /// Starts a new KYC flow instance after confirmed register verification.
+  final void Function() pushKyc;
+  final void Function() pushHome;
+  /// Pop an existing phone caller; system-style fallback honors popRoute().
+  final Future<void> Function() returnToPhone;
+}

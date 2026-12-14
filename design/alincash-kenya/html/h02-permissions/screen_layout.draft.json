@@ -1,0 +1,328 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h02-permissions",
+    "screenName": "Permissions",
+    "version": "draft",
+    "generatedAt": "2026-11-02T06:25:00Z",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H02",
+      "/workspace/upload/PRD.md#O05",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "用户确认 H02 结构、返回图标左对齐，并允许使用模拟文案评审排版",
+      "用户要求去除可见滚动指示条，保留权限长文可滚动"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "正式权限说明正文和权限类型尚未定义；用户允许为评审排版效果使用模拟文案，现借用 PRD O05 已有文案，不作为 H02 正式告知。",
+      "返回目标、同意或拒绝后的系统动作均待产品确认。"
+    ]
+  },
+  "screen": {
+    "screenId": "h02-permissions",
+    "name": "Permissions",
+    "purpose": "阅读权限说明并选择同意或拒绝",
+    "userGoal": "阅读正式说明后决定是否继续",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "启动后权限页面；实际返回目标待产品确认",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Refused",
+      "Back"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "下一张建议做 H02 权限页。按 PRD 回读的结构是：应用内返回导航、标题 Permissions、可纵向滚动的说明区，以及底部 Refused / Agree 双操作区。正式权限说明正文和具体权限类型尚未在 PRD 中确定，我不会自行编写合规文案或权限规则。请确认按这个结构制作 H02；如果已有正式权限说明正文，请一并提供。用户回复：确认",
+      "sections": [
+        "应用内返回导航",
+        "权限说明",
+        "底部双操作区"
+      ],
+      "confirmedAt": "2026-11-02T06:25:00Z"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only; no system chrome",
+    "structure": "app header above a scrollable disclosure region with pinned two-action bar",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "long approved notice text scrolls fully without being obscured by bottom actions; scroll remains usable, scrollbar indicator hidden"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "应用内返回导航",
+      "role": "navigation",
+      "layout": "48px back touch area, arrow aligned to its leading edge; centered title; compact 4px vertical and 16px horizontal header inset",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "text": "$color.text.primary",
+        "typography": "$typography.header",
+        "spacing": "$spacing.4",
+        "verticalInset": "$spacing.1"
+      },
+      "elements": [
+        {
+          "id": "backAction",
+          "type": "iconButton",
+          "content": "Back",
+          "icon": "material-symbols-arrow-back",
+          "action": "返回；目标待确认",
+          "tokenUsage": {
+            "foreground": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Permissions",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "permissionExplanation",
+      "name": "权限说明",
+      "role": "scrollable permission disclosure",
+      "layout": "white reading surface occupying available height, scrollable once formal copy exists",
+      "tokenUsage": {
+        "background": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.card"
+      },
+      "elements": [
+        {
+          "id": "explanationRegion",
+          "type": "text",
+          "role": "simulated notice for layout preview",
+          "content": "We may collect device, app, and SMS data to verify your loan eligibility. By continuing, you agree to this.",
+          "contentStatus": "模拟文案，逐字摘自 PRD O05，非 H02 正式权限告知；上线前需替换并完成合规确认。",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "permissionActions",
+      "name": "底部双操作区",
+      "role": "fixed permission decision",
+      "layout": "two equal-width actions below scroll area",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "gap": "$spacing.3",
+        "border": "$color.border.default"
+      },
+      "elements": [
+        {
+          "id": "refusedButton",
+          "type": "button",
+          "content": "Refused",
+          "role": "secondary",
+          "action": "拒绝后的流程待确认",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "typography": "$typography.button",
+            "radius": "$radius.button"
+          }
+        },
+        {
+          "id": "agreeButton",
+          "type": "button",
+          "content": "Agree",
+          "role": "primary",
+          "action": "触发权限请求或继续流程；具体动作待确认",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "color": "$color.background.surface",
+            "typography": "$typography.button",
+            "radius": "$radius.button"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "内容浏览",
+      "trigger": "权限内容可用",
+      "content": [
+        "appHeader",
+        "permissionExplanation",
+        "permissionActions"
+      ],
+      "primaryInteraction": "Agree 或 Refused",
+      "differenceFromDefault": "唯一预览状态；使用 PRD O05 模拟文案，H02 正式正文尚待提供"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "返回前一流程",
+      "destination": "待产品确认"
+    },
+    {
+      "trigger": "Scroll notice",
+      "behavior": "阅读全部正式说明；滚动不会被底部操作挡住"
+    },
+    {
+      "trigger": "Tap Agree",
+      "behavior": "请求权限或继续流程；具体类型及去向待产品确认"
+    },
+    {
+      "trigger": "Tap Refused",
+      "behavior": "拒绝后的流程待产品确认"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "h02-permissions",
+      "sourceElementIds": [
+        "backAction",
+        "pageTitle"
+      ],
+      "reason": "PRD 的二级页与结果页复用返回及标题结构。",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "back-with-title"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryButton",
+      "name": "Primary Button",
+      "type": "action",
+      "usedInScreen": "h02-permissions",
+      "sourceElementIds": [
+        "agreeButton"
+      ],
+      "reason": "申请、提交与确认页面可复用主操作。",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "primary"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "loading"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.secondaryButton",
+      "name": "Secondary Button",
+      "type": "action",
+      "usedInScreen": "h02-permissions",
+      "sourceElementIds": [
+        "refusedButton"
+      ],
+      "reason": "权限及二次确认流程复用次操作。",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "soft-fill"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.button"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.permissionNotice",
+      "name": "Permission notice region",
+      "sourceElementIds": [
+        "explanationRegion"
+      ],
+      "reason": "权限告知正文专属于此页面，不作为通用组件。",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": [
+        "当前模拟文案来自 PRD O05；正式 H02 正文待提供。"
+      ]
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondaryText": "$color.text.secondary",
+    "border": "$color.border.default",
+    "brand": "$color.brand.primary",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "sectionGap": "$spacing.6",
+    "radius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "screenPadding": "$layout.screenPadding",
+    "headerVerticalInset": "$spacing.1"
+  },
+  "accessibilityNotes": [
+    "返回操作有可读标签和适足点击区域。",
+    "说明正文容器可滚动，末尾不被固定操作区遮挡。",
+    "双操作区通过文字及表面层级明确区分。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h02-permissions/screen.html",
+    "format": "standalone single-state application page",
+    "states": [
+      "default"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "H02 正式权限说明正文与权限种类尚待产品/合规确认；现用 PRD O05 的文案模拟排版，不可视为正式权限告知。",
+      "返回去向和同意、拒绝后的系统行为待产品确认。"
+    ],
+    "assumptions": [
+      "用户明确授权使用模拟文案，仅供评审排版效果。"
+    ]
+  }
+}

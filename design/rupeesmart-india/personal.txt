@@ -1,0 +1,119 @@
+页面名称：个人中心页(personal)
+页面职责：作为底部 Personal Tab 页面，在登录状态展示用户问候语、登录手机号和个人功能入口。
+入口来源：main 容器底部 Personal Tab 内部切换进入。
+页面状态：default。
+
+Main 容器结构说明：
+- home 和 personal 是两个独立的页中页，不是各自拥有底部 Tab 的完整页面。
+- 应由一个 main 页容器承载 home 和 personal，原理类似 ViewPager2、Fragment 或内部页面切换容器。
+- Quick/Personal 底部 Tab 属于 main 容器，只实现一份，不要在 home 和 personal 内部分别重复生成底部 Tab。
+- 点击 Quick 时，main 容器内部切换显示 home 页中页。
+- 点击 Personal 时，main 容器内部切换显示 personal 页中页。
+- home/personal 页中页本身只负责各自内容区域，不负责创建或维护底部 Tab 容器。
+
+页面加载与数据来源：
+- 页面首次加载时，先判断 `/user/getUserFullInfo` 接口响应的 APP 级别全局缓存是否存在。
+- `/user/getUserFullInfo` 响应缓存必须是 APP 级别全局缓存，不是页面级缓存、ViewModel 私有缓存或单个页面临时变量。
+- 如果 `/user/getUserFullInfo` 响应的 APP 级别全局缓存存在，直接从缓存中读取 `name` 和 `mobile` 字段，不重复请求接口。
+- 如果 `/user/getUserFullInfo` 响应的 APP 级别全局缓存不存在，则请求 `/user/getUserFullInfo` 接口，并在成功后将完整响应结果写入 APP 级别全局缓存，供后续任意页面复用。
+- 顶部大号文本为问候语，格式为：`Hello, 用户名`。
+- 用户名取 `/user/getUserFullInfo.name` 字段，不要写死示例用户名。
+- 问候语下方显示登录手机号码，必须渲染真实的登录手机号码。
+- 手机号码取 `/user/getUserFullInfo.mobile` 字段，并渲染到手机号占位符位置。
+- 如果 name 为空，可只显示 `Hello` 或使用 mobile 兜底展示；如果 mobile 为空，不要显示示例手机号。
+
+页面结构：
+1. 顶部用户区域：显示 `Hello, 用户名` 和真实登录手机号。
+2. 快捷入口区域：显示 Borrow History 和 Transactions。
+   - Borrow History：借据历史入口，点击跳转 borrow_history。
+   - Transactions：资金流水入口，点击跳转 transaction_list。
+3. 选项入口区域：显示 FAQ、Privacy Policy、Setting、About us。
+   - FAQ：点击跳转 faq；如果项目中没有 faq 页面或路由，不生成跳转或忽略该点击。
+   - Privacy Policy：点击跳转 privacy_policy；如果项目中没有 privacy_policy 页面或路由，不生成跳转或忽略该点击。
+   - Setting：点击跳转 setting。
+   - About us：点击跳转 about。
+
+用户动作：
+- 点击 main 容器底部 Quick/Home Tab：main 容器内部切换显示 home 页中页。
+- 点击 Borrow History：跳转 borrow_history。
+- 点击 Transactions：跳转 transaction_list。
+- 点击 FAQ：如果 faq 页面存在则跳转 faq，否则忽略。
+- 点击 Privacy Policy：如果 privacy_policy 页面存在则跳转 privacy_policy，否则忽略。
+- 点击 Setting：跳转 setting。
+- 点击 About us：跳转 about。
+
+接口意图：
+- 页面首次加载使用 `/user/getUserFullInfo` 的 APP 级别全局缓存优先渲染用户名和真实登录手机号。
+- APP 级别全局缓存不存在时请求 `/user/getUserFullInfo`，成功后将完整响应结果写入 APP 级别全局缓存。
+- 顶部问候语使用响应字段 `name`，手机号位置使用响应字段 `mobile`。
+- 不允许在登录态页面显示 Guest、示例号码或假用户名。
+
+失败处理：
+- 如果用户信息读取失败，但登录态中仍有 mobile，则至少显示真实登录手机号。
+- 不因为 FAQ 或 Privacy Policy 页面不存在而报错，直接忽略对应跳转即可。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：personal.onLoad
+  动作：loadLoggedPersonalInfo
+  接口意图：加载登录态个人中心用户信息，优先使用 `/user/getUserFullInfo` 响应的 APP 级别全局缓存；APP 级别全局缓存不存在时请求接口并缓存结果。
+  候选 originUri：/user/getUserFullInfo
+  调用时机：进入 Personal Tab 且已登录时。
+  前置操作：检查 `/user/getUserFullInfo` 响应的 APP 级别全局缓存是否存在。
+  请求参数：无。
+  缓存策略：`/user/getUserFullInfo` 响应缓存必须是 APP 级别全局缓存；如果 APP 级别全局缓存存在，直接读取缓存中的 `name` 和 `mobile` 渲染页面；如果 APP 级别全局缓存不存在，请求接口，成功后将完整响应结果写入 APP 级别全局缓存，供后续任意页面复用。不要只存到当前页面、当前 ViewModel 或当前 Composable 局部状态中。
+  成功处理：
+    - username <- getUserFullInfo.name。
+    - mobile <- getUserFullInfo.mobile。
+    - 顶部大号文本渲染为 `Hello， 用户名`；如果 username 为空，可显示 `Hello` 或用 mobile 兜底。
+    - 问候语下方手机号占位符位置渲染真实登录手机号 mobile。
+  失败处理：toast error.message；如果 APP 级别全局缓存或登录态中已有 mobile，继续渲染真实登录手机号；不要显示 Guest 或假号码。
+
+- 事件：borrow_history_entry.onClick
+  动作：goBorrowHistory
+  接口意图：无直接业务接口，跳转借据历史页面。
+  候选 originUri：
+  调用时机：用户点击 Borrow History。
+  成功处理：navigate borrow_history。
+  失败处理：无。
+
+- 事件：transaction_list_entry.onClick
+  动作：goTransactionList
+  接口意图：无直接业务接口，跳转资金流水页面。
+  候选 originUri：
+  调用时机：用户点击 Transactions。
+  成功处理：navigate transaction_list。
+  失败处理：无。
+
+- 事件：faq_entry.onClick
+  动作：goFaqIfExists
+  接口意图：无直接业务接口，如 faq 页面存在则跳转。
+  候选 originUri：
+  调用时机：用户点击 FAQ。
+  成功处理：如果存在 faq 页面/路由，navigate faq；如果不存在，忽略该点击。
+  失败处理：无。
+
+- 事件：privacy_policy_entry.onClick
+  动作：goPrivacyPolicyIfExists
+  接口意图：无直接业务接口，如 privacy_policy 页面存在则跳转。
+  候选 originUri：
+  调用时机：用户点击 Privacy Policy。
+  成功处理：如果存在 privacy_policy 页面/路由，navigate privacy_policy；如果不存在，忽略该点击。
+  失败处理：无。
+
+- 事件：setting_entry.onClick
+  动作：goSetting
+  接口意图：无直接业务接口，跳转设置页。
+  候选 originUri：
+  调用时机：用户点击 Setting。
+  成功处理：navigate setting。
+  失败处理：无。
+
+- 事件：about_entry.onClick
+  动作：goAbout
+  接口意图：无直接业务接口，跳转 About 页面。
+  候选 originUri：
+  调用时机：用户点击 About us。
+  成功处理：navigate about。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

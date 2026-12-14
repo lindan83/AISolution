@@ -1,0 +1,27 @@
+页面名称：关于页(about)
+入口：personal 点击 About us。
+页面元素：
+- 顶部返回箭头、About us 标题。
+- APP Logo、应用名称和版本号。
+- Facebook、Website、Support Email、Support Hotline、Facebook messenger support、Whatsapp support、Check app updates 条目。
+- 底部 Terms of Use 和 Privacy Policy 链接。
+交互与跳转：
+- 返回：回到 personal。
+- Facebook、Website：打开对应官方网页。
+- Support Email：打开邮件客户端并填入客服邮箱。
+- Support Hotline：打开拨号盘并填入客服电话。
+- Messenger、WhatsApp：打开对应客服聊天；无法打开时提示用户。
+- Check app updates：打开本应用的商店详情页。
+- Terms of Use、Privacy Policy：打开对应协议页面。
+- 联系方式或链接不可用时提示“暂不可用”，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：about.onLoad
+  动作：noBusinessApi
+  接口意图：无业务接口，仅读取本地版本号和静态外部链接配置。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：渲染本地 APP 名称、版本号和外部链接。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

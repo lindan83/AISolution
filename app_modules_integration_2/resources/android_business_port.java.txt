@@ -1,0 +1,408 @@
+// Business port owned by app_framework_2.
+package __PACKAGE__;
+
+import android.content.Context;
+import android.content.pm.Signature;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
+import android.util.Base64;
+import com.google.protobuf.Descriptors.FieldDescriptor;
+import com.google.protobuf.Message;
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public final class Builder2Business {
+    private Builder2Business() {}
+
+    public interface Result {
+        void onSuccess(Map<String, Object> values);
+        void onFailure(String message);
+    }
+
+    private static final ExecutorService worker = Executors.newFixedThreadPool(2);
+    private static final Handler main = new Handler(Looper.getMainLooper());
+    private static final String country = __COUNTRY__;
+    private static String accountToken, profileToken;
+    private static Map<String, Object> account, profile;
+
+    private static android.content.SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences("integration_session", Context.MODE_PRIVATE);
+    }
+
+    public static String readToken(Context context) {
+        return prefs(context).getString("auth_token", null);
+    }
+
+    public static void invoke(Context context, String interactionId, Map<String, Object> values, Result result) {
+        Context app = context.getApplicationContext();
+        Map<String, Object> input = new LinkedHashMap<>(values);
+        worker.execute(() -> {
+            try {
+                Map<String, Object> outcome = dispatch(app, interactionId, input);
+                main.post(() -> result.onSuccess(outcome));
+            } catch (ServerError error) {
+                main.post(() -> result.onFailure(error.getMessage() == null ? "" : error.getMessage()));
+            } catch (Exception error) {
+                main.post(() -> result.onFailure(""));
+            }
+        });
+    }
+
+    private static final class ServerError extends Exception {
+        ServerError(String message) { super(message); }
+    }
+
+    private static Map<String, Object> dispatch(Context context, String id, Map<String, Object> values) throws Exception {
+        switch (id) {
+__ACTIONS__
+            default: throw new IllegalArgumentException("Unavailable business operation");
+        }
+    }
+
+    private static Map<String, Object> operation(Context context, Map<String, Object> values,
+            String role, String first, String second, Map<String, String> fields) throws Exception {
+        switch (role) {
+            case "permission_notice_load":
+                return map("html", call(context, first, map("pageType", "permission")));
+            case "mobile_registration_check": {
+                Map<String, Object> data = objectData(call(context, first,
+                    map("mobile", required(values, "mobile"), "country", country)));
+                if (!(data.get("registerFlag") instanceof Boolean)) throw new IllegalStateException("Unknown registration state");
+                return data;
+            }
+            case "app_version_check": {
+                @SuppressWarnings("deprecation")
+                String current = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionName;
+                if (current == null || current.trim().isEmpty()) return Collections.emptyMap();
+                Object result = call(context, first, map("version", current));
+                if (!(result instanceof Map)) return Collections.emptyMap();
+                Map<String, Object> data = objectData(result);
+                Object next = data.get("version");
+                return next instanceof String && isNewer((String) next, current)
+                    ? map("version", next, "isForce", Boolean.TRUE.equals(data.get("isForce"))) : Collections.emptyMap();
+            }
+            case "auth.otp.send": {
+                String mobile = required(values, "mobile"), scene = required(values, "scenes");
+                String channel = required(values, "smsType");
+                if (!scene.matches("login|register") || !channel.matches("[1-4]")) throw new IllegalArgumentException("OTP flow");
+                String device = device(context);
+                final String seed;
+                try {
+                    seed = required(objectData(call(context, first, map("deviceId", device))), "seed");
+                } catch (ServerError error) {
+                    throw new IllegalStateException("OTP setup is unavailable", error);
+                }
+                String time = String.valueOf(System.currentTimeMillis() / 1000);
+                byte[] digest = MessageDigest.getInstance("SHA-1")
+                    .digest((context.getPackageName() + seed + time).getBytes(StandardCharsets.UTF_8));
+                Map<String, Object> payload = map("mobile", mobile, "country", country, "scenes", scene,
+                    "deviceId", device, "time", time, "anonymousToken", Base64.encodeToString(digest, Base64.NO_WRAP),
+                    "smsType", channel);
+                String hash = smsHash(context);
+                if (hash != null) payload.put("smsHashCode", hash);
+                call(context, second, payload);
+                return Collections.emptyMap();
+            }
+            case "auth.otp.authenticate": {
+                String scene = required(values, "scenes");
+                Map<String, Object> input = map("mobile", required(values, "mobile"), "country", country,
+                    "smsCode", required(values, "smsCode"));
+                Object result;
+                if (scene.equals("login")) {
+                    input.put("deviceId", device(context));
+                    result = call(context, first, input);
+                } else if (scene.equals("register")) {
+                    if (!Boolean.TRUE.equals(objectData(call(context, second, input)).get("flag"))) {
+                        throw new IllegalStateException("Invalid OTP");
+                    }
+                    input.put("notPasswordReq", "1");
+                    result = call(context, __REGISTER_API__, input);
+                } else throw new IllegalArgumentException("Unknown OTP scene");
+                String token = required(objectData(result), "token");
+                if (!prefs(context).edit().putString("auth_token", token).commit()) throw new IllegalStateException("Session save failed");
+                Map<String, Object> profile = refreshProfile(context, __PROFILE_API__);
+                if (!(profile.get("rewrite") instanceof String)) throw new IllegalStateException("Missing profile status");
+                return profile;
+            }
+            case "kyc_submit": {
+                Map<String, Object> payload = new LinkedHashMap<>();
+                for (Map.Entry<String, String> field : fields.entrySet()) {
+                    Object value = values.get(field.getKey());
+                    String path = field.getValue();
+                    if (value == null) continue;
+                    if (path.startsWith("ddmmyyyy:")) {
+                        putPath(payload, path.substring(9), birthday(value.toString()));
+                    } else putPath(payload, path, value);
+                }
+                call(context, first, payload);
+                if (!second.isEmpty()) {
+                    call(context, second, Collections.emptyMap());
+                    synchronized (Builder2Business.class) { profile = null; }
+                }
+                return Collections.emptyMap();
+            }
+            case "kyc_profile_load":
+            case "kyc_cached_profile": {
+                Map<String, Object> data;
+                if (role.equals("kyc_cached_profile")) {
+                    String token = readToken(context);
+                    synchronized (Builder2Business.class) {
+                        data = token != null && token.equals(profileToken) && profile != null ? profile : Collections.emptyMap();
+                    }
+                } else data = refreshProfile(context, first);
+                Map<String, Object> form = new LinkedHashMap<>();
+                for (Map.Entry<String, String> field : fields.entrySet()) {
+                    Object value = readPath(data, field.getValue());
+                    if (value != null && !value.toString().trim().isEmpty()) form.put(field.getKey(), value.toString());
+                }
+                return form;
+            }
+            case "personal_profile_load":
+            case "home_profile_load": {
+                String token = readToken(context);
+                if (token == null) return Collections.emptyMap();
+                Map<String, Object> data;
+                synchronized (Builder2Business.class) {
+                    data = token.equals(accountToken) ? account : null;
+                }
+                if (data == null) {
+                    data = objectData(call(context, first, Collections.emptyMap()));
+                    synchronized (Builder2Business.class) {
+                        if (token.equals(readToken(context))) { accountToken = token; account = data; }
+                    }
+                }
+                return role.equals("personal_profile_load") ? identityDisplay(data, fields) : data;
+            }
+            case "repayment": {
+                Object data = call(context, first, Collections.emptyMap());
+                if (!(data instanceof List)) throw new IllegalStateException("Invalid repayments");
+                return map("items", data);
+            }
+            default: return objectData(call(context, first, Collections.emptyMap()));
+        }
+    }
+
+    private static Map<String, Object> identityDisplay(Map<String, Object> profile, Map<String, String> fields) {
+        Object rawName = profile.get(fields.getOrDefault("greetingField", "firstName"));
+        String name = rawName == null ? "" : rawName.toString().trim();
+        String prefix = fields.getOrDefault("greetingPrefix", "Hello");
+        Object rawMobile = profile.get("mobile");
+        String mobile = rawMobile == null ? "" : rawMobile.toString();
+        String masked = mobile;
+        String visible = fields.getOrDefault("maskPrefix", "");
+        String groups = fields.getOrDefault("maskGroups", "");
+        if (!visible.isEmpty() && !groups.isEmpty()) {
+            String local = mobile.replaceAll("[^0-9]", "");
+            String dial = fields.getOrDefault("dialCode", "");
+            String trunk = fields.getOrDefault("trunkPrefix", "");
+            if (!dial.isEmpty() && local.startsWith(dial)) {
+                local = local.substring(dial.length());
+                if (!trunk.isEmpty() && !local.startsWith(trunk)) local = trunk + local;
+            }
+            StringBuilder value = new StringBuilder(local.substring(0, Math.min(local.length(), Integer.parseInt(visible))));
+            if (!local.isEmpty()) {
+                for (String group : groups.split(",")) {
+                    value.append(' ');
+                    for (int i = 0; i < Integer.parseInt(group); i++) value.append('•');
+                }
+            }
+            masked = value.toString();
+        }
+        Map<String, Object> result = new LinkedHashMap<>(profile);
+        result.put("profileGreeting", name.isEmpty() ? prefix : prefix + " " + name);
+        result.put("maskedPhone", masked);
+        return result;
+    }
+
+    private static Map<String, Object> refreshProfile(Context context, String origin) throws Exception {
+        String token = readToken(context);
+        Map<String, Object> data = objectData(call(context, origin, Collections.emptyMap()));
+        synchronized (Builder2Business.class) {
+            if (token != null && token.equals(readToken(context))) { profileToken = token; profile = data; }
+        }
+        return data;
+    }
+
+    private static String required(Map<String, Object> values, String key) {
+        Object value = values.get(key);
+        if (value == null || value.toString().trim().isEmpty()) throw new IllegalArgumentException(key);
+        return value.toString().trim();
+    }
+
+    private static String device(Context context) {
+        String id = Settings.Secure.getString(context.getContentResolver(), Settings.Secure.ANDROID_ID);
+        if (id == null || id.isEmpty()) throw new IllegalStateException("Unavailable device ID");
+        return id;
+    }
+
+    @SuppressWarnings("deprecation")
+    private static String smsHash(Context context) throws Exception {
+        Signature[] signatures = context.getPackageManager().getPackageInfo(context.getPackageName(), 64).signatures;
+        if (signatures == null || signatures.length == 0) return null;
+        byte[] digest = MessageDigest.getInstance("SHA-256")
+            .digest((context.getPackageName() + " " + signatures[0].toCharsString()).getBytes(StandardCharsets.UTF_8));
+        return Base64.encodeToString(java.util.Arrays.copyOf(digest, 9), Base64.NO_PADDING | Base64.NO_WRAP).substring(0, 11);
+    }
+
+    private static boolean isNewer(String next, String current) {
+        if (!next.matches("[0-9]+(\\.[0-9]+)*") || !current.matches("[0-9]+(\\.[0-9]+)*")) return false;
+        String[] left = next.split("\\."), right = current.split("\\.");
+        for (int i = 0; i < Math.max(left.length, right.length); i++) {
+            int order = new BigInteger(i < left.length ? left[i] : "0").compareTo(new BigInteger(i < right.length ? right[i] : "0"));
+            if (order != 0) return order > 0;
+        }
+        return false;
+    }
+
+    private static String birthday(String value) throws java.text.ParseException {
+        String pattern;
+        if (value.matches("[0-9]{2}/[0-9]{2}/[0-9]{4}")) pattern = "dd/MM/yyyy";
+        else if (value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) pattern = "yyyy-MM-dd";
+        else throw new IllegalArgumentException("Invalid birthday");
+        java.text.SimpleDateFormat parser = new java.text.SimpleDateFormat(pattern, java.util.Locale.ROOT);
+        parser.setLenient(false);
+        return new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.ROOT).format(parser.parse(value));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void putPath(Map<String, Object> current, String path, Object value) {
+        String[] parts = path.split("\\.");
+        for (int i = 0; i < parts.length - 1; i++) {
+            String[] indexed = parts[i].split("\\[", 2);
+            if (indexed.length == 1) {
+                current = (Map<String, Object>) current.computeIfAbsent(indexed[0], key -> new LinkedHashMap<>());
+            } else {
+                int index = Integer.parseInt(indexed[1].substring(0, indexed[1].length() - 1));
+                List<Map<String, Object>> rows = (List<Map<String, Object>>) current.computeIfAbsent(indexed[0], key -> new ArrayList<>());
+                while (rows.size() <= index) rows.add(new LinkedHashMap<>());
+                current = rows.get(index);
+            }
+        }
+        current.put(parts[parts.length - 1], value);
+    }
+
+    private static Object readPath(Map<String, Object> root, String path) {
+        Object value = root;
+        for (String part : path.split("\\.")) {
+            String[] indexed = part.split("\\[", 2);
+            if (!(value instanceof Map)) return null;
+            value = ((Map<?, ?>) value).get(indexed[0]);
+            if (indexed.length > 1) {
+                int i = Integer.parseInt(indexed[1].substring(0, indexed[1].length() - 1));
+                if (!(value instanceof List) || i >= ((List<?>) value).size()) return null;
+                value = ((List<?>) value).get(i);
+            }
+        }
+        return value;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> objectData(Object value) {
+        if (!(value instanceof Map)) throw new IllegalStateException("Unavailable response data");
+        return (Map<String, Object>) value;
+    }
+
+    private static Map<String, Object> map(Object... pairs) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) result.put((String) pairs[i], pairs[i + 1]);
+        return result;
+    }
+
+    private static Map<String, String> strings(String... pairs) {
+        Map<String, String> result = new LinkedHashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) result.put(pairs[i], pairs[i + 1]);
+        return result;
+    }
+
+    private static Map<String, String> schema(String name) {
+        switch (name) {
+__SCHEMA__
+            default: return Collections.emptyMap();
+        }
+    }
+
+    private static Message request(Message.Builder builder, Map<?, ?> values) {
+        Map<String, String> keys = schema(builder.getDescriptorForType().getName());
+        for (FieldDescriptor field : builder.getDescriptorForType().getFields()) {
+            String key = keys.get(field.getName());
+            if (key == null) continue;
+            Object value = values.get(key);
+            if (value == null) continue;
+            if (field.isRepeated()) {
+                for (Object item : (List<?>) value) if (item != null) builder.addRepeatedField(field, wireValue(builder, field, item));
+            } else builder.setField(field, wireValue(builder, field, value));
+        }
+        return builder.build();
+    }
+
+    private static Object wireValue(Message.Builder builder, FieldDescriptor field, Object value) {
+        switch (field.getJavaType()) {
+            case MESSAGE: return request(builder.newBuilderForField(field), (Map<?, ?>) value);
+            case STRING: return value.toString();
+            case INT: return Integer.valueOf(value.toString());
+            case LONG: return Long.valueOf(value.toString());
+            case FLOAT: return Float.valueOf(value.toString());
+            case DOUBLE: return Double.valueOf(value.toString());
+            case BOOLEAN:
+                String text = value.toString();
+                if (text.equals("true") || text.equals("false")) return Boolean.valueOf(text);
+                throw new IllegalArgumentException("Invalid Boolean");
+            default: throw new IllegalArgumentException("Unsupported request type");
+        }
+    }
+
+    private static Object decode(Object value) {
+        if (value instanceof Message) {
+            Message message = (Message) value;
+            Map<String, String> keys = schema(message.getDescriptorForType().getName());
+            Map<String, Object> data = new LinkedHashMap<>();
+            for (Map.Entry<FieldDescriptor, Object> field : message.getAllFields().entrySet()) {
+                String name = field.getKey().getName();
+                data.put(keys.getOrDefault(name, name), decode(field.getValue()));
+            }
+            return data;
+        }
+        if (value instanceof List) {
+            List<Object> result = new ArrayList<>();
+            for (Object item : (List<?>) value) result.add(decode(item));
+            return result;
+        }
+        return value;
+    }
+
+    private static Message sdkCall(__SDK_PACKAGE__.SdkApiClient client, String origin,
+            Map<String, Object> values) throws Exception {
+        switch (origin) {
+__SDK_CASES__
+            default: throw new IllegalArgumentException("Unavailable SDK operation");
+        }
+    }
+
+    private static Object call(Context context, String origin, Map<String, Object> values) throws Exception {
+        __SDK_PACKAGE__.SdkApiClient client = __SDK_PACKAGE__.__SDK_NAME__.create().getApiClient();
+        client.setRequestHeadersProvider(() -> {
+            String token = readToken(context);
+            return token == null ? Collections.emptyMap() : Collections.singletonMap(
+                __SDK_PACKAGE__.generated.SdkDefaultHeaders.AUTHORIZATION_HEADER_NAME, "Bearer " + token);
+        });
+        Message response = sdkCall(client, origin, values);
+        Map<String, Object> envelope = objectData(decode(response));
+        if (!"0000".equals(envelope.get("code"))) throw new ServerError((String) envelope.get("msg"));
+        Object data = envelope.get("data");
+        if (data != null) return data;
+        Map<String, String> keys = schema(response.getDescriptorForType().getName());
+        for (FieldDescriptor field : response.getDescriptorForType().getFields()) {
+            if (field.isRepeated() && "data".equals(keys.get(field.getName()))) return Collections.emptyList();
+        }
+        return null;
+    }
+}

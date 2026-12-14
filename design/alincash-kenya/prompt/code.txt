@@ -1,0 +1,232 @@
+页面名称：共用 OTP 登录与注册页(code)
+适用范围：同一逻辑页面的全部设计状态；状态文件仅补充明确差异，未提及项继承本文件。
+页面职责：展示接收手机号、验证码格、重发及语音验证码入口。
+入口来源：H04 手机号检查之后；携带 mobile 和 otpScene=login 或 register。
+页面归属：code；同一业务页面的设计状态复用布局与状态持有者，设计目录名用于定位样例，不自动创建独立业务路由。
+
+页面结构与文案：
+- 品牌区（brandIdentity）：图标/结构元素（无可见文字；可访问名称：AlinCash logo concept）；AlinCash
+- 号码提示（codeNotice）：验证码发送成功后动态显示 A verification code has been sent to your phone number +{countryDialCode} {maskedMobile}.；不将设计中的示例号码作为固定文案。
+- 语音验证码入口（voiceAction）：Send a voice verification code.
+
+用户动作：
+- 数字输入与验证码格同步；验证码为 4 位纯数字，填写完成后按当前场景自动验证。倒计时态禁用重发，可重发态点击触发重发回调，验证中阻止重复验证。语音入口预留回调；进入真实 OTP 流程发送一次；发送成功后启动 60 秒倒计时；登录与注册执行不同验证和结果处理。
+
+验证码显示规则：
+- codeEntry 的各验证码格按顺序显示 state.code 中的用户实际输入值，未输入的位置保持空白；HTML 中的 1、2、3、4 仅用于设计预览，不作为固定文案、默认输入或接口参数。
+- 验证中保留本次提交的实际验证码并锁定编辑；Verifying 仅在验证请求进行中显示，成功或失败后结束忙碌状态。
+
+重发倒计时规则：
+- Resend 后括号内的秒数来自运行时 remainingSeconds；remainingSeconds > 0 时显示 Resend ({remainingSeconds}s)，为 0 时只显示 Resend。HTML 中的 58s 仅为设计预览，不能硬编码为按钮文案或倒计时初始值。
+- /security/getSmsCode 成功后开始或重启 60 秒冷却；根据本次成功发送时间计算截止时间及剩余秒数，每秒刷新显示并限制 remainingSeconds 不小于 0。
+- 页面重组、切换视觉状态或从后台恢复时，根据同一次发送的截止时间恢复剩余秒数，不重新从 60 秒开始；同一页面只持有一份倒计时任务。
+- 冷却期间 Resend 禁用；倒计时结束后，在没有发送或验证任务且页面参数有效时允许重发。发送失败不重启冷却，错误视觉状态本身不清零倒计时。
+
+号码提示规则：
+- 页面初次进入、验证码发送中或首次发送失败时，不显示“已发送”提示。code.onLoad 的 requestOtpByScene 调用 /security/getSmsCode 成功后，才显示 codeNotice；重发成功时更新为本次实际接收号码。
+- mobile 使用本次成功发送请求的真实规范化号码，countryDialCode 使用本次请求的真实国家区号；区号单独展示，不参与本地号码脱敏。
+- maskedMobile 只显示本地号码前 3 位和后 3 位，中间全部用 * 遮蔽；星号数量等于本地号码长度减 6；9 位本地号码的中间 3 位显示为 ***。例如实际号码 700123456 渲染为 700 *** 456，不能沿用设计示例 700 *** 456。
+- 脱敏值只用于 codeNotice 展示，接口请求与流程缓存仍使用真实 mobile；后续发送失败不能把旧提示更新成一次新的发送成功。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 验证码格共享同一输入与焦点状态；错误提示和验证进度在本页更新，键盘弹出后验证码及重发、语音入口仍可访问。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- 验证码为 4 位数字，完成后按场景自动验证，发送成功后重发冷却 60 秒；语音流程仍待确认。登录场景调用 /security/loginBySmsCode 报错时，或注册场景调用 /security/verifySmsCodeForOTP 返回错误或 flag=false 时，在验证码输入区显示 Please check the verification code and try again.，进入 error 状态并停止验证 loading，保留实际手机号、验证码和当前场景；注册校验未通过时不得调用 /security/register。发送验证码失败或校验通过后的注册失败使用实际错误信息，不显示这条验证码错误提示。
+
+OTP 共用页面规则：
+- 页面参数 mobile 和 otpScene 来自 H04 检查结果；otpScene 只接受 login 或 register，缺失或非法值不默认登录或注册。
+- 六份 h05-code 描述是同一 OTP 页面不同视觉状态；两种业务场景共用布局、code 输入框、Resend、倒计时和状态持有者。
+- 逻辑事件别名 loginOtpInput/registerOtpInput 都映射到唯一 code 输入框；输入完成后由 otpScene 选择一个绑定入口，禁止创建两个输入框或同时执行两条流程。
+- scenes=login 登录发送使用共同参数；scenes=register 注册发送在共同参数外按契约追加 country、deviceId、time、smsHashCode、smsType。
+- 登录使用短信验证码登录接口，成功建立全局会话后进入 main 的 Home 并清空登录栈。
+- 注册先验证 OTP，flag=true 后才调用无密码注册。成功调用统一 onRegistrationCompleted 并接入现有 H06 个人资料流程；不生成缺失的密码设置页。
+- UI 框架预留上述场景派发和完成回调，具体接口由绑定阶段实现。输入值相同且已有验证任务时不重复验证；错误后是否允许重试按真实结果解除状态。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+绑定范围：仅下列显式事件参与后续绑定；字段、接口、目标及阈值不明确时保留待确认，不从设计样例猜测。
+接口约束：有依据的候选与 SDK 契约匹配；纯本地动作保持无接口，字段编码未确认时不发请求；候选不表示运行时集成完成。
+状态约束：同一业务页面的多个设计状态共享动作实现并受当前状态保护，禁止每个设计状态重复发送验证码、提交、支付或发起加载。
+
+- 事件：code.onLoad
+  动作：requestOtpByScene
+  接口意图：共用验证码发送能力，根据当前 otpScene 选择登录或注册请求参数。
+  候选 originUri：/security/getSmsCode
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：真实进入 OTP 流程时发送一次。
+  前置条件：mobile 不为空；otpScene 只允许 login 或 register；没有同场景发送请求正在执行。同一页面的视觉状态切换不重复发送。
+  请求参数：
+    - mobile <- flow.mobile；真实规范化手机号
+    - country <- localConfig.countryDialCode；String，国家区号
+    - scenes <- state.otpScene；只能为 login 或 register
+    - smsType <- constant('1')；String，短信
+    - anonymousToken <- computed.anonymousToken；有效匿名凭据
+    - deviceId <- device.globalUniqueId；String，真实设备标识
+    - time <- computed.currentTimestampSeconds；Long，秒级时间戳
+    - smsHashCode <- device.smsHashCode；仅原生 SDK 实际支持并取得时传入
+  执行方式：single
+  前置流程：
+    1. 获取并缓存全局唯一 deviceId，Android 默认 AndroidID；Flutter 从原生桥接取得。
+    2. 有可用且未过期的 anonymousToken 时复用，跳过种子请求。
+    3. 没有可用匿名凭据时调用 设备种子初始化回调；deviceId 来自 device.androidId 或 device.globalUniqueId。
+    4. 读取响应 seed，取得秒级时间戳，按 <包名><seed><时间戳秒> 拼接。
+    5. 对拼接值执行 SHA-1，再对摘要字节进行 Base64 编码，得到 anonymousToken 并按真实有效期缓存。
+  参数适配规则：以上必填字段同时用于登录与注册发送场景；scenes 决定业务分支，不能只在注册场景补 country、deviceId、time、smsType。smsHashCode 通过原生能力取得，不能伪造。
+  串联约束：匿名凭据有效时直接发送验证码；凭据准备失败时不发送。initDeviceSeed 只作为缺少匿名凭据时的前置调用，不每次重发都请求。
+  成功处理：使用本次成功请求的真实 mobile 和 country 更新 codeNotice，按号码提示规则仅展示号码前 3 位、后 3 位；发送成功后才显示“已发送”文案。记录本次发送成功时间，启动或重启 60 秒倒计时；倒计时期间 Resend 禁用，页面重建按已发送时间恢复剩余秒数。发送成功不代表验证成功。
+  失败处理：toast error.message；停止对应 loading，保留手机号、验证码和当前场景，不自动重复提交。
+  调用前置：发送动作先等待 code.onEnsureAnonymousCredential；匿名 token 有效时直接继续，不重新取种子；缺少时由唯一凭据初始化任务完成后再发送，失败停止主请求。
+
+- 事件：code.onValueChange
+  动作：dispatchOtpByScene
+  接口意图：无业务接口；更新唯一 code 输入框，完成 4 位数字时按 otpScene 派发登录或注册逻辑绑定。
+  候选 originUri：
+  绑定状态：纯本地事件/场景派发，不请求业务接口。
+  调用时机：当前 code 输入变化时。
+  前置条件：非验证中，mobile 和场景有效；不足 4 位只更新 UI。
+  请求参数：
+    - value <- state.code
+    - otpScene <- state.otpScene
+  成功处理：otpScene=login 只调用 loginOtpInput.onValueChange；otpScene=register 只调用 registerOtpInput.onValueChange，二者互斥；本地派发不直接导航。
+  失败处理：toast error.message；停止对应 loading，保留手机号、验证码和当前场景，不自动重复提交。
+
+- 事件：resendButton.onClick
+  动作：requestOtpByScene
+  接口意图：共用验证码发送能力，根据当前 otpScene 选择登录或注册请求参数。
+  候选 originUri：/security/getSmsCode
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：倒计时结束、用户点击 Resend 时重发。
+  前置条件：mobile 不为空；otpScene 只允许 login 或 register；没有同场景发送请求正在执行。剩余倒计时为零。
+  请求参数：
+    - mobile <- flow.mobile；真实规范化手机号
+    - country <- localConfig.countryDialCode；String，国家区号
+    - scenes <- state.otpScene；只能为 login 或 register
+    - smsType <- constant('1')；String，短信
+    - anonymousToken <- computed.anonymousToken；有效匿名凭据
+    - deviceId <- device.globalUniqueId；String，真实设备标识
+    - time <- computed.currentTimestampSeconds；Long，秒级时间戳
+    - smsHashCode <- device.smsHashCode；仅原生 SDK 实际支持并取得时传入
+  执行方式：single
+  前置流程：
+    1. 获取并缓存全局唯一 deviceId，Android 默认 AndroidID；Flutter 从原生桥接取得。
+    2. 有可用且未过期的 anonymousToken 时复用，跳过种子请求。
+    3. 没有可用匿名凭据时调用 设备种子初始化回调；deviceId 来自 device.androidId 或 device.globalUniqueId。
+    4. 读取响应 seed，取得秒级时间戳，按 <包名><seed><时间戳秒> 拼接。
+    5. 对拼接值执行 SHA-1，再对摘要字节进行 Base64 编码，得到 anonymousToken 并按真实有效期缓存。
+  参数适配规则：以上必填字段同时用于登录与注册发送场景；scenes 决定业务分支，不能只在注册场景补 country、deviceId、time、smsType。smsHashCode 通过原生能力取得，不能伪造。
+  串联约束：匿名凭据有效时直接发送验证码；凭据准备失败时不发送。initDeviceSeed 只作为缺少匿名凭据时的前置调用，不每次重发都请求。
+  成功处理：使用本次成功请求的真实 mobile 和 country 更新 codeNotice，按号码提示规则仅展示号码前 3 位、后 3 位；发送成功后才显示“已发送”文案。记录本次发送成功时间，启动或重启 60 秒倒计时；倒计时期间 Resend 禁用，页面重建按已发送时间恢复剩余秒数。发送成功不代表验证成功。
+  失败处理：toast error.message；停止对应 loading，保留手机号、验证码和当前场景，不自动重复提交。
+  调用前置：发送动作先等待 code.onEnsureAnonymousCredential；匿名 token 有效时直接继续，不重新取种子；缺少时由唯一凭据初始化任务完成后再发送，失败停止主请求。
+
+- 事件：voiceButton.onClick
+  动作：requestVoiceVerification
+  接口意图：复用验证码发送契约，smsType=2 表示语音，保持当前登录或注册场景。
+  候选 originUri：/security/getSmsCode
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：用户点击可用的 Voice 时发送语音验证码。
+  前置条件：当前 otpScene 为 login 或 register；业务配置 voiceCodeSwitch 允许语音且 Voice 控件可用、频率限制满足；真实安全上下文齐全，无重复发送。
+  请求参数：
+    - mobile <- flow.mobile
+    - country <- localConfig.countryDialCode
+    - scenes <- state.otpScene
+    - smsType <- constant('2')；String，语音验证码
+    - anonymousToken <- computed.anonymousToken
+    - deviceId <- device.globalUniqueId
+    - time <- computed.currentTimestampSeconds；Long，秒级时间戳
+  执行方式：single
+  前置流程：
+    1. 获取并缓存全局唯一 deviceId，Android 默认 AndroidID；Flutter 从原生桥接取得。
+    2. 有可用且未过期的 anonymousToken 时复用，跳过种子请求。
+    3. 没有可用匿名凭据时调用 设备种子初始化回调；deviceId 来自 device.androidId 或 device.globalUniqueId。
+    4. 读取响应 seed，取得秒级时间戳，按 <包名><seed><时间戳秒> 拼接。
+    5. 对拼接值执行 SHA-1，再对摘要字节进行 Base64 编码，得到 anonymousToken 并按真实有效期缓存。
+  参数适配规则：登录与注册均按 SDK 必填契约传入 mobile、country、scenes、smsType、anonymousToken、deviceId、time；语音 smsType 固定为字符串 2，不改变 otpScene，不创建独立验证码页。
+  串联约束：匿名凭据有效时直接发送验证码；凭据准备失败时不发送。initDeviceSeed 只作为缺少匿名凭据时的前置调用，不每次重发都请求。
+  成功处理：记录本次发送成功时间，启动或重启 60 秒倒计时；倒计时期间 Resend 禁用，页面重建按已发送时间恢复剩余秒数。发送成功不代表验证成功。
+  失败处理：toast error.message；停止对应 loading，保留手机号、验证码和当前场景，不自动重复提交。
+  调用前置：发送动作先等待 code.onEnsureAnonymousCredential；匿名 token 有效时直接继续，不重新取种子；缺少时由唯一凭据初始化任务完成后再发送，失败停止主请求。
+
+- 事件：loginOtpInput.onValueChange
+  动作：loginByOtp
+  接口意图：登录场景使用收到的短信验证码登录。
+  候选 originUri：/security/loginBySmsCode
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：共用 code 输入框在 login 场景完成 4 位数字后，调用此逻辑绑定入口。
+  前置条件：state.otpScene=login；otpCode 为 4 位数字，mobile 不为空；同一验证码、请求未重复触发；验证中不可重复编辑提交。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - smsCode <- state.code；SDK 实际请求字段为 smsCode，otpCode 仅是 UI 语义
+    - country <- localConfig.countryDialCode
+    - deviceId <- device.globalUniqueId
+    - channel <- device.installChannel；仅实际渠道配置提供时传入
+  组件适配：loginOtpInput 是当前 code 输入框在登录场景的逻辑绑定别名，不生成第二个输入框或独立登录页面。
+  成功处理：保存登录态 token、用户标识和真实手机号到全局会话；清空手机号、OTP 登录流程栈，进入 main 的 Home 内容，由实际首页数据决定设计状态；不能返回登录流程。
+  失败处理：/security/loginBySmsCode 报错时设置本页验证码错误状态，在验证码输入区显示 Please check the verification code and try again.；停止对应 loading，保留真实手机号、验证码和当前场景，不自动重复验证。
+
+- 事件：registerOtpInput.onValueChange
+  动作：verifyOtpAndRegisterNoPassword
+  接口意图：注册场景先校验 OTP，flag=true 后执行无密码注册。
+  候选 originUri：/security/register
+  绑定状态：接口候选已按确认的流程映射补齐，具体字段与响应类型仍需 API SDK manifest 核验。
+  调用时机：共用 code 输入框在 register 场景完成 4 位数字后，调用此逻辑绑定入口。
+  前置条件：state.otpScene=register；otpCode 为 4 位数字，mobile 不为空；同一验证码、请求未重复触发。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - country <- localConfig.countryDialCode
+    - smsCode <- state.code
+    - notPasswordReq <- constant('1')
+    - deviceId <- device.globalUniqueId
+    - appVersion <- device.appVersion
+    - channel <- device.installChannel；仅实际配置存在时传入
+  组件适配：registerOtpInput 是同一 code 输入框在注册场景的逻辑绑定别名。输入变化时按 otpScene 二选一派发，禁止同时调用登录和注册。
+  执行方式：sequential
+  第一步接口：
+    候选 originUri：/security/verifySmsCodeForOTP
+    请求参数：
+      - mobile <- route.mobile 或 flow.mobile
+      - smsCode <- state.code
+      - country <- localConfig.countryDialCode
+    成功处理：仅 flag=true 时继续第二步；flag=false 时显示 Please check the verification code and try again.，进入验证码 error 状态并停止流程，不注册。
+    失败处理：/security/verifySmsCodeForOTP 返回错误时，在验证码输入区显示 Please check the verification code and try again.；停止验证 loading，保留输入和场景，不调用第二步注册。
+  第二步接口：
+    候选 originUri：/security/register
+    请求参数：
+      - mobile <- route.mobile 或 flow.mobile
+      - country <- localConfig.countryDialCode
+      - smsCode <- state.code
+      - notPasswordReq <- constant('1')
+      - deviceId <- device.globalUniqueId
+      - appVersion <- device.appVersion
+      - channel <- device.installChannel；仅实际配置存在时传入
+    成功处理：将真实结果交给统一注册完成回调；不创建不存在的密码设置页面或路由。
+  成功处理：只有第二步注册成功后保存真实注册结果、mobile 和 smsCode，调用 onRegistrationCompleted(mobile, smsCode, result)。宿主按注册结果建立有效会话并继续 H06 个人资料流程；会话未准备好时不加载需要登录的 KYC。后置处理不能再次注册。
+  失败处理：第一步 /security/verifySmsCodeForOTP 返回错误或 flag=false 时，在验证码输入区显示 Please check the verification code and try again.，进入 error 状态并停止流程，不调用 /security/register；第二步 /security/register 失败时 toast error.message，不将注册失败当作验证码错误。停止对应 loading，保留真实手机号、验证码和当前场景，不自动重复提交。
+
+- 事件：code.onLoadVoiceConfig
+  动作：loadVoiceConfiguration
+  接口意图：获取APP业务配置信息；按当前页面职责接入。
+  候选 originUri：/security/getApplicationConfig
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前验证码流程需要配置且有效缓存缺失；是否需登录按实际 SDK 公共层约定，不为读取配置另行登录。
+  请求参数：
+    无业务请求字段；登录态和公共请求头由 SDK 提供，不添加未定义的 userId 或 session 字段。
+  成功处理：缓存 voiceCodeSwitch、voice 相关真实频率配置；只影响已有 Voice 控件可用性，不创建新控件或自动发送验证码。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：code.onEnsureAnonymousCredential
+  动作：ensureAnonymousCredential
+  接口意图：初始化设备种子；按当前页面职责接入。
+  候选 originUri：/security/initDeviceSeed
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：发送前的语义回调，仅没有有效匿名 token 时触发；有缓存则直接回传，不调用接口；初始化任务全局去重，页面设计状态不重复生成设备种子。
+  请求参数：
+    - deviceId <- device.globalUniqueId；真实稳定设备标识；类型 String
+  成功处理：读取实际 seed，使用当前真实包名、seed、秒级时间戳顺序拼接，SHA-1 摘要字节再 Base64 得到 anonymousToken；缓存凭据并回传给等待中的验证码发送任务。token 有效期由安全契约确认，初始化失败不发送。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+  回调约束：这是验证码发送之前的独立凭据准备动作，不能生成请求失败后的补救调用；仅成功后恢复原场景的一次发送，不能在这里登录或注册。
+--- AI_BINDING_HINTS_END ---

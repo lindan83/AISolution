@@ -1,0 +1,14 @@
+============================================================
+【woking_info】
+============================================================
+
+页面名称：工作信息填写页（working_info）
+页面描述：用户完成个人信息填写后进入本页，用于填写工作相关信息，完成后进入下一步流程。
+页面内容：
+页面整体为浅灰背景（约 #F5F5F5），顶部为品牌绿 NavigationBar 区（颜色约 #3DB54A），高度约 56pt。NavigationBar 左侧有返回箭头「<」，颜色白色，点击返回上一页；中间标题文案为「Fill info」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+NavigationBar 下方为白色内容卡片，圆角约 16pt，左右外边距约 12pt，顶部距 NavigationBar 约 12pt，卡片内部左右边距约 16pt。卡片顶部标题文案为「Work Info」，字号约 17sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，距卡片顶部约 16pt。
+卡片内表单项从上至下依次排列，每个表单项由标签与输入框组成，标签字号约 13sp，字重 Regular，颜色深灰 #333333，左对齐；输入框高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，内容左边距约 12pt，各表单项间距约 12pt。本页所有输入框均为选择器类型，右侧带箭头图标「>」颜色浅灰，点击后唤起对应选择弹窗（预留出口）。
+表单共包含以下4个字段：
+第一项标签「Work status」，Placeholder 文案「Select your work status」选择项包括Accounting, Banks and Financial, Manager, Private-owned Businessman, Arts, Journalist, Building, IT Engineer, Lawyer, Student, Sales, Farmer, Fishermen, Police, Driver, Court Staff, Government staff, Teaching Staff, Medical Staff, Media Staff, Hotel, Restaurant, Tourism, Supermarket, Mini store, Freelancer, Housewife, Retired, Unemployed, Lending company, Security Guard, Gambling Worker, Others。第二项标签「Frequency of Salary Paid」，Placeholder 文案「Select your frequency of salary paid」选择项包括monthly, weekly, others。第三项标签「Monthly Income」，Placeholder 文案「Select your monthly income」选择项包括less than 5,000 NGN, 5,001-10,000 NGN, 10,001-20,000 NGN, 20,001-40,000 NGN, 40,001-70,000 NGN, 70,001-100,000 NGN, 100,001-130,000 NGN, 130,001-160,000 NGN, Above 160,000 NGN。第四项标签「Payday」，Placeholder 文案「Select your payday」点击唤起滚轮选择弹窗，选择范围从0到31。
+页面底部为全宽圆角按钮，文案「Next stop」，字重 Bold，字号约 16sp，颜色白色 #FFFFFF，背景品牌绿 #3DB54A，圆角约 28pt，高度约 52pt，左右边距约 16pt，固定在页面底部，距底部安全区约 16pt，不随页面内容滚动。
+页面跳转：表单内容填写完整后点击「Next stop」按钮跳转至家庭资料填写页Family_info；点击 NavigationBar 左侧返回箭头返回 personal_info 页面。

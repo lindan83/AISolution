@@ -1,0 +1,9 @@
+页面名称：工作信息页(h07-working-empty)
+设计来源：html/h07-working-empty/screen.html。
+页面状态：empty（待填写）。
+
+页面结构与文案：
+- Work content（workContentField）：Work content
+
+用户输入与选择：
+- workContent：Work content；类型 text；占位文案 Fill in your company content。

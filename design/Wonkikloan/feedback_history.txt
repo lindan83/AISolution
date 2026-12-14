@@ -1,0 +1,21 @@
+============================================================
+【feedback_history】
+============================================================
+
+页面名称：反馈提交页（feedback_history）
+页面描述：用户进入反馈页后展示本页，用于提交新的问题反馈，右上角可跳转历史反馈记录。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Feedback or Suggestions」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面顶部内容区，左侧标题「Feedback」，字号约 22sp，字重 Bold，颜色品牌绿 #3DB54A，左对齐；右侧有橙色圆角标签按钮「Feedback History」，背景橙色（约 #FF8C00），白色文字，字号约 12sp，圆角约 16pt，点击跳转 feedback 页。标题下方说明文案，字号约 13sp，颜色深灰 #666666，左对齐，左右边距约 16pt。
+
+表单区域为白色背景卡片，圆角约 12pt，左右外边距约 12pt，内部左右边距约 16pt。表单共含以下字段，各字段间距约 16pt：
+
+第一项标签「What problems do you face?」，下拉选择器，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，Placeholder「Select your problem type」，右侧下拉箭头「∨」，点击唤起 feedback_choose 弹窗。第二项标签「Which alternative applies?」，下拉选择器，Placeholder「Select your problem」，右侧下拉箭头「∨」，点击唤起二级问题选择弹窗（预留出口）。第三项标签「Describe your problem.」，多行文本输入框，高度约 120pt，圆角约 8pt，背景浅灰，Placeholder「Briefly describe the issue and attach up to 3 images, if needed.」，右下角展示字符计数「0/300」，随用户输入实时更新。图片上传区域：三个并排上传格（约 80×80pt，圆角约 8pt，浅灰背景），第一格已上传图片（右上角有「×」删除按钮，圆形灰色背景），第二、三格展示相机图标（品牌绿），点击唤起图片选择（预留出口）。
+
+「Please provide your contact details.」标题，字号约 15sp，字重 Bold，颜色品牌绿 #3DB54A，左对齐。标签「Name」，文字输入框，Placeholder「Fill in your full name」。标签「Number」，带区号前缀复合输入框，左侧「+234」，竖线分隔，输入区 Placeholder「Enter 11-digits number」，右侧字符计数「0/11」实时更新。
+
+底部全宽圆角按钮「Submit」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt，固定底部，距底部安全区约 16pt，不随内容滚动。
+
+页面跳转：点击「Feedback History」跳转至 feedback 页；点击「Submit」提交反馈；点击返回箭头返回上一页。页面内容超出屏幕高度时支持垂直滚动。 

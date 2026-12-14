@@ -1,0 +1,16 @@
+============================================================
+【personal_info】
+============================================================
+
+页面名称：个人信息填写页（personal_info）
+页面描述：用户完成手机号验证后进入本页，用于填写个人基本信息，完成后进入下一步流程。
+页面内容：
+页面整体为浅灰背景（约 #F5F5F5），顶部为品牌绿 NavigationBar 区（颜色约 #3DB54A），高度约 56pt。NavigationBar 左侧有返回箭头「<」，颜色白色，点击返回首页待申请home_apply；中间标题文案为「Fill info」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+NavigationBar 下方为白色内容卡片，圆角约 16pt，左右外边距约 12pt，顶部距 NavigationBar 约 12pt，卡片内部左右边距约 16pt。卡片顶部标题文案为「Personal Info」，字号约 17sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，距卡片顶部约 16pt。
+卡片内表单项从上至下依次排列，每个表单项由标签与输入框组成，标签字号约 13sp，字重 Regular，颜色深灰 #333333，左对齐；输入框高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，内容左边距约 12pt，各表单项间距约 12pt。
+表单共包含以下8个字段：
+第一项标签「First name」，输入框为文字输入类型，Placeholder 文案「fill in your first name」，字号约 14sp，颜色深黑 #1A1A1A。第二项标签「Middle name」，输入框为文字输入类型，Placeholder 文案「fill in your middle name」，颜色浅灰 #BBBBBB。第三项标签「Last name」，输入框为文字输入类型，Placeholder 文案「fill in your last name」，颜色浅灰 #BBBBBB。
+第四项标签「Date of birth」，输入框为选择器类型，Placeholder 文案「Select your birthday」，右侧有箭头图标「>」颜色浅灰，点击后唤起日期选择器弹窗（预留出口）选择值为日月年。第五项标签「Gender」，输入框为选择器类型，Placeholder 文案「Select your Gender」，右侧有箭头图标「>」，点击后唤起性别选择弹窗（预留出口）选择项为Male
+Female。第六项标签「Education Degree」，输入框为选择器类型，Placeholder 文案「Select your education degree」，右侧有箭头图标「>」，点击后唤起学历选择弹窗（预留出口）选择项为Primary school、Middle/high school、College/university、Master/dr.、None。第七项标签「BVN」，输入框为文字输入类型，Placeholder 文案「Fill in your BVN」，字号约 14sp，颜色深黑 #1A1A1A。第八项标签「NIN」，输入框为文字输入类型，Placeholder 文案「Fill in your NIN」，颜色浅灰 #BBBBBB。
+页面底部为全宽圆角按钮，文案「Next step」，字重 Bold，字号约 16sp，颜色白色 #FFFFFF，背景品牌绿 #3DB54A，圆角约 28pt，高度约 52pt，左右边距约 16pt，固定在页面底部，距底部安全区约 16pt。按钮不随页面内容滚动，始终固定在底部。
+页面跳转：表单内容填写完整后点击「Next step」按钮跳转至工作信息页working_info（预留路由出口）；点击 NavigationBar 左侧返回箭头返回上一页。页面内容超出屏幕高度时支持垂直滚动，底部按钮固定不随滚动移动。

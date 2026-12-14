@@ -1,0 +1,154 @@
+Generate Android Jetpack Compose Kotlin code.
+
+Use:
+- MVI
+- ViewModel
+- Jetpack Navigation 3
+
+
+STRICT API RULES:
+
+1. Only use VALID Jetpack Compose Material3 APIs
+2. DO NOT invent parameters or properties
+3. If unsure, use minimal valid parameters
+4. Avoid advanced or uncommon APIs unless necessary
+
+Alignment:
+- DO NOT use Alignment.Baseline
+- Use Alignment.CenterVertically or Alignment.CenterHorizontally
+
+TextField:
+- Use standard Material3 TextFieldDefaults.colors parameters ONLY
+- DO NOT use unsupported parameters
+
+The code MUST compile without modification
+
+Valid examples:
+
+Row(
+    verticalAlignment = Alignment.CenterVertically
+)
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it },
+    colors = TextFieldDefaults.colors()
+)
+
+TEXTFIELD RULES (STRICT):
+
+- DO NOT use:
+  - TextFieldDefaults.outlinedTextFieldColors
+  - custom colors parameters
+
+- If unsure, use minimal valid version:
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it }
+)
+
+- Prefer default styling over custom colors
+
+VALID TextField example:
+
+OutlinedTextField(
+    value = text,
+    onValueChange = { text = it },
+    modifier = Modifier.fillMaxWidth()
+)
+
+For password fields:
+
+- Use:
+  visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None
+
+- DO NOT use:
+  PasswordVisualTransformation.None (this API does NOT exist)
+
+- Always import:
+  import androidx.compose.ui.text.input.VisualTransformation
+  import androidx.compose.ui.text.input.PasswordVisualTransformation
+
+IMAGE HANDLING RULES (STRICT):
+
+1. DO NOT use R.drawable or any local image resources
+2. DO NOT reference drawable, mipmap, or external images
+3. Replace all images with placeholders using Compose
+
+Use the following replacements:
+
+- Use Box with background color for images
+- Use Icon(Icons.Default.*) for icons
+- Use Spacer for empty image areas
+
+Example:
+
+Instead of:
+Image(painterResource(R.drawable.banner))
+
+Use:
+Box(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(180.dp)
+        .background(Color.Gray)
+)
+
+FORBIDDEN:
+
+- R.drawable.*
+- painterResource(...)
+- AsyncImage(...)
+- Coil / Glide usage
+
+Valid image placeholder examples:
+
+Box(
+    modifier = Modifier
+        .size(64.dp)
+        .background(Color.LightGray)
+)
+
+Box(
+    modifier = Modifier
+        .fillMaxWidth()
+        .height(200.dp)
+        .background(Color(0xFFE5E7EB))
+)
+
+MATERIAL3 RULES (STRICT):
+
+- If using TopAppBar, CenterAlignedTopAppBar, or any Material3 experimental API,
+  you MUST add:
+
+@OptIn(ExperimentalMaterial3Api::class)
+
+- The annotation MUST be placed directly above the @Composable function
+
+Valid example:
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ExampleScreen() {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Title") }
+            )
+        }
+    ) {}
+}
+
+Component reuse rules:
+
+- If a UI component is repeated across multiple screens:
+  → DO NOT redefine it
+  → Extract it into a shared component
+
+- Shared components must:
+  - Be placed in: ui/components/
+  - Be public (no private modifier)
+  - Use consistent parameter order
+
+- NEVER duplicate the same composable in multiple files

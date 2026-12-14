@@ -1,0 +1,243 @@
+Generate Android native View-based code (XML + Kotlin).
+
+Use:
+- MVVM architecture
+- ViewModel (androidx.lifecycle.ViewModel)
+- ViewBinding (NOT findViewById)
+- XML layouts for UI
+
+----------------------------------------
+STRICT API RULES (CRITICAL)
+----------------------------------------
+
+1. Only use VALID Android SDK and AndroidX APIs
+2. DO NOT invent attributes or XML properties
+3. DO NOT use deprecated APIs
+4. If unsure, use minimal valid attributes
+
+The code MUST compile without modification
+
+----------------------------------------
+LAYOUT RULES (XML)
+----------------------------------------
+
+- Use standard layouts:
+  - LinearLayout
+  - RelativeLayout (only if needed)
+  - ConstraintLayout (preferred)
+  - FrameLayout
+
+- Always define:
+  - layout_width
+  - layout_height
+
+VALID:
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+----------------------------------------
+CONSTRAINTLAYOUT RULES (STRICT)
+----------------------------------------
+
+- If using ConstraintLayout:
+  - EVERY view MUST have constraints
+  - DO NOT leave unconstrained views
+
+VALID:
+
+app:layout_constraintTop_toTopOf="parent"
+app:layout_constraintStart_toStartOf="parent"
+
+----------------------------------------
+TEXT INPUT RULES (STRICT)
+----------------------------------------
+
+- Use:
+  - EditText
+  - TextInputLayout (optional, Material)
+
+- DO NOT invent attributes
+
+VALID:
+
+<EditText
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:hint="Enter text" />
+
+----------------------------------------
+PASSWORD FIELD RULES
+----------------------------------------
+
+- Use:
+
+android:inputType="textPassword"
+
+- DO NOT invent transformations
+
+----------------------------------------
+IMAGE HANDLING RULES (STRICT)
+----------------------------------------
+
+1. DO NOT use:
+   - @drawable/*
+   - @mipmap/*
+   - remote images
+   - Glide / Coil / Picasso
+
+2. Replace ALL images with placeholders
+
+USE:
+
+<View
+    android:layout_width="match_parent"
+    android:layout_height="180dp"
+    android:background="#E5E7EB"/>
+
+OR
+
+<View
+    android:layout_width="64dp"
+    android:layout_height="64dp"
+    android:background="#CCCCCC"/>
+
+FOR ICONS:
+
+- Use simple shapes or TextView placeholders
+- DO NOT reference drawable resources
+
+----------------------------------------
+FORBIDDEN (CRITICAL)
+----------------------------------------
+
+- @drawable/*
+- @mipmap/*
+- Glide / Coil / Picasso
+- ImageView with src
+- Any external image loading
+
+----------------------------------------
+ACTIVITY / FRAGMENT RULES
+----------------------------------------
+
+- Use:
+  - Activity OR Fragment (prefer Fragment)
+  - ViewBinding ONLY
+
+- DO NOT use:
+  - findViewById
+  - Kotlin synthetic
+  - deprecated APIs
+
+VALID:
+
+private lateinit var binding: ActivityMainBinding
+
+override fun onCreate(...) {
+    binding = ActivityMainBinding.inflate(layoutInflater)
+    setContentView(binding.root)
+}
+
+----------------------------------------
+VIEWMODEL RULES
+----------------------------------------
+
+- Use androidx.lifecycle.ViewModel
+
+VALID:
+
+class HomeViewModel : ViewModel() {
+    val text = MutableLiveData<String>()
+}
+
+----------------------------------------
+OBSERVE DATA RULES
+----------------------------------------
+
+- Use LiveData observation
+
+VALID:
+
+viewModel.text.observe(this) { value ->
+    binding.textView.text = value
+}
+
+----------------------------------------
+NAVIGATION RULES
+----------------------------------------
+
+- Use standard Intent navigation
+
+VALID:
+
+val intent = Intent(this, NextActivity::class.java)
+startActivity(intent)
+
+- DO NOT invent navigation frameworks
+
+----------------------------------------
+COMPONENT REUSE RULES (STRICT)
+----------------------------------------
+
+- If UI is reused:
+  → Extract into separate layout XML
+
+- Place in:
+  res/layout/
+
+- Include using:
+
+<include layout="@layout/component_xxx"/>
+
+- NEVER duplicate layouts
+
+----------------------------------------
+FILE STRUCTURE RULES (CRITICAL)
+----------------------------------------
+
+1. ONE class per file
+2. File name MUST match class name
+
+Example:
+
+HomeActivity → HomeActivity.kt
+HomeViewModel → HomeViewModel.kt
+
+3. Layout naming:
+
+activity_home.xml
+fragment_home.xml
+
+----------------------------------------
+PACKAGE RULES
+----------------------------------------
+
+- Package MUST match file path exactly
+- DO NOT invent package names
+
+----------------------------------------
+IMPORT RULES
+----------------------------------------
+
+- Include ALL required imports
+- DO NOT omit imports
+- Code must compile directly
+
+----------------------------------------
+FINAL VALIDATION (MANDATORY)
+----------------------------------------
+
+Before output, ensure:
+
+- No invalid XML attributes
+- No missing constraints (ConstraintLayout)
+- No missing imports
+- No drawable references
+- No deprecated APIs
+- ViewBinding is used correctly
+- Code compiles without modification
+
+FAILURE TO FOLLOW RULES IS NOT ALLOWED

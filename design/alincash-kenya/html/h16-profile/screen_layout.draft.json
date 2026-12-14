@@ -1,0 +1,363 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h16-profile",
+    "screenName": "Profile",
+    "version": "draft",
+    "generatedAt": "2026-11-03T05:40:56.376304+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H16",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h09-home-uncredited/screen_layout.approved.json",
+      "用户确认的 H16 布局提案：独立 Profile 页面。1. 账户摘要显示 Profile、Hi 🖐️ **** 3456、Welcome to AlinCash；2. 依次显示 Privacy policy、Term of use、About us、Coupons、Deactivate、Log out，每行有进入箭头；3. 底部导航 Home / Repay / Profile，当前项为 Profile；4. 首页左侧 Drawer 顶部账户摘要仅作为进入 H16 的入口，关闭后不占页面宽度。PRD H16：Log out 打开 O07；Deactivate 进入 H19/H20；Coupons 进入 H37/H38。个人资料、借款历史等入口完整路由、头像编辑能力与账户信息范围待产品确认。",
+      "用户本轮反馈：上方 Profile 去掉；底部导航 Profile 保留"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "用户确认 H16 为独立 Profile 页；Drawer 只作为首页进入 H16 的入口，不在本页增加 Drawer 内容。",
+      "不显示未提供的头像、借款历史入口或个人资料细节。",
+      "根据本轮反馈仅移除上方 Profile 标题，不改底部导航或已确认的欢迎文案。"
+    ]
+  },
+  "screen": {
+    "screenId": "h16-profile",
+    "name": "Profile",
+    "purpose": "Provide account settings, policies, coupons and closure/logout entrances",
+    "userGoal": "Find account and support destinations from Profile",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Standalone Profile accessible via Home drawer account summary or Profile bottom tab",
+    "primaryActions": [
+      "Privacy policy",
+      "Term of use",
+      "About us",
+      "Coupons → H37/H38",
+      "Deactivate → H19/H20",
+      "Log out → O07"
+    ],
+    "secondaryActions": [
+      "Home / Repay / Profile navigation"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "用户确认的 H16 布局提案：独立 Profile 页面。1. 账户摘要显示 Profile、Hi 🖐️ **** 3456、Welcome to AlinCash；2. 依次显示 Privacy policy、Term of use、About us、Coupons、Deactivate、Log out，每行有进入箭头；3. 底部导航 Home / Repay / Profile，当前项为 Profile；4. 首页左侧 Drawer 顶部账户摘要仅作为进入 H16 的入口，关闭后不占页面宽度。PRD H16：Log out 打开 O07；Deactivate 进入 H19/H20；Coupons 进入 H37/H38。个人资料、借款历史等入口完整路由、头像编辑能力与账户信息范围待产品确认。",
+      "sections": [
+        "账户摘要",
+        "功能入口",
+        "底部导航"
+      ],
+      "confirmedAt": "2026-11-03T05:40:56.376304+00:00"
+    }
+  },
+  "layout": {
+    "root": "bare mobile content without status bar, device shell, browser controls or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "account greeting without upper Profile title; compact navigation rows in content; fixed bottom navigation with Profile active; drawer account summary is a separate entry, not on-screen",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "content scrolls vertically with indicator hidden; fixed bottom navigation stays outside content scroller"
+  },
+  "sections": [
+    {
+      "sectionId": "accountSummary",
+      "name": "账户摘要",
+      "role": "profile identity",
+      "layout": "PRD-specified greeting and Welcome to AlinCash with no upper Profile title or extra account data",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "greeting",
+          "type": "text",
+          "content": "Hi 🖐️ **** 3456",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "welcome",
+          "type": "text",
+          "content": "Welcome to AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "profileEntries",
+      "name": "功能入口",
+      "role": "account navigation",
+      "layout": "six compact rows in PRD order; each has a right-facing entry arrow",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "privacyPolicy",
+          "type": "navigationItem",
+          "content": "Privacy policy",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        },
+        {
+          "id": "termsOfUse",
+          "type": "navigationItem",
+          "content": "Term of use",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        },
+        {
+          "id": "aboutUs",
+          "type": "navigationItem",
+          "content": "About us",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        },
+        {
+          "id": "coupons",
+          "type": "navigationItem",
+          "content": "Coupons",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        },
+        {
+          "id": "deactivate",
+          "type": "navigationItem",
+          "content": "Deactivate",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        },
+        {
+          "id": "logOut",
+          "type": "navigationItem",
+          "content": "Log out",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "trailingIcon": "chevron-right"
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomNav",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "three evenly spaced labelled destinations, Profile active; fixed bottom without covering scrollable content",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "homeNav",
+          "type": "navigationItem",
+          "content": "Home",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        },
+        {
+          "id": "repayNav",
+          "type": "navigationItem",
+          "content": "Repay",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        },
+        {
+          "id": "profileNav",
+          "type": "navigationItem",
+          "content": "Profile",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "active": true
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "profile",
+      "name": "个人中心",
+      "trigger": "user opens Profile from bottom tab or drawer account summary",
+      "content": [
+        "accountSummary",
+        "profileEntries",
+        "bottomNav"
+      ],
+      "primaryInteraction": "select one of the PRD-provided entrances",
+      "differenceFromDefault": "Profile tab selected; no other profile state specified"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Privacy policy / Term of use / About us",
+      "behavior": "Navigate to the corresponding PRD-defined destination; exact route for policy documents awaits confirmation"
+    },
+    {
+      "trigger": "Tap Coupons",
+      "behavior": "Enter H37/H38 as specified in PRD"
+    },
+    {
+      "trigger": "Tap Deactivate",
+      "behavior": "Enter H19/H20 based on closure eligibility"
+    },
+    {
+      "trigger": "Tap Log out",
+      "behavior": "Open O07"
+    },
+    {
+      "trigger": "Tap Home / Repay / Profile navigation",
+      "behavior": "Navigate to PRD destinations; Profile is active"
+    },
+    {
+      "trigger": "Tap account summary from Home drawer",
+      "behavior": "Open this standalone Profile screen; drawer closes and occupies no content width"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "bottomNavigation",
+      "name": "Bottom Navigation",
+      "type": "navigation",
+      "usedInScreen": "h16-profile",
+      "sourceElementIds": [
+        "homeNav",
+        "repayNav",
+        "profileNav"
+      ],
+      "reason": "H09 and H16 use the same labelled navigation with a different active destination",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "profileActive"
+      ],
+      "suggestedStates": [
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "profileEntryRow",
+      "name": "Profile Entry Row",
+      "type": "navigation",
+      "usedInScreen": "h16-profile",
+      "sourceElementIds": [
+        "privacyPolicy",
+        "termsOfUse",
+        "aboutUs",
+        "coupons",
+        "deactivate",
+        "logOut"
+      ],
+      "reason": "Six repeated account destination rows share label, trailing chevron, and touch area",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "border": "$color.border.default",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.profileGreeting",
+      "name": "Profile greeting",
+      "sourceElementIds": [
+        "greeting",
+        "welcome"
+      ],
+      "reason": "H16-specific exact account introduction; not a generic component",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Each account entry has visible text, a decorative entry chevron, and a >=48px touch area.",
+    "Profile active navigation uses aria-current as well as brand color.",
+    "Greeting preserves PRD-provided masking; no extra personal data or inferred identity is exposed.",
+    "Main content remains vertically scrollable without a visible scrollbar or device/system chrome."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h16-profile/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "profile"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "个人资料、借款历史等入口的完整路由、头像编辑能力、账户信息展示范围待产品确认。"
+    ],
+    "assumptions": [
+      "独立 Profile 页面布局及两句欢迎文案已由用户确认；其他未提供入口不添加。",
+      "本轮移除上方 Profile，保留底部 Profile 当前项；原 screen.request.raw 保持当时提案的历史记录。"
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+  Future<VersionCheckOutcome> _checkVersion() async {
+    final info = await _port.invokeMapMethod<String, String>('apiAppInfo');
+    final current = info?['versionName']?.trim();
+    if (current == null || current.isEmpty) return const NoNewerVersion();
+    final data = await _data('/util/getVersion', {'version': current});
+    final remote = data is Map ? _text(data['version']) : null;
+    if (remote == null) return const NoNewerVersion();
+    final valid = RegExp(r'^\d+(\.\d+)*$');
+    if (!valid.hasMatch(current) || !valid.hasMatch(remote)) return const NoNewerVersion();
+    final localParts = current.split('.').map(BigInt.parse).toList();
+    final remoteParts = remote.split('.').map(BigInt.parse).toList();
+    for (var i = 0; i < localParts.length || i < remoteParts.length; i++) {
+      final left = i < localParts.length ? localParts[i] : BigInt.zero;
+      final right = i < remoteParts.length ? remoteParts[i] : BigInt.zero;
+      if (left == right) continue;
+      if (left > right) break;
+      return NewerVersion(versionLabel: remote, canDismiss: data is! Map || data['isForce'] != true);
+    }
+    return const NoNewerVersion();
+  }
+
+  Map<String, dynamic>? _account;
+  Future<Map<String, dynamic>>? _accountRequest;
+
+  Future<Map<String, dynamic>> _fetchAccount(String token) async {
+    final result = await _data('/user/getUserInfo', {});
+    if (_token != token || result is! Map<String, dynamic>) {
+      throw const UiFailure(message: 'Account information is unavailable.');
+    }
+    return _account = Map.unmodifiable(result);
+  }
+
+  Future<Map<String, dynamic>> _readAccount() async {
+    final token = _token;
+    if (token == null) return const {};
+    if (_account case final cached?) return cached;
+    final request = _accountRequest ??= _fetchAccount(token);
+    try {
+      return await request;
+    } finally {
+      if (identical(request, _accountRequest)) _accountRequest = null;
+    }
+  }
+
+  Future<PersonalIdentity> _loadPersonal() async {
+    final account = await _readAccount();
+    return PersonalIdentity(greetingName: _text(account[__GREETING_FIELD__]),
+        phone: _text(account['mobile']));
+  }
+
+  Future<HomeSnapshot> _loadHome() async {
+    if (_token == null) return const HomeSnapshot();
+    String? greeting;
+    try {
+      greeting = _text((await _readAccount())['firstName']);
+    } on UiFailure {
+      // A profile failure leaves the credit data operation available.
+    }
+    if (!__HOME_CAN_REFRESH__) return HomeSnapshot(greetingName: greeting);
+    final response = await _data('/apply/getLoanCreditInfo', {});
+    if (response == null) return HomeSnapshot(display: HomeDisplay.noOrders, greetingName: greeting);
+    if (response is! Map) throw const UiFailure(message: 'Loan information is unavailable.');
+    final status = int.tryParse(response['status']?.toString() ?? '');
+    final available = _amount(response['availableAmount']);
+    final dueAmount = _amount(response['totalSurplusAmount'] ?? response['totalDueSurplusAmount']);
+    final date = DateTime.tryParse(response['dueDate']?.toString() ?? '');
+    final bill = _text(response['paymentId']);
+    final display = switch (status) {
+      0 || 2 => HomeDisplay.declined,
+      1 => HomeDisplay.credited,
+      3 => HomeDisplay.reviewing,
+      4 => HomeDisplay.disbursing,
+      5 || 6 => (available ?? 0) > 0 ? HomeDisplay.credited : HomeDisplay.uncredited,
+      _ => null,
+    };
+    return HomeSnapshot(display: display, greetingName: greeting, dueAmount: dueAmount,
+        amount: display == HomeDisplay.credited ? available : _amount(response['applyAmount']),
+        loanDays: int.tryParse(response['totalDay']?.toString() ?? ''),
+        nearestDueDate: date, dueBill: bill == null ? null : BillUi(id: bill, amount: dueAmount, dueDate: date));
+  }
+
+  Future<RepaymentSnapshot> _loadRepayment() async {
+    final response = await _data('/loan/listUnpaidOffSummary', {});
+    if (response is! List) throw const UiFailure(message: 'Repayment information is unavailable.');
+    final bills = <BillUi>[];
+    for (final record in response) {
+      if (record is! Map || _text(record['paymentId']) == null) {
+        throw const UiFailure(message: 'Repayment record is incomplete.');
+      }
+      final loans = record['loanList'];
+      final date = loans is List && loans.isNotEmpty && loans.first is Map
+          ? DateTime.tryParse((loans.first as Map)['dueDate']?.toString() ?? '') : null;
+      bills.add(BillUi(id: _text(record['paymentId'])!, dueDate: date,
+          amount: _amount(record['totalOutstandingAmount'])));
+    }
+    return RepaymentSnapshot(bills);
+  }
+
+  static String? _text(Object? value) =>
+      value is String && value.trim().isNotEmpty ? value.trim() : null;
+  static num? _amount(Object? value) => num.tryParse(value?.toString() ?? '');

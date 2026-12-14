@@ -1,0 +1,5051 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "family",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "家庭与紧急联系人",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "family",
+    "name": "家庭与紧急联系人",
+    "prdId": "H08",
+    "purpose": "家庭资料",
+    "userGoal": "家庭资料",
+    "request": {
+      "source": "user",
+      "raw": "### H08｜家庭信息与紧急联系人\n\n- **页面目标**：填写家庭与紧急联系人资料，并在提交前完成核对。\n- **页面结构**：返回导航、三段进度条、联系人分组、文本/选择字段、可新增联系人区域、底部 `Confirm`。\n- **字段与文案**：\n  - 标题：`Family information`\n  - 分组：`Primary emergency contact`、`Other emergency contact`\n  - `County` / `Select your county`\n  - `Address` / `Fill in your address`\n  - `Marital status` / `Select your marital status`\n  - `1st Emergency contact-phone no.` / `Fill in the 9-digit number`\n  - `1st Emergency contact-name` / `Fill in contact name`\n  - `1st Emergency contact-relation` / `Select your relationship`\n  - 操作：`Add more emergency contacts`\n  - CTA：`Confirm`\n- **交互要求**：\n  - `Other emergency contact` 卡片提供删除入口；\n  - `Add more emergency contacts` 可增加联系人卡片；\n  - 选择字段必须可以打开选择器；\n  - 点击 `Confirm` 后弹出 O01。\n- **待产品确认**：主联系人数量、可新增联系人上限、不同联系人组的字段定义、删除是否二次确认、必填性、去重规则。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "navigation",
+      "name": "navigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "filled": "",
+            "added": "",
+            "removed": "",
+            "scroll-bottom": "",
+            "focused": "",
+            "selected": "",
+            "error": "",
+            "focus-contactPhone": "",
+            "focus-contactName": "",
+            "submit-confirm-open": "",
+            "ready": "",
+            "submit-confirm-submitting": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Family information",
+            "filled": "Family information",
+            "added": "Family information",
+            "removed": "Family information",
+            "scroll-bottom": "Family information",
+            "focused": "Family information",
+            "selected": "Family information",
+            "error": "Family information",
+            "focus-contactPhone": "Family information",
+            "focus-contactName": "Family information",
+            "submit-confirm-open": "Family information",
+            "ready": "Family information",
+            "submit-confirm-submitting": "Family information"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "progress",
+      "name": "progress",
+      "role": "content",
+      "elements": [
+        {
+          "id": "stepProgress",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Step 3 of 3",
+            "filled": "Step 3 of 3",
+            "added": "Step 3 of 3",
+            "removed": "Step 3 of 3",
+            "scroll-bottom": "Step 3 of 3",
+            "focused": "Step 3 of 3",
+            "selected": "Step 3 of 3",
+            "error": "Step 3 of 3",
+            "focus-contactPhone": "Step 3 of 3",
+            "focus-contactName": "Step 3 of 3",
+            "submit-confirm-open": "Step 3 of 3",
+            "ready": "Step 3 of 3",
+            "submit-confirm-submitting": "Step 3 of 3"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "form",
+      "name": "form",
+      "role": "content",
+      "elements": [
+        {
+          "id": "labelHomedetails",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Home details",
+            "filled": "Home details",
+            "added": "Home details",
+            "removed": "Home details",
+            "scroll-bottom": "Home details",
+            "focused": "Home details",
+            "selected": "Home details",
+            "error": "Home details",
+            "focus-contactPhone": "Home details",
+            "focus-contactName": "Home details",
+            "submit-confirm-open": "Home details",
+            "ready": "Home details",
+            "submit-confirm-submitting": "Home details"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "countyLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "County",
+            "filled": "County",
+            "added": "County",
+            "removed": "County",
+            "scroll-bottom": "County",
+            "focused": "County",
+            "selected": "County",
+            "error": "County",
+            "focus-contactPhone": "County",
+            "focus-contactName": "County",
+            "submit-confirm-open": "County",
+            "ready": "County",
+            "submit-confirm-submitting": "County"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "county",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your county",
+            "filled": "Select your county",
+            "added": "Select your county",
+            "removed": "Select your county",
+            "scroll-bottom": "Select your county",
+            "focused": "Select your county",
+            "selected": "County",
+            "error": "Select your county",
+            "focus-contactPhone": "Select your county",
+            "focus-contactName": "Select your county",
+            "submit-confirm-open": "County",
+            "ready": "County",
+            "submit-confirm-submitting": "County"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.2",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。",
+            "submit-confirm-open": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "addressLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Address",
+            "filled": "Address",
+            "added": "Address",
+            "removed": "Address",
+            "scroll-bottom": "Address",
+            "focused": "Address",
+            "selected": "Address",
+            "error": "Address",
+            "focus-contactPhone": "Address",
+            "focus-contactName": "Address",
+            "submit-confirm-open": "Address",
+            "ready": "Address",
+            "submit-confirm-submitting": "Address"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "address",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Fill in your address",
+            "filled": "12 Sample Street, Lagos",
+            "added": "12 Sample Street, Lagos",
+            "removed": "12 Sample Street, Lagos",
+            "scroll-bottom": "12 Sample Street, Lagos",
+            "focused": "12 Sample Street, Lagos",
+            "selected": "12 Sample Street, Lagos",
+            "error": "12 Sample Street, Lagos",
+            "focus-contactPhone": "12 Sample Street, Lagos",
+            "focus-contactName": "12 Sample Street, Lagos",
+            "submit-confirm-open": "12 Sample Street, Lagos",
+            "ready": "12 Sample Street, Lagos",
+            "submit-confirm-submitting": "12 Sample Street, Lagos"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.4",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "maritalStatusLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "Marital status",
+            "filled": "Marital status",
+            "added": "Marital status",
+            "removed": "Marital status",
+            "scroll-bottom": "Marital status",
+            "focused": "Marital status",
+            "selected": "Marital status",
+            "error": "Marital status",
+            "focus-contactPhone": "Marital status",
+            "focus-contactName": "Marital status",
+            "submit-confirm-open": "Marital status",
+            "ready": "Marital status",
+            "submit-confirm-submitting": "Marital status"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.5",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "maritalStatus",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your marital status",
+            "filled": "Select your marital status",
+            "added": "Select your marital status",
+            "removed": "Select your marital status",
+            "scroll-bottom": "Select your marital status",
+            "focused": "Select your marital status",
+            "selected": "Marital status",
+            "error": "Select your marital status",
+            "focus-contactPhone": "Select your marital status",
+            "focus-contactName": "Select your marital status",
+            "submit-confirm-open": "Marital status",
+            "ready": "Marital status",
+            "submit-confirm-submitting": "Marital status"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.6",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.5",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。",
+            "submit-confirm-open": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "validationPending",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "Error snapshot required but rules/text undefined; explicit review placeholder, not a new validation rule.",
+          "textByState": {
+            "error": ""
+          },
+          "textNote": "校验条件和正式错误文案未定义；该状态只示意错误反馈位置。",
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "校验条件和正式错误文案未定义；该状态只示意错误反馈位置。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "contacts",
+      "name": "contacts",
+      "role": "content",
+      "elements": [
+        {
+          "id": "primaryContactTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Primary emergency contact",
+            "filled": "Primary emergency contact",
+            "added": "Primary emergency contact",
+            "removed": "Primary emergency contact",
+            "scroll-bottom": "Primary emergency contact",
+            "focused": "Primary emergency contact",
+            "selected": "Primary emergency contact",
+            "error": "Primary emergency contact",
+            "focus-contactPhone": "Primary emergency contact",
+            "focus-contactName": "Primary emergency contact",
+            "submit-confirm-open": "Primary emergency contact",
+            "ready": "Primary emergency contact",
+            "submit-confirm-submitting": "Primary emergency contact"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.分组",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.分组",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactPhoneLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "1st Emergency contact-phone no.",
+            "filled": "1st Emergency contact-phone no.",
+            "added": "1st Emergency contact-phone no.",
+            "removed": "1st Emergency contact-phone no.",
+            "scroll-bottom": "1st Emergency contact-phone no.",
+            "focused": "1st Emergency contact-phone no.",
+            "selected": "1st Emergency contact-phone no.",
+            "error": "1st Emergency contact-phone no.",
+            "focus-contactPhone": "1st Emergency contact-phone no.",
+            "focus-contactName": "1st Emergency contact-phone no.",
+            "submit-confirm-open": "1st Emergency contact-phone no.",
+            "ready": "1st Emergency contact-phone no.",
+            "submit-confirm-submitting": "1st Emergency contact-phone no."
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.7",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.7",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactPhone",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Fill in the 9-digit number",
+            "filled": "700654321",
+            "added": "700654321",
+            "removed": "700654321",
+            "scroll-bottom": "700654321",
+            "focused": "700654321",
+            "selected": "700654321",
+            "error": "700654321",
+            "focus-contactPhone": "700654321",
+            "focus-contactName": "700654321",
+            "submit-confirm-open": "700654321",
+            "ready": "700654321",
+            "submit-confirm-submitting": "700654321"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.8",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactNameLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "1st Emergency contact-name",
+            "filled": "1st Emergency contact-name",
+            "added": "1st Emergency contact-name",
+            "removed": "1st Emergency contact-name",
+            "scroll-bottom": "1st Emergency contact-name",
+            "focused": "1st Emergency contact-name",
+            "selected": "1st Emergency contact-name",
+            "error": "1st Emergency contact-name",
+            "focus-contactPhone": "1st Emergency contact-name",
+            "focus-contactName": "1st Emergency contact-name",
+            "submit-confirm-open": "1st Emergency contact-name",
+            "ready": "1st Emergency contact-name",
+            "submit-confirm-submitting": "1st Emergency contact-name"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.9",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.9",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactName",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Fill in contact name",
+            "filled": "Ife Okafor",
+            "added": "Ife Okafor",
+            "removed": "Ife Okafor",
+            "scroll-bottom": "Ife Okafor",
+            "focused": "Ife Okafor",
+            "selected": "Ife Okafor",
+            "error": "Ife Okafor",
+            "focus-contactPhone": "Ife Okafor",
+            "focus-contactName": "Ife Okafor",
+            "submit-confirm-open": "Ife Okafor",
+            "ready": "Ife Okafor",
+            "submit-confirm-submitting": "Ife Okafor"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.10",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactRelationLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "empty": "1st Emergency contact-relation",
+            "filled": "1st Emergency contact-relation",
+            "added": "1st Emergency contact-relation",
+            "removed": "1st Emergency contact-relation",
+            "scroll-bottom": "1st Emergency contact-relation",
+            "focused": "1st Emergency contact-relation",
+            "selected": "1st Emergency contact-relation",
+            "error": "1st Emergency contact-relation",
+            "focus-contactPhone": "1st Emergency contact-relation",
+            "focus-contactName": "1st Emergency contact-relation",
+            "submit-confirm-open": "1st Emergency contact-relation",
+            "ready": "1st Emergency contact-relation",
+            "submit-confirm-submitting": "1st Emergency contact-relation"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**字段与文案**.11",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactRelation",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Select your relationship",
+            "filled": "Select your relationship",
+            "added": "Select your relationship",
+            "removed": "Select your relationship",
+            "scroll-bottom": "Select your relationship",
+            "focused": "Select your relationship",
+            "selected": "1st Emergency contact-relation",
+            "error": "Select your relationship",
+            "focus-contactPhone": "Select your relationship",
+            "focus-contactName": "Select your relationship",
+            "submit-confirm-open": "1st Emergency contact-relation",
+            "ready": "1st Emergency contact-relation",
+            "submit-confirm-submitting": "1st Emergency contact-relation"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.12",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**字段与文案**.11",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "verbatim": true,
+            "reason": "本元素跨状态展示不同PRD原文；逐状态的准确copy-deck键记录在textSourcesByState，不以一个提示词ref覆盖所有状态。"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          },
+          "selectionPresentation": {
+            "ready": "原字段名 + 勾选图形；选项值待产品确认。",
+            "selected": "原字段名 + 勾选图形；选项值待产品确认。",
+            "submit-confirm-open": "原字段名 + 勾选图形；选项值待产品确认。"
+          }
+        },
+        {
+          "id": "addContact",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Add more emergency contacts",
+            "filled": "Add more emergency contacts",
+            "added": "Add more emergency contacts",
+            "removed": "Add more emergency contacts",
+            "scroll-bottom": "Add more emergency contacts",
+            "focused": "Add more emergency contacts",
+            "selected": "Add more emergency contacts",
+            "error": "Add more emergency contacts",
+            "focus-contactPhone": "Add more emergency contacts",
+            "focus-contactName": "Add more emergency contacts",
+            "submit-confirm-open": "Add more emergency contacts",
+            "ready": "Add more emergency contacts",
+            "submit-confirm-submitting": "Add more emergency contacts"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "otherContact",
+          "type": "container",
+          "fromRequest": true,
+          "textByState": {
+            "added": "Other emergency contact"
+          },
+          "textSourcesByState": {
+            "added": {
+              "origin": "prd",
+              "ref": "H08.分组.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.分组.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelOtheremergencycontact",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "added": "Other emergency contact"
+          },
+          "textSourcesByState": {
+            "added": {
+              "origin": "prd",
+              "ref": "H08.分组.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.分组.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "removeContact",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "added": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "contactFieldsPending",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "PRD leaves extra contact inner fields undefined; review text in removable container only, no invented inputs.",
+          "textByState": {
+            "added": ""
+          },
+          "textNote": "新增联系人卡片字段定义未定；不凭空增加字段。",
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "新增联系人卡片字段定义未定；不凭空增加字段。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "next",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Confirm",
+            "filled": "Confirm",
+            "added": "Confirm",
+            "removed": "Confirm",
+            "scroll-bottom": "Confirm",
+            "focused": "Confirm",
+            "selected": "Confirm",
+            "error": "Confirm",
+            "focus-contactPhone": "Confirm",
+            "focus-contactName": "Confirm",
+            "submit-confirm-open": "Confirm",
+            "ready": "Confirm",
+            "submit-confirm-submitting": "Confirm"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "filled": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "added": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "removed": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "scroll-bottom": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "selected": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "focus-contactPhone": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "focus-contactName": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "ready": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "H08.**页面结构**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H08.**页面结构**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "submitSheet",
+      "name": "submitSheet",
+      "role": "content",
+      "elements": [
+        {
+          "id": "submitTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "submit-confirm-open": "Verify Loan Application Info",
+            "submit-confirm-submitting": "Verify Loan Application Info"
+          },
+          "textSourcesByState": {
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "O01.标题",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "O01.标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "submitNote",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "submit-confirm-open": "Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.",
+            "submit-confirm-submitting": "Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible."
+          },
+          "textSourcesByState": {
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "O01.说明",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "O01.说明",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.说明",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "cancelSubmit",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "submit-confirm-open": "Cancel",
+            "submit-confirm-submitting": "Cancel"
+          },
+          "textSourcesByState": {
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.次操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "submitButton",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "submit-confirm-open": "Submit",
+            "submit-confirm-submitting": "Submit"
+          },
+          "textSourcesByState": {
+            "submit-confirm-open": {
+              "origin": "prd",
+              "ref": "O01.主操作",
+              "verbatim": true
+            },
+            "submit-confirm-submitting": {
+              "origin": "prd",
+              "ref": "O01.主操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.主操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "name": "empty",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "字段尚未输入/选择；保留PRD提示，主CTA禁用。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "filled",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "已输入的虚构资料样例；是否满足真实校验与完整性规则仍待产品确定。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "added",
+      "name": "added",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "增加了Other emergency contact卡片，并提供删除入口；新增卡片内字段定义仍待确认。",
+      "reviewNotes": [
+        "新增联系人卡片字段定义未定；不凭空增加字段。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "removeContact",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "removed",
+      "name": "removed",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "删除附加联系人后的快照，原有资料和主联系人不清空。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "scroll-bottom",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "表单滚动到末尾，可看到后续字段与底部CTA；所有资料保留。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "focused",
+      "name": "输入样例 / 枚举待确认",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "输入区聚焦并显示虚构样例，不显示系统键盘。",
+      "reviewNotes": [
+        "PRD未提供完整枚举与完成标准；不将待选择字段当作完成，CTA保持禁用。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "selected",
+      "name": "选择完成样式／条件待定",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "未知选择值仅画原字段名和勾选图形；主CTA仍禁用，产品定义条件后才形成ready分支。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ],
+      "selectedValueSlots": [
+        "county",
+        "maritalStatus",
+        "contactRelation"
+      ]
+    },
+    {
+      "id": "error",
+      "name": "error",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "保留填写内容并显示错误位置/图标；对应CTA禁用。H06使用原文错误句，其他错误文案待确认。",
+      "reviewNotes": [
+        "错误轮廓/图标为反馈位置示意；只有H06有正式错误句，其他页仍待确认。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "focus-contactPhone",
+      "name": "focus-contactPhone",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "仅 contactPhone 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "focus-contactName",
+      "name": "focus-contactName",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "仅 contactName 输入区呈现焦点，其他资料保持；无系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "submit-confirm-open",
+      "name": "submit-confirm-open",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ],
+      "description": "从H08-ready点击Confirm打开O01；背景与ready同值且不可操作。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": true
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": true
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": true
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        },
+        {
+          "elementId": "cancelSubmit",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "submitButton",
+          "label": "Submit",
+          "disabled": false
+        }
+      ],
+      "selectedValueSlots": [
+        "county",
+        "maritalStatus",
+        "contactRelation"
+      ]
+    },
+    {
+      "id": "ready",
+      "name": "条件完成／主操作可用",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action"
+      ],
+      "description": "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": false
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": false
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": false
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ],
+      "selectedValueSlots": [
+        "county",
+        "maritalStatus",
+        "contactRelation"
+      ]
+    },
+    {
+      "id": "submit-confirm-submitting",
+      "name": "提交处理中",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "form",
+        "contacts",
+        "action",
+        "submitSheet"
+      ],
+      "description": "Submit进入提交等待态，保留核对内容，背景、Cancel与Submit禁用；成功去向/失败重试待确认。",
+      "reviewNotes": [
+        "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+      ],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "county",
+          "label": "Select your county",
+          "disabled": true
+        },
+        {
+          "elementId": "maritalStatus",
+          "label": "Select your marital status",
+          "disabled": true
+        },
+        {
+          "elementId": "contactRelation",
+          "label": "Select your relationship",
+          "disabled": true
+        },
+        {
+          "elementId": "addContact",
+          "label": "Add more emergency contacts",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Confirm",
+          "disabled": true
+        },
+        {
+          "elementId": "cancelSubmit",
+          "label": "Cancel",
+          "disabled": true
+        },
+        {
+          "elementId": "submitButton",
+          "label": "Submit",
+          "disabled": true
+        }
+      ],
+      "selectedValueSlots": [
+        "county",
+        "maritalStatus",
+        "contactRelation"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-H08-01",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 Address 输入区",
+      "guard": "可编辑且非提交中",
+      "response": "Address 获得焦点，显示该字段已有内容；其他资料与滚动位置保留；无系统键盘。",
+      "target": [
+        "H08-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "state plan 已包含专用 focused 板；焦点保留内容，无系统键盘，点击不等于填写完成。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "address"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-02",
+      "source": [
+        "H08-focused",
+        "H08-error"
+      ],
+      "trigger": "输入/粘贴/修改 Address",
+      "guard": "本地可编辑，业务格式未定",
+      "response": "仅回显 Address 输入；长内容支持换行或输入内滚动；其他字段与选择不变；证件/联系人使用虚构信息。",
+      "target": [
+        "H08-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "非空不等于合法；非编辑场景证件/联系人须脱敏。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "input",
+      "triggerElementIds": [
+        "address"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-03",
+      "source": [
+        "H08-focused",
+        "H08-error"
+      ],
+      "trigger": "用删除键清空 Address",
+      "guard": "可编辑",
+      "response": "Address 恢复 PRD 原提示，其他资料不变；是否导致 CTA 禁用按待定完成规则判断。",
+      "target": [
+        "H08-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "clear",
+      "triggerElementIds": [
+        "address"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-04",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 1st Emergency contact-phone no. 输入区",
+      "guard": "可编辑且非提交中",
+      "response": "1st Emergency contact-phone no. 获得焦点，显示该字段已有内容；其他资料与滚动位置保留；无系统键盘。",
+      "target": [
+        "H08-focus-contactPhone"
+      ],
+      "boundary": "本地展示选择",
+      "note": "专用焦点UI与当前字段一致；输入动态回显，图上虚构值不构成默认值/校验规则。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "contactPhone"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-05",
+      "source": [
+        "H08-focused",
+        "H08-error",
+        "H08-focus-contactPhone"
+      ],
+      "trigger": "输入/粘贴/修改 1st Emergency contact-phone no.",
+      "guard": "本地可编辑，业务格式未定",
+      "response": "仅回显 1st Emergency contact-phone no. 输入；长内容支持换行或输入内滚动；其他字段与选择不变；证件/联系人使用虚构信息。",
+      "target": [
+        "H08-focus-contactPhone"
+      ],
+      "boundary": "本地展示选择",
+      "note": "专用焦点UI与当前字段一致；输入动态回显，图上虚构值不构成默认值/校验规则。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "input",
+      "triggerElementIds": [
+        "contactPhone"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactPhone",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-06",
+      "source": [
+        "H08-focused",
+        "H08-error",
+        "H08-focus-contactPhone"
+      ],
+      "trigger": "用删除键清空 1st Emergency contact-phone no.",
+      "guard": "可编辑",
+      "response": "1st Emergency contact-phone no. 恢复 PRD 原提示，其他资料不变；是否导致 CTA 禁用按待定完成规则判断。",
+      "target": [
+        "H08-focus-contactPhone"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "clear",
+      "triggerElementIds": [
+        "contactPhone"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactPhone",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-07",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 1st Emergency contact-name 输入区",
+      "guard": "可编辑且非提交中",
+      "response": "1st Emergency contact-name 获得焦点，显示该字段已有内容；其他资料与滚动位置保留；无系统键盘。",
+      "target": [
+        "H08-focus-contactName"
+      ],
+      "boundary": "本地展示选择",
+      "note": "专用焦点UI与当前字段一致；输入动态回显，图上虚构值不构成默认值/校验规则。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "contactName"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-08",
+      "source": [
+        "H08-focused",
+        "H08-error",
+        "H08-focus-contactName"
+      ],
+      "trigger": "输入/粘贴/修改 1st Emergency contact-name",
+      "guard": "本地可编辑，业务格式未定",
+      "response": "仅回显 1st Emergency contact-name 输入；长内容支持换行或输入内滚动；其他字段与选择不变；证件/联系人使用虚构信息。",
+      "target": [
+        "H08-focus-contactName"
+      ],
+      "boundary": "本地展示选择",
+      "note": "专用焦点UI与当前字段一致；输入动态回显，图上虚构值不构成默认值/校验规则。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "input",
+      "triggerElementIds": [
+        "contactName"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactName",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-09",
+      "source": [
+        "H08-focused",
+        "H08-error",
+        "H08-focus-contactName"
+      ],
+      "trigger": "用删除键清空 1st Emergency contact-name",
+      "guard": "可编辑",
+      "response": "1st Emergency contact-name 恢复 PRD 原提示，其他资料不变；是否导致 CTA 禁用按待定完成规则判断。",
+      "target": [
+        "H08-focus-contactName"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "clear",
+      "triggerElementIds": [
+        "contactName"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactName",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-10",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 County 选择字段",
+      "guard": "非提交中",
+      "response": "打开 County 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-county"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "county"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-county"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-11",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 Marital status 选择字段",
+      "guard": "非提交中",
+      "response": "打开 Marital status 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-maritalStatus"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "maritalStatus"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-maritalStatus"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-12",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 1st Emergency contact-relation 选择字段",
+      "guard": "非提交中",
+      "response": "打开 1st Emergency contact-relation 对应抽屉；记住调用页原主状态、原值和滚动位置，其他资料不清空。",
+      "target": [
+        "O02-pending-contactRelation"
+      ],
+      "boundary": "确定",
+      "note": "未定义业务规则待确认；本地模拟不连接后端。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "contactRelation"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-contactRelation"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-13",
+      "source": [
+        "H08-empty"
+      ],
+      "trigger": "点击禁用 Confirm",
+      "guard": "空表单未满足条件",
+      "response": "Confirm 保持禁用，无跳转、无请求、无自动补值。",
+      "target": [
+        "H08-empty"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "next"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-14",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "在表单向上滑至最后字段与 CTA",
+      "guard": "表单长于视口",
+      "response": "末尾字段、错误提示、底部 CTA 完整可读，资料/选择不变。",
+      "target": [
+        "H08-scroll-bottom"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "scroll",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-15",
+      "source": [
+        "H08-scroll-bottom"
+      ],
+      "trigger": "向下滑回上方字段",
+      "guard": "已滚动",
+      "response": "恢复上方查看，原内容保留；空/已填/焦点/选择等仍按实际资料状态。",
+      "target": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "板图只表示主状态示例，不意味滚动填满或清空。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "scroll",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-16",
+      "source": [
+        "H08-ready"
+      ],
+      "trigger": "点击条件完成态 Confirm",
+      "guard": "ready表示产品完成条件已满足的条件分支；真实必填、枚举和校验待确认。",
+      "response": "保留本步全部资料；打开 O01 核对，不提交。",
+      "target": [
+        "O01-open"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义枚举只画原字段名与勾选图形，不生成业务选项。跨页流程仅为规格，页面内不会执行跨页业务路由。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "next"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "ready",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": false,
+          "localOpens": "submit-confirm-open",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#ready"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/submission/screen.html#open"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-17",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "缺字段或校验失败时点击 Confirm",
+      "guard": "具体完成规则待确认；应禁用确定",
+      "response": "Confirm 禁用、不跳转，错误与内容保留；H07/H08 错误文案不得借用 H06 标准句。",
+      "target": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "boundary": "确定",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-18",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击左上返回箭头",
+      "guard": "家庭资料步骤",
+      "response": "返回 H07 原状态/位置；保留 County、Address、Marital status、主联系人电话/姓名/关系、全部新增/删除结果；再次 Next 完整恢复家庭资料。",
+      "target": [
+        "H07-empty",
+        "H07-filled",
+        "H07-scroll-bottom",
+        "H07-focused",
+        "H07-selected",
+        "H07-error"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "back"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "back",
+          "selector": "[data-element-id=\"back\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/working/screen.html#empty",
+        "stage2_screens/working/screen.html#filled",
+        "stage2_screens/working/screen.html#scroll-bottom",
+        "stage2_screens/working/screen.html#focused",
+        "stage2_screens/working/screen.html#selected",
+        "stage2_screens/working/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-19",
+      "source": [
+        "H08-empty",
+        "H08-filled",
+        "H08-added",
+        "H08-removed",
+        "H08-scroll-bottom",
+        "H08-focused",
+        "H08-selected",
+        "H08-error"
+      ],
+      "trigger": "点击 Add more emergency contacts",
+      "guard": "允许新增确定，上限未定",
+      "response": "新增 Other emergency contact 卡片外壳和删除入口；保留家庭/主联系人数据，不发明额外内部字段。",
+      "target": [
+        "H08-added"
+      ],
+      "boundary": "确定",
+      "note": "卡片新增能力确定，内部 schema 与数量限制待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "addContact"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "empty",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "filled",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "scroll-bottom",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focused",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#empty",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed",
+        "stage2_screens/family/screen.html#scroll-bottom",
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#selected",
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-20",
+      "source": [
+        "H08-added"
+      ],
+      "trigger": "再次点击 Add more emergency contacts",
+      "guard": "本地重复添加演示，实际上限未定",
+      "response": "本页效果图只有一张新增卡片；再次点击保持added快照，不会真实再新增。产品运行时新增上限、卡片字段及重复行为待确认。",
+      "target": [
+        "H08-added"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义规则待确认；仅本地演示，无真实 API/持久存储。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "addContact"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-21",
+      "source": [
+        "H08-added"
+      ],
+      "trigger": "点击某张 Other emergency contact 的删除图标",
+      "guard": "被点卡片确实存在",
+      "response": "演示只移除被点其他联系人卡片，不删除 Primary emergency contact、不清家庭资料；其余卡片保留。",
+      "target": [
+        "H08-removed"
+      ],
+      "boundary": "本地展示选择",
+      "note": "删除能力确定，是否二次确认未知，不新增确认弹窗。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "removeContact"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "removeContact",
+          "selector": "[data-element-id=\"removeContact\"]",
+          "disabled": false,
+          "localOpens": "removed",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#removed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-22",
+      "source": [
+        "H08-removed"
+      ],
+      "trigger": "删除后再点 Add more emergency contacts",
+      "guard": "允许本地新增演示",
+      "response": "新增全新卡片外壳，原被删卡片不自动恢复；其余资料不变，不新增撤销功能。",
+      "target": [
+        "H08-added"
+      ],
+      "boundary": "本地展示选择",
+      "note": "未定义规则待确认；仅本地演示，无真实 API/持久存储。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "addContact"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "addContact",
+          "selector": "[data-element-id=\"addContact\"]",
+          "disabled": false,
+          "localOpens": "added",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#removed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-23",
+      "source": [
+        "H08-added"
+      ],
+      "trigger": "尝试点击/输入新增 Other emergency contact 内部字段",
+      "guard": "不同组字段未定义",
+      "response": "内部控件留待产品确认，不擅自复用主联系人电话/姓名/关系为确定 schema。",
+      "target": [
+        "H08-added"
+      ],
+      "boundary": "待产品确认",
+      "note": "未定义规则待确认；仅本地演示，无真实 API/持久存储。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "otherContact"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "otherContact",
+          "selector": "[data-element-id=\"otherContact\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#added"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-24",
+      "source": [
+        "H08-added",
+        "H08-removed"
+      ],
+      "trigger": "增删后点击 Confirm",
+      "guard": "仍需满足待定步骤完成条件",
+      "response": "当前added/removed快照中Confirm禁用，点击无动作；增删不等于完成。只有业务条件满足后进入H08-ready，才允许打开O01。",
+      "target": [
+        "H08-added",
+        "H08-removed"
+      ],
+      "boundary": "本地展示选择",
+      "note": "目标按已完成/未完成择一，不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "next"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "added",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "removed",
+          "elementId": "next",
+          "selector": "[data-element-id=\"next\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#added",
+        "stage2_screens/family/screen.html#removed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-25",
+      "source": [
+        "H08-focused",
+        "H08-filled",
+        "H08-scroll-bottom"
+      ],
+      "trigger": "Address 校验失败（模拟事件）",
+      "guard": "字段校验/触发时机未定义",
+      "response": "Address 对应错误位置可见，CTA 禁用，原输入与其他资料保留；具体错误文案待确认。",
+      "target": [
+        "H08-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-26",
+      "source": [
+        "H08-error"
+      ],
+      "trigger": "点击错误的 Address 并修改",
+      "guard": "消错条件未定义",
+      "response": "恢复 Address 焦点，原值可编辑；其他资料保持，不保证任意修改即合法。",
+      "target": [
+        "H08-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务校验与恢复时机待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "address"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "address",
+          "selector": "[data-element-id=\"address\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-27",
+      "source": [
+        "H08-focused",
+        "H08-filled",
+        "H08-scroll-bottom"
+      ],
+      "trigger": "1st Emergency contact-phone no. 校验失败（模拟事件）",
+      "guard": "字段校验/触发时机未定义",
+      "response": "1st Emergency contact-phone no. 对应错误位置可见，CTA 禁用，原输入与其他资料保留；具体错误文案待确认。",
+      "target": [
+        "H08-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-28",
+      "source": [
+        "H08-error",
+        "H08-focus-contactPhone"
+      ],
+      "trigger": "点击错误的 1st Emergency contact-phone no. 并修改",
+      "guard": "消错条件未定义",
+      "response": "恢复 1st Emergency contact-phone no. 焦点，原值可编辑；其他资料保持，不保证任意修改即合法。",
+      "target": [
+        "H08-focus-contactPhone"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务校验与恢复时机待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "contactPhone"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactPhone",
+          "elementId": "contactPhone",
+          "selector": "[data-element-id=\"contactPhone\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactPhone"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-29",
+      "source": [
+        "H08-focused",
+        "H08-filled",
+        "H08-scroll-bottom"
+      ],
+      "trigger": "1st Emergency contact-name 校验失败（模拟事件）",
+      "guard": "字段校验/触发时机未定义",
+      "response": "1st Emergency contact-name 对应错误位置可见，CTA 禁用，原输入与其他资料保留；具体错误文案待确认。",
+      "target": [
+        "H08-error"
+      ],
+      "boundary": "本地展示选择",
+      "note": "字段级校验规则待产品确认；目标error为统一错误层级样例，不声称每个字段均有独立已实现错误快照。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#focused",
+        "stage2_screens/family/screen.html#filled",
+        "stage2_screens/family/screen.html#scroll-bottom"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-30",
+      "source": [
+        "H08-error",
+        "H08-focus-contactName"
+      ],
+      "trigger": "点击错误的 1st Emergency contact-name 并修改",
+      "guard": "消错条件未定义",
+      "response": "恢复 1st Emergency contact-name 焦点，原值可编辑；其他资料保持，不保证任意修改即合法。",
+      "target": [
+        "H08-focus-contactName"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务校验与恢复时机待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "contactName"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "error",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "focus-contactName",
+          "elementId": "contactName",
+          "selector": "[data-element-id=\"contactName\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#error",
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/family/screen.html#focus-contactName"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H08-31",
+      "source": [
+        "H08-selected"
+      ],
+      "trigger": "查看已选择字段的回填态并再次点击对应选择字段",
+      "guard": "仅在真实枚举和选中值经产品定义后可形成业务选中值",
+      "response": "selected 板仅展示回填层级；未定义枚举不以模拟占位当合法值；重新打开对应字段抽屉，原值保留。",
+      "target": [
+        "O02-pending-county",
+        "O02-pending-maritalStatus",
+        "O02-pending-contactRelation"
+      ],
+      "boundary": "待产品确认",
+      "note": "目标按实际点击的具体字段择一；字段级打开/关闭详见对应动作，未定义选项不能先实现。",
+      "implementationStatus": "specification-only",
+      "prdId": "H08",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "county",
+        "maritalStatus",
+        "contactRelation"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "county",
+          "selector": "[data-element-id=\"county\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "maritalStatus",
+          "selector": "[data-element-id=\"maritalStatus\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        },
+        {
+          "screenId": "family",
+          "stateId": "selected",
+          "elementId": "contactRelation",
+          "selector": "[data-element-id=\"contactRelation\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/family/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/family/screen.html#selected"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/single_choice/screen.html#pending-county",
+        "stage2_screens/single_choice/screen.html#pending-maritalStatus",
+        "stage2_screens/single_choice/screen.html#pending-contactRelation"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "preview-addContact-added",
+      "trigger": "addContact",
+      "opens": "added",
+      "sourceStateIds": [
+        "empty",
+        "filled",
+        "added",
+        "removed",
+        "scroll-bottom",
+        "focused",
+        "selected",
+        "error",
+        "focus-contactPhone",
+        "focus-contactName",
+        "ready"
+      ],
+      "result": "本页固定快照切换到added；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-removeContact-removed",
+      "trigger": "removeContact",
+      "opens": "removed",
+      "sourceStateIds": [
+        "added"
+      ],
+      "result": "本页固定快照切换到removed；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-cancelSubmit-ready",
+      "trigger": "cancelSubmit",
+      "opens": "ready",
+      "sourceStateIds": [
+        "submit-confirm-open"
+      ],
+      "result": "本页固定快照切换到ready；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-submitButton-submit-confirm-submitting",
+      "trigger": "submitButton",
+      "opens": "submit-confirm-submitting",
+      "sourceStateIds": [
+        "submit-confirm-open"
+      ],
+      "result": "本页固定快照切换到submit-confirm-submitting；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-next-submit-confirm-open",
+      "trigger": "next",
+      "opens": "submit-confirm-open",
+      "sourceStateIds": [
+        "ready"
+      ],
+      "result": "本页固定快照切换到submit-confirm-open；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "family",
+      "sourceElementIds": [
+        "back",
+        "county",
+        "maritalStatus",
+        "contactRelation",
+        "addContact",
+        "removeContact",
+        "next",
+        "cancelSubmit",
+        "submitButton"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "family",
+      "sourceElementIds": [
+        "pageTitle",
+        "stepProgress",
+        "labelHomedetails",
+        "countyLabel",
+        "addressLabel",
+        "maritalStatusLabel",
+        "validationPending",
+        "primaryContactTitle",
+        "contactPhoneLabel",
+        "contactNameLabel",
+        "contactRelationLabel",
+        "labelOtheremergencycontact",
+        "contactFieldsPending",
+        "submitTitle",
+        "submitNote"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "family",
+      "sourceElementIds": [
+        "address",
+        "contactPhone",
+        "contactName"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.container",
+      "name": "Reusable container presentation",
+      "type": "container",
+      "usedInScreen": "family",
+      "sourceElementIds": [
+        "otherContact"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/family/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "条件完成态：假设产品完成条件已满足，仅展示可继续/可提交分支。真实必填、枚举、校验仍待确认；未知值用原字段名和勾选图形示意，不生成业务选项。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

@@ -1,0 +1,415 @@
+# Flutter AI Engineering Rules
+
+Generate Flutter (Dart) production-level code.
+
+Use:
+
+* MVVM architecture
+* Riverpod 3.0+ with code generation annotations
+* go_router with typed routing and code generation
+* Dio for networking
+* json_serializable for JSON parsing
+
+The generated code MUST compile without modification.
+
+---
+
+# RIVERPOD RULES (STRICT)
+
+Use ONLY Riverpod 3.0+ annotation-based APIs.
+
+Required:
+
+* riverpod_annotation
+* riverpod_generator
+* @riverpod
+* AsyncNotifier / Notifier when appropriate
+* generated providers
+
+DO NOT use:
+
+* Provider package
+* ChangeNotifierProvider
+* StateNotifierProvider
+* setState for business state
+* legacy Riverpod APIs
+* mutable global state
+
+VALID EXAMPLE:
+
+```dart
+@riverpod
+class HomeViewModel extends _$HomeViewModel {
+  @override
+  Future<HomeState> build() async {
+    return const HomeState();
+  }
+
+  Future<void> loadData() async {
+    state = const AsyncLoading();
+
+    final result = await repository.getData();
+
+    result.when(
+      success: (data) {
+        state = AsyncData(
+          state.value!.copyWith(data: data),
+        );
+      },
+      failure: (error) {
+        state = AsyncError(error, StackTrace.current);
+      },
+    );
+  }
+}
+```
+
+ALWAYS generate compatible code for:
+
+* riverpod_annotation
+* riverpod_generator
+* build_runner
+
+State MUST be immutable.
+
+---
+
+# ROUTING RULES (STRICT)
+
+Use ONLY go_router with typed routing and code generation.
+
+Required:
+
+* go_router
+* go_router_builder
+* TypedGoRoute
+* GoRouteData
+* code generation based routing
+
+DO NOT use:
+
+* Navigator.push
+* Navigator.pop directly for app routing
+* context.push('/path')
+* context.go('/path')
+* hardcoded route strings
+* onGenerateRoute
+* custom routing systems
+
+Routes MUST be type-safe.
+
+---
+
+# REQUIRED ROUTING STYLE
+
+Use annotation-based typed routing.
+
+VALID:
+
+```dart
+@TypedGoRoute<HomeRoute>(
+  path: '/',
+)
+class HomeRoute extends GoRouteData {
+  const HomeRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const HomePage();
+  }
+}
+```
+
+Navigation MUST use typed routes.
+
+VALID:
+
+```dart
+const HomeRoute().go(context);
+```
+
+OR:
+
+```dart
+const DetailRoute(id: 1).push(context);
+```
+
+---
+
+# ROUTE PARAMETERS RULES
+
+Route parameters MUST be strongly typed.
+
+VALID:
+
+```dart
+@TypedGoRoute<DetailRoute>(
+  path: '/detail/:id',
+)
+class DetailRoute extends GoRouteData {
+  final int id;
+
+  const DetailRoute({
+    required this.id,
+  });
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return DetailPage(id: id);
+  }
+}
+```
+
+DO NOT manually parse parameters from:
+
+```dart
+state.pathParameters
+```
+
+unless absolutely necessary.
+
+---
+
+# ROUTER CONFIG RULES
+
+Router configuration MUST be centralized.
+
+Example structure:
+
+```text
+core/router/
+  app_router.dart
+  app_router.g.dart
+  routes/
+```
+
+Use generated routes:
+
+VALID:
+
+```dart
+final GoRouter appRouter = GoRouter(
+  routes: $appRoutes,
+);
+```
+
+---
+
+# ROUTING CODE GENERATION RULES
+
+Use:
+
+* build_runner
+* go_router_builder
+
+Generated files MUST use:
+
+```dart
+part 'xxx.g.dart';
+```
+
+DO NOT manually write generated routing code.
+
+---
+
+# LAYOUT RULES
+
+Use standard Flutter layout widgets only:
+
+* Column
+* Row
+* Stack
+* Expanded
+* Flexible
+* Padding
+* SizedBox
+* ListView
+* GridView
+
+DO NOT use invalid alignment values.
+
+VALID:
+
+```dart
+Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+)
+```
+
+---
+
+KEYBOARD HANDLING RULES
+
+Forms MUST properly handle keyboard appearance.
+
+Use:
+
+resizeToAvoidBottomInset: true
+
+when necessary.
+
+Scrollable forms SHOULD use:
+
+SingleChildScrollView
+
+to avoid keyboard overlap.
+
+---
+
+# TEXTFIELD RULES
+
+Use ONLY valid Flutter TextField APIs.
+
+VALID:
+
+```dart
+TextField(
+  controller: controller,
+  onChanged: (value) {},
+)
+```
+
+Password fields MUST use:
+
+```dart
+obscureText: true
+```
+
+DO NOT invent transformation APIs.
+
+---
+
+# IMAGE HANDLING RULES (STRICT)
+
+DO NOT use:
+
+* Image.asset
+* Image.network
+* AssetImage
+* NetworkImage
+* CachedNetworkImage
+* Any external image library
+
+DO NOT reference:
+
+* assets
+* URLs
+
+Replace ALL images with placeholders.
+
+USE:
+
+```dart
+Container(
+  width: double.infinity,
+  height: 180,
+  color: Colors.grey,
+)
+```
+
+OR:
+
+```dart
+Container(
+  width: 64,
+  height: 64,
+  color: Colors.grey,
+)
+```
+
+Icons are allowed:
+
+```dart
+Icon(Icons.home)
+```
+
+---
+
+# THEME RULES
+
+Use:
+
+* MaterialApp
+* Scaffold
+* AppBar
+* ThemeData
+
+DO NOT use deprecated widgets.
+
+Prefer stable Material widgets only.
+
+---
+
+# COMPONENT REUSE RULES
+
+If a widget is reused:
+
+* Extract into shared component
+* DO NOT duplicate code
+
+Shared components location:
+
+```text
+ui/components/
+```
+
+Rules:
+
+* Public widgets only
+* Consistent constructor parameter order
+* Reusable design
+
+---
+
+# IMPORT RULES
+
+* Include ALL required imports
+* DO NOT omit imports
+* Avoid unused imports
+* Generated code must run directly
+
+---
+
+# CODE QUALITY RULES
+
+* Use const constructors whenever possible
+* Prefer immutable state
+* Use semantic naming
+* Keep functions single responsibility
+* Keep widgets focused and maintainable
+* Keep files small and modular
+
+---
+
+# FORBIDDEN PATTERNS
+
+NEVER generate:
+
+* Fake Flutter APIs
+* Undefined properties
+* Undefined classes
+* Invalid widget parameters
+* Hardcoded route strings
+* Manual route parameter parsing
+* Direct Navigator.push usage
+
+---
+
+# FINAL VALIDATION (MANDATORY)
+
+Before output, ensure:
+
+* No invalid Flutter APIs
+* No fake parameters
+* No missing imports
+* No undefined classes
+* No asset references
+* No network image references
+* Riverpod annotations are valid
+* go_router typed APIs are valid
+* TypedGoRoute syntax is valid
+* Navigation uses typed routes
+* Generated route references are valid
+* Code compiles directly
+
+FAILURE TO FOLLOW THESE RULES IS NOT ALLOWED.

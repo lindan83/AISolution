@@ -1,0 +1,32 @@
+页面名称：个人中心页(personal)
+页面状态：logged，已登录。
+入口：点击底部 Personal。
+页面元素：
+- 顶部 Hello 与用户昵称、手机号、奖杯图片。
+- Borrow history、Transactions 快捷入口。
+- FAQ、Privacy Policy、Setting、About us 菜单，右侧箭头。
+- 底部 Quick、Personal，Personal 选中。
+交互与跳转：
+- 点击问候语或手机号区域：进入 personal_detail。
+- 点击 Borrow history：进入 borrow_history。
+- 点击 Transactions：进入 transaction_list。
+- 点击 FAQ、Privacy Policy：打开对应帮助或隐私页面。
+- 点击 Setting：进入 setting；点击 About us：进入 about。
+- 点击 Quick：切换到 home；点击 Personal 保持当前页。
+- 用户信息加载失败提示错误；链接不可用时提示“暂不可用”。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：personal.onLoad
+  动作：loadUserProfileSummary
+  接口意图：查询当前登录用户信息摘要。
+  候选 originUri：
+  调用时机：进入 Personal Tab 且已登录时。
+  成功处理：更新头像、姓名、手机号、认证状态等摘要。
+  失败处理：toast error.message，可保留本地缓存。
+- 事件：user_info_area.onClick
+  动作：goPersonalDetail
+  接口意图：无直接业务接口，跳转 personal_detail。
+  候选 originUri：
+  成功处理：navigate personal_detail。
+--- AI_BINDING_HINTS_END ---

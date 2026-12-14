@@ -1,0 +1,41 @@
+页面名称：贷款还款页(loan_repay)
+页面职责：展示当前贷款应还信息，并引导用户选择还款方式完成还款。
+入口来源：home 的 amount_due 或 overdue 状态点击 Repay Now 进入。
+页面参数：loanId 或 orderId，由 home 当前贷款摘要传入。
+页面状态：default。
+页面加载：进入页面后请求还款详情、应还金额、还款方式和收款账户。
+用户动作：
+- 点击左上角返回箭头：返回 home。
+- 选择还款方式：更新当前选择。
+- 点击确认还款/Repay：提交还款请求或打开还款渠道。
+接口意图：
+- loadRepayInfo：查询应还金额、费用、到期日和还款方式。
+- submitRepay：提交还款请求或创建还款订单。
+成功处理：成功后返回 home 并刷新贷款状态。
+失败处理：toast 接口错误信息，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：loan_repay.onLoad
+  动作：loadRepayInfo
+  接口意图：查询还款详情、应还金额和到期日。
+  候选 originUri：
+  调用时机：进入页面后。
+  请求参数：loanId/orderId <- route.loanId 或 route.orderId。
+  成功处理：更新还款详情。
+  失败处理：toast error.message。
+- 事件：loan_repay.onLoad
+  动作：loadRepayMethods
+  接口意图：查询可用还款方式和费用配置。
+  候选 originUri：
+  调用时机：进入页面后，可与还款详情并行。
+  成功处理：更新还款方式列表。
+  失败处理：toast error.message。
+- 事件：repay_now_button.onClick
+  动作：submitRepay
+  接口意图：提交还款请求或创建还款订单。
+  候选 originUri：
+  前置条件：已选择还款方式。
+  成功处理：返回 home 并刷新首页贷款状态，或进入支付结果轮询。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

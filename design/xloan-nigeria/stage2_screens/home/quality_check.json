@@ -1,0 +1,65 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screen",
+  "checkedAt": "2026-11-18T09:45:42.351043Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 10
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "REQUESTED_SECTIONS",
+      "message": "用户点名的区块 7 个，实际生成 7 个。"
+    },
+    {
+      "code": "ASSISTANT_ADDITIONS",
+      "message": "助手补充：元素 ['brandMark', 'amountArt', 'consentToggle']",
+      "suggestion": "出预览时在同一条回复里把这些列给用户，让用户在看图时决定留不留。"
+    },
+    {
+      "code": "SCREEN_HTML_PRESENT",
+      "message": "Screen HTML found: working/stage2_screens/home/screen.html"
+    },
+    {
+      "code": "HTML_NO_EXTERNAL_REQUEST",
+      "message": "预览页没有任何外部请求。"
+    },
+    {
+      "code": "HTML_COPY_VERBATIM",
+      "message": "60 条逐字文案与 Screen Layout 一致。"
+    },
+    {
+      "code": "PROTO_TOGGLES",
+      "message": "4 处勾选框 / 单选 / 开关点了会切换勾选样子（点击预览里可用）。"
+    },
+    {
+      "code": "PROTO_LINKS",
+      "message": "3 处可以点击切换状态（点击预览里可用）。"
+    },
+    {
+      "code": "HTML_TOKEN_COLORS_USED",
+      "message": "HTML 使用了 190 个 token 颜色值。"
+    },
+    {
+      "code": "HTML_STATES_TILED",
+      "message": "4 个状态区块，覆盖全部 4 个状态；设备框与平铺由评审服务生成。"
+    },
+    {
+      "code": "OFFLINE_PAGE",
+      "message": "不开评审服务也能看：用浏览器直接打开 offline/home.html（主题已写进文件，点控件能切状态）。它按这次校验时的页面和 tokens 生成，改了要重新 validate。"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/home/screen_layout.draft.json",
+    "working/design_tokens/design_tokens.draft.json",
+    "working/stage2_screens/home/screen.html"
+  ],
+  "nextActions": [
+    "Wait for the user to confirm, then approve-screen."
+  ],
+  "screenId": "home"
+}

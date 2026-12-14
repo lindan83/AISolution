@@ -1,0 +1,52 @@
+页面名称：借款申请页(loan_apply)
+页面职责：让已通过授信的用户选择借款金额、期限和收款账户并提交借款申请。
+入口来源：home 页面无贷款状态点击 Check my credit 后进入，或 KYC 完成后进入。
+页面状态：default。
+页面加载：进入页面后请求可借额度、可选期限、费率、服务费、到账账户等申请配置。
+用户输入：
+- loanAmount：借款金额，可由滑块、输入框或选项选择。
+- loanTerm：借款期限。
+- receiveAccount：收款账户/银行卡/钱包账号。
+用户动作：
+- 点击左上角返回箭头：返回上一页。
+- 修改金额或期限：实时刷新费用、利息、还款日期和到账金额。
+- 点击提交/Apply Now：先校验金额、期限、账户，再提交借款申请。
+接口意图：
+- loadLoanApplyConfig：加载可借额度、期限、费率和账户信息。
+- calculateLoanFee：金额或期限变化时试算费用，如无独立接口则本地计算。
+- submitLoanApply：提交借款申请。
+成功处理：提交成功后清理申请表单并跳转 home，home 展示 reviewing 状态。
+失败处理：toast 接口错误信息，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：loan_apply.onLoad
+  动作：loadLoanApplyConfig
+  接口意图：加载可借额度、期限、费率、费用和申请配置。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：更新额度、期限、费用和产品选项。
+  失败处理：toast error.message。
+- 事件：loan_apply.onLoad
+  动作：loadReceiveAccounts
+  接口意图：加载用户收款账户列表。
+  候选 originUri：
+  调用时机：进入页面后，可与申请配置并行。
+  成功处理：更新收款账户选项。
+  失败处理：toast error.message。
+- 事件：loan_amount_value.onValueChange / loan_term_select.onSelect
+  动作：calculateLoanFee
+  接口意图：试算借款费用、到账金额和还款日期。
+  候选 originUri：
+  调用时机：金额或期限变化后，debounce 300ms。
+  前置条件：金额和产品/期限合法。
+  成功处理：更新费用试算结果。
+  失败处理：保留旧结果并 toast error.message。
+- 事件：submit_apply_button.onClick
+  动作：submitLoanApply
+  接口意图：提交借款申请。
+  候选 originUri：
+  前置条件：金额、期限、收款账户不为空。
+  成功处理：跳转 home，并刷新首页贷款状态。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

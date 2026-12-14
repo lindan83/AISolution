@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "pages": [
+    {
+      "pageId": "6146b173-6d27-481f-81b3-5b6c2eadde5a",
+      "aliases": [
+        "h001-splash-default"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "37269839-5fb7-4c12-89a1-db94b29911f2",
+      "aliases": [
+        "h002-permission-all-states"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "2f72ea0a-ffef-4fe8-8552-bdd4c1dd8032",
+      "aliases": [
+        "h003-phone-number-all-states"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "e3bc43a9-34c5-4cba-8582-88fbae1c0dc0",
+      "aliases": [
+        "h004-otp-verification-all-states"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "e4cccae1-a329-4aac-99b6-bad40e3b6239",
+      "aliases": [
+        "h007-home-all-states"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "55e10b54-6aee-4630-9214-de3ba313409c",
+      "aliases": [
+        "h011-supplement-info-all-states"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "3b267028-117d-4f5f-84fc-6ac3a2c6ed8a",
+      "aliases": [
+        "h028-repayment-list-default"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    },
+    {
+      "pageId": "7a5176eb-fa76-4cba-8850-c8ae81d775e1",
+      "aliases": [
+        "h043-personal-center-default"
+      ],
+      "events": {},
+      "requiredApiEvents": []
+    }
+  ],
+  "activePageIds": [
+    "6146b173-6d27-481f-81b3-5b6c2eadde5a",
+    "37269839-5fb7-4c12-89a1-db94b29911f2",
+    "2f72ea0a-ffef-4fe8-8552-bdd4c1dd8032",
+    "e3bc43a9-34c5-4cba-8582-88fbae1c0dc0",
+    "e4cccae1-a329-4aac-99b6-bad40e3b6239",
+    "55e10b54-6aee-4630-9214-de3ba313409c",
+    "3b267028-117d-4f5f-84fc-6ac3a2c6ed8a",
+    "7a5176eb-fa76-4cba-8850-c8ae81d775e1"
+  ]
+}

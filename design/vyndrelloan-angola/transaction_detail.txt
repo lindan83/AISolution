@@ -1,0 +1,21 @@
+页面名称：资金流水详情页(transaction_detail)
+入口：transaction_list 点击某条流水。
+页面元素：
+- 返回箭头和 Detail 标题。
+- 左侧字段名、右侧字段值的信息行，行间分隔线。
+- 展示流水单号、交易日期、出金账户、入金账户、交易状态、资金方向、交易金额；状态使用不同颜色文字。
+交互与跳转：
+- 详情只读，不提供编辑、提交或还款按钮。
+- 返回：回到 transaction_list，保留筛选和浏览位置。
+- 内容缺失时提示无法显示详情，允许返回列表。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：transaction_detail.onLoad
+  动作：noBusinessApi
+  接口意图：无业务接口。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：更新资金流水详情。
+  失败处理：无。
+--- AI_BINDING_HINTS_END ---

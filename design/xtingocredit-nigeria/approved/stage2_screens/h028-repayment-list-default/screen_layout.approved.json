@@ -1,0 +1,503 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h028-repayment-list-default",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:32:20.841495+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen_layout.approved.json",
+      "archived/stage2_screens/P28/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Preserve original geometry, actual copy and artwork; no redesign."
+    ],
+    "prdId": "P28",
+    "renamedFromScreenId": "P28"
+  },
+  "screen": {
+    "screenId": "h028-repayment-list-default",
+    "name": "还款列表页",
+    "purpose": "Show due bills with repay and extension entry points.",
+    "userGoal": "Review upcoming or overdue bills and choose repayment or extension.",
+    "route": "repayment-list",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "First-level bottom-tab page alongside Apply (P08) and Personal (P14); bill Repay → P30, extension → P40.",
+    "primaryActions": [
+      "Repay",
+      "Extend",
+      "Apply / Repay / Personal tabs"
+    ],
+    "secondaryActions": [
+      "Extension banner"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "用户要求页面 UI 不变；拆分历史 HTML，编号与尼日 PRD 一一对应；已确认 inputs/page_mapping.proposed.json。",
+      "sections": [
+        "标题栏",
+        "展期引导",
+        "安全与支付说明",
+        "账单列表",
+        "底部导航"
+      ],
+      "confirmedAt": "2026-11-24T10:32:20.841495+00:00"
+    },
+    "prdId": "P28",
+    "artifactKind": "page",
+    "ownerScreenId": "h028-repayment-list-default"
+  },
+  "layout": {
+    "root": "390×844 first-level mobile viewport with white/light canvas, fixed simple title and floating bottom tab pill, vertically scrolling banner, two bills and notices.",
+    "background": "$color.surface.default",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "Page title → extension banner → two payment notice cards → upcoming and overdue bill cards; 16px equal vertical spacing between banner, each notice card, and each bill card. Empty state replaces banner/bills/non-card notice but keeps the safety notice and bottom tabs.",
+    "alignment": "Left-aligned bill labels and amounts; matched Home tab geometry.",
+    "responsiveBehavior": "Scroll content has enough bottom padding to reveal notices above fixed tab pill; empty art remains centered in scroll viewport.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "repaymentHeader",
+      "name": "标题栏",
+      "role": "navigation",
+      "layout": "First-level page title on a white surface, no back button; simple clear text hierarchy without a Home-style blue hero.",
+      "elements": [
+        {
+          "id": "headerTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle",
+            "color": "$color.redesign.ink"
+          },
+          "text": "Repayment List",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.*页面标题**",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "extensionBanner",
+      "name": "展期引导",
+      "role": "secondary",
+      "layout": "Top extension banner uses exactly the approved Home blue-to-blue gradient (heroBlue to heroFade), white headline and white description with lowered opacity; replace the inline SVG with the uploaded img_extend.png artwork, embedded in HTML so the standalone preview survives approval. Keep a 16px bottom gap.",
+      "elements": [
+        {
+          "id": "extensionTitle",
+          "type": "text",
+          "text": "Is your loan about to expire?",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#extensionTitle; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "extensionPrompt",
+          "type": "text",
+          "text": "Learn more about loan extensions right now!",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#extensionPrompt; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "extensionArtwork",
+          "type": "image",
+          "content": "Uploaded /workspace/upload/img_extend.png, embedded in standalone Screen HTML"
+        }
+      ]
+    },
+    {
+      "sectionId": "repaymentNotices",
+      "name": "安全与支付说明",
+      "role": "disclosure",
+      "layout": "Separate bordered, lightly tinted notice cards: a shield/check icon for official-channel payment safety and a calendar/ordered-lines icon for non-card due-date priority. Retain full PRD copy, without introducing new claims; empty state keeps only safety notice. Separate both notice cards and the following first bill card with spacing.brandGap (16px). Notice card copy uses 12px in the HTML preview instead of 13px.",
+      "elements": [
+        {
+          "id": "securityIcon",
+          "type": "icon",
+          "content": "Shield and check: official repayment channel"
+        },
+        {
+          "id": "securityNotice",
+          "type": "text",
+          "text": "For secure and timely processing, make repayments only through the app or an official company-named account.",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.安全提示",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "nonCardIcon",
+          "type": "icon",
+          "content": "Calendar and ordered lines: due-date priority"
+        },
+        {
+          "id": "nonCardNotice",
+          "type": "text",
+          "text": "Non-card payments are applied by due-date priority.",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.非银行卡支付提示",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "billList",
+      "name": "账单列表",
+      "role": "primary",
+      "layout": "Two 16px-separated bill cards (upcoming and overdue). Match the approved Home repayment card: blue pill Repay button at the card upper right (minimum 78×38px, 14px semibold), with amount on the left; do not place it next to Extend. After the installment and due/overdue details, Extend is a full-width list-style row: calendar/clock icon + Extend at left and P17 Loan Application’s right-arrow glyph “›” aligned to the end. Extend row has no minimum or maximum height constraint; keep accessible tap padding. Keep 24px amounts, 12px details, and no redundant overdue badge. Extend label uses 12px semibold typography; the bill facts dl has 12px vertical padding; the Extend row has padding-top: 16px and no margin-top or height limit; its divider follows the facts padding. The calendar icon clock hands meet at a 90-degree angle; the vertical hand is horizontally centered in the 24px icon viewport (x=12), inset from other calendar strokes.",
+      "elements": [
+        {
+          "id": "billFirst",
+          "type": "card",
+          "content": "First example bill"
+        },
+        {
+          "id": "firstAmountLabel",
+          "type": "text",
+          "text": "Amount Due",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.卡片字段",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstAmount",
+          "type": "amount",
+          "tokenUsage": {
+            "typography": "$typography.loanProductAmount",
+            "color": "$color.redesign.ink"
+          },
+          "text": "₦ 12,400",
+          "textSource": {
+            "origin": "sample",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#firstAmount; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstInstallment",
+          "type": "text",
+          "text": "1st",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#firstInstallment; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstDate",
+          "type": "text",
+          "text": "2026-12-12",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#firstDate; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstExtendIcon",
+          "type": "icon",
+          "content": "Calendar with clock, indicating loan extension"
+        },
+        {
+          "id": "firstExtend",
+          "type": "button",
+          "text": "Extend ›",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#firstExtend; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "firstExtendArrow",
+          "type": "icon",
+          "content": "Right-aligned “›” glyph reused from approved P17 Loan Application list entry"
+        },
+        {
+          "id": "firstRepay",
+          "type": "button",
+          "text": "Repay",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.还款按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "billSecond",
+          "type": "card",
+          "content": "Second example bill"
+        },
+        {
+          "id": "secondAmountLabel",
+          "type": "text",
+          "text": "Amount Due",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.卡片字段",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondAmount",
+          "type": "amount",
+          "text": "₦ 10,800",
+          "textSource": {
+            "origin": "sample",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#secondAmount; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondInstallment",
+          "type": "text",
+          "text": "2nd",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#secondInstallment; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondDate",
+          "type": "text",
+          "text": "Overdue 3 days",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#secondDate; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondExtendIcon",
+          "type": "icon",
+          "content": "Calendar with clock, indicating loan extension"
+        },
+        {
+          "id": "secondExtend",
+          "type": "button",
+          "text": "Extend ›",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#secondExtend; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "secondExtendArrow",
+          "type": "icon",
+          "content": "Right-aligned “›” glyph reused from approved P17 Loan Application list entry"
+        },
+        {
+          "id": "secondRepay",
+          "type": "button",
+          "text": "Repay",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.还款按钮",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomTabs",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "Home floating Apply / Repay / Personal pill with Repay selected and a bill/receipt icon instead of horizontal payment lines. Use recognizable full SVG home, receipt and user silhouette icons at the same tab icon size; selected tab uses a filled SVG variant (including readable receipt details); unselected tabs keep the outlined SVG variant.",
+      "elements": [
+        {
+          "id": "tabApply",
+          "type": "navigation",
+          "text": "Apply",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#tabApply; user confirmed original UI",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "tabRepay",
+          "type": "navigation",
+          "text": "Repay",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P28.还款按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "tabPersonal",
+          "type": "navigation",
+          "text": "Personal",
+          "textSource": {
+            "origin": "user",
+            "ref": "inputs/legacy_reference/approved/stage2_screens/p28-repayment-list/screen.html#tabPersonal; user confirmed original UI",
+            "verbatim": true
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "普通及逾期账单",
+      "trigger": "Upcoming and overdue unpaid bills exist",
+      "visibleSections": [
+        "billList",
+        "extensionBanner",
+        "repaymentNotices",
+        "bottomTabs",
+        "repaymentHeader"
+      ],
+      "differenceFromDefault": "First card upcoming with Due Date; second overdue with Overdue 3 days."
+    }
+  ],
+  "interactions": [],
+  "componentCandidates": [
+    {
+      "id": "candidate.repaymentBillCard",
+      "name": "Repayment bill card",
+      "type": "card",
+      "usedInScreen": "h028-repayment-list-default",
+      "sourceElementIds": [
+        "billFirst",
+        "billSecond"
+      ],
+      "reason": "Repeated bill summary with upcoming and overdue states.",
+      "expectedReusability": "high",
+      "suggestedStates": [
+        "upcoming",
+        "overdue"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "radius": "$radius.card",
+        "amount": "$typography.loanProductAmount"
+      }
+    },
+    {
+      "id": "candidate.repaymentAction",
+      "name": "Bill action button",
+      "type": "action",
+      "usedInScreen": "h028-repayment-list-default",
+      "sourceElementIds": [
+        "firstRepay",
+        "firstExtend",
+        "secondRepay",
+        "secondExtend"
+      ],
+      "reason": "Shared primary and secondary bill actions.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "primary",
+        "secondary"
+      ],
+      "tokenUsage": {
+        "brand": "$color.redesign.blue",
+        "radius": "$radius.pill"
+      }
+    },
+    {
+      "id": "candidate.bottomTabs",
+      "name": "Bottom tab navigation",
+      "type": "navigation",
+      "usedInScreen": "h028-repayment-list-default",
+      "sourceElementIds": [
+        "tabApply",
+        "tabRepay",
+        "tabPersonal"
+      ],
+      "reason": "Same first-level Apply/Repay/Personal pill as approved P08 Home with Repay active.",
+      "expectedReusability": "high",
+      "suggestedStates": [
+        "selected",
+        "unselected"
+      ],
+      "tokenUsage": {
+        "surface": "$color.surface.default",
+        "selected": "$color.redesign.tabSelected",
+        "radius": "$radius.pill"
+      }
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.extensionExplainer",
+      "name": "Extension prompt",
+      "sourceElementIds": [
+        "extensionPrompt"
+      ],
+      "reason": "P29-specific introduction to extensions.",
+      "tokenUsage": {
+        "surface": "$color.redesign.pale",
+        "radius": "$radius.card"
+      }
+    },
+    {
+      "id": "local.repaymentNotices",
+      "name": "Payment notices",
+      "sourceElementIds": [
+        "securityNotice",
+        "nonCardNotice"
+      ],
+      "reason": "P29-specific safety and allocation copy.",
+      "tokenUsage": {
+        "caption": "$typography.loanProductBody",
+        "color": "$color.redesign.muted"
+      }
+    }
+  ],
+  "tokenUsage": {
+    "color.redesign.pale": "$color.redesign.pale",
+    "typography.loanProductAmount": "$typography.loanProductAmount",
+    "radius.card": "$radius.card",
+    "color.surface.default": "$color.surface.default",
+    "layout.screenPadding": "$layout.screenPadding",
+    "color.redesign.ink": "$color.redesign.ink",
+    "typography.headerTitle": "$typography.headerTitle",
+    "radius.pill": "$radius.pill",
+    "color.redesign.tabSelected": "$color.redesign.tabSelected",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.blue": "$color.redesign.blue",
+    "color.redesign.muted": "$color.redesign.muted"
+  },
+  "accessibilityNotes": [
+    "Bill actions and back target are at least 44px high and keyboard accessible.",
+    "Overdue status is shown with text, not color alone.",
+    "Preview amounts and dates do not assert actual account balances."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h028-repayment-list-default/screen.html",
+    "singlePage": true,
+    "noDeviceFrame": true,
+    "states": [
+      "default"
+    ],
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Stage 1 main state only; separately numbered overlays stay in separate PRD directories.",
+      "Original copy and samples retained; no new copy."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

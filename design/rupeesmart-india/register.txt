@@ -1,0 +1,83 @@
+页面名称：注册OTP验证页(register)
+页面职责：对未注册手机号发送并验证注册 OTP，验证通过后进行无密码注册。
+入口来源：mobile_input 检查手机号未注册后进入。
+页面参数：mobile，由 mobile_input 传入。
+页面状态：default。
+页面加载：进入页面后自动请求注册 OTP，并启动 60 秒倒计时。
+用户输入：
+- otpCode：4 位纯数字验证码。
+用户动作：
+- 点击左上角返回箭头：返回 mobile_input。
+- 点击 Resend：倒计时结束后重新请求 OTP，并重启倒计时。
+- 输入 4 位 OTP 完成：自动请求 OTP 验证。
+接口意图：
+- requestRegisterOtp：发送注册 OTP。
+- verifyOtpAndRegisterNoPassword：验证注册 OTP，验证通过后调用无密码注册。
+成功处理：无密码注册成功后跳转 register_set_password，并传递 phone、smsCode 参数。
+失败处理：toast 错误信息，停留当前页。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：register.onLoad
+  动作：requestRegisterOtp
+  接口意图：进入注册 OTP 页面后请求发送注册短信验证码。
+  候选 originUri：/security/getSmsCode
+  调用时机：mobile_input 检查 registerFlag=false 后跳转 register，并传递 mobile 参数；进入 register 页面后自动调用。
+  执行方式：sequential
+  前置流程：与 login_by_otp 的 requestLoginOtp 相同；先获取全局唯一设备 ID，优先复用本地缓存 anonymousToken；如果没有可用 anonymousToken，则调用 /security/initDeviceSeed 获取 seed，再使用 <包名><seed><时间戳秒> 进行 SHA-1 并转换为 Base64 得到 anonymousToken。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - scenes <- constant('register')
+    - country <- localConfig.countryDialCode
+    - anonymousToken <- computed.anonymousToken
+    - deviceId <- device.androidId
+    - time <- computed.currentTimestampSeconds
+    - smsHashCode <- device.smsHashCode
+    - smsType <- constant('1')
+  成功处理：保存 mobile 到 flow.mobile；启动 60 秒倒计时；记录本次 OTP 已发送时间；更新页面 resend 状态。
+  失败处理：toast error.message；Resend 按钮在倒计时结束后允许重试。
+
+- 事件：resend_otp_button.onClick
+  动作：requestRegisterOtp
+  接口意图：重新发送注册短信验证码。
+  候选 originUri：/security/getSmsCode
+  调用时机：倒计时结束后点击 Resend。
+  执行方式：sequential
+  复用说明：与 register.onLoad 使用同一个 requestRegisterOtp 动作，不生成独立 resendRegisterOtp 流程；仅触发来源为 resend_otp_button.onClick。
+  前置流程：与 register.onLoad 的 requestRegisterOtp 相同；优先复用本地缓存 anonymousToken，缺失时重新按 initDeviceSeed 流程生成。
+  请求参数：
+    - mobile <- route.mobile 或 flow.mobile
+    - scenes <- constant('register')
+    - country <- localConfig.countryDialCode
+    - anonymousToken <- computed.anonymousToken
+    - deviceId <- device.androidId
+    - time <- computed.currentTimestampSeconds
+    - smsHashCode <- device.smsHashCode
+    - smsType <- constant('1')
+  成功处理：重启 60 秒倒计时；更新页面 resend 状态。
+  失败处理：toast error.message。
+
+- 事件：otp_input.onValueChange
+  动作：verifyOtpAndRegisterNoPassword
+  接口意图：用户输入接收到的 OTP 后，先验证 OTP；验证正确后立即调用无密码注册接口。
+  调用时机：输入 4 位 OTP 后自动调用。
+  执行方式：sequential
+  前置条件：otpCode 必须为 4 位纯数字；mobile 不为空。
+  第一步接口：
+    候选 originUri：/security/verifySmsCodeForOTP
+    请求参数：
+      - mobile <- route.mobile 或 flow.mobile
+      - smsCode <- state.otpCode
+      - country <- localConfig.countryDialCode
+    成功处理：如果响应 flag=true，继续执行第二步；如果 flag=false，toast error.message 并停留当前页。
+  第二步接口：
+    候选 originUri：/security/register
+    接口意图：进行无密码注册。
+    请求参数：
+      - mobile <- route.mobile 或 flow.mobile
+      - country <- localConfig.countryDialCode
+      - smsCode <- state.otpCode
+      - notPasswordReq <- constant('1')
+    成功处理：保存 mobile 到 flow.mobile，保存 smsCode 到 flow.smsCode；跳转 register_set_password，并传递 mobile、smsCode 参数。
+  失败处理：任一接口失败都 toast error.message，停留当前页。
+--- AI_BINDING_HINTS_END ---

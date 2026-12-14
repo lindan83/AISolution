@@ -1,0 +1,29 @@
+页面名称：主页(home)
+页面状态：amount_due，待还款。这些截图表示 home 的不同状态，不是独立页面。
+入口：点击底部 Quick，或从登录、借款、还款等流程返回。
+页面元素：
+- 顶部 Logo 和 VyndrelLoan 名称。
+- 中部蓝色圆角卡片：Due amount、按时还款提示、Repay Now 按钮、分期数量及 Due Date。
+- 底部 Quick、Personal，Quick 为选中状态。
+交互与跳转：
+- 点击 Repay Now：进入当前贷款的 loan_repay。
+- 点击 Personal：切换到 personal；点击 Quick 保持主页。
+- 刷新或从业务页返回后展示最新贷款状态。
+- 加载失败提示错误，保留已显示内容。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态、应还金额和还款日期。
+  候选 originUri：
+  调用时机：进入 Quick Tab 或还款操作后刷新。
+  成功处理：更新 home.loanStatus，展示待还款状态。
+  失败处理：toast error.message。
+- 事件：repay_now_button.onClick
+  动作：goRepay
+  接口意图：无直接业务接口，携带当前贷款信息跳转还款页。
+  候选 originUri：
+  前置条件：当前 loanId/orderId 不为空。
+  成功处理：navigate loan_repay。
+--- AI_BINDING_HINTS_END ---

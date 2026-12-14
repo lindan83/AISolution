@@ -1,0 +1,30 @@
+页面名称：主页(home)
+页面状态：rejected，申请被拒绝。这些截图表示 home 的不同状态，不是独立页面。
+入口：点击底部 Quick，或从登录、借款、还款等流程返回。
+页面元素：
+- 顶部 Logo 和 VyndrelLoan 名称。
+- 中部蓝色圆角卡片：Unfortunately 标题、闹钟图片、未通过说明、可再次申请日期和 Try again later 按钮。
+- 底部 Quick、Personal，Quick 为选中状态。
+交互与跳转：
+- 尚未允许重新申请时 Try again later 不可用；允许时点击重新检查资格，通过后进入 loan_apply，资料未完成进入 kyc，未通过提示原因并留在 home。
+- 点击 Personal：切换到 personal；点击 Quick 保持主页。
+- 刷新或从业务页返回后展示最新贷款状态。
+- 加载失败提示错误，保留已显示内容。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：home.onLoad
+  动作：loadHomeLoanStatus
+  接口意图：查询首页贷款状态、拒绝原因和可再次申请时间。
+  候选 originUri：
+  调用时机：进入 Quick Tab 或页面刷新时。
+  成功处理：更新 home.loanStatus，展示拒绝状态。
+  失败处理：toast error.message。
+- 事件：try_again_later_button.onClick
+  动作：retryCreditIfAllowed
+  接口意图：如产品允许重新申请，则发起授信/资格检查。
+  候选 originUri：
+  前置条件：达到可再次申请时间。
+  成功处理：通过后跳转 loan_apply。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

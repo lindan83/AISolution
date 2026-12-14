@@ -1,0 +1,13 @@
+============================================================
+【family_info】
+============================================================
+
+页面名称：家庭信息填写页（family_info）
+页面描述：用户完成工作信息填写后进入本页，用于填写家庭居住信息及紧急联系人信息，完成后进入下一步流程。
+页面内容：
+页面整体为浅灰背景（约 #F5F5F5），顶部为品牌绿 NavigationBar 区（颜色约 #3DB54A），高度约 56pt。NavigationBar 左侧有返回箭头「<」，颜色白色，点击返回上一页；中间标题文案为「Fill info」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+页面内容区由三个独立白色卡片从上至下依次排列，卡片圆角约 16pt，左右外边距约 12pt，卡片间距约 12pt，卡片内部左右边距约 16pt。各卡片内表单项结构一致：标签字号约 13sp，字重 Regular，颜色深灰 #333333，左对齐；输入框高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，各表单项间距约 12pt。
+第一张卡片标题为「Family Information」，字号约 17sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，距卡片顶部约 16pt。卡片内包含3个表单项，均为选择器类型，右侧带箭头图标「>」：第一项标签「Region」，Placeholder 文案「Select your region」请预留选择弹窗，弹窗值留空；第二项标签「City」，Placeholder 文案「Select your city」请预留选择弹窗，弹窗值留空；第三项标签「Marital status」，Placeholder 文案「Select your marital status」弹窗选择项包括Single, Married, Divorce, Widowed。
+第二张卡片标题为「1st Emergency Contact」，字号约 17sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，距卡片顶部约 16pt。卡片内包含3个表单项：第一项标签「Name」，为选择器类型，右侧带箭头图标「>」，Placeholder 文案「Fill in contact name」；第二项标签「Phone number」，为带区号前缀的复合输入框，左侧展示「+234」，右侧竖线分隔，输入区 Placeholder 文案「Fill in 11 digits number」，为数字键盘输入类型；第三项标签「Relationship」，为选择器类型，右侧带箭头图标「>」，Placeholder 文案「Select relationship」选项包括Parent, Spouse, Children, Sibling, Friend, Colleague。第三张卡片标题为「2nd Emergency Contact」，字号约 17sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，距卡片顶部约 16pt。卡片内结构与第二张卡片完全一致，包含同样的 Name、Phone number、Relationship 三个表单项，内容配置相同，紧急联系人校验：不允许添加多个相同手机号码的联系人。。
+页面底部为全宽圆角按钮，文案「Next Step」，字重 Bold，字号约 16sp，颜色白色 #FFFFFF，背景品牌绿 #3DB54A，圆角约 28pt，高度约 52pt，左右边距约 16pt，固定在页面底部，距底部安全区约 16pt，不随页面内容滚动。
+页面跳转：表单内容填写完整后点击「Next Step」进行上述验证并提交保存，准确无误则跳转至绑定账户页（bind_bank_account），否则停留在当前页并toast错误信息；点击 NavigationBar 左侧返回箭头返回 working_info 页面。页面内容超出屏幕高度时支持垂直滚动，底部按钮固定不随滚动移动。

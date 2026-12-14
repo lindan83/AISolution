@@ -1,0 +1,82 @@
+/* 直接双击页面时用的副本：每次 validate / ui_flow 命令都会按 tokens 重写，手改会被覆盖；
+   评审服务不读它，照旧当场生成。要改样子就改 tokens。 */
+/* 由 Design Tokens 生成（scripts/ui_theme.py），不要手改。
+   来源：xloan_latest_skill · working draft tokens
+   页面只引它一个：<link rel="stylesheet" href="_theme/tokens.css">
+   页面里的颜色、字号、圆角、阴影、间距全部取这里的变量，不写字面值。 */
+html:root, html body {
+  --color-background-canvas: #E8F3F5;
+  --color-background-sunken: #DCECF0;
+  --color-background-surface: #FFFFFF;
+  --color-border-subtle: #C8DCDE;
+  --color-brand-primary: #174E57;
+  --color-brand-primary-pressed: #103D45;
+  --color-card-lilac: #E4DFF6;
+  --color-card-mint: #E2F0DF;
+  --color-card-pink: #F7DEE5;
+  --color-card-white: #FFFFFF;
+  --color-illustration-blue: #BCD9DF;
+  --color-illustration-lilac: #C7BBE5;
+  --color-illustration-mint: #C4DDBA;
+  --color-illustration-outline: #324E54;
+  --color-illustration-paper: #FFFDF6;
+  --color-illustration-pink: #F2B9CA;
+  --color-status-error: #A2374B;
+  --color-text-on-brand: #FFFFFF;
+  --color-text-on-pastel: #213D44;
+  --color-text-primary: #213D44;
+  --color-text-secondary: #4A646B;
+  --layout-control-height: 54px;
+  --layout-safe-area-bottom: 16px;
+  --layout-safe-area-top: 24px;
+  --layout-screen-padding: 20px;
+  --motion-duration-fast: 160ms;
+  --radius-button: 999px;
+  --radius-card: 32px;
+  --radius-control: 18px;
+  --radius-pill: 999px;
+  --radius-small-card: 24px;
+  --shadow-button: none;
+  --shadow-card: none;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --typography-amount-hero-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-amount-hero-font-size: 44px;
+  --typography-amount-hero-font-weight: 700;
+  --typography-amount-hero-line-height: 1;
+  --typography-body-md-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-body-md-font-size: 13px;
+  --typography-body-md-font-weight: 400;
+  --typography-body-md-line-height: 1.5;
+  --typography-brand-md-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-brand-md-font-size: 24px;
+  --typography-brand-md-font-weight: 700;
+  --typography-brand-md-line-height: 1.1;
+  --typography-button-md-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-button-md-font-size: 15px;
+  --typography-button-md-font-weight: 700;
+  --typography-button-md-line-height: 1.25;
+  --typography-caption-sm-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-caption-sm-font-size: 11px;
+  --typography-caption-sm-font-weight: 400;
+  --typography-caption-sm-line-height: 1.5;
+  --typography-label-md-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-label-md-font-size: 13px;
+  --typography-label-md-font-weight: 400;
+  --typography-label-md-line-height: 1.4;
+  --typography-title-md-font-family: "Trebuchet MS", Arial, sans-serif;
+  --typography-title-md-font-size: 21px;
+  --typography-title-md-font-weight: 700;
+  --typography-title-md-line-height: 1.2;
+}
+
+/* 预览外壳：状态区块贴着设备顶边，body 不带浏览器默认的 8px 外边距，
+   否则每张页面都比设备高 16px。 */
+html body { margin: 0; }
+html body > [data-state] { margin-block: 0 !important; }
+

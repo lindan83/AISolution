@@ -1,0 +1,100 @@
+package __PACKAGE__.builder2;
+
+import android.content.Context;
+import android.util.AttributeSet;
+import android.os.Bundle;
+import android.view.MotionEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.ScrollView;
+
+/** Center snapping observes the whole touch dispatch, including gestures starting on child buttons. */
+public final class Builder2WheelScrollView extends ScrollView {
+    public interface SelectionListener { void onSelected(int index); }
+    private int rowHeight;
+    private int optionCount;
+    private SelectionListener selection;
+    private boolean fingerDown;
+    private boolean userGesture;
+    private int lastY;
+
+    public Builder2WheelScrollView(Context context) { super(context); }
+    public Builder2WheelScrollView(Context context, AttributeSet attrs) { super(context, attrs); }
+
+    public void configureWheel(int rowHeight, int optionCount, SelectionListener selection) {
+        if (rowHeight <= 0 || optionCount <= 0) throw new IllegalArgumentException("Invalid wheel rows");
+        this.rowHeight = rowHeight;
+        this.optionCount = optionCount;
+        this.selection = selection;
+    }
+
+    @Override public boolean dispatchTouchEvent(MotionEvent event) {
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            fingerDown = true;
+            userGesture = true;
+            removeCallbacks(settle);
+        }
+        boolean handled = super.dispatchTouchEvent(event);
+        if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+            fingerDown = false;
+            scheduleSettle();
+        }
+        return handled;
+    }
+
+    @Override protected void onScrollChanged(int x, int y, int oldX, int oldY) {
+        super.onScrollChanged(x, y, oldX, oldY);
+        if (userGesture && !fingerDown) scheduleSettle();
+    }
+
+    @Override public boolean onGenericMotionEvent(MotionEvent event) {
+        boolean wheel = event.getActionMasked() == MotionEvent.ACTION_SCROLL;
+        boolean previous = userGesture;
+        if (wheel) userGesture = true;
+        boolean handled = super.onGenericMotionEvent(event);
+        if (wheel) {
+            if (handled) scheduleSettle();
+            else userGesture = previous;
+        }
+        return handled;
+    }
+
+    @Override public boolean performAccessibilityAction(int action, Bundle arguments) {
+        boolean scroll = action == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                || action == AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD;
+        boolean previous = userGesture;
+        if (scroll) userGesture = true;
+        boolean handled = super.performAccessibilityAction(action, arguments);
+        if (scroll) {
+            if (handled) scheduleSettle();
+            else userGesture = previous;
+        }
+        return handled;
+    }
+
+    private void scheduleSettle() {
+        removeCallbacks(settle);
+        if (userGesture && rowHeight > 0 && optionCount > 0) {
+            lastY = getScrollY();
+            postDelayed(settle, 100);
+        }
+    }
+
+    private final Runnable settle = new Runnable() {
+        @Override public void run() {
+            if (fingerDown || !userGesture || !isAttachedToWindow()) return;
+            if (lastY != getScrollY()) { scheduleSettle(); return; }
+            int index = Math.max(0, Math.min(optionCount - 1, Math.round((float) getScrollY() / rowHeight)));
+            userGesture = false;
+            smoothScrollTo(0, index * rowHeight);
+            if (selection != null) selection.onSelected(index);
+        }
+    };
+
+    @Override protected void onDetachedFromWindow() {
+        removeCallbacks(settle);
+        userGesture = false;
+        fingerDown = false;
+        super.onDetachedFromWindow();
+    }
+}

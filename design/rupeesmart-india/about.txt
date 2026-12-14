@@ -1,0 +1,120 @@
+页面名称：关于页(about)
+页面职责：展示 APP 品牌、版本、官方联系方式和外部渠道入口。
+入口来源：从个人中心页(personal)点击 About 进入。
+页面状态：default。
+
+页面加载数据来源：
+1. APP 名称：调用 Android 系统 API 读取当前应用名称，不从接口获取。
+2. APP 版本：调用 Android 系统 API 读取当前应用版本号/versionName，不从接口获取。
+3. Facebook 主页、Website、Facebook Messenger Support：来自 /security/getWebLinkConfig 接口响应，可作为 APP 级别全局缓存。
+4. Email、Hotline、Whatsapp Support：来自 /security/getApplicationConfig 接口响应，必须作为 APP 级别全局缓存，不是页面级缓存、ViewModel 私有缓存或单个页面临时变量。
+5. 如果当前进程内已有 APP 级别全局缓存，优先使用缓存渲染页面；如果 APP 级别全局缓存不存在或缺少必要字段，页面加载时请求接口并在成功后写入 APP 级别全局缓存。该缓存为进程内内存缓存，不需要持久化到磁盘、SharedPreferences、DataStore 或数据库，APP 进程被杀后可重新请求。
+6. 页面渲染时不要写死联系方式、链接地址、邮箱、热线等动态数据，应从页面状态或 APP 级别全局缓存读取。
+
+字段映射说明：
+- appName <- Android API 当前应用名称。
+- appVersion <- Android API 当前应用 versionName。
+- email <- /security/getApplicationConfig.contactEmail。
+- hotline <- /security/getApplicationConfig.hotline 或客服电话字段，若接口字段名不同，以接口响应中表示热线电话的字段为准。
+- whatsapp <- /security/getApplicationConfig.whatApp。
+- facebookMessenger <- /security/getWebLinkConfig.faceBookMessengerUrl。
+- facebookPage <- /security/getWebLinkConfig.facebookUrl 或 Facebook 主页字段，若接口字段名不同，以接口响应中表示 Facebook 主页的字段为准。
+- website <- /security/getWebLinkConfig.websiteUrl 或官网字段，若接口字段名不同，以接口响应中表示官网地址的字段为准。
+
+用户动作：
+- 点击左上角返回箭头：关闭当前页，返回 personal。
+- 点击 Facebook：使用系统浏览器打开 facebookPage。
+- 点击 Website：使用系统浏览器打开 website。
+- 点击 Support Email：唤起系统邮件客户端并填充 email。
+- 点击 Support Hotline：打开系统拨号盘并自动填充 hotline。
+- 点击 Facebook Messenger Support：使用系统浏览器或系统 Intent 打开 facebookMessenger。
+- 点击 WhatsApp：如已安装则打开 whatsapp 对应聊天页，否则跳转 Play 商店 WhatsApp 详情页。
+- 点击检查更新：跳转 Play 商店当前 APP 详情页。
+
+UI 备注：
+- 顶部显示 APP logo、APP 名称、版本号。
+- 下方显示 Facebook、Website、Support Email、Support Hotline、Facebook Messenger Support、WhatsApp、检查更新等条目。
+- 条目右侧展示可读文本时，使用接口或缓存中的真实值；如果值为空，可隐藏对应条目或显示空状态，不要写死默认联系方式。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：about.onLoad
+  动作：loadAboutConfig
+  接口意图：加载关于页所需的全局配置。优先读取当前进程内的 APP 级别全局缓存；如果 APP 级别全局缓存不存在或缺少必要字段，则请求配置接口并缓存结果。
+  候选 originUri：/security/getApplicationConfig, /security/getWebLinkConfig
+  调用时机：进入 about 页面后。
+  前置条件：无。APP 名称和版本号通过 Android 系统 API 本地读取，不作为接口参数。
+  请求参数：无。
+  缓存策略：getApplicationConfig 的响应缓存必须是 APP 级别全局缓存；getWebLinkConfig 的响应数据也作为 APP 级别全局缓存处理。成功后写入 APP 级别全局缓存，后续任意页面优先读取 APP 级别全局缓存。该缓存为进程内内存缓存，不要写入 SharedPreferences、DataStore、数据库或文件，不需要持久化。
+  成功处理：
+    - appName <- Android API 当前应用名称。
+    - appVersion <- Android API 当前应用 versionName。
+    - email <- getApplicationConfig.contactEmail。
+    - whatsapp <- getApplicationConfig.whatApp。
+    - hotline <- getApplicationConfig.contactNumber 或接口响应中的热线电话字段。
+    - facebookMessenger <- getWebLinkConfig.faceBookMessengerUrl。
+    - facebookPage <- getWebLinkConfig.facebookUrl 或接口响应中的 Facebook 主页字段。
+    - website <- getWebLinkConfig.webUrl 或接口响应中的官网字段。
+    - 将以上值更新到页面状态，用于渲染条目和处理点击跳转。
+  失败处理：toast error.message；如果已有 APP 级别全局缓存，则继续使用 APP 级别全局缓存渲染页面。
+
+- 事件：facebook_item.onClick
+  动作：openFacebookPage
+  接口意图：无接口调用，打开已加载的 Facebook 主页。
+  候选 originUri：
+  调用时机：用户点击 Facebook 条目。
+  前置条件：facebookPage 不为空。
+  请求参数：无。
+  成功处理：使用系统浏览器打开 facebookPage。
+  失败处理：toast 提示链接不可用。
+
+- 事件：website_item.onClick
+  动作：openWebsite
+  接口意图：无接口调用，打开已加载的官网链接。
+  候选 originUri：
+  调用时机：用户点击 Website 条目。
+  前置条件：website 不为空。
+  请求参数：无。
+  成功处理：使用系统浏览器打开 website。
+  失败处理：toast 提示链接不可用。
+
+- 事件：email_item.onClick
+  动作：openSupportEmail
+  接口意图：无接口调用，唤起系统邮件客户端。
+  候选 originUri：
+  调用时机：用户点击 Support Email 条目。
+  前置条件：email 不为空。
+  请求参数：无。
+  成功处理：使用 mailto Intent 打开 email。
+  失败处理：toast 提示邮箱不可用。
+
+- 事件：hotline_item.onClick
+  动作：openSupportHotline
+  接口意图：无接口调用，打开系统拨号盘。
+  候选 originUri：
+  调用时机：用户点击 Support Hotline 条目。
+  前置条件：hotline 不为空。
+  请求参数：无。
+  成功处理：使用 tel Intent 打开 hotline。
+  失败处理：toast 提示热线不可用。
+
+- 事件：facebook_messenger_item.onClick
+  动作：openFacebookMessenger
+  接口意图：无接口调用，打开已加载的 Facebook Messenger 支持链接。
+  候选 originUri：
+  调用时机：用户点击 Facebook Messenger Support 条目。
+  前置条件：facebookMessenger 不为空。
+  请求参数：无。
+  成功处理：使用系统浏览器或系统 Intent 打开 facebookMessenger。
+  失败处理：toast 提示链接不可用。
+
+- 事件：whatsapp_item.onClick
+  动作：openWhatsappSupport
+  接口意图：无接口调用，打开 WhatsApp 支持入口。
+  候选 originUri：
+  调用时机：用户点击 WhatsApp 条目。
+  前置条件：whatsapp 不为空。
+  请求参数：无。
+  成功处理：如已安装 WhatsApp 则打开聊天页，否则跳转 Play 商店 WhatsApp 详情页。
+  失败处理：toast 提示 WhatsApp 不可用。
+--- AI_BINDING_HINTS_END ---

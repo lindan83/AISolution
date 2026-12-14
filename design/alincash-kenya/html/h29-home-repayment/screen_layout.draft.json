@@ -1,0 +1,449 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h29-home-repayment",
+    "screenName": "Home / Repayment due",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:45:57.377709+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H29",
+      "/workspace/upload/PRD.md#H09-Credit-Tips",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h27-home-reviewing/screen_layout.approved.json",
+      "approved/stage2_screens/h28-home-disbursing/screen.html"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "Home header, credit tips, Home / Repay / Profile navigation and card layout are inferred from approved H27/H28 home structure; H30 reuses the four exact approved H27 tip strings and has no due date.",
+      "H29 repayment navigation targets the Repayment flow; PRD H31 is an invalid-amount state, so it is not opened automatically."
+    ]
+  },
+  "screen": {
+    "screenId": "h29-home-repayment",
+    "name": "Home / Repayment due",
+    "purpose": "Show the outstanding amount and due date, and direct repayment",
+    "userGoal": "Review due date and proceed to repayment",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Home while repayment is pending",
+    "primaryActions": [
+      "Go to repay → Repayment (normal amount state unspecified in PRD)"
+    ],
+    "secondaryActions": [
+      "Menu → drawer",
+      "Home / Repay / Profile navigation"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD H29: Loan amount, Ksh 10,000, Due date: 2026-06-28, Go to repay, Good repayment behavior can increase loan limit. Credit Tips and four approved H27 tip strings, Home / Repay / Profile navigation.",
+      "sections": [
+        "品牌头部",
+        "贷款卡",
+        "Credit Tips",
+        "底部导航"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare mobile content without status bar, device shell, browser controls or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "approved H27/H28 home header, scrollable repayment loan card and Credit Tips, fixed bottom navigation",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "main content scrolls without visible scrollbar; amount, due date and enabled CTA remain readable; footer never obscures content"
+  },
+  "sections": [
+    {
+      "sectionId": "homeHeader",
+      "name": "品牌头部",
+      "role": "navigation",
+      "layout": "STYLE_D brand aligned with separate left drawer entry; no OS or device chrome",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "drawerButton",
+          "type": "iconButton",
+          "content": "Menu",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Open menu"
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "loanCard",
+      "name": "贷款卡",
+      "role": "pending repayment loan summary",
+      "layout": "single compact loan amount card with readable due date, enabled repayment action and repayment guidance",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "loanLabel",
+          "type": "text",
+          "content": "Loan amount",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "loanAmount",
+          "type": "amount",
+          "content": "Ksh 10,000",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.brand"
+          }
+        },
+        {
+          "id": "dueDate",
+          "type": "text",
+          "content": "Due date: 2026-06-28",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "repayButton",
+          "type": "button",
+          "content": "Go to repay",
+          "disabled": false,
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "color": "$color.background.surface",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          },
+          "route": "H31"
+        },
+        {
+          "id": "repaymentHint",
+          "type": "text",
+          "content": "Good repayment behavior can increase loan limit.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "creditTips",
+      "name": "Credit Tips",
+      "role": "educational list",
+      "layout": "heading and four readable rows in one restrained surface",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "tipsHeading",
+          "type": "text",
+          "content": "Credit Tips",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "tipAccurate",
+          "type": "listRow",
+          "content": "Fill in accurate personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipEligible",
+          "type": "listRow",
+          "content": "Apply for the full eligible loan amount",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipRepay",
+          "type": "listRow",
+          "content": "Repay on time without any overdue",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "tipStable",
+          "type": "listRow",
+          "content": "Maintain a stable borrowing frequency",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "bottomNav",
+      "name": "底部导航",
+      "role": "navigation",
+      "layout": "three evenly spaced labelled destinations, Home active; fixed bottom without covering scrollable content",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "homeNav",
+          "type": "navigationItem",
+          "content": "Home",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "active": true
+        },
+        {
+          "id": "repayNav",
+          "type": "navigationItem",
+          "content": "Repay",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false,
+          "route": "H31"
+        },
+        {
+          "id": "profileNav",
+          "type": "navigationItem",
+          "content": "Profile",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          },
+          "active": false
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "loanRepaymentDue",
+      "name": "Repayment due",
+      "trigger": "loan has an upcoming due date",
+      "content": [
+        "homeHeader",
+        "loanCard",
+        "creditTips",
+        "bottomNav"
+      ],
+      "primaryInteraction": "Go to repay opens H31",
+      "differenceFromDefault": "loan amount, due date and repayment guidance replace reviewing status; no new loan application or fee calculation"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap repayButton",
+      "behavior": "Open Repayment without asserting an invalid amount; H31 is shown only when amount validation fails, while H32 is the overdue variant."
+    },
+    {
+      "trigger": "Tap repayNav",
+      "behavior": "Open Repayment for this loan state without asserting an invalid amount."
+    },
+    {
+      "trigger": "Tap drawerButton",
+      "behavior": "Open STYLE_D left drawer; menu content defined separately"
+    },
+    {
+      "trigger": "Tap bottom navigation",
+      "behavior": "Home is current; Profile opens H16 account area"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "homeHeader",
+      "name": "Home Header",
+      "type": "navigation",
+      "usedInScreen": "h29-home-repayment",
+      "sourceElementIds": [
+        "drawerButton",
+        "brandName"
+      ],
+      "reason": "STYLE_D branded header and drawer entry reused on home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "loanStatusCard",
+      "name": "Loan Status Card",
+      "type": "card",
+      "usedInScreen": "h29-home-repayment",
+      "sourceElementIds": [
+        "loanLabel",
+        "loanAmount",
+        "dueDate",
+        "repayButton",
+        "repaymentHint"
+      ],
+      "reason": "Home loan card reused for repayment status with enabled repay CTA",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "shadow": "$shadow.mobileSoft",
+        "background": "$color.border.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "repaymentAction",
+      "name": "Repayment Action",
+      "type": "action",
+      "usedInScreen": "h29-home-repayment",
+      "sourceElementIds": [
+        "repayButton"
+      ],
+      "reason": "Enabled direct navigation to H31 repayment",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "enabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "color": "$color.background.surface",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "bottomNavigation",
+      "name": "Bottom Navigation",
+      "type": "navigation",
+      "usedInScreen": "h29-home-repayment",
+      "sourceElementIds": [
+        "homeNav",
+        "repayNav",
+        "profileNav"
+      ],
+      "reason": "PRD H09 three destinations recur throughout home states",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "active"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.creditTips",
+      "name": "Credit Tips guidance",
+      "sourceElementIds": [
+        "tipsHeading",
+        "tipAccurate",
+        "tipEligible",
+        "tipRepay",
+        "tipStable"
+      ],
+      "reason": "Exact four H27 home Credit Tips reused in h29-home-repayment",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "brand": "$color.brand.primary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "amount": "$typography.brand",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "shadow": "$shadow.mobileSoft",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Repayment CTA is enabled and keyboard operable.",
+    "Amount and due date are displayed as legible text.",
+    "No system status bar, device frame, browser chrome, virtual navigation keys or visible scrollbars."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h29-home-repayment/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "loanRepaymentDue"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "PRD does not specify amount validation trigger for H31; do not present its error until validation fails.",
+      "Non-overdue repayment screen without amount error has no separate H-number in PRD; final navigation target awaits product confirmation."
+    ],
+    "assumptions": [
+      "Home header, credit tips, Home / Repay / Profile navigation and card layout are inferred from approved H27/H28 home structure; H30 reuses the four exact approved H27 tip strings and has no due date.",
+      "The H29 CTA routes to PRD H31 (pending repayment reference); H30 CTA routes to PRD H32 (overdue repayment). The H31 invalid-amount error must only appear when its amount is invalid; this home screen makes no such assertion."
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "status": "warning",
+  "stage": "stage2",
+  "target": "screens",
+  "checkedAt": "2026-11-03T09:38:41.512726Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 28,
+    "infos": 1
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "code": "CANDIDATE_TOKEN_CONFLICT",
+      "message": "candidate 'candidate.confirmationDialog' uses different tokens across screens: ['o01-submit-confirm', 'o01-submit-submitting', 'o05-consent-reminder', 'o06-update-notification'] -> ['color.background.surface', 'radius.dialog', 'typography.body']; ['o07-logout-confirm'] -> ['color.background.surface', 'radius.dialog', 'spacing.4']; ['o11-ewallet-confirm'] -> ['color.background.surface', 'radius.dialog', 'spacing.6']",
+      "suggestion": "Same pattern should reference the same tokens, or use different candidate ids."
+    },
+    {
+      "code": "UNREGISTERED_REPEATED_PATTERN",
+      "message": "element type 'iconButton' with the same token usage appears in ['h43-feedback-replied', 'h44-feedback-no-reply'] but is not recorded as a componentCandidate (elements: ['messageButton'])",
+      "suggestion": "Record it as a componentCandidate so Stage 3 can extract it."
+    },
+    {
+      "code": "UNREGISTERED_REPEATED_PATTERN",
+      "message": "element type 'text' with the same token usage appears in ['h09-home-uncredited', 'h10-home-credited', 'h41-home-feedback', 'h48-revolving-home', 'o09-repayment-schedule-default', 'o10-repayment-schedule-expanded'] but is not recorded as a componentCandidate (elements: ['consentText', 'installmentAmount', 'installmentDate', 'installmentDetails'])",
+      "suggestion": "Record it as a componentCandidate so Stage 3 can extract it."
+    },
+    {
+      "code": "UNREGISTERED_REPEATED_PATTERN",
+      "message": "element type 'text' with the same token usage appears in ['h43-feedback-replied', 'h44-feedback-no-reply', 'h45-feedback-submitted'] but is not recorded as a componentCandidate (elements: ['contactTitle'])",
+      "suggestion": "Record it as a componentCandidate so Stage 3 can extract it."
+    },
+    {
+      "code": "UNREGISTERED_REPEATED_PATTERN",
+      "message": "element type 'text' with the same token usage appears in ['h05-code-verifying', 'h43-feedback-replied', 'h44-feedback-no-reply', 'h47-feedback-response', 'h53-extension-details'] but is not recorded as a componentCandidate (elements: ['previousPlanDate', 'responseTime', 'serviceHours', 'verifyProgress'])",
+      "suggestion": "Record it as a componentCandidate so Stage 3 can extract it."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'amount' repeats across ['h40-repayment-coupon', 'h52-repayment-extension'] (elements: ['amountValue', 'feeValue', 'interestValue', 'paidValue', 'principalValue'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'amount' repeats across ['h11-home-refused', 'h27-home-reviewing', 'h28-home-disbursing', 'h29-home-repayment', 'h30-home-overdue', 'h33-checkout'] (elements: ['loanAmount', 'totalAmount'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'button' repeats across ['h12-result-reviewing', 'h13-result-declined', 'h14-result-disbursing', 'h42-declined-feedback'] (elements: ['feedbackButton', 'refreshButton'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'button' repeats across ['h33-checkout', 'h37-coupons-available'] (elements: ['primaryAction', 'typeUse2', 'typeUse3', 'typeUse4', 'typeUse5', 'useButton'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'button' repeats across ['h25-loan-default', 'h26-loan-multiple', 'h31-repayment-invalid', 'h32-repayment-overdue', 'h39-loan-coupon', 'h40-repayment-coupon', 'h52-repayment-extension', 'h53-extension-details', 'o13-choose-coupon'] (elements: ['advantagesEntry', 'backButton', 'couponRow', 'editAmount', 'extendAction', 'primaryAction', 'repayAction', 'scheduleView', 'useButton'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'carousel' repeats across ['h26-loan-multiple', 'h39-loan-coupon'] (elements: ['productCards'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'checkbox' repeats across ['h25-loan-default', 'h26-loan-multiple', 'h39-loan-coupon', 'h53-extension-details'] (elements: ['agreement', 'agreementCheckbox'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'detailRow' repeats across ['h24-borrow-history-detail', 'h25-loan-default', 'h26-loan-multiple', 'h39-loan-coupon'] (elements: ['loanAmount', 'loanDays', 'receiveAccount', 'receiveAmount', 'receiveDetailsAmount', 'receiveDetailsLoanAmount'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'disclosure' repeats across ['h25-loan-default', 'h26-loan-multiple', 'h31-repayment-invalid', 'h32-repayment-overdue', 'h39-loan-coupon', 'h40-repayment-coupon', 'h52-repayment-extension', 'h53-extension-details'] (elements: ['billDisclosure', 'feeDisclosure', 'planDisclosure', 'receiveAmount'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'heading' repeats across ['h25-loan-default', 'h26-loan-multiple', 'h31-repayment-invalid', 'h32-repayment-overdue', 'h39-loan-coupon', 'h40-repayment-coupon', 'h52-repayment-extension', 'h53-extension-details'] (elements: ['daysTitle', 'pageTitle'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'heading' repeats across ['h24-borrow-history-detail', 'h33-checkout'] (elements: ['installmentHeading', 'pageTitle'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'hint' repeats across ['h26-loan-multiple', 'h32-repayment-overdue', 'h39-loan-coupon'] (elements: ['amountMessage', 'swipeHint'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'iconButton' repeats across ['h17-information', 'h18-about-us', 'h19-deactivate-blocked', 'h20-deactivate-eligible', 'h21-deactivation-code-default', 'h22-deactivation-code-error', 'h23-borrow-history', 'h24-borrow-history-detail', 'h37-coupons-available', 'h38-coupons-unavailable', 'h42-declined-feedback', 'h43-feedback-replied', 'h44-feedback-no-reply'] (elements: ['backButton'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'iconButton' repeats across ['h25-loan-default', 'h26-loan-multiple', 'h31-repayment-invalid', 'h32-repayment-overdue', 'h33-checkout', 'h39-loan-coupon', 'h40-repayment-coupon', 'h46-feedback-record', 'h47-feedback-response', 'h52-repayment-extension'] (elements: ['amountEdit', 'backButton'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'input' repeats across ['o11-ewallet-confirm', 'o12-modify-repayment-amount'] (elements: ['accountInput', 'amountInput'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'input' repeats across ['h31-repayment-invalid', 'h32-repayment-overdue'] (elements: ['amountInput'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'list' repeats across ['h31-repayment-invalid', 'h32-repayment-overdue', 'h40-repayment-coupon', 'h52-repayment-extension'] (elements: ['billDetails', 'billItems'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'listRow' repeats across ['h09-home-uncredited', 'h10-home-credited', 'h11-home-refused', 'h23-borrow-history', 'h27-home-reviewing', 'h28-home-disbursing', 'h29-home-repayment', 'h30-home-overdue', 'h41-home-feedback', 'h48-revolving-home'] (elements: ['installment1', 'installment2', 'installment3', 'tipAccurate', 'tipEligible', 'tipRepay', 'tipStable'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'text' repeats across ['h49-revolving-loan', 'h50-revolving-empty'] (elements: ['amountLabel', 'emptyMessage', 'termLabel'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'text' repeats across ['h02-permissions', 'h25-loan-default', 'h26-loan-multiple', 'h31-repayment-invalid', 'h32-repayment-overdue', 'h37-coupons-available', 'h39-loan-coupon', 'h40-repayment-coupon', 'h52-repayment-extension', 'h53-extension-details', 'o09-repayment-schedule-default', 'o10-repayment-schedule-expanded', 'o11-ewallet-confirm', 'o13-choose-coupon'] (elements: ['agreementText', 'amountLabel', 'amountMessage', 'collectionWarning', 'couponType', 'couponValue', 'discountAmount', 'discountLabel', 'explanationRegion', 'feeAmount', 'feeDetails', 'feeLabel', 'interestAmount', 'interestLabel', 'loanAmount', 'maskedAccount', 'paidLabel', 'penaltyAmount', 'penaltyLabel', 'planAmount', 'planDate', 'planDetails', 'planInterestAmount', 'planInterestLabel', 'principalAmount', 'principalLabel', 'processingAmount', 'processingLabel', 'scheduleLabel', 'totalAmount', 'totalLabel', 'typeExample2', 'typeExample3', 'typeExample4', 'typeExample5'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'text' repeats across ['h02-permissions', 'h03-permissions-offline', 'h04-phone-empty', 'h04-phone-error', 'h04-phone-input', 'h04-phone-submitting', 'h05-code-countdown', 'h05-code-empty', 'h05-code-error', 'h05-code-resend', 'h05-code-typing', 'h05-code-verifying', 'h06-personal-empty', 'h06-personal-error', 'h06-personal-filled', 'h06-personal-typing', 'h07-working-empty', 'h07-working-typing', 'h08-family-added', 'h08-family-base', 'h09-home-uncredited', 'h10-home-credited', 'h11-home-refused', 'h16-profile', 'h17-information', 'h18-about-us', 'h19-deactivate-blocked', 'h20-deactivate-eligible', 'h23-borrow-history', 'h24-borrow-history-detail', 'h27-home-reviewing', 'h28-home-disbursing', 'h29-home-repayment', 'h30-home-overdue', 'h37-coupons-available', 'h38-coupons-unavailable', 'h41-home-feedback', 'h42-declined-feedback', 'h43-feedback-replied', 'h44-feedback-no-reply', 'h46-feedback-record', 'h47-feedback-response', 'h48-revolving-home', 'h49-revolving-loan', 'h50-revolving-empty', 'h51-revolving-processing', 'o13-choose-coupon'] (elements: ['brandName', 'conditionsHeading', 'couponAmount', 'familyHeading', 'greeting', 'headerTitle', 'pageTitle', 'personalHeading', 'tipsHeading', 'typeAmount2', 'typeAmount3', 'typeAmount4', 'typeAmount5', 'workingHeading'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'text' repeats across ['h11-home-refused', 'h16-profile', 'h18-about-us', 'h19-deactivate-blocked', 'h20-deactivate-eligible', 'h27-home-reviewing', 'h28-home-disbursing', 'h33-checkout', 'h37-coupons-available', 'h38-coupons-unavailable', 'o13-choose-coupon', 'o14-no-coupons'] (elements: ['appVersion', 'condition1', 'condition2', 'condition3', 'couponEnd', 'couponType', 'emptyMessage', 'loanDays', 'totalLabel', 'typeEnd2', 'typeEnd3', 'typeEnd4', 'typeEnd5', 'welcome'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    },
+    {
+      "code": "LOCAL_ONLY_PATTERN_REPEATED",
+      "message": "localOnlyElement pattern 'text' repeats across ['h21-deactivation-code-default', 'h22-deactivation-code-error'] (elements: ['pageTitle'])",
+      "suggestion": "It is reused; consider promoting it to a componentCandidate."
+    }
+  ],
+  "infos": [
+    {
+      "code": "SCREENS_CHECKED",
+      "message": "checked: h01-splash(approved), h02-permissions(approved), h03-permissions-offline(approved), h04-phone-empty(approved), h04-phone-error(approved), h04-phone-input(approved), h04-phone-submitting(approved), h05-code-countdown(approved), h05-code-empty(approved), h05-code-error(approved), h05-code-resend(approved), h05-code-typing(approved), h05-code-verifying(approved), h06-personal-empty(approved), h06-personal-error(approved), h06-personal-filled(approved), h06-personal-typing(approved), h07-working-empty(approved), h07-working-typing(approved), h08-family-added(approved), h08-family-base(approved), h09-home-uncredited(approved), h10-home-credited(approved), h11-home-refused(approved), h12-result-reviewing(approved), h13-result-declined(approved), h14-result-disbursing(approved), h15-result-completed(approved), h16-profile(approved), h17-information(approved), h18-about-us(approved), h19-deactivate-blocked(approved), h20-deactivate-eligible(approved), h21-deactivation-code-default(approved), h22-deactivation-code-error(approved), h23-borrow-history(approved), h24-borrow-history-detail(approved), h25-loan-default(approved), h26-loan-multiple(approved), h27-home-reviewing(approved), h28-home-disbursing(approved), h29-home-repayment(approved), h30-home-overdue(approved), h31-repayment-invalid(approved), h32-repayment-overdue(approved), h33-checkout(approved), h34-repayment-processing(approved), h35-repayment-failed(approved), h36-repayment-completed(approved), h37-coupons-available(approved), h38-coupons-unavailable(approved), h39-loan-coupon(approved), h40-repayment-coupon(approved), h41-home-feedback(approved), h42-declined-feedback(approved), h43-feedback-replied(approved), h44-feedback-no-reply(approved), h45-feedback-submitted(approved), h46-feedback-record(approved), h47-feedback-response(approved), h48-revolving-home(approved), h49-revolving-loan(approved), h50-revolving-empty(approved), h51-revolving-processing(approved), h52-repayment-extension(approved), h53-extension-details(approved), o01-submit-confirm(approved), o01-submit-submitting(approved), o02-gender-selected(approved), o02-gender-unselected(approved), o03-date-selected(approved), o03-date-unselected(approved), o04-credit-evaluation(approved), o05-consent-reminder(approved), o06-update-notification(approved), o07-logout-confirm(approved), o08-service-phone-sheet(approved), o09-repayment-schedule-default(approved), o10-repayment-schedule-expanded(approved), o11-ewallet-confirm(approved), o12-modify-repayment-amount(approved), o13-choose-coupon(approved), o14-no-coupons(approved), o15-revolving-explanation(approved), o16-extension-introduction(approved)"
+    }
+  ],
+  "validatedFiles": [
+    "approved/stage2_screens/h01-splash/screen_layout.approved.json",
+    "approved/stage2_screens/h02-permissions/screen_layout.approved.json",
+    "approved/stage2_screens/h03-permissions-offline/screen_layout.approved.json",
+    "approved/stage2_screens/h04-phone-empty/screen_layout.approved.json",
+    "approved/stage2_screens/h04-phone-error/screen_layout.approved.json",
+    "approved/stage2_screens/h04-phone-input/screen_layout.approved.json",
+    "approved/stage2_screens/h04-phone-submitting/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-countdown/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-empty/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-error/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-resend/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-typing/screen_layout.approved.json",
+    "approved/stage2_screens/h05-code-verifying/screen_layout.approved.json",
+    "approved/stage2_screens/h06-personal-empty/screen_layout.approved.json",
+    "approved/stage2_screens/h06-personal-error/screen_layout.approved.json",
+    "approved/stage2_screens/h06-personal-filled/screen_layout.approved.json",
+    "approved/stage2_screens/h06-personal-typing/screen_layout.approved.json",
+    "approved/stage2_screens/h07-working-empty/screen_layout.approved.json",
+    "approved/stage2_screens/h07-working-typing/screen_layout.approved.json",
+    "approved/stage2_screens/h08-family-added/screen_layout.approved.json",
+    "approved/stage2_screens/h08-family-base/screen_layout.approved.json",
+    "approved/stage2_screens/h09-home-uncredited/screen_layout.approved.json",
+    "approved/stage2_screens/h10-home-credited/screen_layout.approved.json",
+    "approved/stage2_screens/h11-home-refused/screen_layout.approved.json",
+    "approved/stage2_screens/h12-result-reviewing/screen_layout.approved.json",
+    "approved/stage2_screens/h13-result-declined/screen_layout.approved.json",
+    "approved/stage2_screens/h14-result-disbursing/screen_layout.approved.json",
+    "approved/stage2_screens/h15-result-completed/screen_layout.approved.json",
+    "approved/stage2_screens/h16-profile/screen_layout.approved.json",
+    "approved/stage2_screens/h17-information/screen_layout.approved.json",
+    "approved/stage2_screens/h18-about-us/screen_layout.approved.json",
+    "approved/stage2_screens/h19-deactivate-blocked/screen_layout.approved.json",
+    "approved/stage2_screens/h20-deactivate-eligible/screen_layout.approved.json",
+    "approved/stage2_screens/h21-deactivation-code-default/screen_layout.approved.json",
+    "approved/stage2_screens/h22-deactivation-code-error/screen_layout.approved.json",
+    "approved/stage2_screens/h23-borrow-history/screen_layout.approved.json",
+    "approved/stage2_screens/h24-borrow-history-detail/screen_layout.approved.json",
+    "approved/stage2_screens/h25-loan-default/screen_layout.approved.json",
+    "approved/stage2_screens/h26-loan-multiple/screen_layout.approved.json",
+    "approved/stage2_screens/h27-home-reviewing/screen_layout.approved.json",
+    "approved/stage2_screens/h28-home-disbursing/screen_layout.approved.json",
+    "approved/stage2_screens/h29-home-repayment/screen_layout.approved.json",
+    "approved/stage2_screens/h30-home-overdue/screen_layout.approved.json",
+    "approved/stage2_screens/h31-repayment-invalid/screen_layout.approved.json",
+    "approved/stage2_screens/h32-repayment-overdue/screen_layout.approved.json",
+    "approved/stage2_screens/h33-checkout/screen_layout.approved.json",
+    "approved/stage2_screens/h34-repayment-processing/screen_layout.approved.json",
+    "approved/stage2_screens/h35-repayment-failed/screen_layout.approved.json",
+    "approved/stage2_screens/h36-repayment-completed/screen_layout.approved.json",
+    "approved/stage2_screens/h37-coupons-available/screen_layout.approved.json",
+    "approved/stage2_screens/h38-coupons-unavailable/screen_layout.approved.json",
+    "approved/stage2_screens/h39-loan-coupon/screen_layout.approved.json",
+    "approved/stage2_screens/h40-repayment-coupon/screen_layout.approved.json",
+    "approved/stage2_screens/h41-home-feedback/screen_layout.approved.json",
+    "approved/stage2_screens/h42-declined-feedback/screen_layout.approved.json",
+    "approved/stage2_screens/h43-feedback-replied/screen_layout.approved.json",
+    "approved/stage2_screens/h44-feedback-no-reply/screen_layout.approved.json",
+    "approved/stage2_screens/h45-feedback-submitted/screen_layout.approved.json",
+    "approved/stage2_screens/h46-feedback-record/screen_layout.approved.json",
+    "approved/stage2_screens/h47-feedback-response/screen_layout.approved.json",
+    "approved/stage2_screens/h48-revolving-home/screen_layout.approved.json",
+    "approved/stage2_screens/h49-revolving-loan/screen_layout.approved.json",
+    "approved/stage2_screens/h50-revolving-empty/screen_layout.approved.json",
+    "approved/stage2_screens/h51-revolving-processing/screen_layout.approved.json",
+    "approved/stage2_screens/h52-repayment-extension/screen_layout.approved.json",
+    "approved/stage2_screens/h53-extension-details/screen_layout.approved.json",
+    "approved/stage2_screens/o01-submit-confirm/screen_layout.approved.json",
+    "approved/stage2_screens/o01-submit-submitting/screen_layout.approved.json",
+    "approved/stage2_screens/o02-gender-selected/screen_layout.approved.json",
+    "approved/stage2_screens/o02-gender-unselected/screen_layout.approved.json",
+    "approved/stage2_screens/o03-date-selected/screen_layout.approved.json",
+    "approved/stage2_screens/o03-date-unselected/screen_layout.approved.json",
+    "approved/stage2_screens/o04-credit-evaluation/screen_layout.approved.json",
+    "approved/stage2_screens/o05-consent-reminder/screen_layout.approved.json",
+    "approved/stage2_screens/o06-update-notification/screen_layout.approved.json",
+    "approved/stage2_screens/o07-logout-confirm/screen_layout.approved.json",
+    "approved/stage2_screens/o08-service-phone-sheet/screen_layout.approved.json",
+    "approved/stage2_screens/o09-repayment-schedule-default/screen_layout.approved.json",
+    "approved/stage2_screens/o10-repayment-schedule-expanded/screen_layout.approved.json",
+    "approved/stage2_screens/o11-ewallet-confirm/screen_layout.approved.json",
+    "approved/stage2_screens/o12-modify-repayment-amount/screen_layout.approved.json",
+    "approved/stage2_screens/o13-choose-coupon/screen_layout.approved.json",
+    "approved/stage2_screens/o14-no-coupons/screen_layout.approved.json",
+    "approved/stage2_screens/o15-revolving-explanation/screen_layout.approved.json",
+    "approved/stage2_screens/o16-extension-introduction/screen_layout.approved.json"
+  ],
+  "nextActions": [
+    "Review the warnings; fix them in Stage 2 before extracting the Component Library."
+  ]
+}

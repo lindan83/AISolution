@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><link href="_theme/tokens.css" rel="stylesheet"/><style>/* preview-shell:state-v2 */
+html,body{margin:0} :root:has(body > [data-state]:target) body > [data-state]:not(:target){display:none!important}
+body > section[data-state="updateClosable"]{
+      --brand:var(--color-login-p01-brand);
+      --canvas:var(--color-login-p01-canvas);
+      --ink:var(--color-login-p01-ink);
+      --logo-stroke:var(--color-login-p01-logo-stroke);
+      --page-padding:var(--spacing-login-p01-page-padding);
+      --brand-gap:var(--spacing-login-p01-brand-gap);
+      --brand-mark-size:var(--spacing-login-p01-brand-mark-size);
+      --surface:var(--color-login-p01-surface);
+      --muted:var(--color-login-p01-muted);
+      --dialog-radius:var(--radius-login-p01-dialog-radius);
+      --button-radius:var(--radius-login-p01-button-radius);
+      --action-black:var(--color-login-p01-action-black);
+      --dialog-padding:var(--spacing-login-p01-dialog-padding);
+      --dialog-shadow:var(--shadow-login-p01-dialog-shadow);
+    }body > section[data-state="updateClosable"] *,body > section[data-state="updateClosable"] *::before,body > section[data-state="updateClosable"] *::after{ box-sizing: border-box; }body > section[data-state="updateClosable"],body > section[data-state="updateClosable"]{ min-height: 100%; margin: 0; }body > section[data-state="updateClosable"]{ background: var(--canvas); font-family: Inter, system-ui, sans-serif; }body > section[data-state="updateClosable"] main{
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: var(--page-padding);
+      background: var(--canvas);
+    }body > section[data-state="updateClosable"] [data-section-id="brandIdentity"]{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--brand-gap);
+      max-width: 100%;
+    }body > section[data-state="updateClosable"] [data-element-id="appLogo"]{
+      width: var(--brand-mark-size);
+      height: var(--brand-mark-size);
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      border-radius: 16px;
+      overflow: hidden;
+    }body > section[data-state="updateClosable"] [data-element-id="appLogo"] svg{
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: none;
+      stroke: var(--logo-stroke);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }body > section[data-state="updateClosable"] [data-element-id="appName"]{
+      margin: 0;
+      color: var(--ink);
+      font:var(--typography-login-p01-font1-font-weight) var(--typography-login-p01-font1-font-size)/var(--typography-login-p01-font1-line-height) var(--typography-login-p01-font1-font-family);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+  
+
+
+
+body > section[data-state="updateNoClose"]{
+      --brand:var(--color-login-p01-brand);
+      --canvas:var(--color-login-p01-canvas);
+      --ink:var(--color-login-p01-ink);
+      --logo-stroke:var(--color-login-p01-logo-stroke);
+      --page-padding:var(--spacing-login-p01-page-padding);
+      --brand-gap:var(--spacing-login-p01-brand-gap);
+      --brand-mark-size:var(--spacing-login-p01-brand-mark-size);
+      --surface:var(--color-login-p01-surface);
+      --muted:var(--color-login-p01-muted);
+      --dialog-radius:var(--radius-login-p01-dialog-radius);
+      --button-radius:var(--radius-login-p01-button-radius);
+      --action-black:var(--color-login-p01-action-black);
+      --dialog-padding:var(--spacing-login-p01-dialog-padding);
+      --dialog-shadow:var(--shadow-login-p01-dialog-shadow);
+    }body > section[data-state="updateNoClose"] *,body > section[data-state="updateNoClose"] *::before,body > section[data-state="updateNoClose"] *::after{ box-sizing: border-box; }body > section[data-state="updateNoClose"],body > section[data-state="updateNoClose"]{ min-height: 100%; margin: 0; }body > section[data-state="updateNoClose"]{ background: var(--canvas); font-family: Inter, system-ui, sans-serif; }body > section[data-state="updateNoClose"] main{
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: var(--page-padding);
+      background: var(--canvas);
+    }body > section[data-state="updateNoClose"] [data-section-id="brandIdentity"]{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--brand-gap);
+      max-width: 100%;
+    }body > section[data-state="updateNoClose"] [data-element-id="appLogo"]{
+      width: var(--brand-mark-size);
+      height: var(--brand-mark-size);
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      border-radius: 16px;
+      overflow: hidden;
+    }body > section[data-state="updateNoClose"] [data-element-id="appLogo"] svg{
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: none;
+      stroke: var(--logo-stroke);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }body > section[data-state="updateNoClose"] [data-element-id="appName"]{
+      margin: 0;
+      color: var(--ink);
+      font:var(--typography-login-p01-font1-font-weight) var(--typography-login-p01-font1-font-size)/var(--typography-login-p01-font1-line-height) var(--typography-login-p01-font1-font-family);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+  
+
+
+</style><style data-shared-dialog="P05-P06">body > section[data-state] .app-dialog-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-login-p02-group);
+  padding: var(--spacing-login-p02-group) var(--spacing-login-p02-page);
+  z-index: 4;
+  background: color-mix(in srgb, var(--color-login-p02-brand-pressed) 65%, transparent);
+}
+body > section[data-state] .app-dialog-card {
+  width: 100%;
+  max-width: var(--layout-shared-dialog-max-width);
+  padding: var(--spacing-login-p02-group);
+  border-radius: var(--radius-sheet);
+  background: var(--color-login-p02-surface);
+  box-shadow: var(--shadow-shared-dialog);
+}
+body > section[data-state] .app-dialog-title {
+  margin: var(--spacing-login-p02-compact) 0 0;
+  text-align: center;
+  font: var(--typography-login-p02-font6-font-weight) var(--typography-login-p02-font6-font-size)/var(--typography-login-p02-font6-line-height) var(--typography-login-p02-font6-font-family);
+  color: var(--color-login-p02-ink);
+}
+body > section[data-state] .app-dialog-body {
+  margin: var(--spacing-login-p02-compact) 0 var(--spacing-login-p02-group);
+  text-align: center;
+  font: var(--typography-login-p02-font7-font-weight) var(--typography-login-p02-font7-font-size)/var(--typography-login-p02-font7-line-height) var(--typography-login-p02-font7-font-family);
+  color: var(--color-login-p02-muted);
+}
+body > section[data-state] .app-dialog-action {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-login-p02-button-radius);
+  background: var(--color-login-p02-brand-pressed);
+  color: var(--color-login-p02-surface);
+  font: var(--typography-login-p02-font8-font-weight) var(--typography-login-p02-font8-font-size)/var(--typography-login-p02-font8-line-height) var(--typography-login-p02-font8-font-family);
+  cursor: pointer;
+}
+body > section[data-state] .app-dialog-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-login-p02-surface);
+  cursor: pointer;
+}
+body > section[data-state] .app-dialog-close::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: var(--radius-login-p02-button-radius);
+  background: color-mix(in srgb, var(--color-login-p02-surface) 22%, transparent);
+}
+body > section[data-state] .app-dialog-close svg {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body > section[data-state] .app-dialog-card button:is(:focus-visible, [data-snapshot-focus]),
+body > section[data-state] .app-dialog-close:is(:focus-visible, [data-snapshot-focus]) {
+  outline: 2px solid var(--color-login-p02-focus);
+  outline-offset: 2px;
+}
+body > section[data-state] .app-dialog-scrim[hidden],
+body > section[data-state] .app-dialog-close[hidden] {
+  display: none !important;
+}
+</style><title>版本更新弹窗</title><meta content="6f88dc3753725fe714611ea75ab619e36e6e5845c206a1cb33098c3d199370fe" name="ui-token-fingerprint"/></head><body data-screen-id="o006-splash-version-update-all-states"><section data-state="updateClosable" id="updateClosable"><main data-screen-id="o006-splash-version-update-all-states" data-state="updateClosable">
+<section aria-label="Xtingo Credit" data-section-id="brandIdentity">
+<div aria-hidden="true" data-element-id="appLogo"><svg fill="none" height="512" viewBox="0 0 512 512" width="512" xmlns="http://www.w3.org/2000/svg">
+<rect fill="var(--color-login-hex2-c53-d6)" height="512" width="512"></rect>
+<path d="M343.224 269.914C343.224 308.581 311.878 339.927 273.211 339.927C234.545 339.927 203.199 308.581 203.199 269.914C203.199 231.247 234.545 199.902 273.211 199.902C311.878 199.902 343.224 231.247 343.224 269.914ZM226.544 269.914C226.544 295.688 247.438 316.582 273.211 316.582C298.985 316.582 319.879 295.688 319.879 269.914C319.879 244.14 298.985 223.247 273.211 223.247C247.438 223.247 226.544 244.14 226.544 269.914Z" fill="var(--color-surface-default)"></path>
+<path d="M405.362 394.12C412.717 404.566 405.282 419 392.546 419H301.755C296.66 419 291.882 416.516 288.939 412.337L248.498 354.9V354.568C256.344 356.833 264.636 358.049 273.211 358.049C305.618 358.049 333.976 340.718 349.527 314.821L405.362 394.12ZM403.273 92.001C416.009 92.001 423.444 106.435 416.089 116.881L368.744 184.121C356.006 169.93 340.204 158.701 322.444 151.345C305.574 144.357 287.484 141.089 269.393 141.659L299.666 98.665C302.608 94.486 307.387 92.001 312.482 92.001H403.273Z" fill="var(--color-surface-default)"></path>
+<path d="M184.517 92C189.612 92.0001 194.391 94.4843 197.333 98.6631L242.036 162.152C262.908 156.026 285.183 156.143 306.085 162.581C329.574 169.817 350.004 184.631 364.182 204.708C378.359 224.785 385.485 248.994 384.446 273.551C383.407 298.107 374.261 321.627 358.438 340.435L341.421 326.117C354.079 311.071 361.395 292.255 362.227 272.61C363.058 252.965 357.358 233.598 346.016 217.536C334.674 201.474 318.329 189.624 299.538 183.835C282.884 178.705 265.14 178.593 248.501 183.434V183.611C211.393 194.319 184.254 228.536 184.254 269.091C184.254 309.646 211.394 343.86 248.501 354.568V354.899L208.061 412.336C205.118 416.515 200.339 418.999 195.244 418.999H104.453C91.7175 418.999 84.2821 404.565 91.6367 394.119L183.876 263.117L80.9102 116.88C73.5552 106.434 80.9899 92.0001 93.7256 92H184.517Z" fill="var(--color-surface-default)"></path>
+<circle cx="273.211" cy="269.914" fill="var(--color-login-hex-f9-a825)" r="26.3576"></circle>
+</svg></div>
+<h1 data-element-id="appName">Xtingo Credit</h1>
+</section>
+<section class="app-dialog-scrim" data-section-id="updateDialog">
+<div aria-describedby="updateNotes" aria-labelledby="updateTitle" aria-modal="true" class="app-dialog-card" role="dialog">
+<h2 class="app-dialog-title" data-element-id="updateTitle" id="updateTitle">Update v1.0.0</h2>
+<p class="app-dialog-body" data-element-id="updateNotes" id="updateNotes">Preview release notes. Actual content is configured for each update.</p>
+<button class="app-dialog-action" data-element-id="updateAction" type="button">Update</button>
+</div>
+<button aria-label="Close update dialog" class="app-dialog-close" data-element-id="updateClose" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></section>
+</main></section><section data-state="updateNoClose" id="updateNoClose"><main data-screen-id="o006-splash-version-update-all-states" data-state="updateNoClose">
+<section aria-label="Xtingo Credit" data-section-id="brandIdentity">
+<div aria-hidden="true" data-element-id="appLogo"><svg fill="none" height="512" viewBox="0 0 512 512" width="512" xmlns="http://www.w3.org/2000/svg">
+<rect fill="var(--color-login-hex2-c53-d6)" height="512" width="512"></rect>
+<path d="M343.224 269.914C343.224 308.581 311.878 339.927 273.211 339.927C234.545 339.927 203.199 308.581 203.199 269.914C203.199 231.247 234.545 199.902 273.211 199.902C311.878 199.902 343.224 231.247 343.224 269.914ZM226.544 269.914C226.544 295.688 247.438 316.582 273.211 316.582C298.985 316.582 319.879 295.688 319.879 269.914C319.879 244.14 298.985 223.247 273.211 223.247C247.438 223.247 226.544 244.14 226.544 269.914Z" fill="var(--color-surface-default)"></path>
+<path d="M405.362 394.12C412.717 404.566 405.282 419 392.546 419H301.755C296.66 419 291.882 416.516 288.939 412.337L248.498 354.9V354.568C256.344 356.833 264.636 358.049 273.211 358.049C305.618 358.049 333.976 340.718 349.527 314.821L405.362 394.12ZM403.273 92.001C416.009 92.001 423.444 106.435 416.089 116.881L368.744 184.121C356.006 169.93 340.204 158.701 322.444 151.345C305.574 144.357 287.484 141.089 269.393 141.659L299.666 98.665C302.608 94.486 307.387 92.001 312.482 92.001H403.273Z" fill="var(--color-surface-default)"></path>
+<path d="M184.517 92C189.612 92.0001 194.391 94.4843 197.333 98.6631L242.036 162.152C262.908 156.026 285.183 156.143 306.085 162.581C329.574 169.817 350.004 184.631 364.182 204.708C378.359 224.785 385.485 248.994 384.446 273.551C383.407 298.107 374.261 321.627 358.438 340.435L341.421 326.117C354.079 311.071 361.395 292.255 362.227 272.61C363.058 252.965 357.358 233.598 346.016 217.536C334.674 201.474 318.329 189.624 299.538 183.835C282.884 178.705 265.14 178.593 248.501 183.434V183.611C211.393 194.319 184.254 228.536 184.254 269.091C184.254 309.646 211.394 343.86 248.501 354.568V354.899L208.061 412.336C205.118 416.515 200.339 418.999 195.244 418.999H104.453C91.7175 418.999 84.2821 404.565 91.6367 394.119L183.876 263.117L80.9102 116.88C73.5552 106.434 80.9899 92.0001 93.7256 92H184.517Z" fill="var(--color-surface-default)"></path>
+<circle cx="273.211" cy="269.914" fill="var(--color-login-hex-f9-a825)" r="26.3576"></circle>
+</svg></div>
+<h1 data-element-id="appName">Xtingo Credit</h1>
+</section>
+<section class="app-dialog-scrim" data-section-id="updateDialog">
+<div aria-describedby="updateNotes" aria-labelledby="updateTitle" aria-modal="true" class="app-dialog-card" role="dialog">
+<h2 class="app-dialog-title" data-element-id="updateTitle" id="updateTitle">Update v1.0.0</h2>
+<p class="app-dialog-body" data-element-id="updateNotes" id="updateNotes">Preview release notes. Actual content is configured for each update.</p>
+<button class="app-dialog-action" data-element-id="updateAction" type="button">Update</button>
+</div>
+<button aria-label="Close update dialog" class="app-dialog-close" data-element-id="updateClose" hidden="" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"></path></svg></button></section>
+</main></section></body></html>

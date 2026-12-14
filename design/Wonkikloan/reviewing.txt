@@ -1,0 +1,15 @@
+============================================================
+【reviewing】
+============================================================
+
+页面名称：申请结果-审核中页（reviewing）
+页面描述：用户提交申请后跳转至本页或用户在首页点击Reviewing按钮时进入此页面，告知申请已受理正在审核中。
+
+页面内容：
+页面整体浅灰背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Application Result」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面中央垂直居中展示：绿色火箭插画图标，尺寸约 80×80pt，水平居中。图标下方标题「Application review」，字号约 20sp，字重 Bold，颜色深黑 #1A1A1A，水平居中，间距约 16pt。标题下方描述文案「We have received your application. We are analyzing your credit profile and will notify you of the results via the app or SMS.」，字号约 14sp，字重 Regular，颜色浅灰 #999999，水平居中，行间距约 6pt，左右边距约 24pt。
+
+页面底部为全宽圆角按钮「Confirm」，字重 Bold，字号约 16sp，颜色白色 #FFFFFF，背景品牌绿 #3DB54A，圆角约 28pt，高度约 52pt，固定在底部，距底部安全区约 16pt。
+
+页面跳转：点击「Confirm」跳转至首页信审中，即homepage_reviewing；点击返回箭头与按钮一致。

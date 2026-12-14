@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h05-code-error",
+    "screenName": "验证码输入／验证码错误",
+    "version": "draft",
+    "generatedAt": "2026-11-02T09:54:30.614355+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H05",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h04-phone-input/screen_layout.approved.json"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "四格展示并不设定服务端固定验证码长度。",
+      "58s 为 PRD 倒计时示例，不代表实际冷却时长。",
+      "展示数字不代表实际验证结果或自动提交时机。",
+      "系统数字键盘由平台提供，预览不绘制。"
+    ]
+  },
+  "screen": {
+    "screenId": "h05-code-error",
+    "name": "验证码输入／验证码错误",
+    "purpose": "输入及验证短信验证码",
+    "userGoal": "输入验证码或使用已定义入口",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "H04 后；验证成功去向未确认",
+    "primaryActions": [
+      "输入验证码"
+    ],
+    "secondaryActions": [
+      "重发验证码",
+      "语音验证码"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "用户确认 H05 布局：品牌、号码提示、四格验证码输入、重发操作、语音验证码入口。一次性制作未填充、填写中、重发倒计时、可重发、验证码错误、验证中六个独立状态供审核。",
+      "sections": [
+        "品牌区",
+        "号码提示",
+        "验证码输入",
+        "重发操作",
+        "语音验证码入口"
+      ],
+      "confirmedAt": "2026-11-02T09:54:30.614355+00:00"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "紧凑品牌行；号码提示；四格验证码；重发及语音入口；错误/验证反馈仅出现在对应状态",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "小屏文案换行且不显示系统或设备外壳"
+  },
+  "sections": [
+    {
+      "sectionId": "brandIdentity",
+      "name": "品牌区",
+      "role": "品牌识别",
+      "elements": [
+        {
+          "id": "brandLogo",
+          "type": "image",
+          "content": "AlinCash 抽象 A 标记",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "foreground": "$color.background.surface",
+            "radius": "$radius.card"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "spacing": "$spacing.3"
+      },
+      "layout": "沿用 H04 compact Brand Mark"
+    },
+    {
+      "sectionId": "codeNotice",
+      "name": "号码提示",
+      "role": "已脱敏发送目标",
+      "elements": [
+        {
+          "id": "codeNoticeText",
+          "type": "text",
+          "content": "A verification code has been sent to your phone number +254 700 *** 456.",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          },
+          "contentStatus": "PRD 原文与脱敏虚构示例；仅在号码提示中保留 PRD 原有星号"
+        }
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "spacing": "$spacing.6"
+      },
+      "layout": "号码文案自动换行"
+    },
+    {
+      "sectionId": "codeEntry",
+      "name": "验证码输入",
+      "role": "四格输入",
+      "elements": [
+        {
+          "id": "codeCells",
+          "type": "input",
+          "content": "4 格验证码输入",
+          "tokenUsage": {
+            "background": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.header"
+          },
+          "sampleDigits": "1234",
+          "inputMode": "numeric",
+          "readOnly": false,
+          "role": "单一可访问输入对应四个视觉格；四位固定规则未确认"
+        },
+        {
+          "id": "codeError",
+          "type": "text",
+          "content": "Please check the verification code and try again.",
+          "tokenUsage": {
+            "color": "$color.status.error",
+            "typography": "$typography.body"
+          },
+          "role": "错误展示示例，非正式业务错误文案"
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input",
+        "error": "$color.status.error"
+      },
+      "layout": "四个同宽视觉格，共用一个数字输入"
+    },
+    {
+      "sectionId": "resendAction",
+      "name": "重发操作",
+      "role": "重发验证码",
+      "elements": [
+        {
+          "id": "resendButton",
+          "type": "button",
+          "content": "Resend",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.button"
+          },
+          "disabled": false,
+          "role": "58s 为 PRD 示例，实际冷却规则待确认"
+        }
+      ],
+      "tokenUsage": {
+        "text": "$color.brand.primary",
+        "spacing": "$spacing.4"
+      },
+      "layout": "输入格下方左对齐操作"
+    },
+    {
+      "sectionId": "voiceAction",
+      "name": "语音验证码入口",
+      "role": "语音验证码",
+      "elements": [
+        {
+          "id": "voiceButton",
+          "type": "button",
+          "content": "Send a voice verification code.",
+          "tokenUsage": {
+            "color": "$color.brand.primary",
+            "typography": "$typography.body"
+          },
+          "disabled": false,
+          "role": "入口呈现；交互流程待产品确认"
+        }
+      ],
+      "tokenUsage": {
+        "text": "$color.brand.primary",
+        "spacing": "$spacing.4"
+      },
+      "layout": "重发下方左对齐文字操作"
+    }
+  ],
+  "states": [
+    {
+      "id": "error",
+      "name": "验证码错误",
+      "trigger": "独立审核视觉状态；具体触发时机待产品确认",
+      "content": [
+        "brandIdentity",
+        "codeNotice",
+        "codeEntry",
+        "resendAction",
+        "voiceAction"
+      ],
+      "primaryInteraction": "验证码输入、重发或等待验证结果",
+      "differenceFromDefault": "验证码错误的输入、操作可用性与反馈变化；不推断业务规则"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Edit codeCells",
+      "behavior": "数字输入，不假定四位填满自动提交"
+    },
+    {
+      "trigger": "Tap resendButton",
+      "behavior": "禁用态不可重发；可用态重发请求与冷却规则待确认"
+    },
+    {
+      "trigger": "Tap voiceButton",
+      "behavior": "入口存在；具体语音验证码流程待确认"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.brandMark",
+      "name": "Brand Mark",
+      "type": "display",
+      "usedInScreen": "h05-code-error",
+      "sourceElementIds": [
+        "brandLogo"
+      ],
+      "reason": "沿用已批准 H04 标记",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.codeNotice",
+      "name": "Code Notice",
+      "type": "display",
+      "usedInScreen": "h05-code-error",
+      "sourceElementIds": [
+        "codeNoticeText"
+      ],
+      "reason": "脱敏验证码目标提示",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.codeCells",
+      "name": "Code Cells",
+      "type": "input",
+      "usedInScreen": "h05-code-error",
+      "sourceElementIds": [
+        "codeCells"
+      ],
+      "reason": "四格验证输入的状态变体",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.resendAction",
+      "name": "Resend Action",
+      "type": "action",
+      "usedInScreen": "h05-code-error",
+      "sourceElementIds": [
+        "resendButton"
+      ],
+      "reason": "禁用及可用重发操作",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.voiceAction",
+      "name": "Voice Code Action",
+      "type": "action",
+      "usedInScreen": "h05-code-error",
+      "sourceElementIds": [
+        "voiceButton"
+      ],
+      "reason": "语音验证码操作",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "text": "$color.text.primary",
+    "secondary": "$color.text.secondary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "smallGap": "$spacing.3",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "sectionGap": "$spacing.6",
+    "radius": "$radius.input",
+    "brandRadius": "$radius.card",
+    "screenPadding": "$layout.screenPadding",
+    "error": "$color.status.error"
+  },
+  "accessibilityNotes": [
+    "单状态应用页面，不绘制系统界面或系统键盘。",
+    "四格使用单一带标签的数字输入；不可依赖颜色独自表达错误。",
+    "重发禁用使用 disabled，验证中使用 aria-busy 与文本说明。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h05-code-error/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "error"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "验证码位数、提交时机、正式错误文案、重发冷却时长、语音流程和成功去向待产品确认。"
+    ],
+    "assumptions": [
+      "号码脱敏示例与 PRD 标准文案一致；错误文字为未确认的展示示例。"
+    ]
+  }
+}

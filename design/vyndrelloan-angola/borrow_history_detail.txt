@@ -1,0 +1,22 @@
+页面名称：贷款记录详情页(borrow_history_detail)
+入口：borrow_history 点击某笔记录。
+页面元素：
+- 返回箭头和 Detail 标题。
+- 按 Installment 1-n 展示各期详情卡片，页面可上下滚动。
+- 每张卡片按左右两列显示贷款编号、状态、申请时间、放款时间、借款人、收款账户、金额、期限、到期日、服务费、利息及逾期相关费用。
+交互与跳转：
+- 上下滑动查看各期详情；字段只读，不提供申请或还款按钮。
+- 返回：回到 borrow_history，保留原筛选与浏览位置。
+- 详情加载失败时提示错误；没有详情时显示空提示。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：borrow_history_detail.onLoad
+  动作：loadBorrowHistoryDetail
+  接口意图：查询指定贷款记录详情。
+  候选 originUri：
+  调用时机：进入页面后。
+  请求参数：loanId/orderId <- route.loanId 或 route.orderId。
+  成功处理：更新贷款详情和分期信息。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

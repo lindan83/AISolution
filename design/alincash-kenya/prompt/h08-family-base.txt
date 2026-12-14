@@ -1,0 +1,3 @@
+页面名称：家庭与紧急联系人页(h08-family-base)
+设计来源：html/h08-family-base/screen.html。
+页面状态：base（基础联系人）。

@@ -1,0 +1,15 @@
+============================================================
+【verify_number】
+============================================================
+
+页面名称：银行卡验证-手机号验证页（verify_number）
+页面描述：绑定银行卡流程中，用于验证用户手机号。
+
+页面内容：
+页面整体白色背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Verify Your Card」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt。顶部标题「Verify your phone number.」，字号约 16sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，顶部间距约 24pt。标题下方为手机号输入框，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder「Enter 11-digits number」，右侧字符计数「0/11」实时更新，唤起数字键盘。输入框下方提示文案「Rest assured, we do not share your information with anyone.」，字号约 13sp，颜色浅灰 #999999，左对齐。
+
+底部全宽圆角按钮「Confirm」，背景品牌绿 #3DB54A，字重 Bold，颜色白色，圆角约 28pt，高度约 52pt，固定底部，距底部安全区约 16pt。
+
+页面跳转：输入手机号后点击「Confirm」跳转至 verify otp或verify pin验证流程（视具体业务决定跳转）或者直接返回bank card list页面 ；点击返回箭头返回 bind_bank_card。

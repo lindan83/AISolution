@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline Play Store declaration input",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_name",
+    "is_published",
+    "data_safety"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "package_name": {"type": "string", "minLength": 3},
+    "is_published": {"type": "boolean"},
+    "title": {"type": ["string", "null"]},
+    "developer": {"type": ["string", "null"]},
+    "privacy_policy_url": {"type": ["string", "null"]},
+    "data_safety": {
+      "type": "object",
+      "required": ["data_collected", "data_shared"],
+      "properties": {
+        "data_collected": {"$ref": "#/$defs/categories"},
+        "data_shared": {"$ref": "#/$defs/categories"}
+      }
+    }
+  },
+  "$defs": {
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["category", "types"],
+        "properties": {
+          "category": {"type": "string"},
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type", "purposes"],
+              "properties": {
+                "type": {"type": "string"},
+                "purposes": {"type": "array", "items": {"type": "string"}},
+                "optional": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

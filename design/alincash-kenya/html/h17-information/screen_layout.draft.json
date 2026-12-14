@@ -1,0 +1,352 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h17-information",
+    "screenName": "Information",
+    "version": "draft",
+    "generatedAt": "2026-11-03T05:58:08.798364+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H17",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h16-profile/screen_layout.approved.json",
+      "PRD.md H17：个人资料详情，以只读方式分组展示已提交资料。标题 Information，分组 Personal information、Working information、Family information；字段标签 First Name、Middle Name、Last Name、Date of Birth、National ID、Email；按分组卡片或列表行展示，字段值默认脱敏，提供返回入口；是否可编辑、工作/家庭分组字段映射、无资料展示待产品确认。用户确认布局：展示三个分组标题，仅 Personal information 下展示 PRD 六个字段，工作与家庭分组暂不添加字段。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "字段值未由 PRD 提供；所有字段仅显示脱敏占位符，不代表具体账户数据。",
+      "工作和家庭分组仅显示分组标题，字段映射待产品确认。",
+      "返回入口可见，但 PRD 未指定返回的确切落点。"
+    ]
+  },
+  "screen": {
+    "screenId": "h17-information",
+    "name": "Information",
+    "purpose": "Read-only grouped display of submitted information",
+    "userGoal": "Review masked previously submitted personal information",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Account information detail; back destination pending confirmation",
+    "primaryActions": [],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "PRD.md H17：个人资料详情，以只读方式分组展示已提交资料。标题 Information，分组 Personal information、Working information、Family information；字段标签 First Name、Middle Name、Last Name、Date of Birth、National ID、Email；按分组卡片或列表行展示，字段值默认脱敏，提供返回入口；是否可编辑、工作/家庭分组字段映射、无资料展示待产品确认。用户确认布局：展示三个分组标题，仅 Personal information 下展示 PRD 六个字段，工作与家庭分组暂不添加字段。",
+      "sections": [
+        "页面标题与返回",
+        "Personal information",
+        "Working information",
+        "Family information"
+      ],
+      "confirmedAt": "2026-11-03T05:58:08.798371+00:00"
+    }
+  },
+  "layout": {
+    "root": "bare native-style information page without status bar/device/browser chrome or virtual navigation",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "top Back and Information heading; three stacked STYLE_D cards, first with six masked read-only rows; no guessed working/family fields",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "content scrolls vertically while scrollbar indicators remain hidden and all masked rows remain accessible"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "页面标题与返回",
+      "role": "navigation",
+      "layout": "left Back icon and Information heading; no device status bar",
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backButton",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          },
+          "accessibleLabel": "Back"
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "personalInformation",
+      "name": "Personal information",
+      "role": "read-only data group",
+      "layout": "group heading followed by six vertically stacked label / masked-value read-only rows",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "personalHeading",
+          "type": "text",
+          "content": "Personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "firstNameRow",
+          "type": "summaryRow",
+          "content": "First Name",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "middleNameRow",
+          "type": "summaryRow",
+          "content": "Middle Name",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "lastNameRow",
+          "type": "summaryRow",
+          "content": "Last Name",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "dateOfBirthRow",
+          "type": "summaryRow",
+          "content": "Date of Birth",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "nationalIdRow",
+          "type": "summaryRow",
+          "content": "National ID",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "emailRow",
+          "type": "summaryRow",
+          "content": "Email",
+          "maskedValue": "••••",
+          "tokenUsage": {
+            "labelColor": "$color.text.secondary",
+            "valueColor": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "workingInformation",
+      "name": "Working information",
+      "role": "read-only group without confirmed field mapping",
+      "layout": "heading only; no unmapped working fields or invented empty-state copy",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "workingHeading",
+          "type": "text",
+          "content": "Working information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "familyInformation",
+      "name": "Family information",
+      "role": "read-only group without confirmed field mapping",
+      "layout": "heading only; no unmapped family fields or invented empty-state copy",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "familyHeading",
+          "type": "text",
+          "content": "Family information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "information",
+      "name": "已提交资料详情",
+      "trigger": "user opens information details for submitted data",
+      "content": [
+        "appHeader",
+        "personalInformation",
+        "workingInformation",
+        "familyInformation"
+      ],
+      "primaryInteraction": "read masked information or use Back",
+      "differenceFromDefault": "only the PRD-defined read-only view; no empty/edit state until product confirms requirements"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "Return to prior context; exact destination is not specified by PRD"
+    },
+    {
+      "trigger": "Read information",
+      "behavior": "Values are read-only and masked by default; whether editing is available awaits product confirmation"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "informationHeader",
+      "name": "Information Header",
+      "type": "navigation",
+      "usedInScreen": "h17-information",
+      "sourceElementIds": [
+        "backButton",
+        "pageTitle"
+      ],
+      "reason": "Simple back-and-title header recurs across approved application information pages",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "informationReadOnlyRow",
+      "name": "Read-only masked information row",
+      "type": "dataDisplay",
+      "usedInScreen": "h17-information",
+      "sourceElementIds": [
+        "firstNameRow",
+        "middleNameRow",
+        "lastNameRow",
+        "dateOfBirthRow",
+        "nationalIdRow",
+        "emailRow"
+      ],
+      "reason": "Six rows with same read-only label/value pattern and masked values",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "masked"
+      ],
+      "tokenUsage": {
+        "labelColor": "$color.text.secondary",
+        "valueColor": "$color.text.primary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.informationGroupHeadings",
+      "name": "Information group headings",
+      "sourceElementIds": [
+        "personalHeading",
+        "workingHeading",
+        "familyHeading"
+      ],
+      "reason": "Grouping reflects H17 PRD and unconfirmed working/family field mapping; not a reusable global component",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "ink": "$color.text.primary",
+    "muted": "$color.text.secondary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "All six labels remain visible and values are clearly masked; no sensitive sample data is fabricated.",
+    "Back control has an accessible name and at least a 48px touch area.",
+    "Working and Family groups have headings but no guessed fields or invented empty-state message.",
+    "Scrolling remains possible without visible scroll indicators, status bars or device chrome."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h17-information/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "information"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "是否可编辑、工作/家庭分组字段映射、无资料展示及返回落点待产品确认。"
+    ],
+    "assumptions": [
+      "字段值以统一脱敏占位符 •••• 示意，不代表真实账户数据；用户确认后两组只显示标题。"
+    ]
+  }
+}

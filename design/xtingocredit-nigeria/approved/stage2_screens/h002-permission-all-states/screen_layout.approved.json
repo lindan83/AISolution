@@ -1,0 +1,363 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "h002-permission-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p02-permission/screen_layout.approved.json",
+      "archived/stage2_screens/P02/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign."
+    ],
+    "prdId": "P02",
+    "renamedFromScreenId": "P02"
+  },
+  "screen": {
+    "screenId": "h002-permission-all-states",
+    "name": "权限说明页（含 P05 退出挽留弹窗）",
+    "purpose": "权限说明页（含 P05 退出挽留弹窗）",
+    "userGoal": "内容展示、长文纵向滚动、加载过渡、`Agree` 可用／禁用及返回挽留",
+    "route": "permission",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "After first splash; before mobile-number entry",
+    "primaryActions": [
+      "Agree"
+    ],
+    "secondaryActions": [
+      "Disagree",
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。",
+      "sections": [
+        "App Header",
+        "权限说明内容区",
+        "底部操作区"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P02",
+    "artifactKind": "page",
+    "ownerScreenId": "h002-permission-all-states"
+  },
+  "layout": {
+    "root": "Full-height P17-style blue page background with white rounded permission reading surface and fixed white action footer.",
+    "background": "$color.redesign.heroBlue",
+    "padding": "$layout.screenPadding",
+    "hierarchy": "64px P17-style blue/white header above scrollable white rounded permission surface; footer stays fixed. Show only before/after bottom-scroll states.; P05 back-triggered exit retention dialog above P02 backdrop with scrim",
+    "alignment": "single column",
+    "responsiveBehavior": "Reading panel scrolls within the page while title and footer remain visible. Full permission copy is pending, so only the existing short placeholder is shown.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "App Header",
+      "role": "navigation",
+      "layout": "Reuse P17 application header geometry: 64px height, 16px side padding, 44px back target, 24px arrow, white title over blue page background.",
+      "elements": [
+        {
+          "id": "back",
+          "type": "iconButton",
+          "content": "Back",
+          "interaction": "Back to previous step",
+          "tokenUsage": {
+            "color": "$color.redesign.onNavy"
+          }
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.headerTitle",
+            "color": "$color.redesign.onNavy"
+          },
+          "text": "Permission",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P02.*页面标题**",
+            "verbatim": true
+          }
+        }
+      ],
+      "tokenUsage": {
+        "color": "$color.redesign.onNavy",
+        "background": "$color.redesign.heroBlue"
+      }
+    },
+    {
+      "sectionId": "permissionContent",
+      "name": "权限说明内容区",
+      "role": "main",
+      "stateBehavior": "Same permission text in both states; in scrolled state the scrollable reading region is at the bottom.",
+      "layout": "Scrollable white surface with rounded upper corners; previously approved SMS purpose remains at the top. The rest of the long-copy area uses decorative placeholder lines only because the Nigerian PRD does not supply the actual permission text. Scrolled preview starts at the bottom of that region. SMS permission heading uses typography.statusValue (16px), explanation uses typography.loanProductBody (14px); gap uses spacing.homeDueTitleGap (4px).",
+      "elements": [
+        {
+          "id": "smsTitle",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.statusValue",
+            "color": "$color.redesign.ink"
+          },
+          "text": "SMS permission",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P02-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "smsPurpose",
+          "type": "text",
+          "notes": "Purpose phrase reused from the P08 compliance copy in PRD; no new claim about collection or upload timing.",
+          "tokenUsage": {
+            "typography": "$typography.loanProductBody",
+            "color": "$color.redesign.muted"
+          },
+          "text": "SMS data to confirm your eligibility for a loan.",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P02-*.json",
+            "verbatim": true
+          }
+        }
+      ],
+      "tokenUsage": {
+        "background": "$color.surface.default",
+        "radius": "$radius.homeLowerAreaCompact",
+        "titleToBodyGap": "$spacing.homeDueTitleGap"
+      }
+    },
+    {
+      "sectionId": "footerActions",
+      "name": "底部操作区",
+      "role": "actions",
+      "stateBehavior": "Visible in both states; Agree disabled until the scrollable reading region reaches its bottom; Disagree stays available; hint and actions remain fixed.",
+      "elements": [
+        {
+          "id": "swipeHint",
+          "type": "text",
+          "tokenUsage": {
+            "typography": "$typography.body",
+            "color": "$color.redesign.muted"
+          },
+          "text": "Swipe down to the bottom of page",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P02-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "cancel",
+          "type": "button",
+          "interaction": "Continue to phone entry without requesting SMS permission",
+          "tokenUsage": {
+            "typography": "$typography.homeButton",
+            "border": "$color.redesign.outline",
+            "radius": "$radius.pill",
+            "height": "$layout.homeButtonHeight",
+            "text": "$color.redesign.ink"
+          },
+          "text": "Disagree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P02.底部按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "agree",
+          "type": "button",
+          "interaction": "Request SMS permission; on grant or denial go to mobile-number entry",
+          "tokenUsage": {
+            "background": "$color.redesign.actionBlack",
+            "text": "$color.surface.default",
+            "typography": "$typography.homeButton",
+            "radius": "$radius.pill",
+            "height": "$layout.homeButtonHeight"
+          },
+          "text": "Agree",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P02.底部按钮.2",
+            "verbatim": true
+          }
+        }
+      ],
+      "layout": "White fixed action footer with existing light upward shadow, 16px between hint and Disagree/Agree pill buttons, 8px between buttons.",
+      "tokenUsage": {
+        "shadow": "$shadow.permissionFooterUp",
+        "hintToButtons": "$spacing.brandGap"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "trigger": "Permission information loaded",
+      "visibleSections": [
+        "footerActions",
+        "permissionContent",
+        "appHeader"
+      ],
+      "primaryInteraction": "Scroll permission content to the bottom; Agree remains disabled",
+      "differenceFromDefault": "Baseline: reading region is at top and Agree is disabled."
+    },
+    {
+      "id": "scrolled",
+      "trigger": "Content scrolled to bottom",
+      "visibleSections": [
+        "footerActions",
+        "permissionContent",
+        "appHeader"
+      ],
+      "primaryInteraction": "Agree enabled after permission content is scrolled to the bottom",
+      "differenceFromDefault": "Reading region at bottom and Agree enabled; footer remains visible."
+    }
+  ],
+  "interactions": [
+    {
+      "type": "tap",
+      "sourceElementId": "back",
+      "action": "Open P05 exit retention dialog above P02"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "cancel",
+      "action": "Continue to phone entry without permission request"
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "agree",
+      "action": "Request SMS permission and proceed to phone entry when OS decision is resolved"
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "smsPurpose",
+      "action": "Read permission explanation; swipe hint remains inside footer above buttons"
+    },
+    {
+      "type": "scroll",
+      "sourceElementId": "smsPurpose",
+      "action": "Enable Agree only after the permission reading region reaches its bottom; disable again if scrolled upward."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "h002-permission-all-states",
+      "sourceElementIds": [
+        "back",
+        "title"
+      ],
+      "reason": "Back and title pattern appears across the PRD's secondary pages.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "back-title"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "title": "$typography.headerTitle",
+        "color": "$color.redesign.ink"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryAction",
+      "name": "Primary Action",
+      "type": "action",
+      "usedInScreen": "h002-permission-all-states",
+      "sourceElementIds": [
+        "agree"
+      ],
+      "reason": "Shared prominent confirmation/recovery action style.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "primary"
+      ],
+      "suggestedStates": [
+        "default",
+        "requesting"
+      ],
+      "tokenUsage": {
+        "background": "$color.redesign.actionBlack",
+        "label": "$typography.homeButton",
+        "radius": "$radius.pill",
+        "height": "$layout.homeButtonHeight"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.smsPurposeAndSwipeHint",
+      "name": "SMS permission explanation and swipe prompt",
+      "sourceElementIds": [
+        "smsTitle",
+        "smsPurpose",
+        "swipeHint"
+      ],
+      "reason": "Permission-context-only content not a global component.",
+      "tokenUsage": {
+        "text": "$color.redesign.muted"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "typography.statusValue": "$typography.statusValue",
+    "shadow.permissionFooterUp": "$shadow.permissionFooterUp",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.ink": "$color.redesign.ink",
+    "typography.homeButton": "$typography.homeButton",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "radius.pill": "$radius.pill",
+    "spacing.homeDueTitleGap": "$spacing.homeDueTitleGap",
+    "layout.homeButtonHeight": "$layout.homeButtonHeight",
+    "radius.homeLowerAreaCompact": "$radius.homeLowerAreaCompact",
+    "spacing.brandGap": "$spacing.brandGap",
+    "typography.headerTitle": "$typography.headerTitle",
+    "color.redesign.outline": "$color.redesign.outline",
+    "typography.loanProductBody": "$typography.loanProductBody",
+    "color.redesign.onNavy": "$color.redesign.onNavy",
+    "typography.body": "$typography.body",
+    "layout.screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "All buttons and the back icon have readable accessible names and sufficient touch targets.",
+    "Error state uses illustration plus confirmed text and retry, not color alone.",
+    "Each preview frame renders one state only; the review page tiles every declared state without a selection control. No OS UI or device shell.",
+    "P05 overlay is a labelled modal; Close has a spoken accessible label and Continue has a minimum touch target; when visible, background P02 actions are unavailable."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h002-permission-all-states/screen.html",
+    "states": [
+      "default",
+      "scrolled"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

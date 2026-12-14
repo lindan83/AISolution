@@ -1,0 +1,738 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h06-personal-typing",
+    "screenName": "个人信息／输入中",
+    "version": "draft",
+    "generatedAt": "2026-11-02T10:03:05.470837+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H06",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h02-permissions/screen_layout.approved.json",
+      "用户明确确认 H06 区块：返回导航、Personal information 标题与三段进度条；资料准确性提示；First name、Middle name、Last name、Date of birth、Gender、Email、National ID Number、Do you have any outstanding loans 表单；固定 Next。基于 PRD 的待输入、输入中、已输入/已选择及错误状态做独立页面；未定义规则不自行补充。",
+      "用户要求：去除其他页面可见滚动指示条，保留内容可滚动"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "字段必填性、姓名/邮箱/证件规则、错误触发及步骤完成条件未给出，Next 保持禁用。",
+      "Middle name 必填性未定义，不显示 optional 或 required。",
+      "非编辑证件示例脱敏；选择字段未提供的枚举值不自拟。"
+    ]
+  },
+  "screen": {
+    "screenId": "h06-personal-typing",
+    "name": "个人信息／输入中",
+    "purpose": "三步资料填写的第一步，收集个人资料",
+    "userGoal": "填写姓名、生日、性别、邮箱、证件和贷款状态",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "H05 后；返回上一步，返回后的输入应保留",
+    "primaryActions": [
+      "Next（条件待确认，禁用）"
+    ],
+    "secondaryActions": [
+      "Back",
+      "选择日期和枚举字段",
+      "清除已输入的文本"
+    ],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "用户明确确认 H06 区块：返回导航、Personal information 标题与三段进度条；资料准确性提示；First name、Middle name、Last name、Date of birth、Gender、Email、National ID Number、Do you have any outstanding loans 表单；固定 Next。基于 PRD 的待输入、输入中、已输入/已选择及错误状态做独立页面；未定义规则不自行补充。",
+      "sections": [
+        "返回导航",
+        "三段进度条",
+        "资料准确性提示",
+        "First name",
+        "Middle name",
+        "Last name",
+        "Date of birth",
+        "Gender",
+        "Email",
+        "National ID Number",
+        "Do you have any outstanding loans",
+        "固定底部操作"
+      ],
+      "confirmedAt": "2026-11-02T10:03:05.470837+00:00"
+    }
+  },
+  "layout": {
+    "root": "single-app-screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only; no system/device/browser chrome",
+    "structure": "app header, first of three progress segments, accuracy guidance, scrolling form fields, fixed disabled Next at bottom",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "long form scrolls independently and never hides last row behind fixed footer; scroll remains usable, scrollbar indicators hidden"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "返回导航",
+      "role": "app navigation",
+      "layout": "56px approved H02 header: back + centered title",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header",
+        "spacing": "$spacing.4"
+      },
+      "elements": [
+        {
+          "id": "backAction",
+          "type": "iconButton",
+          "content": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Personal information",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "stepProgress",
+      "name": "三段进度条",
+      "role": "step progress",
+      "layout": "3 equal segments; first active, next two inactive",
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "elements": [
+        {
+          "id": "progressSegments",
+          "type": "progress",
+          "content": "Step 1 of 3",
+          "tokenUsage": {
+            "brand": "$color.brand.primary",
+            "border": "$color.border.default"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "accuracyNotice",
+      "name": "资料准确性提示",
+      "role": "form guidance",
+      "layout": "compact bordered surface; text wraps",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.card"
+      },
+      "elements": [
+        {
+          "id": "accuracyNoticeText",
+          "type": "text",
+          "content": "Make sure your information is accurate — it will be used to assess your loan application.",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "firstNameField",
+      "name": "First name",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "firstNameLabel",
+          "type": "text",
+          "content": "First name",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "firstName",
+          "type": "input",
+          "content": "Ami",
+          "role": "text entry with clear action",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "",
+          "filled": true
+        },
+        {
+          "id": "firstNameClear",
+          "type": "iconButton",
+          "content": "Clear First name",
+          "tokenUsage": {
+            "color": "$color.text.secondary"
+          },
+          "role": "clears this text input, only when value exists"
+        }
+      ]
+    },
+    {
+      "sectionId": "middleNameField",
+      "name": "Middle name",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "middleNameLabel",
+          "type": "text",
+          "content": "Middle name",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "middleName",
+          "type": "input",
+          "content": "",
+          "role": "text entry with clear action",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "lastNameField",
+      "name": "Last name",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "lastNameLabel",
+          "type": "text",
+          "content": "Last name",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "lastName",
+          "type": "input",
+          "content": "",
+          "role": "text entry with clear action",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in your last name",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "birthDateField",
+      "name": "Date of birth",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "birthDateLabel",
+          "type": "text",
+          "content": "Date of birth",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "birthDate",
+          "type": "select",
+          "content": "",
+          "role": "opens picker; no unspecified options assumed",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Select your birthday",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "genderField",
+      "name": "Gender",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "genderLabel",
+          "type": "text",
+          "content": "Gender",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "gender",
+          "type": "select",
+          "content": "",
+          "role": "opens picker; no unspecified options assumed",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "emailField",
+      "name": "Email",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "emailLabel",
+          "type": "text",
+          "content": "Email",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "email",
+          "type": "input",
+          "content": "",
+          "role": "text entry with clear action",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in your personal email address",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "nationalIdField",
+      "name": "National ID Number",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "nationalIdLabel",
+          "type": "text",
+          "content": "National ID Number",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "nationalId",
+          "type": "input",
+          "content": "",
+          "role": "text entry with clear action",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Fill in your National ID",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "loanStatusField",
+      "name": "Do you have any outstanding loans",
+      "role": "form field",
+      "layout": "label above full-width input; selection rows open picker; clear action only for nonempty text inputs",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3",
+        "radius": "$radius.input"
+      },
+      "elements": [
+        {
+          "id": "loanStatusLabel",
+          "type": "text",
+          "content": "Do you have any outstanding loans",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "loanStatus",
+          "type": "select",
+          "content": "",
+          "role": "opens picker; no unspecified options assumed",
+          "tokenUsage": {
+            "surface": "$color.background.surface",
+            "border": "$color.border.default",
+            "radius": "$radius.input",
+            "typography": "$typography.body",
+            "color": "$color.text.primary"
+          },
+          "placeholder": "Select your loan status",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "sectionId": "nextAction",
+      "name": "固定底部操作",
+      "role": "advance action",
+      "layout": "sticky footer after scrollable fields; disabled until unknown completion criteria defined",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4",
+        "radius": "$radius.button"
+      },
+      "elements": [
+        {
+          "id": "nextButton",
+          "type": "button",
+          "content": "Next",
+          "disabled": true,
+          "role": "disabled until product-defined field requirements are met",
+          "tokenUsage": {
+            "background": "$color.background.canvas",
+            "color": "$color.text.secondary",
+            "border": "$color.border.default",
+            "radius": "$radius.button",
+            "typography": "$typography.button"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "typing",
+      "name": "输入中",
+      "trigger": "H06 输入中视觉状态；具体触发规则待产品确认",
+      "content": [
+        "appHeader",
+        "stepProgress",
+        "accuracyNotice",
+        "firstNameField",
+        "middleNameField",
+        "lastNameField",
+        "birthDateField",
+        "genderField",
+        "emailField",
+        "nationalIdField",
+        "loanStatusField",
+        "nextAction"
+      ],
+      "primaryInteraction": "填写、清除或选择资料",
+      "differenceFromDefault": "使用本状态输入与选择演示，Next 始终禁用"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap backAction",
+      "behavior": "返回上一步；返回时保留已填内容"
+    },
+    {
+      "trigger": "Edit or clear text inputs",
+      "behavior": "输入文本；已填字段允许清除，规则不自行补充"
+    },
+    {
+      "trigger": "Tap birthDate or gender or loanStatus",
+      "behavior": "打开相应选择器；未提供的选项不自拟"
+    },
+    {
+      "trigger": "Tap Next",
+      "behavior": "业务完成标准待产品确认，当前禁用"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.appHeader",
+      "name": "App Header",
+      "type": "navigation",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "backAction",
+        "pageTitle"
+      ],
+      "reason": "Repeatable H06 input/navigation pattern with fixed STYLE_D styling",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.primaryButton",
+      "name": "Primary Button",
+      "type": "action",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "nextButton"
+      ],
+      "reason": "Repeatable H06 input/navigation pattern with fixed STYLE_D styling",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formInput",
+      "name": "Form Input",
+      "type": "input",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "firstName",
+        "middleName",
+        "lastName",
+        "email",
+        "nationalId",
+        "firstNameLabel",
+        "firstNameClear",
+        "middleNameLabel",
+        "lastNameLabel",
+        "birthDateLabel",
+        "genderLabel",
+        "emailLabel",
+        "nationalIdLabel",
+        "loanStatusLabel"
+      ],
+      "reason": "Repeatable H06 input/navigation pattern with fixed STYLE_D styling",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.formSelect",
+      "name": "Form Select",
+      "type": "input",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "birthDate",
+        "gender",
+        "loanStatus"
+      ],
+      "reason": "Repeatable H06 input/navigation pattern with fixed STYLE_D styling",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default",
+        "radius": "$radius.input",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.stepProgress",
+      "name": "Step Progress",
+      "type": "display",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "progressSegments"
+      ],
+      "reason": "Repeatable H06 input/navigation pattern with fixed STYLE_D styling",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default",
+        "focused",
+        "error",
+        "disabled"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "border": "$color.border.default",
+        "spacing": "$spacing.3"
+      },
+      "notes": []
+    },
+    {
+      "id": "candidate.accuracyNotice",
+      "name": "Accuracy Notice",
+      "type": "display",
+      "usedInScreen": "h06-personal-typing",
+      "sourceElementIds": [
+        "accuracyNoticeText"
+      ],
+      "reason": "Reusable form guidance surface; similar explanatory notice appears in approved permissions screen",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "long-text"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "border": "$color.border.default"
+      },
+      "notes": [
+        "No new business copy; uses only PRD H06 wording."
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "primaryText": "$color.text.primary",
+    "secondaryText": "$color.text.secondary",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.3",
+    "padding": "$spacing.4",
+    "sectionGap": "$spacing.6",
+    "fieldRadius": "$radius.input",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "screenPadding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "应用内返回按钮具有 accessible label 且 48px 可点击区域。",
+    "字段都有显式 label，错误文案与字段通过 aria-describedby 关联，不能仅靠红色。",
+    "长表单独立滚动，可到达所有字段；固定操作区不遮挡最后字段。",
+    "Next 禁用是实际 disabled 属性，而非仅视觉改变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h06-personal-typing/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "typing"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "H06 必填字段、姓名字符集与长度、邮箱与证件校验、Middle name 必填性、错误触发时机、步骤完成标准待产品确认。"
+    ],
+    "assumptions": [
+      "填充数据仅为虚构展示示例；Last name 错误态不推断验证原因。"
+    ]
+  }
+}

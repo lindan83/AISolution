@@ -1,0 +1,35 @@
+页面名称：设置页(setting)
+入口：personal 点击 Setting。
+页面元素：
+- 返回箭头和 Setting 标题。
+- Change Password、Delete account、Log out 三个条目，右侧箭头和行间分隔线。
+交互与跳转：
+- 返回：回到 personal。
+- 点击 Change Password：进入 reset_password_otp，使用当前账号手机号；验证后设置新密码。
+- 点击 Delete account：弹出确认对话框；取消留在本页，确认打开官方销户页面。
+- 销户页面打不开时提示错误；打开页面本身不表示销户完成。
+- 点击 Log out：弹出确认对话框；取消留在本页，确认退出登录并进入 mobile_input，不能返回已登录页面。
+- 未登录点击需要账号的操作时进入 mobile_input。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：change_password_row.onClick
+  动作：goResetPasswordOtp
+  接口意图：无直接业务接口，跳转 reset_password_otp。
+  候选 originUri：
+  成功处理：navigate reset_password_otp。
+- 事件：delete_account_row.onClick
+  动作：openDeleteAccountH5
+  接口意图：获取或使用销户 H5 链接。
+  候选 originUri：
+  调用时机：用户确认销户后。
+  成功处理：打开销户 H5。
+  失败处理：toast error.message。
+- 事件：logout_row.onClick
+  动作：logout
+  接口意图：如存在登出接口则调用；否则仅清理本地登录态。
+  候选 originUri：
+  调用时机：用户确认退出登录后。
+  成功处理：清除登录态并跳转 mobile_input。
+  失败处理：toast error.message 或本地清理兜底。
+--- AI_BINDING_HINTS_END ---

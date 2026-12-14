@@ -1,0 +1,30 @@
+import 'auth_ui.dart';
+import 'main_ui.dart';
+__KYC_IMPORT__
+export 'auth_ui.dart';
+export 'main_ui.dart';
+__KYC_EXPORT__
+
+final class RootUiBindings {
+  const RootUiBindings({
+    this.startup = const StartupBindings(readPersistedLoginToken: _noToken),
+    this.permissionNotice = const PermissionNoticeBindings(),
+    this.phone = const PhoneBindings(),
+    this.otp = const OtpBindings(),
+    this.home = const HomeBindings(),
+    this.repayment = const RepaymentBindings(),
+    this.personal = const PersonalBindings(),
+__KYC_PARAM__
+  });
+
+  final StartupBindings startup;
+  final PermissionNoticeBindings permissionNotice;
+  final PhoneBindings phone;
+  final OtpBindings otp;
+  final HomeBindings home;
+  final RepaymentBindings repayment;
+  final PersonalBindings personal;
+__KYC_FIELD__
+
+  static String? _noToken() => null;
+}

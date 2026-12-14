@@ -1,0 +1,15 @@
+============================================================
+【verify_pin】
+============================================================
+
+页面名称：银行卡验证-PIN 码验证页（verify_pin）
+页面描述：绑定银行卡流程中，用于输入银行卡 PIN 码完成最终验证。
+
+页面内容：
+页面整体白色背景，顶部品牌绿 NavigationBar，左侧白色返回箭头，中间标题「Verify Your Card」，字号约 17sp，字重 Medium，颜色白色 #FFFFFF，水平居中。
+
+页面内容区左右边距约 16pt。顶部标题「Verify your card using your PIN」，字号约 16sp，字重 Bold，颜色深黑 #1A1A1A，左对齐，顶部间距约 24pt。标题下方为 PIN 码输入框，高度约 44pt，圆角约 8pt，背景浅灰 #F5F5F5，无描边，Placeholder「Enter PIN number」，右侧字符计数「0/4」实时更新，唤起数字键盘，输入内容以「•」掩码显示。输入框下方提示文案「Rest assured, we do not share your information with anyone.」，字号约 13sp，颜色浅灰 #999999，左对齐。
+
+底部全宽圆角按钮「Confirm」，样式与 verify_number 一致。
+
+页面跳转：输入 PIN 码后点击「Confirm」跳转至 bank_card_list （预留路由出口）；点击返回箭头返回 bind_bank_card。

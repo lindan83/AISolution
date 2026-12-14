@@ -1,0 +1,1077 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "login",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "手机号输入",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "login",
+    "name": "手机号输入",
+    "prdId": "H04",
+    "purpose": "手机号注册",
+    "userGoal": "手机号注册",
+    "request": {
+      "source": "user",
+      "raw": "### H04｜手机号输入页\n\n- **页面目标**：输入绑定的 e-wallet 手机号，进入验证码验证。\n- **页面结构**：品牌区、国家码区、手机号输入字段、底部主 CTA。\n- **标准界面文案**：\n  - 用户提示词提供的产品名称\n  - `Phone number (e-wallet)`\n  - 国家码示例：`+254`\n  - CTA：`Confirm`\n- **必须覆盖的状态**：\n  - 空值：`Confirm` 禁用；\n  - 输入中：显示已输入的手机号；\n  - 校验错误：字段或页面内展示明确错误；\n  - 提交中：CTA 防重复点击。\n- **待产品确认**：手机号位数、国家码是否可修改、格式错误文案、是否支持系统自动填充。\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n",
+      "sections": [
+        "brand",
+        "phone",
+        "action"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "brand",
+      "name": "brand",
+      "role": "content",
+      "elements": [
+        {
+          "id": "brandMark",
+          "type": "icon",
+          "fromRequest": false,
+          "addedReason": "未提供正式品牌Logo；可替换的X矢量标记，只用于视觉稿。",
+          "textByState": {
+            "empty": "",
+            "focused": "",
+            "error": "",
+            "submitting": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "XLOAN",
+            "focused": "XLOAN",
+            "error": "XLOAN",
+            "submitting": "XLOAN"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "user",
+              "reason": "已批准A品牌名称XLOAN",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "user",
+            "reason": "已批准A品牌名称XLOAN",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "brandArt",
+          "type": "illustration",
+          "fromRequest": false,
+          "addedReason": "沿用已选A候选的装饰性手绘图形，不新增业务信息。",
+          "textByState": {
+            "empty": "",
+            "focused": "",
+            "error": "",
+            "submitting": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "stroke": "$color.illustration.outline"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "phone",
+      "name": "phone",
+      "role": "content",
+      "elements": [
+        {
+          "id": "phoneLabel",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Phone number (e-wallet)",
+            "focused": "Phone number (e-wallet)",
+            "error": "Phone number (e-wallet)",
+            "submitting": "Phone number (e-wallet)"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H04.**标准界面文案**",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H04.**标准界面文案**",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H04.**标准界面文案**",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H04.**标准界面文案**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H04.**标准界面文案**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "countryCode",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "+234",
+            "focused": "+234",
+            "error": "+234",
+            "submitting": "+234"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "sample",
+              "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "已批准尼日利亚本地化与虚构数据；不是生产配置。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "phoneInput",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "",
+            "focused": "8012345678",
+            "error": "8012345678",
+            "submitting": "8012345678"
+          },
+          "textSourcesByState": {
+            "focused": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "phoneError",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "error": "Please check your phone number."
+          },
+          "textNote": "正式手机号错误文案未定义，不挪用H06错误句。",
+          "textSourcesByState": {
+            "error": {
+              "origin": "assistant",
+              "reason": "PRD要求错误反馈但未提供正式措辞；用户同意修复后提出候选，等待确认。",
+              "verbatim": true,
+              "approvalStatus": "pending"
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD要求错误反馈但未提供正式措辞；用户同意修复后提出候选，等待确认。",
+            "verbatim": true,
+            "approvalStatus": "pending"
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "confirm",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "empty": "Confirm",
+            "focused": "Confirm",
+            "error": "Confirm",
+            "submitting": "Confirm"
+          },
+          "textSourcesByState": {
+            "empty": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            },
+            "focused": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            },
+            "error": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            },
+            "submitting": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H04.CTA",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    }
+  ],
+  "states": [
+    {
+      "id": "empty",
+      "name": "empty",
+      "visibleSections": [
+        "brand",
+        "phone",
+        "action"
+      ],
+      "description": "字段尚未输入/选择；保留PRD提示，主CTA禁用。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "confirm",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "focused",
+      "name": "focused",
+      "visibleSections": [
+        "brand",
+        "phone",
+        "action"
+      ],
+      "description": "输入区聚焦并显示虚构样例，不显示系统键盘。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "confirm",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "name": "error",
+      "visibleSections": [
+        "brand",
+        "phone",
+        "action"
+      ],
+      "description": "保留输入，显示错误图形及候选说明，允许编辑恢复；具体校验和正式措辞待确认。",
+      "reviewNotes": [
+        "候选文案待确认：Please check your phone number."
+      ],
+      "cta": [
+        {
+          "elementId": "confirm",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "id": "submitting",
+      "name": "submitting",
+      "visibleSections": [
+        "brand",
+        "phone",
+        "action"
+      ],
+      "description": "提交请求等待态；禁用重复提交，保留原数据，不伪造成功去向。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "confirm",
+          "label": "Confirm",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-H04-01",
+      "source": [
+        "H04-empty"
+      ],
+      "trigger": "点击禁用 Confirm",
+      "guard": "手机号为空",
+      "response": "禁用保持，无请求无跳转。",
+      "target": [
+        "H04-empty"
+      ],
+      "boundary": "确定",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "confirm"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "empty",
+          "elementId": "confirm",
+          "selector": "[data-element-id=\"confirm\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#empty"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#empty"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-02",
+      "source": [
+        "H04-empty",
+        "H04-focused",
+        "H04-error"
+      ],
+      "trigger": "点击国家码 +234",
+      "guard": "可修改性未定义",
+      "response": "当前只展示+234国家码。是否可点击、能否修改和国家选择流程均待产品确认，不生成国家选择页面。",
+      "target": [
+        "H04-empty",
+        "H04-focused",
+        "H04-error"
+      ],
+      "boundary": "待产品确认",
+      "note": "按当前状态保持；+234 是已选方案展示，不是位数规则。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "countryCode"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "empty",
+          "elementId": "countryCode",
+          "selector": "[data-element-id=\"countryCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "focused",
+          "elementId": "countryCode",
+          "selector": "[data-element-id=\"countryCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "countryCode",
+          "selector": "[data-element-id=\"countryCode\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#empty",
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#empty",
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-03",
+      "source": [
+        "H04-empty",
+        "H04-focused",
+        "H04-error"
+      ],
+      "trigger": "点击 Phone number (e-wallet) 输入区",
+      "guard": "非提交中",
+      "response": "显示焦点与原手机号，不展示系统键盘。",
+      "target": [
+        "H04-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "phoneInput"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "empty",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "focused",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#empty",
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-04",
+      "source": [
+        "H04-focused",
+        "H04-error"
+      ],
+      "trigger": "输入/粘贴/修改手机号",
+      "guard": "字符/格式/位数未定",
+      "response": "回显并保留 +234；非空启用 CTA 仅本地演示，不代表校验通过；长号码不截断。",
+      "target": [
+        "H04-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "input",
+      "triggerElementIds": [
+        "phoneInput"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "focused",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-05",
+      "source": [
+        "H04-focused",
+        "H04-error"
+      ],
+      "trigger": "删空手机号",
+      "guard": "可编辑",
+      "response": "恢复空值提示与禁用 Confirm；国家码不变。",
+      "target": [
+        "H04-empty"
+      ],
+      "boundary": "确定",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "clear",
+      "triggerElementIds": [
+        "phoneInput"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "focused",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#empty"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-06",
+      "source": [
+        "H04-focused",
+        "H04-error"
+      ],
+      "trigger": "点击 Confirm（错误恢复须先编辑或依待定校验）",
+      "guard": "本地非空；业务校验未定",
+      "response": "保留号码，CTA 加载并阻止重复提交；无错误确认弹窗。",
+      "target": [
+        "H04-submitting"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "confirm"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "focused",
+          "elementId": "confirm",
+          "selector": "[data-element-id=\"confirm\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        },
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "confirm",
+          "selector": "[data-element-id=\"confirm\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-07",
+      "source": [
+        "H04-submitting"
+      ],
+      "trigger": "再次点击 Confirm 或尝试编辑",
+      "guard": "提交中",
+      "response": "防重复；演示锁定输入避免显示/请求号码不一致。",
+      "target": [
+        "H04-submitting"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "confirm"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "submitting",
+          "elementId": "confirm",
+          "selector": "[data-element-id=\"confirm\"]",
+          "disabled": true,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-08",
+      "source": [
+        "H04-submitting"
+      ],
+      "trigger": "校验/请求失败（模拟事件）",
+      "guard": "分类与文案未定",
+      "response": "保留手机号，解除等待并显示候选错误文案Please check your phone number.；正式措辞、错误类型与恢复规则待确认。",
+      "target": [
+        "H04-error"
+      ],
+      "boundary": "待产品确认",
+      "note": "只在规格说明标注文案待确认；不把 Please input the correct information 用作 H04 标准错误。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#error"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-09",
+      "source": [
+        "H04-error"
+      ],
+      "trigger": "点击错误手机号并修改",
+      "guard": "真实消错时机未定",
+      "response": "恢复焦点，保留其他数据；不保证任意修改即合法。",
+      "target": [
+        "H04-focused"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "phoneInput"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "login",
+          "stateId": "error",
+          "elementId": "phoneInput",
+          "selector": "[data-element-id=\"phoneInput\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/login/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#error"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/login/screen.html#focused"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-10",
+      "source": [
+        "H04-submitting"
+      ],
+      "trigger": "处理成功且短信已发送（模拟事件）",
+      "guard": "真实接口与判定未定",
+      "response": "展示四格验证码；号码提示与输入自洽，使用 +234 虚构脱敏号码。",
+      "target": [
+        "H05-empty"
+      ],
+      "boundary": "本地展示选择",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "specification-only",
+      "prdId": "H04",
+      "eventType": "system",
+      "triggerElementIds": [],
+      "affectedElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/otp/screen.html#empty"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-H04-11",
+      "source": [
+        "H04-empty",
+        "H04-focused",
+        "H04-error",
+        "H04-submitting"
+      ],
+      "trigger": "触发系统返回或寻找应用内返回",
+      "guard": "H04 未定义应用内返回",
+      "response": "不新增业务返回控件；去向/修改号码及保留规则待定。",
+      "target": [],
+      "boundary": "待产品确认",
+      "note": "业务未定义项不作为生产规则；所有数据为本地虚构数据。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "H04",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [],
+      "triggerUiRefs": [],
+      "sourceUiUrls": [
+        "stage2_screens/login/screen.html#empty",
+        "stage2_screens/login/screen.html#focused",
+        "stage2_screens/login/screen.html#error",
+        "stage2_screens/login/screen.html#submitting"
+      ],
+      "targetUiUrls": [],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.icon",
+      "name": "Reusable icon presentation",
+      "type": "icon",
+      "usedInScreen": "login",
+      "sourceElementIds": [
+        "brandMark"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "login",
+      "sourceElementIds": [
+        "brandName",
+        "phoneLabel",
+        "countryCode",
+        "phoneError"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.illustration",
+      "name": "Reusable illustration presentation",
+      "type": "illustration",
+      "usedInScreen": "login",
+      "sourceElementIds": [
+        "brandArt"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "login",
+      "sourceElementIds": [
+        "phoneInput"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "login",
+      "sourceElementIds": [
+        "confirm"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/login/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "候选错误文案待确认：Please check your phone number."
+    ]
+  }
+}

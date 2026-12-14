@@ -1,0 +1,352 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h22-deactivation-code-error",
+    "screenName": "Deactivate verification code error",
+    "version": "draft",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H21",
+      "/workspace/upload/PRD.md#H22",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h05-code-error/screen.html",
+      "approved/stage2_screens/h17-information/screen.html",
+      "approved/stage2_screens/h16-profile/screen.html"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "**** 3456 comes from approved H16.",
+      "No verification code length, send frequency, or lockout logic is specified."
+    ],
+    "generatedAt": "2026-11-03T06:16:24.842829+00:00"
+  },
+  "screen": {
+    "screenId": "h22-deactivation-code-error",
+    "name": "Deactivate",
+    "purpose": "SMS verification for account closure application",
+    "userGoal": "Correct the verification code",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Account closure",
+    "primaryActions": [
+      "Deactivate"
+    ],
+    "secondaryActions": [
+      "Resend (58s)",
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "Create only H21 and H22 working drafts, exact PRD wording and STYLE_D; no approval.",
+      "sections": [
+        "Deactivate navigation",
+        "Phone number (e-wallet)",
+        "SMS verification",
+        "Deactivate action"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare mobile screen",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "H17 detail header, masked account, H05-style SMS input, description and bottom CTA",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "content scrolls without visible scrollbar; CTA remains visible"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "Deactivate navigation",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "backButton",
+          "type": "iconButton",
+          "content": "Back",
+          "accessibleLabel": "Back",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Deactivate",
+          "tokenUsage": {
+            "typography": "$typography.header"
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "accountNumber",
+      "name": "Phone number (e-wallet)",
+      "role": "account",
+      "elements": [
+        {
+          "id": "phoneLabel",
+          "type": "text",
+          "content": "Phone number (e-wallet)",
+          "tokenUsage": {
+            "color": "$color.text.secondary"
+          }
+        },
+        {
+          "id": "maskedPhone",
+          "type": "text",
+          "content": "**** 3456",
+          "source": "approved H16 greeting",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      }
+    },
+    {
+      "sectionId": "verification",
+      "name": "SMS verification",
+      "role": "form",
+      "elements": [
+        {
+          "id": "codeLabel",
+          "type": "text",
+          "content": "Enter the verification code",
+          "tokenUsage": {
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "codeInput",
+          "type": "input",
+          "content": "",
+          "inputMode": "numeric",
+          "tokenUsage": {
+            "border": "$color.border.default",
+            "radius": "$radius.input"
+          }
+        },
+        {
+          "id": "sendButton",
+          "type": "button",
+          "content": "Resend (58s)",
+          "disabled": true,
+          "tokenUsage": {
+            "color": "$color.text.secondary"
+          }
+        },
+        {
+          "id": "codeError",
+          "type": "text",
+          "content": "Verification code is incorrect.",
+          "tokenUsage": {
+            "color": "$color.status.error"
+          }
+        },
+        {
+          "id": "explanation",
+          "type": "text",
+          "content": "Request an SMS verification code to finalize your account closure application.",
+          "tokenUsage": {
+            "color": "$color.text.secondary"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      }
+    },
+    {
+      "sectionId": "deactivateAction",
+      "name": "Deactivate action",
+      "role": "primary action",
+      "elements": [
+        {
+          "id": "deactivateButton",
+          "type": "button",
+          "content": "Deactivate",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "radius": "$radius.button"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "error",
+      "name": "Incorrect code",
+      "trigger": "incorrect code",
+      "content": [
+        "appHeader",
+        "accountNumber",
+        "verification",
+        "deactivateAction"
+      ],
+      "primaryInteraction": "Enter code and Deactivate",
+      "differenceFromDefault": "Inline error and disabled countdown resend"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "Return to previous page."
+    },
+    {
+      "trigger": "Type verification code",
+      "behavior": "Numeric text entry; validation and submission enablement rules await confirmation."
+    },
+    {
+      "trigger": "Tap Resend (58s)",
+      "behavior": "Disabled while countdown is shown; cooldown duration awaits confirmation."
+    },
+    {
+      "trigger": "Tap Deactivate",
+      "behavior": "Submit the code via the account-closure flow when connected to the verification service; final action after success awaits product confirmation."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "detailHeader",
+      "name": "Detail header",
+      "type": "navigation",
+      "usedInScreen": "h22-deactivation-code-error",
+      "sourceElementIds": [
+        "backButton",
+        "pageTitle"
+      ],
+      "reason": "Approved H17 header",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "smsEntry",
+      "name": "SMS entry",
+      "type": "input",
+      "usedInScreen": "h22-deactivation-code-error",
+      "sourceElementIds": [
+        "codeLabel",
+        "codeInput",
+        "sendButton",
+        "codeError"
+      ],
+      "reason": "Approved H05 form pattern",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default",
+        "error"
+      ],
+      "suggestedStates": [
+        "default",
+        "error"
+      ],
+      "tokenUsage": {
+        "radius": "$radius.input",
+        "border": "$color.border.default"
+      },
+      "notes": []
+    },
+    {
+      "id": "maskedAccount",
+      "name": "Masked account label",
+      "type": "dataDisplay",
+      "usedInScreen": "h22-deactivation-code-error",
+      "sourceElementIds": [
+        "phoneLabel",
+        "maskedPhone"
+      ],
+      "reason": "Identical account label and masked registered number in H21/H22",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    },
+    {
+      "id": "smsExplanation",
+      "name": "SMS explanation",
+      "type": "content",
+      "usedInScreen": "h22-deactivation-code-error",
+      "sourceElementIds": [
+        "explanation"
+      ],
+      "reason": "Repeated PRD-specified SMS closure explanation in H21/H22",
+      "expectedReusability": "medium",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.secondary",
+        "typography": "$typography.body"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "brand": "$color.brand.primary",
+    "text": "$color.text.primary",
+    "muted": "$color.text.secondary",
+    "error": "$color.status.error",
+    "border": "$color.border.default",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "inputRadius": "$radius.input",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Back has an accessible name and a 48px target.",
+    "H22 inline error is associated with the input.",
+    "No code length or lockout policy implied."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h22-deactivation-code-error/screen.html",
+    "format": "bare single-screen HTML",
+    "states": [
+      "error"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "Verification length, send frequency, final closure action, and lockout await product confirmation."
+    ],
+    "assumptions": [
+      "Masked account value is sourced from approved H16.",
+      "CTA is visible as the PRD bottom submit action; input validity and backend result are not simulated in static HTML."
+    ]
+  }
+}

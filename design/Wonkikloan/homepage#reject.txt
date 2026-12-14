@@ -1,0 +1,13 @@
+============================================================
+【homepage_reject】
+============================================================
+
+页面名称：首页-拒绝状态（homepage_reject）
+页面描述：贷款申请被拒绝后，首页显示拒绝状态，提示用户稍后重试。
+
+页面内容：
+页面顶部 NavigationBar 与 homepage_apply 一致。主卡片内顶部有小标签文案「UNFORTUNATELY」，全大写，字号约 11sp，颜色浅灰，水平居中。卡片中部有一个圆形浅粉色背景图标，内含悲伤表情 emoji，水平居中。图标下方文案「Your application was not approved. Please try again later.」，字号约 14sp，颜色浅灰 #999999，水平居中，行间距约 6pt。卡片内有一个全宽黄色圆角按钮「Try again later」，背景黄色（约 #FFD700），文案字重 Bold，字号约 16sp，颜色深黑，圆角约 28pt，高度约 52pt。
+
+卡片下方banner与 homepage_apply 一致。底部 TabBar 与 homepage_apply 一致。
+
+页面跳转：点击「Try again later」跳转信审拒绝页即credit_reject页面；TabBar 切换对应标签页。

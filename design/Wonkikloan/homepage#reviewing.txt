@@ -1,0 +1,13 @@
+============================================================
+【homepage_reviewing】
+============================================================
+
+页面名称：首页-审核中状态（homepage_reviewing）
+页面描述：用户提交贷款申请后，首页显示审核中状态，展示申请的贷款信息。
+
+页面内容：
+页面顶部 NavigationBar 与 homepage_apply 一致。主卡片内副标题「Loan amount (NGN)」，主金额「800,000」，字号约 40–44sp，字重 Bold。卡片中部为两个并排信息格，左侧展示「Loan installment」标签与数值「30」及单位「Installments」；右侧展示「Total loan days」标签与数值「2」及单位「Days」。两个信息格白色背景，圆角约 8pt，字号约 13sp，颜色深灰。卡片内有一个全宽品牌绿圆角按钮，左侧带时钟图标，文案「Reviewing」，字重 Bold，字号约 16sp，颜色白色，按钮为展示态不可点击。
+
+卡片下方Banner与 homepage_apply 一致。底部 TabBar 与 homepage_apply 一致。
+
+页面跳转：TabBar 切换对应标签页；点击「Reviewing」跳转 信审处理中即reviewing页面；

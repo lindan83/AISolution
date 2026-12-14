@@ -1,0 +1,31 @@
+页面名称：首页逾期状态(h30-home-overdue)
+页面职责：展示逾期天数和待还贷款，提供还款入口。
+设计来源：html/h30-home-overdue/screen.html。
+入口来源：真实首页状态为逾期。
+页面状态：overdue（Overdue）。
+
+页面结构与文案：
+- 贷款卡（loanCard）：Loan amount；Ksh 10,000；20 days overdue；Go to repay；Good repayment behavior can increase loan limit.
+
+用户动作：
+- Go to repay 与该状态下 Repay Tab 进入 H32；Profile 对应 H16。逾期天数、金额来自真实数据，不添加本设计未给出的到期日或逾期费计算。
+
+事件槽与组件标识：
+- repayButton.onClick：Go to repay。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- PRD does not define overdue fee or due date for H30; neither is inferred.
+
+--- AI_BINDING_HINTS_START ---
+- 事件：repayButton.onClick
+  动作：openRepaymentFlow
+  接口意图：无业务接口；携带当前真实贷款上下文进入还款流程。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  参数传递：loanId <- 当前真实贷款标识
+  目标页面：h32-repayment-overdue
+  成功处理：H30 明确进入 H32；H29 普通无错误还款目标待确认，不默认进入金额错误态 H31。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+--- AI_BINDING_HINTS_END ---

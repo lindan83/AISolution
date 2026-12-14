@@ -1,0 +1,45 @@
+页面名称：首页未授信状态(h09-home-uncredited)
+页面职责：展示未授信时的额度上限、借款入口、数据同意说明与信用提示。
+设计来源：html/h09-home-uncredited/screen.html。
+入口来源：首页的未授信状态，由真实首页数据决定。
+页面状态：uncredited（未授信）。
+
+页面结构与文案：
+- 额度卡（limitCard）：Up to；Ksh 20,000；Go to borrow now
+- 数据同意说明（consent）：We may collect device data to verify your loan eligibility. By continuing, you agree to this.
+
+用户动作：
+- 点击 borrowButton 触发进入 H25/H26 借款流程的意图；需同意数据说明而尚未同意时引用 O05。drawerButton 打开侧栏回调，侧栏内容另行接入。底部 Home/Repay/Profile 使用统一容器；不得根据样例额度判断授信资格。
+
+事件槽与组件标识：
+- borrowButton.onClick：Go to borrow now。
+
+复用组件：
+- o05-consent-reminder：作为页面内组件，使用请求中提供的该组件设计、交互规则及状态定义；同组设计状态合并，不执行组件页面跳转。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- Uncredited business meaning, application eligibility, upper-bound calculation and restrictions after withdrawal of consent await product confirmation.
+
+--- AI_BINDING_HINTS_START ---
+- 事件：borrowButton.onClick
+  动作：requestLoanEntry
+  接口意图：向宿主请求真实资格、同意及借款流程判断；是否需要接口由契约决定。
+  候选 originUri：
+  绑定状态：宿主回调，具体接口与流程待确认。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：满足实际条件后进入 H25/H26 中真实配置的目标；需要同意且尚未同意时调用 O05，不能仅从样例额度判断资格。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：home.onCreditEntryConfirmed
+  动作：applyCredit
+  接口意图：申请预授信接口；按当前页面职责接入。
+  候选 originUri：/credit/apply
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：借款入口语义回调由 H09 borrowButton 的宿主资格分流接入；KYC 服务端已确认完成，必要同意与授权成立，业务明确需要新授信且未处理中。
+  请求参数：
+    - userAutoApply <- constant(false)；固定传 false，不从页面状态或用户勾选项读取；类型 Boolean
+  成功处理：保存返回的 sessionId、countdown，交给宿主授信结果查询；O04 展示同一个查询任务，不在 onShow 再次申请授信。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+--- AI_BINDING_HINTS_END ---

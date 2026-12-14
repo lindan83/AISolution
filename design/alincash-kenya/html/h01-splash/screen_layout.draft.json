@@ -1,0 +1,174 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h01-splash",
+    "screenName": "启动页",
+    "version": "draft",
+    "generatedAt": "2026-11-02T06:15:00Z",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H01",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "用户明确确认 H01 启动页的 Logo 与 AlinCash 名称结构",
+      "用户要求将 H01 大号及 H04 紧凑标识归并为 Brand Mark 受控尺寸变体"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "没有提供正式 Logo；单色抽象字母图形仅供预览并可替换。",
+      "启动完成后的具体路由仍按 PRD 标记为待产品确认。"
+    ]
+  },
+  "screen": {
+    "screenId": "h01-splash",
+    "name": "启动页",
+    "purpose": "建立品牌识别并完成应用启动过渡",
+    "userGoal": "识别 AlinCash 品牌",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "启动完成后进入下一流程；具体路由待产品确认",
+    "primaryActions": [],
+    "secondaryActions": [],
+    "request": {
+      "source": "assistant-proposal",
+      "raw": "下一步从 H01 启动页开始。我从当前 PRD 读到的页面结构是：品牌 Logo、AlinCash 名称；不放输入或业务操作。启动后进入下一流程，但具体路由规则在 PRD 中仍标为待确认，因此不会自行设定。预览只呈现应用界面，不加系统状态栏或设备外壳。请确认以这个 H01 结构制作第一张页面，或告诉我需要调整什么。用户回复：确认",
+      "sections": [
+        "品牌识别"
+      ],
+      "confirmedAt": "2026-11-02T06:15:00Z"
+    }
+  },
+  "layout": {
+    "root": "single-screen-app-content",
+    "background": "$color.background.canvas",
+    "alignment": "center",
+    "safeArea": "application content only; no OS chrome",
+    "structure": "one centered brand identity: abstract logo concept above AlinCash; no other content",
+    "responsiveBehavior": "center the brand identity on the application viewport without clipping",
+    "padding": "$layout.screenPadding"
+  },
+  "sections": [
+    {
+      "sectionId": "brandIdentity",
+      "name": "品牌识别",
+      "role": "splash brand identity",
+      "priority": "primary",
+      "layout": "vertically centered logo and name",
+      "tokenUsage": {
+        "background": "$color.background.canvas",
+        "gap": "$spacing.6"
+      },
+      "elements": [
+        {
+          "id": "brandLogo",
+          "type": "image",
+          "role": "brand logo",
+          "content": "AlinCash 抽象字母标记，待正式 Logo 资产替换",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "surface": "$color.background.surface",
+            "radius": "$radius.card",
+            "shadow": "$shadow.mobileSoft"
+          }
+        },
+        {
+          "id": "brandName",
+          "type": "text",
+          "role": "brand name",
+          "content": "AlinCash",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.brand"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "default",
+      "name": "启动",
+      "trigger": "应用启动",
+      "content": [
+        "brandLogo",
+        "brandName"
+      ],
+      "primaryInteraction": "无",
+      "differenceFromDefault": "唯一状态"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "启动完成",
+      "behavior": "进入下一流程",
+      "destination": "待产品确认"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.brandMark",
+      "name": "Brand Mark",
+      "type": "display",
+      "usedInScreen": "h01-splash",
+      "sourceElementIds": [
+        "brandLogo"
+      ],
+      "reason": "Same replaceable AlinCash brand mark with controlled large and compact sizes; wordmark typography remains screen-specific.",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "large",
+        "compact"
+      ],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "brand": "$color.brand.primary",
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": [
+        "Current size: large; accompanying wordmark uses typography.brand and is not part of this mark candidate."
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "brand": "$color.brand.primary",
+    "surface": "$color.background.surface",
+    "text": "$color.text.primary",
+    "typography": "$typography.brand",
+    "gap": "$spacing.6",
+    "padding": "$layout.screenPadding",
+    "radius": "$radius.card",
+    "shadow": "$shadow.mobileSoft"
+  },
+  "accessibilityNotes": [
+    "品牌名称作为可读文本呈现，不仅依赖图形识别。",
+    "没有模拟系统状态栏、设备外壳或系统底部导航。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h01-splash/screen.html",
+    "format": "single-file HTML without preview chrome",
+    "states": [
+      "default"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "正式 Logo 资产与启动后路由待确认。"
+    ],
+    "assumptions": [
+      "抽象字母形状仅供预览，不添加未经 PRD 定义的宣传语。"
+    ]
+  }
+}

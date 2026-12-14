@@ -1,0 +1,342 @@
+{
+  "metadata": {
+    "projectId": "nigeria-loan-ui-redesign-v2",
+    "stage": "stage2",
+    "screenId": "o006-splash-version-update-all-states",
+    "version": "draft",
+    "generatedAt": "2026-11-24T10:54:21.612400+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD.md",
+      "inputs/page_mapping.proposed.json",
+      "inputs/legacy_reference/approved/stage2_screens/p01-splash/screen_layout.approved.json",
+      "inputs/dialog_style_revision.json",
+      "working/stage2_screens/dialog.shared.css",
+      "archived/stage2_screens/P06/approved/screen_layout.approved.json"
+    ],
+    "assumptions": [
+      "Mechanical split of user-approved original UI; no redesign.",
+      "P06 appearance intentionally differs from original only for user-requested P05 dialog style reuse."
+    ],
+    "prdId": "P06",
+    "renamedFromScreenId": "P06"
+  },
+  "screen": {
+    "screenId": "o006-splash-version-update-all-states",
+    "name": "版本更新弹窗",
+    "purpose": "版本更新弹窗",
+    "userGoal": "按配置显示；`Update` 去 Google Play，可关闭时继续启动判断",
+    "route": "splash",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "App startup",
+    "primaryActions": [
+      "Update (when P06 appears; request configured Google Play detail)"
+    ],
+    "secondaryActions": [
+      "Close optional update and continue startup"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "用户确认沿用原 UI、按尼日 PRD 编号拆分；P05/P06 单独编号，保留原背景；只迁移，不改历史文件。\n修正标出的问题；P06弹窗样式复用P05",
+      "sections": [
+        "品牌标识",
+        "版本更新弹窗"
+      ],
+      "confirmedAt": "2026-11-24T10:54:21.612400+00:00"
+    },
+    "prdId": "P06",
+    "artifactKind": "overlay",
+    "ownerScreenId": "h001-splash-default"
+  },
+  "layout": {
+    "root": "Full-height solid color.redesign.pale app canvas with the brand group centered.",
+    "background": "$color.redesign.pale",
+    "screenPadding": "$layout.screenPadding",
+    "hierarchy": "Brand identity centered on the solid pale splash; configured P06 update overlays it with version, release notes, Google Play action and an optional close affordance. No update means automatic routing: logged in → P07; otherwise completed permission-page transition → P03; else P02.",
+    "alignment": "center",
+    "responsiveBehavior": "Keep the pair centered and readable on narrow Android screens; no device frame or operating-system UI.",
+    "viewport": "390x844"
+  },
+  "sections": [
+    {
+      "sectionId": "brandIdentity",
+      "name": "品牌标识",
+      "role": "primary",
+      "layout": "Vertically and horizontally centered official Xtingo Credit logo and name separated by spacing.brandGap on a solid pale background.",
+      "tokenUsage": {
+        "background": "$color.redesign.pale",
+        "gap": "$spacing.brandGap"
+      },
+      "elements": [
+        {
+          "id": "appLogo",
+          "type": "image",
+          "content": "Official user-provided LOGO_Xtingo Credit.svg",
+          "role": "brand logo",
+          "tokenUsage": {
+            "color": "$color.redesign.heroBlue",
+            "size": "$layout.brandMarkSize",
+            "radius": "$radius.card",
+            "symbolColor": "$color.surface.default"
+          }
+        },
+        {
+          "id": "appName",
+          "type": "text",
+          "role": "brand name",
+          "tokenUsage": {
+            "color": "$color.redesign.ink",
+            "typography": "$typography.pageTitle"
+          },
+          "text": "Xtingo Credit",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P06-*.json",
+            "verbatim": true
+          }
+        }
+      ]
+    },
+    {
+      "sectionId": "updateDialog",
+      "name": "版本更新弹窗",
+      "role": "conditional overlay",
+      "layout": "Reuse P05 centered 358px white card, 24px radius/padding, centered title/body, dark 48px pill action and 65% scrim. Place the 44px circular X below the card only in updateClosable; hide it in updateNoClose. Keep the original splash background and update copy.",
+      "tokenUsage": {
+        "surface": "$color.login.p02Surface",
+        "scrim": "$color.login.p02BrandPressed",
+        "title": "$color.login.p02Ink",
+        "body": "$color.login.p02Muted",
+        "radius": "$radius.sheet",
+        "maxWidth": "$layout.sharedDialogMaxWidth",
+        "shadow": "$shadow.sharedDialog",
+        "action": "$color.login.p02BrandPressed",
+        "actionRadius": "$radius.login.p02ButtonRadius",
+        "padding": "$spacing.login.p02Group",
+        "gap": "$spacing.login.p02Group",
+        "closeColor": "$color.login.p02Surface",
+        "titleTypography": "$typography.login.p02Font6",
+        "bodyTypography": "$typography.login.p02Font7",
+        "actionTypography": "$typography.login.p02Font8"
+      },
+      "elements": [
+        {
+          "id": "updateTitle",
+          "type": "text",
+          "role": "version update title",
+          "tokenUsage": {
+            "color": "$color.login.p02Ink",
+            "typography": "$typography.login.p02Font6"
+          },
+          "text": "Update v1.0.0",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P06-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "updateNotes",
+          "type": "text",
+          "role": "configured update description",
+          "tokenUsage": {
+            "color": "$color.login.p02Muted",
+            "typography": "$typography.login.p02Font7"
+          },
+          "text": "Preview release notes. Actual content is configured for each update.",
+          "textSource": {
+            "origin": "user",
+            "ref": "Original approved UI accepted by user; inputs/legacy_reference/login_snapshots/P06-*.json",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "updateAction",
+          "type": "button",
+          "role": "open configured app detail in Google Play",
+          "tokenUsage": {
+            "background": "$color.login.p02BrandPressed",
+            "color": "$color.login.p02Surface",
+            "typography": "$typography.login.p02Font8",
+            "radius": "$radius.login.p02ButtonRadius"
+          },
+          "text": "Update",
+          "textSource": {
+            "origin": "prd",
+            "ref": "P06.更新按钮",
+            "verbatim": true
+          }
+        },
+        {
+          "id": "updateClose",
+          "type": "iconButton",
+          "content": "Close",
+          "role": "only visible for dismissible update; continue startup routing",
+          "tokenUsage": {
+            "color": "$color.login.p02Surface",
+            "radius": "$radius.login.p02ButtonRadius"
+          }
+        }
+      ],
+      "stateBehavior": "Not shown in default; show modal with close control in updateClosable; hide close control in updateNoClose. On close do not invent post-store behavior."
+    }
+  ],
+  "states": [
+    {
+      "id": "updateClosable",
+      "trigger": "Configured update with close control",
+      "visibleContent": [
+        "appLogo",
+        "appName",
+        "updateTitle",
+        "updateNotes",
+        "updateAction",
+        "updateClose"
+      ],
+      "primaryInteraction": "Update opens configured Google Play detail; Close dismisses and resumes startup checks",
+      "differenceFromDefault": "Dimmed splash and dismissible modal with release information.",
+      "visibleSections": [
+        "updateDialog",
+        "brandIdentity"
+      ]
+    },
+    {
+      "id": "updateNoClose",
+      "trigger": "Configured update without close control",
+      "visibleContent": [
+        "appLogo",
+        "appName",
+        "updateTitle",
+        "updateNotes",
+        "updateAction"
+      ],
+      "primaryInteraction": "Update opens configured Google Play detail",
+      "differenceFromDefault": "Dimmed splash and update modal without a close affordance; no rule inferred for returning from store.",
+      "visibleSections": [
+        "updateDialog",
+        "brandIdentity"
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "type": "automaticNavigation",
+      "trigger": "Splash launch",
+      "action": "If P06 update is configured, present it first. Otherwise evaluate login: logged in → P07 home; logged out with completed P02 permission-page transition → P03 phone; logged out without it → P02 permission."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "updateAction",
+      "action": "Request navigation to the configured app detail on Google Play; never synthesize a package URL."
+    },
+    {
+      "type": "tap",
+      "sourceElementId": "updateClose",
+      "action": "Dismiss P06 if dismissible and run the same login → permission-transition startup checks. No close is shown for updateNoClose."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.centeredDialog",
+      "name": "Centered Dialog",
+      "type": "overlay",
+      "usedInScreen": "o006-splash-version-update-all-states",
+      "sourceElementIds": [
+        "updateTitle",
+        "updateNotes",
+        "updateAction",
+        "updateClose"
+      ],
+      "reason": "User explicitly requests P06 reuse P05 centered card, scrim, typography, CTA and exterior close style.",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "dismissible",
+        "nonDismissible"
+      ],
+      "suggestedStates": [
+        "visible"
+      ],
+      "tokenUsage": {
+        "surface": "$color.login.p02Surface",
+        "scrim": "$color.login.p02BrandPressed",
+        "title": "$color.login.p02Ink",
+        "body": "$color.login.p02Muted",
+        "radius": "$radius.sheet",
+        "maxWidth": "$layout.sharedDialogMaxWidth",
+        "shadow": "$shadow.sharedDialog",
+        "action": "$color.login.p02BrandPressed",
+        "actionRadius": "$radius.login.p02ButtonRadius",
+        "padding": "$spacing.login.p02Group",
+        "gap": "$spacing.login.p02Group",
+        "closeColor": "$color.login.p02Surface",
+        "titleTypography": "$typography.login.p02Font6",
+        "bodyTypography": "$typography.login.p02Font7",
+        "actionTypography": "$typography.login.p02Font8"
+      },
+      "notes": [
+        "Shared local style: working/stage2_screens/dialog.shared.css. Not a Stage 3 Component Library.",
+        "P05 stays visually unchanged. P06 retains update-specific copy and close visibility."
+      ]
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.splashBrandIdentity",
+      "name": "Splash brand grouping",
+      "sourceElementIds": [
+        "appLogo",
+        "appName"
+      ],
+      "reason": "A splash-specific centered identity grouping, not a reusable action or global component.",
+      "tokenUsage": {
+        "gap": "$spacing.brandGap",
+        "background": "$color.redesign.pale"
+      },
+      "notes": [
+        "Use the user-provided Xtingo Credit logo, not the inherited EasyLoan mark."
+      ]
+    }
+  ],
+  "tokenUsage": {
+    "typography.body": "$typography.body",
+    "shadow.dialog": "$shadow.dialog",
+    "typography.headerTitle": "$typography.headerTitle",
+    "radius.dialog": "$radius.dialog",
+    "color.redesign.muted": "$color.redesign.muted",
+    "color.redesign.ink": "$color.redesign.ink",
+    "color.redesign.pale": "$color.redesign.pale",
+    "layout.brandMarkSize": "$layout.brandMarkSize",
+    "color.redesign.heroBlue": "$color.redesign.heroBlue",
+    "color.surface.default": "$color.surface.default",
+    "spacing.group": "$spacing.group",
+    "typography.homeButton": "$typography.homeButton",
+    "radius.pill": "$radius.pill",
+    "layout.screenPadding": "$layout.screenPadding",
+    "color.redesign.actionBlack": "$color.redesign.actionBlack",
+    "radius.card": "$radius.card",
+    "spacing.brandGap": "$spacing.brandGap",
+    "typography.pageTitle": "$typography.pageTitle"
+  },
+  "accessibilityNotes": [
+    "App name appears as readable text; logo placeholder is decorative to avoid redundant announcement.",
+    "No system status bar, browser UI, device mockup, or navigation gesture indicator is included.",
+    "When P06 appears, expose a labeled modal dialog, focus its Update action and accessible Close control if shown; do not expose an invisible Close on non-dismissible updates."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/o006-splash-version-update-all-states/screen.html",
+    "states": [
+      "updateClosable",
+      "updateNoClose"
+    ],
+    "noDeviceFrame": true,
+    "reviewPresentation": "state-v2"
+  },
+  "qualityCheck": {
+    "assumptions": [
+      "Original copy, examples and background retained. Original permissions prose is a schematic placeholder, not newly authored policy.",
+      "Interactive fields are frozen visuals as required by current Skill; no authentication or external requests."
+    ],
+    "hardcodedStyleValues": []
+  }
+}

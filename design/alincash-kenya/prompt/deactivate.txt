@@ -1,0 +1,62 @@
+页面名称：账户注销资格页(deactivate)
+适用范围：同一逻辑页面的全部设计状态；状态文件仅补充明确差异，未提及项继承本文件。
+页面归属：deactivate；同一业务页面的设计状态复用布局与状态持有者，设计目录名用于定位样例，不自动创建独立业务路由。
+
+页面结构与文案：
+- Deactivate navigation（appHeader）：图标/结构元素（无可见文字；可访问名称：Back）；Deactivate
+- Account closure conditions（closureConditions）：Account closure conditions；All outstanding loans must be fully repaid.；Once you confirm the account closure, a grace period of 7 will be provided. If you log in during this period, the account closure request will be canceled.；After the account is closed, you will no longer be able to apply for loans. Please proceed with caution.
+- Deactivate action（deactivateAction）：Deactivate
+
+用户输入与选择：
+- 当前设计没有独立文本输入；选择、展开或点击入口按下列动作实现。
+
+事件槽与组件标识：
+- backButton.onClick：Back。
+
+布局与交互约束：
+- 视觉结构与样式以对应 HTML/CSS 为准，参考视口以生成参数为准。
+- 注销条件与说明主体纵向滚动，顶部导航和底部 Deactivate 按钮保持独立；按钮可用性由本页资格状态控制。
+
+待确认事项（来源文档原文，作为实现约束，不渲染到页面）：
+- Legal wording, grace period unit, outstanding-loan calculation and subsequent flow await product confirmation.
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+绑定范围：仅下列显式事件参与后续绑定；字段、接口、目标及阈值不明确时保留待确认，不从设计样例猜测。
+接口约束：填写的候选与已有 SDK 契约逐项比对；留空的纯本地动作不调用接口，留空且标注待确认的业务回调仍需补充。候选不等于已完成运行时集成。
+状态约束：同一业务页面的设计状态共享动作与缓存；同一组件任务由归属宿主持有，不因显示、切换状态重复请求。
+
+- 事件：deactivate.onLoad
+  动作：loadDeactivationEligibility
+  接口意图：检查是否满足注销账户条件；按当前页面职责接入。
+  候选 originUri：/security/checkUnsubscribe
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    - mobile <- session.mobile；真实当前账户手机号；类型 String
+  成功处理：按实际业务响应判断注销资格并更新 blocked 或 eligible；SDK 未声明 data 字段，不虚构 canDeactivate 等字段。宽限期另取业务配置 deactivateDays，不使用设计样例 7 作为请求参数。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+
+- 事件：backButton.onClick
+  动作：navigateBack
+  接口意图：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  候选 originUri：
+  绑定状态：纯本地/导航/组件动作。
+  调用时机：由对应事件触发，组件动作仅在实际归属页面打开期间执行。
+  前置条件：按本描述当前状态处理；禁用、只读、隐藏控件不无条件触发请求；不得重复启动已在执行的业务动作。
+  成功处理：无业务接口；返回原调用上下文，保留草稿、筛选和必要状态，不清除会话。
+  失败处理：停止本次操作的忙碌状态，保留真实输入、数据和调用上下文；接口错误采用实际响应，纯本地动作不伪造接口错误或成功结果。
+
+- 事件：deactivate.onLoadBusinessConfig
+  动作：loadBusinessConfig
+  接口意图：获取APP业务配置信息；按当前页面职责接入。
+  候选 originUri：/security/getApplicationConfig
+  绑定状态：已有 SDK 契约支持的候选；后续与 AlinCash 实际 SDK manifest 核对，UI 框架阶段通过回调和模拟状态展示。
+  调用时机：同一业务页面共用一次动作；只在实际事件发生且缓存失效或需要刷新时请求，设计状态切换不重复调用。
+  前置条件：当前真实登录会话有效，必要上下文齐全，控件可用且没有相同请求处理中。
+  请求参数：
+    无业务请求字段；登录态和公共请求头由 SDK 提供，不添加未定义的 userId 或 session 字段。
+  成功处理：全局缓存完整配置，按页面使用 contactEmail、contactNumber、deactivateDays、minRepayAmount、partRepaySwitch、repayAmountGear 等实际字段；缺少规则时不得猜测默认限制。
+  失败处理：停止本次 loading，保留当前草稿和调用上下文，显示 error.message；不自动重复提交。
+--- AI_BINDING_HINTS_END ---

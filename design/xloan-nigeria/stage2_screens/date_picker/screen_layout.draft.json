@@ -1,0 +1,2737 @@
+{
+  "metadata": {
+    "projectId": "xloan",
+    "stage": "stage2",
+    "version": "draft",
+    "screenId": "date_picker",
+    "generatedAt": "2026-11-18T09:06:13.521511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "inputs/PRD_启动登录资料首页_精简版.md",
+      "inputs/copy_deck.json",
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "用户确认：按严格PRD处理；重启12001预览服务。",
+      "用户本轮同意：修复已发现问题并补齐条件完成态；新工作稿和候选文案等待评审。"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "screenName": "日期选择器",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。"
+    ],
+    "outputFormat": "skill-native-stage2"
+  },
+  "screen": {
+    "screenId": "date_picker",
+    "name": "日期选择器",
+    "prdId": "O03",
+    "purpose": "个人资料",
+    "userGoal": "个人资料",
+    "request": {
+      "source": "user",
+      "raw": "### O03｜日期选择器\n\n- **用途**：承载生日等日期字段选择。\n- **功能要求**：底部抽屉内使用年、月、日三列滚轮，顺序为年／月／日；用户可分别滚动选择年份、月份和日期，当前选中值需清晰可辨，并根据所选年份和月份限制有效日期。支持取消、确认和回填；选择结果需以统一日期格式展示。\n- **待产品确认**：可选日期范围、未成年/未来日期限制、默认日期、显示格式。\n\n---\n\n---\n\n### 1.5 全局功能与生成要求\n\n1. **一页一状态**：每张界面表达一个页面及一个明确的主状态。首页的未授信、已授信、审核中、拒绝、放款中、待还和逾期状态须分别输出。\n2. **底部导航**：首页继续按原设计展示 `Home`、`Repay`、`Profile` 三项及选中态/未读红点；本期只设计 `Home`，不生成其他 Tab 目标页面。\n3. **输入与选择**：保留手机号、验证码及个人/工作/家庭资料字段的待输入、输入中、已输入、待选择、已选择、错误和禁用状态。生成的界面图不展示系统键盘，输入中只展示焦点与内容。\n4. **主操作**：每个可提交页面保留唯一主 CTA；字段缺失、校验失败和异步提交时应正确显示禁用或加载状态，防止重复提交。\n5. **异步流程**：登录验证、资料提交及与首页有关的审核或放款状态须表现处理中与必要的错误或恢复出口；未明确的业务转移规则仍标为待产品确认。\n6. **动态适配**：长姓名、手机号、邮箱、金额、日期、账号及错误文案支持换行、格式化和必要脱敏；重要金额及 CTA 不得被截断。\n7. **抽屉与弹窗**：O01–O05 必须有清晰的关闭、取消或确认路径；关闭操作不得意外清空已填写的资料。\n8. **敏感信息**：手机号、证件、电子钱包账号与紧急联系人在非编辑场景使用虚构或脱敏数据。\n9. **文案一致性**：相同字段和业务概念使用一致的英文文案；保留原文中 `Phone number (e-wallet)`、`Due date` 等用语。\n\n---\n\n\n\n### H06｜个人信息\n\n- **页面目标**：收集个人基础资料，作为三步资料填写的第一步。\n- **页面结构**：返回导航、三段进度条、资料准确性提示、表单区、底部 `Next`。\n- **字段与文案**：\n\n| 字段/区域 | 标准文案 | 状态与交互要求 |\n| --- | --- | --- |\n| 页面标题 | `Personal information` | 顶部导航标题。 |\n| 提示条 | `Make sure your information is accurate — it will be used to assess your loan application.` | 固定说明，可换行。 |\n| 名 | `First name` | 支持文本输入与清除。 |\n| 中间名 | `Middle name` | 支持文本输入；必填性待确认。 |\n| 姓 | `Last name` / `Fill in your last name` | 支持错误状态。 |\n| 生日 | `Date of birth` / `Select your birthday` | 打开日期选择器。 |\n| 性别 | `Gender` | 单选选择器，选项包括 `Male`、`Female`。 |\n| 邮箱 | `Email` / `Fill in your personal email address` | 文本输入。 |\n| 证件号 | `National ID Number` / `Fill in your National ID` | 文本输入。 |\n| 未结清贷款 | `Do you have any outstanding loans` / `Select your loan status` | 单选选择器。 |\n| 错误文案 | `Please input the correct information` | 显示在对应字段下方。 |\n| 主操作 | `Next` | 未满足条件时禁用。 |\n\n- **交互要求**：文本字段应覆盖待输入、输入中、已输入、错误；选择字段应覆盖待选择、选择完成；填写内容在上下步骤返回时应保留。\n- **待产品确认**：必填字段清单、姓名字符集与长度、邮箱和证件校验、是否必须填写中间名、错误触发时机、步骤完成标准。\n\n### H07｜工作资料\n\n- **页面目标**：收集工作与收入资料，作为三步资料填写的第二步。\n- **页面结构**：返回导航、三段进度条、文本输入/单选字段、底部 `Next`。\n- **字段与文案**：\n  - `Working information`\n  - `Work content` / `Fill in your company content`\n  - `Work status` / `Select your work status`\n  - `Frequency of Salary Paid` / `Select your frequency of salary Paid`\n  - `Monthly Income` / `Select your monthly income`\n  - `Payday`\n  - CTA：`Next`\n- **交互要求**：选择类字段必须通过选择器完成；当前步骤未满足填写条件时 CTA 禁用。\n- **待产品确认**：`Work content` 的准确业务含义、`Payday` 选项、收入档位、工作状态选项、必填性、校验规则。\n\n### H08｜家庭信息与紧急联系人\n\n- **页面目标**：填写家庭与紧急联系人资料，并在提交前完成核对。\n- **页面结构**：返回导航、三段进度条、联系人分组、文本/选择字段、可新增联系人区域、底部 `Confirm`。\n- **字段与文案**：\n  - 标题：`Family information`\n  - 分组：`Primary emergency contact`、`Other emergency contact`\n  - `County` / `Select your county`\n  - `Address` / `Fill in your address`\n  - `Marital status` / `Select your marital status`\n  - `1st Emergency contact-phone no.` / `Fill in the 9-digit number`\n  - `1st Emergency contact-name` / `Fill in contact name`\n  - `1st Emergency contact-relation` / `Select your relationship`\n  - 操作：`Add more emergency contacts`\n  - CTA：`Confirm`\n- **交互要求**：\n  - `Other emergency contact` 卡片提供删除入口；\n  - `Add more emergency contacts` 可增加联系人卡片；\n  - 选择字段必须可以打开选择器；\n  - 点击 `Confirm` 后弹出 O01。\n- **待产品确认**：主联系人数量、可新增联系人上限、不同联系人组的字段定义、删除是否二次确认、必填性、去重规则。\n\n### O01｜资料提交二次确认\n\n- **触发入口**：H08 点击 `Confirm` 后。\n- **标准界面文案**：\n  - 标题：`Verify Loan Application Info`\n  - 说明：`Kindly make sure that all the information you have provided is entirely correct, as it will have a direct impact on the review of your loan application. Once submitted, modifications will not be possible.`\n  - 次操作：`Cancel`\n  - 主操作：`Submit`\n- **交互要求**：取消后保留已填写资料；提交时进入加载状态并阻止重复提交。\n- **待产品确认**：提交成功去向、提交失败重试、是否允许提交后返回修改。\n\n### O02｜单选选择器\n\n- **用途**：承载枚举字段选择，如性别、工作状态、收入档位、婚姻状态、联系人关系等。\n- **功能要求**：底部抽屉形式；包含标题、选项列表、当前选中状态、关闭动作；选中后回填调用字段。性别选项包括 `Male`、`Female`。\n- **待产品确认**：其他字段的选项集、默认项、是否选中后自动关闭、空数据和加载失败状态。\n\n### O03｜日期选择器\n\n- **用途**：承载生日等日期字段选择。\n- **功能要求**：底部抽屉内使用年、月、日三列滚轮，顺序为年／月／日；用户可分别滚动选择年份、月份和日期，当前选中值需清晰可辨，并根据所选年份和月份限制有效日期。支持取消、确认和回填；选择结果需以统一日期格式展示。\n- **待产品确认**：可选日期范围、未成年/未来日期限制、默认日期、显示格式。\n\n---\n\n---\n\n",
+      "sections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "action",
+        "dateSheet",
+        "clearAction"
+      ]
+    },
+    "platform": "Android"
+  },
+  "layout": {
+    "viewport": "360x800",
+    "background": "$color.background.canvas",
+    "responsiveBehavior": "独立表单区可纵向滚动；底部CTA首屏固定；一页主状态。"
+  },
+  "sections": [
+    {
+      "sectionId": "navigation",
+      "name": "navigation",
+      "role": "content",
+      "elements": [
+        {
+          "id": "back",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "",
+            "changed": "",
+            "leap-valid": "",
+            "closed-personal": "",
+            "confirmed-nonleap": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Personal information",
+            "changed": "Personal information",
+            "leap-valid": "Personal information",
+            "closed-personal": "Personal information",
+            "confirmed-nonleap": "Personal information"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.页面标题",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.页面标题",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.页面标题",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.页面标题",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.页面标题",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.页面标题",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "progress",
+      "name": "progress",
+      "role": "content",
+      "elements": [
+        {
+          "id": "stepProgress",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Step 1 of 3",
+            "changed": "Step 1 of 3",
+            "leap-valid": "Step 1 of 3",
+            "closed-personal": "Step 1 of 3",
+            "confirmed-nonleap": "Step 1 of 3"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "accuracy",
+      "name": "accuracy",
+      "role": "content",
+      "elements": [
+        {
+          "id": "accuracyText",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Make sure your information is accurate — it will be used to assess your loan application.",
+            "changed": "Make sure your information is accurate — it will be used to assess your loan application.",
+            "leap-valid": "Make sure your information is accurate — it will be used to assess your loan application.",
+            "closed-personal": "Make sure your information is accurate — it will be used to assess your loan application.",
+            "confirmed-nonleap": "Make sure your information is accurate — it will be used to assess your loan application."
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.提示条",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.提示条",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.提示条",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.提示条",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.提示条",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.提示条",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "form",
+      "name": "form",
+      "role": "content",
+      "elements": [
+        {
+          "id": "labelYourname",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Your name",
+            "changed": "Your name",
+            "leap-valid": "Your name",
+            "closed-personal": "Your name",
+            "confirmed-nonleap": "Your name"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "firstNameLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "First name",
+            "changed": "First name",
+            "leap-valid": "First name",
+            "closed-personal": "First name",
+            "confirmed-nonleap": "First name"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.名",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.名",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.名",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.名",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.名",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.名",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "firstName",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Ada",
+            "changed": "Ada",
+            "leap-valid": "Ada",
+            "closed-personal": "Ada",
+            "confirmed-nonleap": "Ada"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "middleNameLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Middle name",
+            "changed": "Middle name",
+            "leap-valid": "Middle name",
+            "closed-personal": "Middle name",
+            "confirmed-nonleap": "Middle name"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.中间名",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.中间名",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.中间名",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.中间名",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.中间名",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.中间名",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "middleName",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Ife",
+            "changed": "Ife",
+            "leap-valid": "Ife",
+            "closed-personal": "Ife",
+            "confirmed-nonleap": "Ife"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "lastNameLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Last name",
+            "changed": "Last name",
+            "leap-valid": "Last name",
+            "closed-personal": "Last name",
+            "confirmed-nonleap": "Last name"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.姓",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.姓",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.姓",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.姓",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.姓",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.姓",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "lastName",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Okafor",
+            "changed": "Okafor",
+            "leap-valid": "Okafor",
+            "closed-personal": "Okafor",
+            "confirmed-nonleap": "Okafor"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelPersonaldetails",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Personal details",
+            "changed": "Personal details",
+            "leap-valid": "Personal details",
+            "closed-personal": "Personal details",
+            "confirmed-nonleap": "Personal details"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "birthdayLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Date of birth",
+            "changed": "Date of birth",
+            "leap-valid": "Date of birth",
+            "closed-personal": "Date of birth",
+            "confirmed-nonleap": "Date of birth"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.生日",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "birthday",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "1996-02-29",
+            "changed": "1996-02-29",
+            "leap-valid": "1996-02-29",
+            "closed-personal": "1996-02-29",
+            "confirmed-nonleap": "1995-02-28"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "genderLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Gender",
+            "changed": "Gender",
+            "leap-valid": "Gender",
+            "closed-personal": "Gender",
+            "confirmed-nonleap": "Gender"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.性别",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.性别",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.性别",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.性别",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.性别",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.性别",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "gender",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Female",
+            "changed": "Female",
+            "leap-valid": "Female",
+            "closed-personal": "Female",
+            "confirmed-nonleap": "Female"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.性别.3",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.性别.3",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.性别.3",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.性别.3",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.性别.3",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.性别.3",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelContactID",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Contact & ID",
+            "changed": "Contact & ID",
+            "leap-valid": "Contact & ID",
+            "closed-personal": "Contact & ID",
+            "confirmed-nonleap": "Contact & ID"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "emailLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Email",
+            "changed": "Email",
+            "leap-valid": "Email",
+            "closed-personal": "Email",
+            "confirmed-nonleap": "Email"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.邮箱",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.邮箱",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.邮箱",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.邮箱",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.邮箱",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.邮箱",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "email",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "ada.okafor@example.com",
+            "changed": "ada.okafor@example.com",
+            "leap-valid": "ada.okafor@example.com",
+            "closed-personal": "ada.okafor@example.com",
+            "confirmed-nonleap": "ada.okafor@example.com"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "nationalIdLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "National ID Number",
+            "changed": "National ID Number",
+            "leap-valid": "National ID Number",
+            "closed-personal": "National ID Number",
+            "confirmed-nonleap": "National ID Number"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.证件号",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.证件号",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.证件号",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.证件号",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.证件号",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.证件号",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "nationalId",
+          "type": "input",
+          "fromRequest": true,
+          "textByState": {
+            "open": "**** 5678",
+            "changed": "**** 5678",
+            "leap-valid": "**** 5678",
+            "closed-personal": "90012345678",
+            "confirmed-nonleap": "90012345678"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelLoanstatus",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Loan status",
+            "changed": "Loan status",
+            "leap-valid": "Loan status",
+            "closed-personal": "Loan status",
+            "confirmed-nonleap": "Loan status"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "outstandingLoansLabel",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Do you have any outstanding loans",
+            "changed": "Do you have any outstanding loans",
+            "leap-valid": "Do you have any outstanding loans",
+            "closed-personal": "Do you have any outstanding loans",
+            "confirmed-nonleap": "Do you have any outstanding loans"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.未结清贷款",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "outstandingLoans",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Select your loan status",
+            "changed": "Select your loan status",
+            "leap-valid": "Select your loan status",
+            "closed-personal": "Select your loan status",
+            "confirmed-nonleap": "Select your loan status"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款.2",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款.2",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款.2",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款.2",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.未结清贷款.2",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.未结清贷款.2",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "action",
+      "name": "action",
+      "role": "content",
+      "elements": [
+        {
+          "id": "next",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Next",
+            "changed": "Next",
+            "leap-valid": "Next",
+            "closed-personal": "Next",
+            "confirmed-nonleap": "Next"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.**页面结构**",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.**页面结构**",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.**页面结构**",
+              "verbatim": true
+            },
+            "closed-personal": {
+              "origin": "prd",
+              "ref": "H06.**页面结构**",
+              "verbatim": true
+            },
+            "confirmed-nonleap": {
+              "origin": "prd",
+              "ref": "H06.**页面结构**",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.**页面结构**",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "dateSheet",
+      "name": "dateSheet",
+      "role": "content",
+      "elements": [
+        {
+          "id": "dateTitle",
+          "type": "text",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Date of birth",
+            "changed": "Date of birth",
+            "leap-valid": "Date of birth"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H06.生日",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H06.生日",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateClose",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "",
+            "changed": "",
+            "leap-valid": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelYear",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Year",
+            "changed": "Year",
+            "leap-valid": "Year"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateYear",
+          "type": "select",
+          "fromRequest": true,
+          "textByState": {
+            "open": "1995 1996 1997",
+            "changed": "1994 1995 1996",
+            "leap-valid": "1995 1996 1997"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelMonth",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Month",
+            "changed": "Month",
+            "leap-valid": "Month"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateMonth",
+          "type": "select",
+          "fromRequest": true,
+          "textByState": {
+            "open": "01 02 03",
+            "changed": "01 02 03",
+            "leap-valid": "01 02 03"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "labelDay",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "open": "Day",
+            "changed": "Day",
+            "leap-valid": "Day"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "assistant",
+              "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "assistant",
+            "reason": "PRD规定的步骤/分组/滚轮功能的展示标签；不新增业务字段。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateDay",
+          "type": "select",
+          "fromRequest": true,
+          "textByState": {
+            "open": "28 29",
+            "changed": "27 28",
+            "leap-valid": "28 29"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "sample",
+              "reason": "仅虚构样例或既有展示标签；未定业务未填写。",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "sample",
+            "reason": "按状态显示PRD提示或虚构填写样例，各状态来源见textSourcesByState。",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateCancel",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Cancel",
+            "changed": "Cancel",
+            "leap-valid": "Cancel"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "O01.次操作",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "O01.次操作",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        },
+        {
+          "id": "dateConfirm",
+          "type": "button",
+          "fromRequest": true,
+          "textByState": {
+            "open": "Confirm",
+            "changed": "Confirm",
+            "leap-valid": "Confirm"
+          },
+          "textSourcesByState": {
+            "open": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            },
+            "changed": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            },
+            "leap-valid": {
+              "origin": "prd",
+              "ref": "H04.CTA",
+              "verbatim": true
+            }
+          },
+          "textSource": {
+            "origin": "prd",
+            "ref": "H04.CTA",
+            "verbatim": true
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ],
+      "fromRequest": true
+    },
+    {
+      "sectionId": "clearAction",
+      "name": "clearAction",
+      "role": "content",
+      "fromRequest": true,
+      "elements": [
+        {
+          "id": "clearFirstName",
+          "type": "text",
+          "fromRequest": false,
+          "addedReason": "已定义字段标签或状态提示区域的独立追溯标记。",
+          "textByState": {
+            "closed-personal": "",
+            "confirmed-nonleap": ""
+          },
+          "textSourcesByState": {},
+          "textSource": {
+            "origin": "placeholder",
+            "reason": "图形或无文案区域。",
+            "verbatim": false
+          },
+          "tokenUsage": {
+            "text": "$color.text.primary",
+            "typography": "$typography.body.md"
+          }
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "open",
+      "name": "open",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "action",
+        "dateSheet"
+      ],
+      "description": "浮层打开，显示原调用页面作为背景，取消前不修改暂存数据。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "birthday",
+          "label": "1996-02-29",
+          "disabled": true
+        },
+        {
+          "elementId": "gender",
+          "label": "Female",
+          "disabled": true
+        },
+        {
+          "elementId": "outstandingLoans",
+          "label": "Select your loan status",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        },
+        {
+          "elementId": "dateClose",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "dateCancel",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "dateConfirm",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "changed",
+      "name": "changed",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "action",
+        "dateSheet"
+      ],
+      "description": "日期暂存为1995-02-28；非闰年不提供2月29日，确认前底图原生日不改变。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "birthday",
+          "label": "1996-02-29",
+          "disabled": true
+        },
+        {
+          "elementId": "gender",
+          "label": "Female",
+          "disabled": true
+        },
+        {
+          "elementId": "outstandingLoans",
+          "label": "Select your loan status",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        },
+        {
+          "elementId": "dateClose",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "dateCancel",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "dateConfirm",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "leap-valid",
+      "name": "leap-valid",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "action",
+        "dateSheet"
+      ],
+      "description": "日期暂存为1996-02-29，有效闰年日期，仅为成年人的虚构演示值。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": true
+        },
+        {
+          "elementId": "birthday",
+          "label": "1996-02-29",
+          "disabled": true
+        },
+        {
+          "elementId": "gender",
+          "label": "Female",
+          "disabled": true
+        },
+        {
+          "elementId": "outstandingLoans",
+          "label": "Select your loan status",
+          "disabled": true
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": true
+        },
+        {
+          "elementId": "dateClose",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "dateCancel",
+          "label": "Cancel",
+          "disabled": false
+        },
+        {
+          "elementId": "dateConfirm",
+          "label": "Confirm",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "closed-personal",
+      "name": "closed-personal",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "clearAction",
+        "action"
+      ],
+      "description": "关闭浮层后的调用页面样例；实际应还原调用前值、主状态和滚动位置。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "clearFirstName",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "birthday",
+          "label": "1996-02-29",
+          "disabled": false
+        },
+        {
+          "elementId": "gender",
+          "label": "Female",
+          "disabled": false
+        },
+        {
+          "elementId": "outstandingLoans",
+          "label": "Select your loan status",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "confirmed-nonleap",
+      "name": "confirmed-nonleap",
+      "visibleSections": [
+        "navigation",
+        "progress",
+        "accuracy",
+        "form",
+        "clearAction",
+        "action"
+      ],
+      "description": "确认后回填1995-02-28并关闭抽屉的样例。",
+      "reviewNotes": [],
+      "cta": [
+        {
+          "elementId": "back",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "clearFirstName",
+          "label": "",
+          "disabled": false
+        },
+        {
+          "elementId": "birthday",
+          "label": "1995-02-28",
+          "disabled": false
+        },
+        {
+          "elementId": "gender",
+          "label": "Female",
+          "disabled": false
+        },
+        {
+          "elementId": "outstandingLoans",
+          "label": "Select your loan status",
+          "disabled": false
+        },
+        {
+          "elementId": "next",
+          "label": "Next",
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "I-O03-01",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "滚动日期选择器年列",
+      "guard": "抽屉打开且未确认",
+      "response": "暂存年选择清晰标记，日随年/月限制为有效日；确认前不改变 H06 原生日。",
+      "target": [
+        "O03-changed"
+      ],
+      "boundary": "确定",
+      "note": "有效日约束确定；原日失效时本地夹取到月末，落位方式为展示选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateYear"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-02",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "滚动日期选择器月列",
+      "guard": "抽屉打开且未确认",
+      "response": "暂存月选择清晰标记，日随年/月限制为有效日；确认前不改变 H06 原生日。",
+      "target": [
+        "O03-changed"
+      ],
+      "boundary": "确定",
+      "note": "有效日约束确定；原日失效时本地夹取到月末，落位方式为展示选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateMonth"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateMonth",
+          "selector": "[data-element-id=\"dateMonth\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateMonth",
+          "selector": "[data-element-id=\"dateMonth\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateMonth",
+          "selector": "[data-element-id=\"dateMonth\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-03",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "滚动日期选择器日列",
+      "guard": "抽屉打开且未确认",
+      "response": "暂存日选择清晰标记，日随年/月限制为有效日；确认前不改变 H06 原生日。",
+      "target": [
+        "O03-changed"
+      ],
+      "boundary": "确定",
+      "note": "有效日约束确定；原日失效时本地夹取到月末，落位方式为展示选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateDay"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-04",
+      "source": [
+        "O03-open",
+        "O03-changed"
+      ],
+      "trigger": "依次选 1996 年、02 月、29 日",
+      "guard": "1996 为闰年，日期有效",
+      "response": "三列明确选中 1996/02/29；2 月可选 29 不可选 30/31。",
+      "target": [
+        "O03-leap-valid"
+      ],
+      "boundary": "确定",
+      "note": "仅虚构演示生日；不代表该出生年龄允许申贷，年龄/业务范围未知。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateYear",
+        "dateMonth",
+        "dateDay"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateMonth",
+          "selector": "[data-element-id=\"dateMonth\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateMonth",
+          "selector": "[data-element-id=\"dateMonth\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-05",
+      "source": [
+        "O03-leap-valid"
+      ],
+      "trigger": "年份改为非闰年 1995",
+      "guard": "2 月原日为 29",
+      "response": "不再提供 29 日；本地暂存日落到 28，原生日尚未回填。",
+      "target": [
+        "O03-changed"
+      ],
+      "boundary": "本地展示选择",
+      "note": "日范围限制确定，夹取月末是本地选择。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateYear"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateYear",
+          "selector": "[data-element-id=\"dateYear\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-06",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "尝试选小月 31 或 2 月无效日",
+      "guard": "年/月限制实际天数",
+      "response": "无效日不在可选范围，无法确认不存在的日期；不添加年龄/未来日期规则。",
+      "target": [
+        "O03-changed"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "wheel-scroll",
+      "triggerElementIds": [
+        "dateDay"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateDay",
+          "selector": "[data-element-id=\"dateDay\"]",
+          "disabled": false,
+          "localOpens": null,
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/date_picker/screen.html#changed"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-07",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "点击 Cancel",
+      "guard": "日期抽屉打开",
+      "response": "舍弃暂存，恢复 H06 原生日或 Select your birthday，全部其他资料及位置保留。",
+      "target": [
+        "H06-empty",
+        "H06-focused",
+        "H06-filled",
+        "H06-error",
+        "H06-selected",
+        "H06-scroll-bottom"
+      ],
+      "boundary": "确定",
+      "note": "多 target 按原调用主状态或条件择一恢复；不同时跳转。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "dateCancel"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateCancel",
+          "selector": "[data-element-id=\"dateCancel\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateCancel",
+          "selector": "[data-element-id=\"dateCancel\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateCancel",
+          "selector": "[data-element-id=\"dateCancel\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/personal/screen.html#empty",
+        "stage2_screens/personal/screen.html#focused",
+        "stage2_screens/personal/screen.html#filled",
+        "stage2_screens/personal/screen.html#error",
+        "stage2_screens/personal/screen.html#selected",
+        "stage2_screens/personal/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-08",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "点击日期关闭图标/遮罩或系统返回",
+      "guard": "如果本地采用这些额外关闭方式",
+      "response": "与 Cancel 一致，不回填、不清原值、不离开资料步骤。",
+      "target": [
+        "H06-empty",
+        "H06-focused",
+        "H06-filled",
+        "H06-error",
+        "H06-selected",
+        "H06-scroll-bottom"
+      ],
+      "boundary": "本地展示选择",
+      "note": "PRD 定义取消/确认；不要求新增关闭图标。",
+      "implementationStatus": "pending-product-rule",
+      "prdId": "O03",
+      "eventType": "system-back-or-backdrop",
+      "triggerElementIds": [
+        "dateClose"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateClose",
+          "selector": "[data-element-id=\"dateClose\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateClose",
+          "selector": "[data-element-id=\"dateClose\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateClose",
+          "selector": "[data-element-id=\"dateClose\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/personal/screen.html#empty",
+        "stage2_screens/personal/screen.html#focused",
+        "stage2_screens/personal/screen.html#filled",
+        "stage2_screens/personal/screen.html#error",
+        "stage2_screens/personal/screen.html#selected",
+        "stage2_screens/personal/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "I-O03-09",
+      "source": [
+        "O03-open",
+        "O03-changed",
+        "O03-leap-valid"
+      ],
+      "trigger": "点击 Confirm",
+      "guard": "为有效公历日期；业务年龄/范围未定",
+      "response": "回填后关闭；演示统一 YYYY-MM-DD，例如 1996-02-29；保留其他资料。",
+      "target": [
+        "H06-selected",
+        "H06-filled",
+        "H06-scroll-bottom"
+      ],
+      "boundary": "本地展示选择",
+      "note": "回填确定；格式、默认、范围、未成年/未来日期限制待产品确认。",
+      "implementationStatus": "specification-only",
+      "prdId": "O03",
+      "eventType": "tap",
+      "triggerElementIds": [
+        "dateConfirm"
+      ],
+      "triggerUiRefs": [
+        {
+          "screenId": "date_picker",
+          "stateId": "open",
+          "elementId": "dateConfirm",
+          "selector": "[data-element-id=\"dateConfirm\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "changed",
+          "elementId": "dateConfirm",
+          "selector": "[data-element-id=\"dateConfirm\"]",
+          "disabled": false,
+          "localOpens": "confirmed-nonleap",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        },
+        {
+          "screenId": "date_picker",
+          "stateId": "leap-valid",
+          "elementId": "dateConfirm",
+          "selector": "[data-element-id=\"dateConfirm\"]",
+          "disabled": false,
+          "localOpens": "closed-personal",
+          "toggleOnly": false,
+          "file": "working/stage2_screens/date_picker/screen.html"
+        }
+      ],
+      "sourceUiUrls": [
+        "stage2_screens/date_picker/screen.html#open",
+        "stage2_screens/date_picker/screen.html#changed",
+        "stage2_screens/date_picker/screen.html#leap-valid"
+      ],
+      "targetUiUrls": [
+        "stage2_screens/personal/screen.html#selected",
+        "stage2_screens/personal/screen.html#filled",
+        "stage2_screens/personal/screen.html#scroll-bottom"
+      ],
+      "previewBehavior": "本条描述产品交互或待确认规则。真实可点击的本页快照切换见local-state-preview条目；不执行输入、系统返回、计时、业务请求或跨页跳转。"
+    },
+    {
+      "id": "preview-dateClose-closed-personal",
+      "trigger": "dateClose",
+      "opens": "closed-personal",
+      "sourceStateIds": [
+        "open",
+        "changed",
+        "leap-valid"
+      ],
+      "result": "本页固定快照切换到closed-personal；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-dateCancel-closed-personal",
+      "trigger": "dateCancel",
+      "opens": "closed-personal",
+      "sourceStateIds": [
+        "open",
+        "changed",
+        "leap-valid"
+      ],
+      "result": "本页固定快照切换到closed-personal；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-dateConfirm-closed-personal",
+      "trigger": "dateConfirm",
+      "opens": "closed-personal",
+      "sourceStateIds": [
+        "open",
+        "leap-valid"
+      ],
+      "result": "本页固定快照切换到closed-personal；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    },
+    {
+      "id": "preview-dateConfirm-confirmed-nonleap",
+      "trigger": "dateConfirm",
+      "opens": "confirmed-nonleap",
+      "sourceStateIds": [
+        "changed"
+      ],
+      "result": "本页固定快照切换到confirmed-nonleap；无业务请求/跨页路由。",
+      "implementationStatus": "local-state-preview"
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "candidate.button",
+      "name": "Reusable button presentation",
+      "type": "button",
+      "usedInScreen": "date_picker",
+      "sourceElementIds": [
+        "back",
+        "birthday",
+        "gender",
+        "outstandingLoans",
+        "next",
+        "dateClose",
+        "dateCancel",
+        "dateConfirm"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.text",
+      "name": "Reusable text presentation",
+      "type": "text",
+      "usedInScreen": "date_picker",
+      "sourceElementIds": [
+        "pageTitle",
+        "stepProgress",
+        "accuracyText",
+        "labelYourname",
+        "firstNameLabel",
+        "middleNameLabel",
+        "lastNameLabel",
+        "labelPersonaldetails",
+        "birthdayLabel",
+        "genderLabel",
+        "labelContactID",
+        "emailLabel",
+        "nationalIdLabel",
+        "labelLoanstatus",
+        "outstandingLoansLabel",
+        "dateTitle",
+        "labelYear",
+        "labelMonth",
+        "labelDay",
+        "clearFirstName"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.input",
+      "name": "Reusable input presentation",
+      "type": "input",
+      "usedInScreen": "date_picker",
+      "sourceElementIds": [
+        "firstName",
+        "middleName",
+        "lastName",
+        "email",
+        "nationalId"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    },
+    {
+      "id": "candidate.select",
+      "name": "Reusable select presentation",
+      "type": "select",
+      "usedInScreen": "date_picker",
+      "sourceElementIds": [
+        "dateYear",
+        "dateMonth",
+        "dateDay"
+      ],
+      "reason": "实际页面复用的控件与字阶结构，不将文案内容提升为业务组件。",
+      "expectedReusability": "medium",
+      "suggestedVariants": [
+        "default"
+      ],
+      "suggestedStates": [
+        "default",
+        "disabled",
+        "error"
+      ],
+      "tokenUsage": {
+        "text": "$color.text.primary",
+        "typography": "$typography.body.md"
+      },
+      "notes": [
+        "Stage2候选，不是正式组件库。"
+      ]
+    }
+  ],
+  "localOnlyElements": [],
+  "tokenUsage": {
+    "background": "$color.background.canvas",
+    "text": "$color.text.primary",
+    "body": "$typography.body.md"
+  },
+  "accessibilityNotes": [
+    "360x800移动端，表单独立滚动，CTA固定于底部。",
+    "输入有标签；焦点可见；主要按钮目标不小于44px。",
+    "粉彩实色、深青重点、细描边图形，不使用雾面渐变。"
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/date_picker/screen.html",
+    "generator": "llm",
+    "contract": "state-v2"
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "assumptions": [
+      "已批准A：XLOAN、尼日利亚、360×800；不修改已批准方向。",
+      "仅生成working；未批准页面、tokens、Stage3。",
+      "未定文案、枚举、路由只写说明，不在App正文显示产品待办。",
+      "点击只切固定虚构样例状态；不是输入或生产业务校验。",
+      "本轮沿用已选A视觉及PRD范围，不更改tokens，不擅自确定待产品确认的业务规则。"
+    ],
+    "hardcodedStyleValues": []
+  }
+}

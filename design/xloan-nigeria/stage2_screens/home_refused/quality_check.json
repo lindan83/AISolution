@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "stage": "stage2",
+  "target": "screen",
+  "checkedAt": "2026-11-18T09:45:42.605512Z",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 8
+  },
+  "errors": [],
+  "warnings": [],
+  "infos": [
+    {
+      "code": "REQUESTED_SECTIONS",
+      "message": "用户点名的区块 6 个，实际生成 6 个。"
+    },
+    {
+      "code": "ASSISTANT_ADDITIONS",
+      "message": "助手补充：元素 ['brandMark', 'amountArt']",
+      "suggestion": "出预览时在同一条回复里把这些列给用户，让用户在看图时决定留不留。"
+    },
+    {
+      "code": "SCREEN_HTML_PRESENT",
+      "message": "Screen HTML found: working/stage2_screens/home_refused/screen.html"
+    },
+    {
+      "code": "HTML_NO_EXTERNAL_REQUEST",
+      "message": "预览页没有任何外部请求。"
+    },
+    {
+      "code": "HTML_COPY_VERBATIM",
+      "message": "14 条逐字文案与 Screen Layout 一致。"
+    },
+    {
+      "code": "HTML_TOKEN_COLORS_USED",
+      "message": "HTML 使用了 139 个 token 颜色值。"
+    },
+    {
+      "code": "HTML_STATES_TILED",
+      "message": "1 个状态区块，覆盖全部 1 个状态；设备框与平铺由评审服务生成。"
+    },
+    {
+      "code": "OFFLINE_PAGE",
+      "message": "不开评审服务也能看：用浏览器直接打开 offline/home_refused.html（主题已写进文件，点控件能切状态）。它按这次校验时的页面和 tokens 生成，改了要重新 validate。"
+    }
+  ],
+  "validatedFiles": [
+    "working/stage2_screens/home_refused/screen_layout.draft.json",
+    "working/design_tokens/design_tokens.draft.json",
+    "working/stage2_screens/home_refused/screen.html"
+  ],
+  "nextActions": [
+    "Wait for the user to confirm, then approve-screen."
+  ],
+  "screenId": "home_refused"
+}

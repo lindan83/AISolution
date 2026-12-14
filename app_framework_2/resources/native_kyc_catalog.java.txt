@@ -1,0 +1,132 @@
+// Generated KYC catalog. Owned by app_framework_2.
+package __PACKAGE__;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public final class KycFormOptions {
+    private KycFormOptions() {}
+
+    public static final class Choice {
+        private final String label;
+        private final String value;
+
+        Choice(String label, String value) {
+            this.label = label;
+            this.value = value;
+        }
+
+        public String getLabel() { return label; }
+        public String getValue() { return value; }
+    }
+
+    public static final class BirthYears {
+        private final int first;
+        private final int last;
+
+        BirthYears(int first, int last) {
+            this.first = first;
+            this.last = last;
+        }
+
+        public int getFirst() { return first; }
+        public int getLast() { return last; }
+        public boolean contains(int year) { return year >= first && year <= last; }
+    }
+
+    private static final class ChoiceRow {
+        final String screen, field, parentField, parentValue;
+        final Choice choice;
+
+        ChoiceRow(String screen, String field, String parentField, String parentValue, String label, String value) {
+            this.screen = screen;
+            this.field = field;
+            this.parentField = parentField;
+            this.parentValue = parentValue;
+            this.choice = new Choice(label, value);
+        }
+    }
+
+    private static final class YearRow {
+        final String screen, field;
+        final BirthYears years;
+
+        YearRow(String screen, String field, int first, int last) {
+            this.screen = screen;
+            this.field = field;
+            this.years = new BirthYears(first, last);
+        }
+    }
+
+    private static final class ResetRow {
+        final String screen, parent, child;
+
+        ResetRow(String screen, String parent, String child) {
+            this.screen = screen;
+            this.parent = parent;
+            this.child = child;
+        }
+    }
+
+    public static List<Choice> options(String screenId, String field) {
+        return options(screenId, field, Collections.emptyMap());
+    }
+
+    public static List<Choice> options(String screenId, String field, Map<String, String> confirmedValues) {
+        List<Choice> results = new ArrayList<>();
+        for (ChoiceRow row : choices) {
+            if (row.screen.equals(screenId) && row.field.equals(field)
+                    && (row.parentField.isEmpty() || row.parentValue.equals(confirmedValues.get(row.parentField)))) {
+                results.add(row.choice);
+            }
+        }
+        return Collections.unmodifiableList(results);
+    }
+
+    public static Choice choiceForValue(String screenId, String field, String value) {
+        return choiceForValue(screenId, field, value, Collections.emptyMap());
+    }
+
+    public static Choice choiceForValue(String screenId, String field, String value, Map<String, String> confirmedValues) {
+        Choice result = null;
+        for (Choice choice : options(screenId, field, confirmedValues)) {
+            if (!choice.getValue().equals(value)) continue;
+            if (result != null) return null;
+            result = choice;
+        }
+        return result;
+    }
+
+    public static BirthYears birthYears(String screenId, String field) {
+        for (YearRow row : dates) {
+            if (row.screen.equals(screenId) && row.field.equals(field)) return row.years;
+        }
+        return null;
+    }
+
+    public static Set<String> fieldsToClear(
+            String screenId, String field, String previousValue, String confirmedValue) {
+        if (confirmedValue.equals(previousValue)) return Collections.emptySet();
+        Set<String> found = new LinkedHashSet<>();
+        ArrayDeque<String> pending = new ArrayDeque<>();
+        found.add(field);
+        pending.add(field);
+        while (!pending.isEmpty()) {
+            String parent = pending.removeFirst();
+            for (ResetRow row : resets) {
+                if (row.screen.equals(screenId) && row.parent.equals(parent) && found.add(row.child)) {
+                    pending.addLast(row.child);
+                }
+            }
+        }
+        found.remove(field);
+        return Collections.unmodifiableSet(found);
+    }
+
+__DATA__
+}

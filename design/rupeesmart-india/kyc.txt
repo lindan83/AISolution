@@ -1,0 +1,47 @@
+页面名称：KYC资料填写页(kyc)
+页面职责：采集新用户实名认证、工作信息、联系人/家庭信息等资料，用于授信和风控。
+入口来源：注册设置密码成功后进入，也可从首页 Check my credit 或资料补全入口进入。
+页面状态：default。
+页面加载：进入页面后可请求已有 KYC 草稿/用户基础信息；如果没有草稿则展示空表单。
+用户输入：
+- Personal Information：姓名、证件号、生日、性别、婚姻状态、教育程度等个人资料。
+- Working Information：职业类型、公司名称、收入、工作地址等工作资料。
+- Family Information：紧急联系人姓名、手机号、关系等联系人资料。
+用户动作：
+- 点击左上角返回箭头：返回上一页，未保存内容可保留在本地状态。
+- 点击分区标题：展开/折叠 Personal Information、Working Information、Family Information。
+- 选择下拉项：更新对应字段，必要时可加载级联选项。
+- 点击提交/继续按钮：校验必填项，通过后提交 KYC 资料。
+接口意图：
+- loadKycProfile：加载已有 KYC 资料或草稿。
+- submitKycProfile：提交 KYC 表单。
+- loadKycOptions：加载下拉枚举/省市区等选项，如接口存在则使用。
+成功处理：提交成功后跳转 home 或 loan_apply，具体以后续业务需求为准。
+失败处理：toast 接口错误信息，并停留当前页。
+UI 备注：页面内容多，需要滚动；三个分区标题支持折叠/展开动画，默认仅展开 Personal Information。
+
+--- AI_BINDING_HINTS_START ---
+业务绑定：
+- 事件：kyc.onLoad
+  动作：loadKycProfile
+  接口意图：加载已有 KYC 资料或草稿。
+  候选 originUri：
+  调用时机：进入页面后。
+  成功处理：填充 Personal/Working/Family 表单状态。
+  失败处理：toast error.message。
+- 事件：kyc.onLoad
+  动作：loadKycOptions
+  接口意图：加载下拉枚举、地区、关系等选项。
+  候选 originUri：
+  调用时机：进入页面后，可与资料加载并行。
+  成功处理：更新下拉选项列表。
+  失败处理：保留空选项并 toast error.message。
+- 事件：next_step_button.onClick
+  动作：submitKycProfile
+  接口意图：提交 KYC 资料。
+  候选 originUri：
+  前置条件：必填字段通过校验。
+  请求参数：从 state.personal/state.working/state.family 映射。
+  成功处理：跳转 home 或 loan_apply。
+  失败处理：toast error.message。
+--- AI_BINDING_HINTS_END ---

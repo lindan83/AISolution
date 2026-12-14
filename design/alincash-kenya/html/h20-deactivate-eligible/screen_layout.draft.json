@@ -1,0 +1,295 @@
+{
+  "metadata": {
+    "projectId": "alincash",
+    "stage": "stage2",
+    "screenId": "h20-deactivate-eligible",
+    "screenName": "Deactivate",
+    "version": "draft",
+    "generatedAt": "2026-11-03T06:13:31.802511+00:00",
+    "generator": "llm",
+    "sourceInputs": [
+      "/workspace/upload/PRD.md#H19",
+      "/workspace/upload/PRD.md#H20",
+      "/workspace/upload/DESIGN.md#STYLE_D",
+      "approved/stage2_screens/h17-information/screen_layout.approved.json",
+      "approved/stage2_screens/h18-about-us/screen_layout.approved.json"
+    ],
+    "stage1Sources": [
+      "approved/stage1_style_direction/style_direction.approved.json",
+      "working/design_tokens/design_tokens.draft.json"
+    ],
+    "assumptions": [
+      "Back uses previous history entry as detail-page convention."
+    ]
+  },
+  "screen": {
+    "screenId": "h20-deactivate-eligible",
+    "name": "Deactivate",
+    "purpose": "Explain account closure eligibility",
+    "userGoal": "Review conditions and proceed to H21",
+    "platform": "Android-first mobile",
+    "viewport": "390x844",
+    "navigationContext": "Account closure",
+    "primaryActions": [
+      "Deactivate → H21"
+    ],
+    "secondaryActions": [
+      "Back"
+    ],
+    "request": {
+      "source": "user",
+      "raw": "Create ONLY two working draft screens H19 (`h19-deactivate-blocked`) and H20 (`h20-deactivate-eligible`) in /workspace/workspaces/alincash following /workspace/upload/PRD.md exact H19/H20 wording and /workspace/upload/DESIGN.md STYLE_D, approved H17/H18 look. For H20 use SAME exact three closure condition paragraphs from H19 as PRD says; H19 disabled CTA with outstanding loan notice; H20 enabled CTA to H21. Screen Layout JSON + standalone bare mobile screen.html each; accurate data-section-id/data-element-id match. Reuse existing working design tokens without modifying tokens. No system/device/browser bars or visible scrollbar; no invented text, data, facts. User explicitly requests no layout confirmation; drafts should be generated directly, but DO NOT approve screens.",
+      "sections": [
+        "Deactivate navigation",
+        "Account closure conditions",
+        "Deactivate action"
+      ]
+    }
+  },
+  "layout": {
+    "root": "bare mobile screen without system/device/browser chrome",
+    "background": "$color.background.canvas",
+    "safeArea": "application content only",
+    "structure": "H17/H18 header, closure conditions card, enabled CTA to H21",
+    "padding": "$layout.screenPadding",
+    "responsiveBehavior": "scrollable content with hidden scroll indicators; bottom CTA visible"
+  },
+  "sections": [
+    {
+      "sectionId": "appHeader",
+      "name": "Deactivate navigation",
+      "role": "navigation",
+      "elements": [
+        {
+          "id": "backButton",
+          "type": "iconButton",
+          "content": "Back",
+          "accessibleLabel": "Back",
+          "fromRequest": false,
+          "addedReason": "Follow approved H17/H18 back header.",
+          "tokenUsage": {
+            "color": "$color.text.primary"
+          }
+        },
+        {
+          "id": "pageTitle",
+          "type": "text",
+          "content": "Deactivate",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      }
+    },
+    {
+      "sectionId": "closureConditions",
+      "name": "Account closure conditions",
+      "role": "disclosure",
+      "elements": [
+        {
+          "id": "conditionsHeading",
+          "type": "text",
+          "content": "Account closure conditions",
+          "tokenUsage": {
+            "color": "$color.text.primary",
+            "typography": "$typography.header"
+          }
+        },
+        {
+          "id": "condition1",
+          "type": "text",
+          "content": "All outstanding loans must be fully repaid.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "condition2",
+          "type": "text",
+          "content": "Once you confirm the account closure, a grace period of 7 will be provided. If you log in during this period, the account closure request will be canceled.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        },
+        {
+          "id": "condition3",
+          "type": "text",
+          "content": "After the account is closed, you will no longer be able to apply for loans. Please proceed with caution.",
+          "tokenUsage": {
+            "color": "$color.text.secondary",
+            "typography": "$typography.body"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card",
+        "border": "$color.border.default",
+        "spacing": "$spacing.4"
+      }
+    },
+    {
+      "sectionId": "deactivateAction",
+      "name": "Deactivate action",
+      "role": "primary action",
+      "elements": [
+        {
+          "id": "deactivateButton",
+          "type": "button",
+          "content": "Deactivate",
+          "state": "enabled",
+          "destination": "H21",
+          "tokenUsage": {
+            "background": "$color.brand.primary",
+            "color": "$color.background.surface",
+            "typography": "$typography.button",
+            "radius": "$radius.button"
+          }
+        }
+      ],
+      "tokenUsage": {
+        "surface": "$color.background.canvas",
+        "spacing": "$spacing.4"
+      }
+    }
+  ],
+  "states": [
+    {
+      "id": "eligible",
+      "name": "Eligible",
+      "trigger": "eligible account",
+      "content": [
+        "appHeader",
+        "closureConditions",
+        "deactivateAction"
+      ],
+      "primaryInteraction": "Navigate to H21",
+      "differenceFromDefault": "enabled CTA without warning"
+    }
+  ],
+  "interactions": [
+    {
+      "trigger": "Tap Back",
+      "behavior": "Return to previous screen."
+    },
+    {
+      "trigger": "Tap Deactivate",
+      "behavior": "Open H21 closure verification."
+    }
+  ],
+  "componentCandidates": [
+    {
+      "id": "detailHeader",
+      "name": "Detail header",
+      "type": "navigation",
+      "usedInScreen": "h20-deactivate-eligible",
+      "sourceElementIds": [
+        "backButton",
+        "pageTitle"
+      ],
+      "reason": "Matches H17/H18 approved detail header",
+      "expectedReusability": "high",
+      "suggestedVariants": [],
+      "suggestedStates": [
+        "default"
+      ],
+      "tokenUsage": {
+        "color": "$color.text.primary",
+        "typography": "$typography.header"
+      },
+      "notes": []
+    },
+    {
+      "id": "deactivateCta",
+      "name": "Deactivate action",
+      "type": "action",
+      "usedInScreen": "h20-deactivate-eligible",
+      "sourceElementIds": [
+        "deactivateButton"
+      ],
+      "reason": "Shared CTA across H19/H20",
+      "expectedReusability": "high",
+      "suggestedVariants": [
+        "disabled",
+        "enabled"
+      ],
+      "suggestedStates": [
+        "disabled",
+        "enabled"
+      ],
+      "tokenUsage": {
+        "background": "$color.brand.primary",
+        "radius": "$radius.button",
+        "typography": "$typography.button"
+      },
+      "notes": []
+    }
+  ],
+  "localOnlyElements": [
+    {
+      "id": "local.closureConditions",
+      "name": "Closure conditions",
+      "sourceElementIds": [
+        "conditionsHeading",
+        "condition1",
+        "condition2",
+        "condition3"
+      ],
+      "reason": "Closure-specific legal disclosures",
+      "tokenUsage": {
+        "surface": "$color.background.surface",
+        "radius": "$radius.card"
+      },
+      "notes": []
+    }
+  ],
+  "tokenUsage": {
+    "canvas": "$color.background.canvas",
+    "surface": "$color.background.surface",
+    "ink": "$color.text.primary",
+    "muted": "$color.text.secondary",
+    "border": "$color.border.default",
+    "error": "$color.status.error",
+    "brand": "$color.brand.primary",
+    "header": "$typography.header",
+    "body": "$typography.body",
+    "button": "$typography.button",
+    "gap": "$spacing.4",
+    "cardRadius": "$radius.card",
+    "buttonRadius": "$radius.button",
+    "padding": "$layout.screenPadding"
+  },
+  "accessibilityNotes": [
+    "Back is labelled and has a 48px touch area.",
+    "Closure wording matches the PRD.",
+    "CTA is focusable and links to H21.",
+    "Scrolling remains accessible with no visible scroll indicator."
+  ],
+  "htmlOutput": {
+    "path": "working/stage2_screens/h20-deactivate-eligible/screen.html",
+    "format": "bare single-state HTML",
+    "states": [
+      "eligible"
+    ]
+  },
+  "qualityCheck": {
+    "status": "pending",
+    "missingRequiredFields": [],
+    "invalidTokenReferences": [],
+    "accessibilityWarnings": [],
+    "hardcodedStyleValues": [],
+    "unresolvedIssues": [
+      "Legal wording, grace period unit, outstanding-loan calculation and subsequent flow await product confirmation."
+    ],
+    "assumptions": [
+      "Do not add a unit to the PRD phrase “a grace period of 7”."
+    ]
+  }
+}
